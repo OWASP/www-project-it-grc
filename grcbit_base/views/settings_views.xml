@@ -6,16 +6,16 @@
       <field name="name">IT Components</field>
       <field name="res_model">it.components</field>
       <field name="limit" eval="10"/>
-      <field name="view_mode">tree,form,graph</field>
+      <field name="view_mode">list,form,graph</field>
     </record>
     <record model="ir.ui.view" id="it_components_treeview">
       <field name="name">IT Components</field>
       <field name="model">it.components</field>
       <field name="arch" type="xml">
-        <tree>
+        <list>
           <field name="name" required="1"/>
           <field name="description" />
-        </tree>
+        </list>
       </field>
     </record>
     <record model="ir.ui.view" id="it_components_formview">
@@ -28,10 +28,7 @@
                 <field name="name"/>
                 <field name="description" />
             </group>
-            <div class="oe_chatter">
-              <field name="activity_ids" widget="mail_activity"/>
-              <field name="message_ids" widget="mail_thread"/>
-            </div>
+            <chatter/>
           </sheet>
         </form>
       </field>
@@ -52,16 +49,16 @@
 	    <field name="name">TCP Ports</field>
 	    <field name="res_model">tcp.ports</field>
       <field name="limit" eval="10"/>
-	    <field name="view_mode">tree,form,graph</field>
+	    <field name="view_mode">list,form,graph</field>
     </record>
     <record model="ir.ui.view" id="tcp_ports_treeview">
       <field name="name">TCP Ports</field>
       <field name="model">tcp.ports</field>
       <field name="arch" type="xml">
-        <tree>
+        <list>
           <field name="name" required="1"/>
           <field name="description" />
-        </tree>
+        </list>
       </field>
     </record>
     <record model="ir.ui.view" id="tcp_ports_formview">
@@ -74,10 +71,7 @@
                 <field name="name"/>
                 <field name="description"/>
             </group>
-            <div class="oe_chatter">
-              <field name="activity_ids" widget="mail_activity"/>
-              <field name="message_ids" widget="mail_thread"/>
-            </div>
+            <chatter/>
           </sheet>
         </form>
       </field>
@@ -99,11 +93,11 @@
       <field name="name">nmap System</field>
       <field name="model">nmap.system</field>
       <field name="arch" type="xml">
-        <tree>
+        <list>
           <field name="nmap_file" filename="nmap_name" widget="binary"/>
           <field name="nmap_name" invisible="1"/>
           <field name="nmap_output"/>
-        </tree>
+        </list>
       </field>
     </record>
     -->

@@ -1,24 +1,38 @@
 /** @odoo-module **/
-// author: Candidroot Solutions Pvt Ltd
+
 import { registry } from "@web/core/registry";
-import { Many2ManyTagsField } from "@web/views/fields/many2many_tags/many2many_tags_field";
-const { onWillUpdateProps } = owl;
-    export class TagsOpenMany2ManyTagsField extends Many2ManyTagsField {
-        getTagProps(record) {
-            const props = super.getTagProps(record);
-            props.onClick = (ev) => this.onOpenClick(ev, record);
-            return props;
-        }
-        onOpenClick(ev, record) {
-            if(record.resModel && record.data.id){
-                this.env.model.actionService.doAction({
-                    type: "ir.actions.act_window",
-                    res_model: record.resModel,
-                    res_id: record.data.id,
-                    views: [[false, "form"]],
-                    view_mode: "form",
-                });
-            }
-        }
+import { useService } from "@web/core/utils/hooks";
+import {
+    Many2ManyTagsField,
+    many2ManyTagsField,
+} from "@web/views/fields/many2many_tags/many2many_tags_field";
+
+export class TagsOpenMany2ManyTagsField extends Many2ManyTagsField {
+    setup() {
+        super.setup();
+        this.action = useService("action");
     }
-registry.category("fields").add("many2many_tags_open", TagsOpenMany2ManyTagsField);
+
+    getTagProps(record) {
+        const props = super.getTagProps(record);
+        props.onClick = (ev) => {
+            if (!record.resId) {
+                return;
+            }
+            ev.stopPropagation();
+            this.action.doAction({
+                type: "ir.actions.act_window",
+                res_model: this.relation,
+                res_id: record.resId,
+                views: [[false, "form"]],
+                target: "current",
+            });
+        };
+        return props;
+    }
+}
+
+registry.category("fields").add("many2many_tags_open", {
+    ...many2ManyTagsField,
+    component: TagsOpenMany2ManyTagsField,
+});

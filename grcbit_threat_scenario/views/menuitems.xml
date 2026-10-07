@@ -4,42 +4,42 @@
     <record id="taxonomy_threat_resource_action" model="ir.actions.act_window">
 	    <field name="name">NIST Taxonomy Threat Source</field>
 	    <field name="res_model">taxonomy.threat.resource</field>
-	    <field name="view_mode">tree,form</field>
+	    <field name="view_mode">list,form</field>
     </record>
     <record id="characteristics_adversary_capability_action" model="ir.actions.act_window">
 	    <field name="name">NIST Characteristic Adversary Capability</field>
 	    <field name="res_model">characteristics.adversary.capability</field>
-	    <field name="view_mode">tree,form</field>
+	    <field name="view_mode">list,form</field>
     </record>
     <record id="characteristics_adversary_intent_action" model="ir.actions.act_window">
 	    <field name="name">NIST Characteristic Adversary Intent</field>
 	    <field name="res_model">characteristics.adversary.intent</field>
-	    <field name="view_mode">tree,form</field>
+	    <field name="view_mode">list,form</field>
     </record>
     <record id="characteristics_adversary_targeting_action" model="ir.actions.act_window">
 	    <field name="name">NIST Characteristic Adversary Targeting</field>
 	    <field name="res_model">characteristics.adversary.targeting</field>
-	    <field name="view_mode">tree,form</field>
+	    <field name="view_mode">list,form</field>
     </record>
     <record id="range_effect_non_adversarial_action" model="ir.actions.act_window">
 	    <field name="name">NIST Range Effect Non-Adversarial</field>
 	    <field name="res_model">range.effect.non.adversarial</field>
-	    <field name="view_mode">tree,form</field>
+	    <field name="view_mode">list,form</field>
     </record>
     <record id="adversarial_threat_events_action" model="ir.actions.act_window">
 	    <field name="name">NIST Adversarial Threat Event</field>
 	    <field name="res_model">adversarial.threat.events</field>
-	    <field name="view_mode">tree,form</field>
+	    <field name="view_mode">list,form</field>
     </record>
     <record id="non_adversarial_threat_events_action" model="ir.actions.act_window">
 	    <field name="name">NIST Non-Adversarial Threat Event</field>
 	    <field name="res_model">non.adversarial.threat.events</field>
-	    <field name="view_mode">tree,form</field>
+	    <field name="view_mode">list,form</field>
     </record>
     <record id="relevance_threat_events_action" model="ir.actions.act_window">
 	    <field name="name">NIST Relevance Threat Event</field>
 	    <field name="res_model">relevance.threat.events</field>
-	    <field name="view_mode">tree,form</field>
+	    <field name="view_mode">list,form</field>
     </record>
 
     <menuitem name="NIST Threats" id="menu_threat" parent="grcbit_risk_management.menu_risk_metric"  sequence="21" />

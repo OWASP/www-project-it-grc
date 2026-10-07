@@ -15,7 +15,10 @@ class ControlType(models.Model):
     name = fields.Char(string=_('Control Type'), required=True, help="Attribute to view controls from the perspective of when and how the control modifies the risk with regard to the occurrence of an information security incident. Attribute values consist of Preventive (the control that is intended to prevent the occurrence of an information security incident), Detective (the control acts when an information security incident occurs) and Corrective (the control acts after an information security incident occurs).")
     description = fields.Html(string=_('Description'), required=True, help="Control type is an attribute to view controls from the perspective of when and how the control modifies the risk with regard to the occurrence of an information security incident. Attribute values consist of Preventive (the control that is intended to prevent the occurrence of an information security incident), Detective (the control acts when an information security incident occurs) and Corrective (the control acts after an information security incident occurs).")
     active = fields.Boolean(default=True)
-    _sql_constraints = [('name_uniq', 'unique(name)', _("The control type name already exists."))]
+    _name_uniq = models.Constraint(
+        'UNIQUE (name)',
+        _("The control type name already exists."),
+    )
 
 class SecurityProperty(models.Model):
     _name = 'security.property'
@@ -25,7 +28,10 @@ class SecurityProperty(models.Model):
     name = fields.Char(string=_('Security Property'), required=True, help="Information security properties is an attribute to view controls from the perspective of which characteristic of information the control will contribute to preserving. Attribute values consist of Confidentiality, Integrity and Availability.")
     description = fields.Html(string=_('Description'), required=True, help="Information security properties is an attribute to view controls from the perspective of which characteristic of information the control will contribute to preserving. Attribute values consist of Confidentiality, Integrity and Availability.")
     active = fields.Boolean(default=True)
-    _sql_constraints = [('name_uniq', 'unique(name)', _("The security property name already exists."))]
+    _name_uniq = models.Constraint(
+        'UNIQUE (name)',
+        _("The security property name already exists."),
+    )
 
 class CybersecurityConcept(models.Model):
     _name = 'cybersecurity.concept'
@@ -35,7 +41,10 @@ class CybersecurityConcept(models.Model):
     name = fields.Char(string=_('Cybersecurity Concept'), required=True, help=" Cybersecurity concepts is an attribute to view controls from the perspective of the association of controls to cybersecurity concepts defined in the cybersecurity framework described in ISO/IEC TS 27110. Attribute values consist of Identify, Protect, Detect, Respond and Recover.")
     description = fields.Html(string=_('Description'), required=True, help=" Cybersecurity concepts is an attribute to view controls from the perspective of the association of controls to cybersecurity concepts defined in the cybersecurity framework described in ISO/IEC TS 27110. Attribute values consist of Identify, Protect, Detect, Respond and Recover.")
     active = fields.Boolean(default=True)
-    _sql_constraints = [('name_uniq', 'unique(name)', _("The cybersecurty concept name already exists."))]
+    _name_uniq = models.Constraint(
+        'UNIQUE (name)',
+        _("The cybersecurty concept name already exists."),
+    )
 
 class OperationalCapability(models.Model):
     _name = 'operational.capability'
@@ -45,7 +54,10 @@ class OperationalCapability(models.Model):
     name = fields.Char(string=_('Operational Capability'), required=True, help="Operational capabilities is an attribute to view controls from the practitioner's perspective of information security capabilities.")
     description = fields.Html(string=_('Description'), required=True, help="Operational capabilities is an attribute to view controls from the practitioner's perspective of information security capabilities.")
     active = fields.Boolean(default=True)
-    _sql_constraints = [('name_uniq', 'unique(name)', _("The operational capability name already exists."))]
+    _name_uniq = models.Constraint(
+        'UNIQUE (name)',
+        _("The operational capability name already exists."),
+    )
 
 class SecurityDomain(models.Model):
     _name = 'security.domain'
@@ -55,7 +67,10 @@ class SecurityDomain(models.Model):
     name = fields.Char(string=_('Security Domain'), required=True, help="Security domains is an attribute to view controls from the perspective of four information security domains: Governance and Ecosystem, Protection, Defence, Resilience.")
     description = fields.Html(string=_('Description'), required=True, help="Security domains is an attribute to view controls from the perspective of four information security domains: Governance and Ecosystem, Protection, Defence, Resilience.")
     active = fields.Boolean(default=True)
-    _sql_constraints = [('name_uniq', 'unique(name)', _("The security domain name already exists."))]
+    _name_uniq = models.Constraint(
+        'UNIQUE (name)',
+        _("The security domain name already exists."),
+    )
 
 #--------------------------
 # ISO 27001:2022 - Controls
@@ -73,10 +88,14 @@ class ControlCategory(models.Model):
     description = fields.Html(string=_('Description'))
     statement_applicability_count = fields.Integer(string=_('Statement Applicability Acount'))
     active = fields.Boolean(default=True)
-    _sql_constraints = [
-        ('name_uniq', 'unique(name)', _("The control category name already exists.")),
-        ('id_control_category_uniq', 'unique(id_control_category)', _("The control category ID already exists."))
-    ]
+    _name_uniq = models.Constraint(
+        'UNIQUE (name)',
+        _("The control category name already exists."),
+    )
+    _id_control_category_uniq = models.Constraint(
+        'UNIQUE (id_control_category)',
+        _("The control category ID already exists."),
+    )
 
     @api.depends('id_control_category','name')
     def _compute_display_name(self):
@@ -84,8 +103,8 @@ class ControlCategory(models.Model):
             i.display_name = i.id_control_category + ' ' + i.name
 
     @api.model
-    def web_read_group(self, domain, fields, groupby, limit=None, offset=0, orderby=False,lazy=True, expand=False, expand_limit=None, expand_orderby=False):
-        res = super().web_read_group(domain, fields, groupby, limit, offset, orderby, lazy, expand, expand_limit, expand_orderby)
+    def web_read_group(self, domain, groupby, aggregates=(), limit=None, offset=0, order=None, **kwargs):
+        res = super().web_read_group(domain, groupby, aggregates, limit=limit, offset=offset, order=order, **kwargs)
         for i in self.env['control.category'].search([]):
             data_assets = self.env['statement.applicability'].search([('name.control_category_id', '=', i.id )])
             self.env['control.category'].sudo().search([('id','=',i.id)]).sudo().write({'statement_applicability_count':len(data_assets)})
@@ -113,10 +132,14 @@ class IsoControl(models.Model):
     other_information = fields.Html(string=_('Other Information'))
     attachment = fields.Many2many('ir.attachment', string=_("Attachment"))
     active = fields.Boolean(default=True)
-    _sql_constraints = [
-        ('name_uniq', 'unique(name)', _("The ISO control name already exists.")),
-        ('id_iso_control_uniq', 'unique(id_iso_control)', _("The ISO control ID already exists."))
-    ]
+    _name_uniq = models.Constraint(
+        'UNIQUE (name)',
+        _("The ISO control name already exists."),
+    )
+    _id_iso_control_uniq = models.Constraint(
+        'UNIQUE (id_iso_control)',
+        _("The ISO control ID already exists."),
+    )
 
     @api.depends('id_iso_control','name')
     def _compute_display_name(self):
@@ -140,7 +163,10 @@ class StatementApplicability(models.Model):
 
     attachment = fields.Many2many('ir.attachment', string=_("Attachment"))
     active = fields.Boolean(default=True)
-    _sql_constraints = [('name_uniq', 'unique(name)', _("The control name already exists."))]
+    _name_uniq = models.Constraint(
+        'UNIQUE (name)',
+        _("The control name already exists."),
+    )
 
     '''
     @api.depends('name')
@@ -205,8 +231,10 @@ class IsmsRole(models.Model):
     isms_role_description = fields.Html(string=_("Role Description"))
     active = fields.Boolean(default=True)
 
-    _sql_constraints = [
-        ('unique_isms_role_name','unique(isms_role_name)','ISMS role name already exist.!')]
+    _unique_isms_role_name = models.Constraint(
+        'UNIQUE (isms_role_name)',
+        'ISMS role name already exist.!',
+    )
 
 class IsmsPeople(models.Model):
     _name = 'isms.people'

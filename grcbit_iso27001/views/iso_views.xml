@@ -6,13 +6,13 @@
       <field name="name">Statement Applicability</field>
       <field name="res_model">statement.applicability</field>
       <field name="limit" eval="10"/>
-      <field name="view_mode">tree,form,graph,kanban</field>
+      <field name="view_mode">list,form,graph,kanban</field>
     </record>
     <record model="ir.ui.view" id="statement_applicability_view">
       <field name="name">Statement Applicability</field>
       <field name="model">statement.applicability</field>
       <field name="arch" type="xml">
-        <tree multi_edit="1" class="my_class">
+        <list multi_edit="1" class="my_class">
           <field name="active" invisible="1"/>
           <field name="name"/>
           <field name="is_applicable" widget="boolean_toggle" />
@@ -20,7 +20,7 @@
           <field name="control_design_id" widget="many2many_tags_open"  />
           <field name="control_status" widget="percentpie" force_save="1"/>
           <field name="control_real_status" widget="percentpie" force_save="1"/>
-        </tree>
+        </list>
       </field>
     </record>
     <record model="ir.ui.view" id="statement_applicability_search">
@@ -57,10 +57,7 @@
                 <field name="control_real_status" />
               </group>
             </group>
-            <div class="oe_chatter">
-              <field name="activity_ids" widget="mail_activity"/>
-              <field name="message_ids" widget="mail_thread"/>
-            </div>
+            <chatter/>
           </sheet>
         </form>
       </field>
@@ -73,7 +70,7 @@
           <field name="name"/>
           <field name="reason_selection"/>
           <templates>
-            <t t-name="kanban-box">
+            <t t-name="card">
               <div t-attf-class="oe_kanban_global_click">
                 <div class="oe_kanban_details" >
                   <div style="background-color:#5DADE2;">
@@ -107,13 +104,13 @@
 	    <field name="name">ISO Control</field>
 	    <field name="res_model">iso.control</field>
       <field name="limit" eval="10"/>
-	    <field name="view_mode">tree,form,graph,kanban</field>
+	    <field name="view_mode">list,form,graph,kanban</field>
     </record>
     <record model="ir.ui.view" id="iso_control_view">
    	  <field name="name">ISO Control</field>
         <field name="model">iso.control</field>
         <field name="arch" type="xml">
-        <tree multi_edit="1">
+        <list multi_edit="1">
           <field name="active" invisible="1"/>
           <field name="id_iso_control"/>
           <field name="control_category_id" />
@@ -128,7 +125,7 @@
           <field name="guidance" optional="hide" />
           <field name="other_information" optional="hide" />
           <field name="attachment" widget="many2many_binary" optional="hide" />
-        </tree>
+        </list>
       </field>
     </record>
     <record model="ir.ui.view" id="iso_control_form">
@@ -156,10 +153,7 @@
                 <field name="other_information"  />
               </group>
             </group>
-            <div class="oe_chatter">
-              <field name="activity_ids" widget="mail_activity"/>
-              <field name="message_ids" widget="mail_thread"/>
-            </div>
+            <chatter/>
           </sheet>
         </form>
       </field>
@@ -182,7 +176,7 @@
           <field name="name"/>
           <field name="control"/>
           <templates>
-            <t t-name="kanban-box">
+            <t t-name="card">
               <div t-attf-class="oe_kanban_global_click">
                 <div class="oe_kanban_details">
                   <div style="background-color:#5DADE2;">
@@ -232,17 +226,17 @@
     <record id="control_category_action" model="ir.actions.act_window">
 	    <field name="name">Control Category</field>
 	    <field name="res_model">control.category</field>
-	    <field name="view_mode">kanban,tree,form,graph</field>
+	    <field name="view_mode">kanban,list,form,graph</field>
     </record>
     <record model="ir.ui.view" id="control_category_view">
    	  <field name="name">Control Category</field>
         <field name="model">control.category</field>
         <field name="arch" type="xml">
-        <tree>
+        <list>
           <field name="id_control_category"/>
           <field name="name"/>
           <field name="description"/>
-        </tree>
+        </list>
       </field>
     </record>
     <record model="ir.ui.view" id="control_category_form">
@@ -258,10 +252,7 @@
                 <field name="description"/>
               </group>
             </group>
-            <div class="oe_chatter">
-              <field name="activity_ids" widget="mail_activity"/>
-              <field name="message_ids" widget="mail_thread"/>
-            </div>
+            <chatter/>
           </sheet>
         </form>
       </field>
@@ -288,7 +279,7 @@
           <field name="name"/>
           <field name="description"/>
           <templates>
-            <t t-name="kanban-box">
+            <t t-name="card">
               <div t-attf-class="oe_kanban_global_click">
                 <div class="oe_kanban_details">
                   <div style="background-color:#5DADE2;">
@@ -329,16 +320,16 @@
     <record id="control_type_action" model="ir.actions.act_window">
 	    <field name="name">Control Type</field>
 	    <field name="res_model">control.type</field>
-	    <field name="view_mode">kanban,tree,form</field>
+	    <field name="view_mode">kanban,list,form</field>
     </record>
     <record model="ir.ui.view" id="control_type_view">
       <field name="name">Control Type</field>
       <field name="model">control.type</field>
       <field name="arch" type="xml">
-        <tree multi_edit="1">
+        <list multi_edit="1">
           <field name="name"/>
           <field name="description"/>
-        </tree>
+        </list>
       </field>
     </record>
     <record model="ir.ui.view" id="control_type_form">
@@ -353,10 +344,7 @@
                 <field name="description"/>
               </group>
             </group>
-            <div class="oe_chatter">
-              <field name="activity_ids" widget="mail_activity"/>
-              <field name="message_ids" widget="mail_thread"/>
-            </div>
+            <chatter/>
           </sheet>
         </form>
       </field>
@@ -369,7 +357,7 @@
           <field name="name"/>
           <field name="description"/>
           <templates>
-            <t t-name="kanban-box">
+            <t t-name="card">
               <div t-attf-class="oe_kanban_global_click">
                 <div class="oe_kanban_details">
                   <div style="background-color:#5DADE2;">
@@ -402,16 +390,16 @@
     <record id="security_property_action" model="ir.actions.act_window">
 	    <field name="name">Security Property</field>
 	    <field name="res_model">security.property</field>
-	    <field name="view_mode">kanban,tree,form</field>
+	    <field name="view_mode">kanban,list,form</field>
     </record>
     <record model="ir.ui.view" id="security_property_view">
       <field name="name">Security Property</field>
       <field name="model">security.property</field>
       <field name="arch" type="xml">
-        <tree multi_edit="1">
+        <list multi_edit="1">
           <field name="name"/>
           <field name="description"/>
-        </tree>
+        </list>
       </field>
     </record>
     <record model="ir.ui.view" id="security_property_form">
@@ -426,10 +414,7 @@
                 <field name="description"/>
               </group>
             </group>
-            <div class="oe_chatter">
-              <field name="activity_ids" widget="mail_activity"/>
-              <field name="message_ids" widget="mail_thread"/>
-            </div>
+            <chatter/>
           </sheet>
         </form>
       </field>
@@ -442,7 +427,7 @@
           <field name="name"/>
           <field name="description"/>
           <templates>
-            <t t-name="kanban-box">
+            <t t-name="card">
               <div t-attf-class="oe_kanban_global_click">
                 <div class="oe_kanban_details">
                   <div style="background-color:#5DADE2;">
@@ -475,16 +460,16 @@
     <record id="cybersecurity_concept_action" model="ir.actions.act_window">
 	    <field name="name">Cybersecurity Concept</field>
 	    <field name="res_model">cybersecurity.concept</field>
-	    <field name="view_mode">kanban,tree,form</field>
+	    <field name="view_mode">kanban,list,form</field>
     </record>
     <record model="ir.ui.view" id="cybersecurity_concept_view">
       <field name="name">Cybersecurity Concept</field>
       <field name="model">cybersecurity.concept</field>
       <field name="arch" type="xml">
-        <tree>
+        <list>
           <field name="name"/>
           <field name="description"/>
-        </tree>
+        </list>
       </field>
     </record>
     <record model="ir.ui.view" id="cybersecurity_concept_form">
@@ -499,10 +484,7 @@
                 <field name="description"/>
               </group>
             </group>
-            <div class="oe_chatter">
-              <field name="activity_ids" widget="mail_activity"/>
-              <field name="message_ids" widget="mail_thread"/>
-            </div>
+            <chatter/>
           </sheet>
         </form>
       </field>
@@ -515,7 +497,7 @@
           <field name="name"/>
           <field name="description"/>
           <templates>
-            <t t-name="kanban-box">
+            <t t-name="card">
               <div t-attf-class="oe_kanban_global_click">
                 <div class="oe_kanban_details">
                   <div style="background-color:#5DADE2;">
@@ -548,16 +530,16 @@
     <record id="operational_capability_action" model="ir.actions.act_window">
 	    <field name="name">Operational Capability</field>
 	    <field name="res_model">operational.capability</field>
-	    <field name="view_mode">kanban,tree,form</field>
+	    <field name="view_mode">kanban,list,form</field>
     </record>
     <record model="ir.ui.view" id="operational_capability_view">
       <field name="name">Operational Capability</field>
       <field name="model">operational.capability</field>
       <field name="arch" type="xml">
-        <tree>
+        <list>
           <field name="name"/>
           <field name="description"/>
-        </tree>
+        </list>
       </field>
     </record>
     <record model="ir.ui.view" id="operational_capability_form">
@@ -572,10 +554,7 @@
                 <field name="description"/>
               </group>
             </group>
-            <div class="oe_chatter">
-              <field name="activity_ids" widget="mail_activity"/>
-              <field name="message_ids" widget="mail_thread"/>
-            </div>
+            <chatter/>
           </sheet>
         </form>
       </field>
@@ -588,7 +567,7 @@
           <field name="name"/>
           <field name="description"/>
           <templates>
-            <t t-name="kanban-box">
+            <t t-name="card">
               <div t-attf-class="oe_kanban_global_click">
                 <div class="oe_kanban_details">
                   <div style="background-color:#5DADE2;">
@@ -621,16 +600,16 @@
     <record id="security_domain_action" model="ir.actions.act_window">
 	    <field name="name">Security Domain</field>
 	    <field name="res_model">security.domain</field>
-	    <field name="view_mode">kanban,tree,form</field>
+	    <field name="view_mode">kanban,list,form</field>
     </record>
     <record model="ir.ui.view" id="security_domain_view">
       <field name="name">Security Domain</field>
       <field name="model">security.domain</field>
       <field name="arch" type="xml">
-        <tree>
+        <list>
           <field name="name"/>
           <field name="description"/>
-        </tree>
+        </list>
       </field>
     </record>
     <record model="ir.ui.view" id="security_domain_form">
@@ -645,10 +624,7 @@
                 <field name="description"/>
               </group>
             </group>
-            <div class="oe_chatter">
-              <field name="activity_ids" widget="mail_activity"/>
-              <field name="message_ids" widget="mail_thread"/>
-            </div>
+            <chatter/>
           </sheet>
         </form>
       </field>
@@ -661,7 +637,7 @@
           <field name="name"/>
           <field name="description"/>
           <templates>
-            <t t-name="kanban-box">
+            <t t-name="card">
               <div t-attf-class="oe_kanban_global_click">
                 <div class="oe_kanban_details">
                   <div style="background-color:#5DADE2;">
@@ -699,7 +675,7 @@
           <field name="isms_role_name"/>
           <field name="isms_role_description"/>
           <templates>
-            <t t-name="kanban-box">
+            <t t-name="card">
               <div t-attf-class="oe_kanban_global_click">
                 <div class="oe_kanban_details" >
                   <div style="background-color:#5DADE2;">
@@ -719,10 +695,10 @@
       <field name="name">ISMS Role</field>
       <field name="model">isms.role</field>
       <field name="arch" type="xml">
-        <tree>
+        <list>
           <field name="isms_role_name"/>
           <field name="isms_role_description"/>
-        </tree>
+        </list>
       </field>
     </record>
     <record model="ir.ui.view" id="isms_role_formview">
@@ -737,10 +713,7 @@
                 <field name="isms_role_description"/>
               </group>
             </group>
-            <div class="oe_chatter">
-              <field name="activity_ids" widget="mail_activity"/>
-              <field name="message_ids" widget="mail_thread"/>
-            </div>
+            <chatter/>
           </sheet>
         </form>
       </field>
@@ -748,14 +721,14 @@
     <record id="isms_role_action" model="ir.actions.act_window">
 	    <field name="name">ISMS Role</field>
 	    <field name="res_model">isms.role</field>
-	    <field name="view_mode">kanban,tree,form</field>
+	    <field name="view_mode">kanban,list,form</field>
     </record>
 
     <!--     Employees     -->
     <record id="grc_employee_action" model="ir.actions.act_window">
 	    <field name="name">Employees</field>
 	    <field name="res_model">hr.employee</field>
-	    <field name="view_mode">kanban,tree,form,activity</field>
+	    <field name="view_mode">kanban,list,form,activity</field>
     </record>
 
     <!--MENUITEM-->

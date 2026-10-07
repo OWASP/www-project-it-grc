@@ -3,8 +3,6 @@ import logging
 from datetime import date
 from statistics import mode
 from odoo import models, fields, api, _
-from odoo.osv import expression
-from odoo import SUPERUSER_ID
 
 _logger = logging.getLogger(__name__)
 
@@ -18,7 +16,10 @@ class ComplianceVersion(models.Model):
     description  = fields.Text(string='Description')
     compliance_control_objective_ids = fields.One2many('compliance.control.objective', 'compliance_version_id', string=' ', required=True  )
     attachment_file = fields.Binary(string="Attachment")
-    _sql_constraints = [('name_uniq', 'unique(name)', "The compliance version name already exists.")]
+    _name_uniq = models.Constraint(
+        'UNIQUE (name)',
+        "The compliance version name already exists.",
+    )
 
 
     def get_data_records(self):
@@ -62,13 +63,15 @@ class ComplianceControlObjective(models.Model):
     compliance_version_id = fields.Many2one('compliance.version', string='Compliance Version')
     description  = fields.Html(string='Description')
     compliance_control_ids = fields.One2many('compliance.control','compliance_control_objective_id', string=' ')
-    _sql_constraints = [('name_uniq', 'unique(name)', "The compliance objective name already exists.")]
+    _name_uniq = models.Constraint(
+        'UNIQUE (name)',
+        "The compliance objective name already exists.",
+    )
 
-    def name_get(self):
-        result = []
+    @api.depends('compliance_version_id.name', 'name')
+    def _compute_display_name(self):
         for rec in self:
-            result.append((rec.id, '%s - %s' % (rec.compliance_version_id.name, rec.name)))
-        return result
+            rec.display_name = '%s - %s' % (rec.compliance_version_id.name or '', rec.name or '')
 
 class ComplianceControl(models.Model):
     _name = 'compliance.control'
@@ -79,13 +82,21 @@ class ComplianceControl(models.Model):
     active = fields.Boolean(default=True)
     compliance_control_objective_id = fields.Many2one('compliance.control.objective', string='Compliance Objective', required=True)
     description  = fields.Html(string='Description')
-    _sql_constraints = [('name_uniq', 'unique(name)', "The compliance requirement name already exists.")]
+    _name_uniq = models.Constraint(
+        'UNIQUE (name)',
+        "The compliance requirement name already exists.",
+    )
 
-    def name_get(self):
-        result = []
+    @api.depends(
+        'compliance_control_objective_id.compliance_version_id.name',
+        'compliance_control_objective_id.name',
+        'name',
+    )
+    def _compute_display_name(self):
         for rec in self:
-            result.append((rec.id, '%s - %s - %s' % (rec.compliance_control_objective_id.compliance_version_id.name, rec.compliance_control_objective_id.name, rec.name)))
-        return result
+            objective = rec.compliance_control_objective_id
+            version = objective.compliance_version_id.name or ''
+            rec.display_name = '%s - %s - %s' % (version, objective.name or '', rec.name or '')
 
 class ComplianceIsoControl(models.Model):
     _name = 'compliance.iso.control'
@@ -107,7 +118,10 @@ class ComplianceIsoControl(models.Model):
     is_implemented = fields.Boolean(string="Is Implemented")
     #is_compensatory_control = fields.Boolean(string="Is Compensatory Control")
 
-    _sql_constraints = [('compliance_control_id_uniq', 'unique(compliance_control_id)', "The Compliance Control it is already being used.")]
+    _compliance_control_id_uniq = models.Constraint(
+        'UNIQUE (compliance_control_id)',
+        "The Compliance Control it is already being used.",
+    )
 
     @api.depends('compliance_control_id')
     def get_version(self):

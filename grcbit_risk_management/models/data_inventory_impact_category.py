@@ -11,7 +11,7 @@ class DataInventory(models.Model):
         "data_inventory_id",
         string=_("Impact"),
         auto_join=True,
-        track_visibility="onchange",
+        tracking=True,
     )
 
 

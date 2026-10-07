@@ -6,16 +6,16 @@
     <record id="third_party_action" model="ir.actions.act_window">
       <field name="name">Vendors</field>
       <field name="res_model">third.party</field>
-      <field name="view_mode">kanban,tree,form,graph</field>
+      <field name="view_mode">kanban,list,form,graph</field>
     </record>
     <record model="ir.ui.view" id="third_party_view">
       <field name="name">Vendors</field>
       <field name="model">third.party</field>
       <field name="arch" type="xml">
-        <tree>
+        <list>
           <field name="name"/>
           <field name="description"/>
-        </tree>
+        </list>
       </field>
     </record>
     <record model="ir.ui.view" id="third_party_search">
@@ -36,7 +36,7 @@
           <field name="name"/>
           <field name="description"/>
           <templates>
-            <t t-name="kanban-box">
+            <t t-name="card">
               <div t-attf-class="oe_kanban_global_click">
                 <div class="oe_kanban_details">
                   <div style="background-color:#5DADE2;">
@@ -64,10 +64,7 @@
                 <field name="name"/>
                 <field name="description"/>
             </group>
-            <div class="oe_chatter">
-              <field name="activity_ids" widget="mail_activity"/>
-              <field name="message_ids" widget="mail_thread"/>
-            </div>
+            <chatter/>
           </sheet>
         </form>
       </field>
@@ -94,16 +91,16 @@
     <record id="data_classification_action" model="ir.actions.act_window">
 	    <field name="name">Data Classification</field>
 	    <field name="res_model">data.classification</field>
-	    <field name="view_mode">kanban,tree,form,graph</field>
+	    <field name="view_mode">kanban,list,form,graph</field>
     </record>
     <record model="ir.ui.view" id="data_classification_view">
       <field name="name">Data Classification</field>
       <field name="model">data.classification</field>
       <field name="arch" type="xml">
-        <tree>
+        <list>
           <field name="name"/>
           <field name="description"/>
-        </tree>
+        </list>
       </field>
     </record>
     <record model="ir.ui.view" id="data_classification_search">
@@ -124,7 +121,7 @@
           <field name="name"/>
           <field name="description"/>
           <templates>
-            <t t-name="kanban-box">
+            <t t-name="card">
               <div t-attf-class="oe_kanban_global_click">
                 <div class="oe_kanban_details">
                   <div style="background-color:#5DADE2;">
@@ -152,10 +149,7 @@
                 <field name="name"/>
                 <field name="description"/>
             </group>
-            <div class="oe_chatter">
-              <field name="activity_ids" widget="mail_activity"/>
-              <field name="message_ids" widget="mail_thread"/>
-            </div>
+            <chatter/>
           </sheet>
         </form>
       </field>
@@ -183,13 +177,13 @@
 	    <field name="name">IT Systems</field>
 	    <field name="res_model">it.inventory</field>
       <field name="limit" eval="10"/>
-	    <field name="view_mode">tree,form,graph,kanban</field>
+	    <field name="view_mode">list,form,graph,kanban</field>
     </record>
     <record model="ir.ui.view" id="it_inventory_view">
       <field name="name">IT Systems</field>
       <field name="model">it.inventory</field>
       <field name="arch" type="xml">
-        <tree>
+        <list>
           <field name="name"/>
           <field name="environment"  widget="badge" />
           <field name="it_component_ids" widget="many2many_tags_open" options="{'color_field':'color'}"/>
@@ -198,7 +192,7 @@
           <field name="users_qty" optional="hide" />
 		<!-- <field name="rto" optional="hide"/> -->
           <field name="attachment" widget="many2many_binary" optional="hide" />
-        </tree>
+        </list>
       </field>
     </record>
     <record model="ir.ui.view" id="it_inventory_search">
@@ -238,7 +232,7 @@
             <notebook>
             <page name="it_component" string="IT Component">
               <field name="it_component_ids">
-                <tree editable="bottom">
+                <list editable="bottom">
                   <field name="it_component_id" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}"/>
                   <field name="ip" />
                   <field name="url" widget="url"/>
@@ -246,7 +240,7 @@
 			<!-- <field name="xdr_agent"/> -->
                   <field name="description" string="Description"/>
                   <field name="responsible"  widget="many2one_avatar_user" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}"/>
-                </tree>
+                </list>
                 <form>
 		  <group>
                   <field name="it_component_id" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}"/>
@@ -262,11 +256,11 @@
             </page>
             <page name="tcp_ports" string="TCP Ports">
               <field name="tcp_inventory_ids">
-                <tree editable="bottom">
+                <list editable="bottom">
                   <field name="tcp_ports_id" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}"/>
                   <field name="business_justification" string="Business Justification"/>
                   <field name="is_open" string="Internet Exposed" widget="boolean_toggle"/>
-                </tree>
+                </list>
                 <form>
 		  <group>
                     <field name="tcp_ports_id" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}"/>
@@ -279,11 +273,11 @@
 	    <!--
             <page name="nmap" string="nmap">
               <field name="nmap_ids">
-                <tree>
+                <list>
                   <field name="nmap_file" filename="nmap_name" widget="binary"/>
                   <field name="nmap_name" invisible="1"/>
                   <field name="nmap_output"/>
-                </tree>
+                </list>
                 <form>
                   <group>
                     <field name="nmap_file" filename="nmap_name" widget="binary"/>
@@ -295,10 +289,7 @@
             </page>
 	    -->
             </notebook>
-            <div class="oe_chatter">
-              <field name="activity_ids" widget="mail_activity"/>
-              <field name="message_ids" widget="mail_thread"/>
-            </div>
+            <chatter/>
           </sheet>
         </form>
       </field>
@@ -311,7 +302,7 @@
 	  <field name="name"/>
           <field name="description"/>
           <templates>
-            <t t-name="kanban-box">
+            <t t-name="card">
               <div t-attf-class="oe_kanban_global_click">
                 <div class="oe_kanban_details">
                   <div style="background-color:#5DADE2;">
@@ -341,20 +332,20 @@
       <field name="name">Data Assets</field>
       <field name="res_model">data.inventory</field>
       <field name="limit" eval="10"/>
-      <field name="view_mode">tree,kanban,form</field>
+      <field name="view_mode">list,kanban,form</field>
     </record>
     <record model="ir.ui.view" id="data_inventory_view">
       <field name="name">Data Assets</field>
       <field name="model">data.inventory</field>
       <field name="arch" type="xml">
-        <tree>
+        <list>
           <field name="name"/>
           <field name="description"/>
           <field name="data_classification_id" widget="badge" />
           <field name="owner"  widget="many2one_avatar_user" />
           <field name="retention_period" optional="hide" widget="badge"/>
           <field name="attachment" widget="many2many_binary" optional="hide" />
-        </tree>
+        </list>
       </field>
     </record>
     <record model="ir.ui.view" id="data_inventory_search">
@@ -412,13 +403,13 @@
 	    <notebook>
 	    <page name="business_process" string="Business Process">
 	      <field name="data_inventory_business_process_ids" string="Business Process">
-	        <tree editable="bottom">
+	        <list editable="bottom">
                   <field name="business_process_id" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}"/>
                   <field name="rto_value" />
                   <field name="rto_unit" />
                   <field name="rto_total_hours" />
                   <field name="description" />
-	        </tree>
+	        </list>
 	        <form>
                   <field name="business_process_id" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}"/>
                   <field name="rto_value" />
@@ -430,13 +421,13 @@
 	    </page>
 	    <page name="it_inventory" string="IT Asset">
 	      <field name="data_inventory_it_inventory_ids" string="IT Asset">
-	        <tree editable="bottom">
+	        <list editable="bottom">
                   <field name="it_inventory_id" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}"/>
                   <field name="rto_value" />
                   <field name="rto_unit" />
                   <field name="rto_total_hours" />
                   <field name="description" />
-	        </tree>
+	        </list>
 	        <form>
                   <field name="it_inventory_id" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}"/>
                   <field name="rto_value" />
@@ -448,10 +439,10 @@
 	    </page>
 	    <page name="third_party" string="Supplier">
 	      <field name="data_inventory_third_party_ids" string="Supplier">
-	        <tree editable="bottom">
+	        <list editable="bottom">
                   <field name="third_party_id" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}"/>
                   <field name="description" />
-	        </tree>
+	        </list>
 	        <form>
                   <field name="third_party_id" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}"/>
                   <field name="description" string="Description" />
@@ -461,10 +452,10 @@
 	    <!--
 	    <page name="compliance_version" string="Compliance">
 	      <field name="data_inventory_compliance_version_ids" string="Compliance">
-	        <tree editable="bottom">
+	        <list editable="bottom">
                   <field name="compliance_version_id" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}"/>
                   <field name="description" />
-	        </tree>
+	        </list>
 	        <form>
                   <field name="compliance_version_id" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}"/>
                   <field name="description" string="Description" />
@@ -474,10 +465,10 @@
 	    -->
 	    <page name="security_requirement" string="Security Requirement">
 	      <field name="data_inventory_security_requirement_ids" string="Security Requirement">
-	        <tree editable="bottom">
+	        <list editable="bottom">
                   <field name="security_requirement" />
                   <field name="description" />
-	        </tree>
+	        </list>
 	        <form>
                   <field name="security_requirement" />
                   <field name="description" string="description" />
@@ -485,10 +476,7 @@
 	      </field>
 	    </page>
 	  </notebook>
-            <div class="oe_chatter">
-              <field name="activity_ids" widget="mail_activity"/>
-              <field name="message_ids" widget="mail_thread"/>
-            </div>
+            <chatter/>
           </sheet>
         </form>
       </field>
@@ -502,7 +490,7 @@
           <field name="description"/>
           <field name="data_classification_id"/>
           <templates>
-            <t t-name="kanban-box">
+            <t t-name="card">
               <div t-attf-class="oe_kanban_global_click">
                 <div class="oe_kanban_details">
                   <div style="background-color:#5DADE2;">
@@ -526,17 +514,17 @@
       <field name="name">Business Process</field>
       <field name="res_model">business.process</field>
       <field name="limit" eval="10"/>
-      <field name="view_mode">kanban,tree,form,graph</field>
+      <field name="view_mode">kanban,list,form,graph</field>
     </record>
     <record model="ir.ui.view" id="business_process_treeview">
       <field name="name">Business Process</field>
       <field name="model">business.process</field>
       <field name="arch" type="xml">
-        <tree>
+        <list>
           <field name="process_name"/>
           <field name="process_owner"/>
           <field name="description"/>
-        </tree>
+        </list>
       </field>
     </record>
     <record model="ir.ui.view" id="business_process_formview">
@@ -554,10 +542,7 @@
         </group>
 
         <!-- Chatter al final -->
-        <div class="oe_chatter">
-            <field name="activity_ids" widget="mail_activity"/>
-            <field name="message_ids" widget="mail_thread"/>
-        </div>
+        <chatter/>
     </sheet>
     </form>
 
@@ -583,7 +568,7 @@
           <field name="process_owner"/>
           <field name="description"/>
           <templates>
-            <t t-name="kanban-box">
+            <t t-name="card">
               <div t-attf-class="oe_kanban_global_click">
                 <div class="oe_kanban_details">
                   <div style="background-color:#5DADE2;">

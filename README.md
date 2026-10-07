@@ -286,11 +286,11 @@ Activity Scheduling: Schedule activities such as risk assessments, set due dates
 ## **Docker Installation**
 
 1. Install docker.
-2. Create docker instances, grc4ciso works with Odoo 16.
+2. Create docker instances, grc4ciso works with Odoo 19 Community.
    
 `docker run -d --net [YOUR_NETWORK] --restart=always -p 5432:5432 --shm-size=256m -e POSTGRES_USER=odoo -e POSTGRES_PASSWORD=[POSTGRES_PASSWORD] -e POSTGRES_DB=postgres --name [INSTANCE_NAME] postgres:latest`
 
-`docker run -d --net [YOUR_NETWORK] --restart=always -p 8069:8069 -p 8072:8072 --name [INSTANCE_NAME] --link [DB_INSTANCE_NAME]:db -e PASSWORD=[PSTGRES_PASSWORD] -t odoo:16.0-20250207`
+`docker run -d --net [YOUR_NETWORK] --restart=always -p 8069:8069 -p 8072:8072 --name [INSTANCE_NAME] --link [DB_INSTANCE_NAME]:db -e PASSWORD=[PSTGRES_PASSWORD] -t odoo:19.0`
 
 3. Update and Install packages into the odoo docker instance
 

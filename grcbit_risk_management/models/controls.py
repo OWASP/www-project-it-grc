@@ -15,7 +15,10 @@ class ControlType(models.Model):
     name = fields.Char(string='Control Type', required=True, help="Attribute to view controls from the perspective of when and how the control modifies the risk with regard to the occurrence of an information security event.")
     description = fields.Html(string='Description', required=True, help="Control type is an attribute to view controls from the perspective of when and how the control modifies the risk with regard to the occurrence of an information security event.")
     active = fields.Boolean(default=True)
-    _sql_constraints = [('name_uniq', 'unique(name)', "The control type name already exists.")]
+    _name_uniq = models.Constraint(
+        'UNIQUE (name)',
+        "The control type name already exists.",
+    )
 
 class SecurityProperty(models.Model):
     _name = 'security.property'
@@ -24,7 +27,10 @@ class SecurityProperty(models.Model):
     name = fields.Char(string='Security Property', required=True, help="Information security properties is an attribute to view controls from the perspective of which characteristic of information the control safeguards.")
     description = fields.Html(string='Description', required=True, help="Information security properties is an attribute to view controls from the perspective of which characteristic of information the control safeguards.")
     active = fields.Boolean(default=True)
-    _sql_constraints = [('name_uniq', 'unique(name)', "The security property name already exists.")]
+    _name_uniq = models.Constraint(
+        'UNIQUE (name)',
+        "The security property name already exists.",
+    )
 
 class CybersecurityConcept(models.Model):
     _name = 'cybersecurity.concept'
@@ -34,7 +40,10 @@ class CybersecurityConcept(models.Model):
     name = fields.Char(string='Cybersecurity Concept', required=True, help=" Cybersecurity concepts is an attribute to view controls from the perspective of the association of controls to cybersecurity concepts.")
     description = fields.Html(string='Description', required=True, help=" Cybersecurity concepts is an attribute to view controls from the perspective of the association of controls to cybersecurity concepts.")
     active = fields.Boolean(default=True)
-    _sql_constraints = [('name_uniq', 'unique(name)', "The cybersecurty concept name already exists.")]
+    _name_uniq = models.Constraint(
+        'UNIQUE (name)',
+        "The cybersecurty concept name already exists.",
+    )
 
 class ControlDesignCriteria(models.Model):
     _name = 'control.design.criteria'
@@ -90,7 +99,7 @@ class ControlEvidence(models.Model):
     attachment = fields.Many2many('ir.attachment', string="Attachment")
     comment = fields.Html(string='Comment/Description')
     control_design_id = fields.Many2one('control.design')
-    #responsible_id = fields.Many2one('hr.employee', string='Responsible', required=True, track_visibility='always')
+    #responsible_id = fields.Many2one('hr.employee', string='Responsible', required=True, tracking=True)
     active = fields.Boolean(default=True)
 
 class SecurityDomain(models.Model):
@@ -100,7 +109,10 @@ class SecurityDomain(models.Model):
     name = fields.Char(string='Security Domain', required=True, help="Security domains is an attribute to view controls from the perspective of four information security domains: Governance and Ecosystem, Asset Management, Threat and Vulnerability Management, and Protective Processes.")
     description = fields.Html(string='Description', required=True, help="Security domains is an attribute to view controls from the perspective of four information security domains: Governance and Ecosystem, Asset Management, Threat and Vulnerability Management, and Protective Processes.")
     active = fields.Boolean(default=True)
-    _sql_constraints = [('name_uniq', 'unique(name)', "The security domain name already exists.")]
+    _name_uniq = models.Constraint(
+        'UNIQUE (name)',
+        "The security domain name already exists.",
+    )
 
 class OperationalCapability(models.Model):
     _name = 'operational.capability'
@@ -110,7 +122,10 @@ class OperationalCapability(models.Model):
     name = fields.Char(string=_('Operational Capability'), required=True, help="Operational capabilities is an attribute to view controls from the practitioner's perspective of information security operational aspects and capabilities.")
     description = fields.Html(string=_('Description'), required=True, help="Operational capabilities is an attribute to view controls from the practitioner's perspective of information security operational aspects and capabilities.")
     active = fields.Boolean(default=True)
-    _sql_constraints = [('name_uniq', 'unique(name)', _("The operational capability name already exists."))]
+    _name_uniq = models.Constraint(
+        'UNIQUE (name)',
+        _("The operational capability name already exists."),
+    )
 
 class ActivityControl(models.Model):
     _name = 'activity.control'
@@ -118,7 +133,7 @@ class ActivityControl(models.Model):
     name = fields.Char(string="Activity")
     description = fields.Html(string="Description")
     control_design_id = fields.Many2one('control.design', string="Control")
-    responsible_id = fields.Many2one('hr.employee', string='Responsible', required=True, track_visibility='always')
+    responsible_id = fields.Many2one('hr.employee', string='Responsible', required=True, tracking=True)
     policy = fields.Char(string="Policy")
     policy_upload = fields.Binary(string="Policy Document", attachment=True)
     #iso_control_id = fields.Many2many('iso.control', string='ISO Control', help="Related ISO 27001 controls")
@@ -139,9 +154,8 @@ class ControlDesing(models.Model):
         string='Status', 
         default='draft', 
         readonly=True, 
-        copy=False, 
-        tracking=True, 
-        track_visibility='always'
+        copy=False,
+        tracking=True,
     )
     control_id = fields.Char(
         string='Control ID', 
@@ -150,7 +164,7 @@ class ControlDesing(models.Model):
         copy=False, 
         default='New'
     )
-    risk_factor_id = fields.Many2many('risk.factor', string='Risk Factor', track_visibility='always', help="Collective name for circumstances affecting the likelihood or impact of a security risk.")
+    risk_factor_id = fields.Many2many('risk.factor', string='Risk Factor', tracking=True, help="Collective name for circumstances affecting the likelihood or impact of a security risk.")
     display_name = fields.Char(string='Control', compute='_compute_display_name')
     name = fields.Char(string='Control Title', required=True, help="Short name of the control")
     control_line_ids = fields.One2many('control.line', 'control_design_id', string='Control Guide')
@@ -158,8 +172,8 @@ class ControlDesing(models.Model):
     description = fields.Html(string='Purpose', required=True, help="What the control is. Why the control should be implemented. How the control should be implemented.")
     control = fields.Char(string="Control", help="What the control is")
     evidence_guide = fields.Text(string='Evidence Guide')
-    responsible_id = fields.Many2one('hr.employee', string='Responsible', required=True, track_visibility='always')
-    is_key_control = fields.Boolean(string='Key Control', track_visibility='always')
+    responsible_id = fields.Many2one('hr.employee', string='Responsible', required=True, tracking=True)
+    is_key_control = fields.Boolean(string='Key Control', tracking=True)
     control_type_id = fields.Many2many('control.type', string='Control Type', required=True, help="Attribute to view controls from the perspective of when and how the control modifies the risk with regard to the occurrence of an information security event.")
     security_property_id = fields.Many2many('security.property', string='Security Property', required=True, help="Information security properties is an attribute to view controls from the perspective of which characteristic of information the control safeguards.")
     cybersecurity_concept_id = fields.Many2many('cybersecurity.concept', string='Cybersecurity Concept', required=True, help="Cybersecurity concepts is an attribute to view controls from the perspective of the association of controls to cybersecurity concepts.")
@@ -200,10 +214,11 @@ class ControlDesing(models.Model):
                 rec.draft_control = False
 
 
-    @api.model
-    def create(self, vals):
-        vals['control_id'] = self.env['ir.sequence'].next_by_code('control.id.sequence')
-        return super(ControlDesing, self).create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            vals['control_id'] = self.env['ir.sequence'].next_by_code('control.id.sequence')
+        return super().create(vals_list)
 
     @api.depends('control_id','name')
     def _compute_display_name(self):

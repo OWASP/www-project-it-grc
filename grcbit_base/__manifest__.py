@@ -6,9 +6,10 @@
     'author':"grc4ciso",
     'website': "https://grc4ciso.com/",
     'category': 'grc4ciso',
-    'version': '16.0',
+    'version': '19.0',
     'depends': [
         'base',
+        'hr',
         'board',
         'mail',
         #'grcbit_compliance',

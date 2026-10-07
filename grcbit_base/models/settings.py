@@ -13,13 +13,15 @@ class ItComponents(models.Model):
     _name ='it.components'
     _inherit = ["mail.thread", "mail.activity.mixin"]
 
-    name = fields.Char(string="Name", track_visibility='onchange')
-    description = fields.Text(string="Description", track_visibility='onchange')
+    name = fields.Char(string="Name", tracking=True)
+    description = fields.Text(string="Description", tracking=True)
     it_inventory_count = fields.Integer(string="IT Inventory Count")
     active = fields.Boolean(default=True)
 
-    _sql_constraints = [
-        ('unique_name','unique(name)','IT Component name already exist.!')]
+    _unique_name = models.Constraint(
+        'UNIQUE (name)',
+        'IT Component name already exist.!',
+    )
 
     #@api.model
     #def create(self, vals):
@@ -31,8 +33,8 @@ class ItComponents(models.Model):
     #    return res
     
     @api.model
-    def web_read_group(self, domain, fields, groupby, limit=None, offset=0, orderby=False,lazy=True, expand=False, expand_limit=None, expand_orderby=False):
-        res = super().web_read_group(domain, fields, groupby, limit, offset, orderby, lazy, expand, expand_limit, expand_orderby)
+    def web_read_group(self, domain, groupby, aggregates=(), limit=None, offset=0, order=None, **kwargs):
+        res = super().web_read_group(domain, groupby, aggregates, limit=limit, offset=offset, order=order, **kwargs)
         for i in self.env['it.components'].search([]):
             data_assets = self.env['it.inventory.it.component'].search([('it_component_id', 'in', [i.id] )])
             self.env['it.components'].sudo().search([('id','=',i.id)]).sudo().write({'it_inventory_count':len(data_assets)})
@@ -42,14 +44,16 @@ class TCPPorts(models.Model):
     _name = 'tcp.ports'
     _inherit = ["mail.thread", "mail.activity.mixin"]
 
-    name = fields.Char(string="Name", track_visibility='onchange')
+    name = fields.Char(string="Name", tracking=True)
     #it_inventory_ids = fields.Many2many('it.inventory', 'it_inventory_tcp_ports_rel', 'tcp_ports_id', 'it_inventory_id', string="It system")
-    description = fields.Text(string="Description", track_visibility='onchange')
+    description = fields.Text(string="Description", tracking=True)
     it_inventory_count = fields.Integer(string="IT Inventory Count")
     active = fields.Boolean(default=True)
 
-    _sql_constraints = [
-        ('unique_name','unique(name)','TCP Port name already exist.!')]
+    _unique_name = models.Constraint(
+        'UNIQUE (name)',
+        'TCP Port name already exist.!',
+    )
 
     #@api.model
     #def create(self, vals):
@@ -61,8 +65,8 @@ class TCPPorts(models.Model):
     #    return res
     
     @api.model
-    def web_read_group(self, domain, fields, groupby, limit=None, offset=0, orderby=False,lazy=True, expand=False, expand_limit=None, expand_orderby=False):
-        res = super().web_read_group(domain, fields, groupby, limit, offset, orderby, lazy, expand, expand_limit, expand_orderby)
+    def web_read_group(self, domain, groupby, aggregates=(), limit=None, offset=0, order=None, **kwargs):
+        res = super().web_read_group(domain, groupby, aggregates, limit=limit, offset=offset, order=order, **kwargs)
         for i in self.env['tcp.ports'].search([]):
             data_assets = self.env['it_inventory.tcp_ports.grc'].search([('tcp_ports_id', 'in', [i.id] )])
             self.env['tcp.ports'].sudo().search([('id','=',i.id)]).sudo().write({'it_inventory_count':len(data_assets)})

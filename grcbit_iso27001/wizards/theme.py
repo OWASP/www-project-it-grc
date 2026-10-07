@@ -1,7 +1,7 @@
 import base64
 
 from odoo import models, fields, api
-from odoo.modules import get_module_resource
+from odoo.tools.misc import file_path
 
 
 class ThemeInh(models.TransientModel):
@@ -13,9 +13,8 @@ class ThemeInh(models.TransientModel):
         for menu in menu_item:
             temp = menu.name
             if menu.name == 'Awareness Campaign':
-                img_path = get_module_resource(
-                    'grcbit_iso27001', 'static', 'src', 'img'
-                    'email-marketing.png')
+                img_path = file_path(
+                    'grcbit_iso27001/static/src/img/email-marketing.png')
                 menu.write({'web_icon_data': base64.b64encode(
                     open(img_path, "rb").read())})
         return res

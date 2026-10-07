@@ -14,15 +14,18 @@ class DataClassification(models.Model):
     _description = 'Data Classification'
     
 
-    name = fields.Char(string=_('Data Classification'), required=True, help="Categorizing data based on its sensitivity, importance, and predefined criteria.", track_visibility='onchange')
-    description = fields.Text(string=_('Description'), required=True, help="Categorizing data based on its sensitivity, importance, and predefined criteria.", track_visibility='onchange')
+    name = fields.Char(string=_('Data Classification'), required=True, help="Categorizing data based on its sensitivity, importance, and predefined criteria.", tracking=True)
+    description = fields.Text(string=_('Description'), required=True, help="Categorizing data based on its sensitivity, importance, and predefined criteria.", tracking=True)
     data_inventory_count = fields.Integer(string=_("Data Asset Count"))
     active = fields.Boolean(default=True)
-    _sql_constraints = [('name_uniq', 'unique(name)', _("The data classification name already exists."))]
+    _name_uniq = models.Constraint(
+        'UNIQUE (name)',
+        _("The data classification name already exists."),
+    )
 
     @api.model
-    def web_read_group(self, domain, fields, groupby, limit=None, offset=0, orderby=False, lazy=True, expand=False, expand_limit=None, expand_orderby=False):
-        res = super().web_read_group(domain, fields, groupby, limit, offset, orderby, lazy, expand, expand_limit, expand_orderby)
+    def web_read_group(self, domain, groupby, aggregates=(), limit=None, offset=0, order=None, **kwargs):
+        res = super().web_read_group(domain, groupby, aggregates, limit=limit, offset=offset, order=order, **kwargs)
         for i in self.env['data.classification'].search([]):
             data_assets = self.env['data.inventory'].search([('data_classification_id', 'in', [i.id] )])
             self.env['data.classification'].sudo().search([('id','=',i.id)]).sudo().write({'data_inventory_count':len(data_assets)})
@@ -33,30 +36,33 @@ class ItInventory(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _description = 'IT Inventory'
 
-    name = fields.Char(string=_('System Name'), required=True, track_visibility='onchange')
-    description = fields.Text(string=_('Description'), required=True, track_visibility='onchange')
-    #ip = fields.Char(string=_('IP'), required=True, track_visibility='onchange')
-    #url = fields.Char(string=_('URL'), track_visibility='onchange')
+    name = fields.Char(string=_('System Name'), required=True, tracking=True)
+    description = fields.Text(string=_('Description'), required=True, tracking=True)
+    #ip = fields.Char(string=_('IP'), required=True, tracking=True)
+    #url = fields.Char(string=_('URL'), tracking=True)
     environment = fields.Selection([
         ('prod', 'Production'), 
         ('dev', 'Development'), 
         ('stg','Staging')
-        ], string=_('Enviroment'), required=True, track_visibility='onchange')
-    #is_cloud = fields.Boolean(string=_('Cloud Hosted?'), required=True, track_visibility='onchange')
-    users_qty = fields.Integer(string=_('User Quantity'), track_visibility='onchange')
-    #rto = fields.Float(string=_('RTO'), help="Recovery Time Objective", track_visibility='onchange')
-    attachment = fields.Many2many('ir.attachment', string=_("Attachment"), track_visibility='onchange')
+        ], string=_('Enviroment'), required=True, tracking=True)
+    #is_cloud = fields.Boolean(string=_('Cloud Hosted?'), required=True, tracking=True)
+    users_qty = fields.Integer(string=_('User Quantity'), tracking=True)
+    #rto = fields.Float(string=_('RTO'), help="Recovery Time Objective", tracking=True)
+    attachment = fields.Many2many('ir.attachment', string=_("Attachment"), tracking=True)
     data_inventory_count = fields.Integer(string=_("Data Asset Count"))
-    #xdr_agent = fields.Char(string="XDR Agent ID", track_visibility='onchange')
+    #xdr_agent = fields.Char(string="XDR Agent ID", tracking=True)
     active = fields.Boolean(default=True)
     tcp_inventory_ids = fields.One2many('it_inventory.tcp_ports.grc', 'it_inventory_id', string="TCP Port", auto_join=True)
     it_component_ids = fields.One2many('it.inventory.it.component','it_inventory_id',string='IT Component', auto_join=True)
 
-    _sql_constraints = [('name_uniq', 'unique(name)', _("The IT system name already exists."))]
+    _name_uniq = models.Constraint(
+        'UNIQUE (name)',
+        _("The IT system name already exists."),
+    )
 
     @api.model
-    def web_read_group(self, domain, fields, groupby, limit=None, offset=0, orderby=False,lazy=True, expand=False, expand_limit=None, expand_orderby=False):
-        res = super().web_read_group(domain, fields, groupby, limit, offset, orderby, lazy, expand, expand_limit, expand_orderby)
+    def web_read_group(self, domain, groupby, aggregates=(), limit=None, offset=0, order=None, **kwargs):
+        res = super().web_read_group(domain, groupby, aggregates, limit=limit, offset=offset, order=order, **kwargs)
         for i in self.env['it.inventory'].search([]):
             data_assets = self.env['data.inventory.it.inventory'].search([('it_inventory_id', 'in', [i.id] )])
             self.env['it.inventory'].sudo().search([('id','=',i.id)]).sudo().write({'data_inventory_count':len(data_assets)})
@@ -67,14 +73,14 @@ class DataInventory(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _description = 'Data Inventory'
 
-    name = fields.Char(string=_('Asset Name'), required=True, track_visibility='onchange')
-    owner = fields.Many2one('hr.employee', string="Data Asset Owner", track_visibility='onchange')
-    description = fields.Text(string=_('Description'), required=True, track_visibility='onchange')
-    data_classification_id = fields.Many2one('data.classification', help="Categorizing data based on its sensitivity, importance, and predefined criteria.", string=_('Data Classification'), required=True, track_visibility='onchange')
-    data_inventory_business_process_ids = fields.One2many('data.inventory.business.process', 'data_inventory_id', string='Business Process', auto_join=True, track_visibility='onchange')
-    data_inventory_third_party_ids = fields.One2many('data.inventory.third.party', 'data_inventory_id', string='Supplier', auto_join=True, track_visibility='onchange')
-    data_inventory_security_requirement_ids = fields.One2many('data.inventory.security.requirement','data_inventory_id', string='Security Requirement', auto_join=True, track_visibility='onchange')
-    data_inventory_it_inventory_ids = fields.One2many('data.inventory.it.inventory','data_inventory_id', string='IT Inventory', auto_join=True, track_visibility='onchange')
+    name = fields.Char(string=_('Asset Name'), required=True, tracking=True)
+    owner = fields.Many2one('hr.employee', string="Data Asset Owner", tracking=True)
+    description = fields.Text(string=_('Description'), required=True, tracking=True)
+    data_classification_id = fields.Many2one('data.classification', help="Categorizing data based on its sensitivity, importance, and predefined criteria.", string=_('Data Classification'), required=True, tracking=True)
+    data_inventory_business_process_ids = fields.One2many('data.inventory.business.process', 'data_inventory_id', string='Business Process', auto_join=True, tracking=True)
+    data_inventory_third_party_ids = fields.One2many('data.inventory.third.party', 'data_inventory_id', string='Supplier', auto_join=True, tracking=True)
+    data_inventory_security_requirement_ids = fields.One2many('data.inventory.security.requirement','data_inventory_id', string='Security Requirement', auto_join=True, tracking=True)
+    data_inventory_it_inventory_ids = fields.One2many('data.inventory.it.inventory','data_inventory_id', string='IT Inventory', auto_join=True, tracking=True)
     retention_period = fields.Selection([
         ('na','N/A (Not applicable)'),
         #('1m','1 month'),
@@ -113,11 +119,14 @@ class DataInventory(models.Model):
         ], string=_('RPO Unit'), default='hours', help="Time unit for the recovery point objective duration.")
     rpo_total_hours = fields.Float(string=_('RPO Total Hours'), compute='_compute_rpo_total_hours', store=True, help="Recovery point objective expressed in total hours.")
     #attachment = fields.Many2many('ir.attachment', string=_("Attachment"), required=True)
-    #    ], required=True, help="Amount of time an organization keeps certain types of data before deleting or archiving it.", track_visibility='onchange')
-    #rpo = fields.Float(string=_('RPO'), help="Recovery Time Objective", track_visibility='onchange')
-    attachment = fields.Many2many('ir.attachment', string=_("Attachment"), required=True, track_visibility='onchange')
+    #    ], required=True, help="Amount of time an organization keeps certain types of data before deleting or archiving it.", tracking=True)
+    #rpo = fields.Float(string=_('RPO'), help="Recovery Time Objective", tracking=True)
+    attachment = fields.Many2many('ir.attachment', string=_("Attachment"), required=True, tracking=True)
     active = fields.Boolean(default=True)
-    _sql_constraints = [('name_uniq', 'unique(name)', _("The data inventory name already exists."))]
+    _name_uniq = models.Constraint(
+        'UNIQUE (name)',
+        _("The data inventory name already exists."),
+    )
 
     @api.model
     def get_data(self):
@@ -149,16 +158,19 @@ class ThirdParty(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _decription = 'Third-Party'
 
-    name = fields.Char(string=_('Third Party Vendor'), required=True, help="Organizations that do not directly interact with customers or business data consumers.", track_visibility='onchange')
-    description = fields.Text(string=_('Description'), required=True, help="Organizations that do not directly interact with customers or business data consumers.", track_visibility='onchange')
-    attachment = fields.Many2many('ir.attachment', string=_("Attachment"), track_visibility='onchange')
+    name = fields.Char(string=_('Third Party Vendor'), required=True, help="Organizations that do not directly interact with customers or business data consumers.", tracking=True)
+    description = fields.Text(string=_('Description'), required=True, help="Organizations that do not directly interact with customers or business data consumers.", tracking=True)
+    attachment = fields.Many2many('ir.attachment', string=_("Attachment"), tracking=True)
     data_inventory_count = fields.Integer(string=_("Data Asset Count"))
     active = fields.Boolean(default=True)
-    _sql_constraints = [('name_uniq', 'unique(name)', _("The third party name already exists."))]
+    _name_uniq = models.Constraint(
+        'UNIQUE (name)',
+        _("The third party name already exists."),
+    )
 
     @api.model
-    def web_read_group(self, domain, fields, groupby, limit=None, offset=0, orderby=False,lazy=True, expand=False, expand_limit=None, expand_orderby=False):
-        res = super().web_read_group(domain, fields, groupby, limit, offset, orderby, lazy, expand, expand_limit, expand_orderby)
+    def web_read_group(self, domain, groupby, aggregates=(), limit=None, offset=0, order=None, **kwargs):
+        res = super().web_read_group(domain, groupby, aggregates, limit=limit, offset=offset, order=order, **kwargs)
         for i in self.env['third.party'].search([]):
             _logger.info('grcbitdebug:' + str(i))
             data_assets = self.env['data.inventory.third.party'].search([('third_party_id', 'in', [i.id] )])
@@ -170,15 +182,15 @@ class BusinessProcess(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _rec_name = 'process_name'
 
-    process_name = fields.Char(string="Process Name", track_visibility='onchange')
-    process_owner = fields.Many2one('hr.employee', string="Process Owner", track_visibility='onchange')
-    description = fields.Text(string="Description", track_visibility='onchange')
+    process_name = fields.Char(string="Process Name", tracking=True)
+    process_owner = fields.Many2one('hr.employee', string="Process Owner", tracking=True)
+    description = fields.Text(string="Description", tracking=True)
     data_inventory_count = fields.Integer(string=_("Data Asset Count"))
     active = fields.Boolean(default=True)
 
     @api.model
-    def web_read_group(self, domain, fields, groupby, limit=None, offset=0, orderby=False,lazy=True, expand=False, expand_limit=None, expand_orderby=False):
-        res = super().web_read_group(domain, fields, groupby, limit, offset, orderby, lazy, expand, expand_limit, expand_orderby)
+    def web_read_group(self, domain, groupby, aggregates=(), limit=None, offset=0, order=None, **kwargs):
+        res = super().web_read_group(domain, groupby, aggregates, limit=limit, offset=offset, order=order, **kwargs)
         for i in self.env['business.process'].search([]):
             data_assets = self.env['data.inventory.business.process'].search([('business_process_id', 'in', [i.id] )])
             self.env['business.process'].sudo().search([('id','=',i.id)]).sudo().write({'data_inventory_count':len(data_assets)})
@@ -197,7 +209,7 @@ class DataInventoryBusinessProcess(models.Model):
     data_inventory_id = fields.Many2one('data.inventory', string='Data Inventory')
     business_process_id = fields.Many2one('business.process', string='Business Process')
     description = fields.Text(string='Description')
-    #rto = fields.Float(string=_('RTO'), help="Recovery Time Objective", track_visibility='onchange')
+    #rto = fields.Float(string=_('RTO'), help="Recovery Time Objective", tracking=True)
     rto_value = fields.Float(string=_('RTO Value'), help="Numerical value for the recovery time objective duration.")
     rto_unit = fields.Selection([
         ('minutes', 'Minutes'),
@@ -235,7 +247,7 @@ class DataInventoryItInventory(models.Model):
     data_inventory_id = fields.Many2one('data.inventory', string='Data Inventory')
     it_inventory_id = fields.Many2one('it.inventory', string='IT Inventory')
     description = fields.Text(string='Description')
-    #rto = fields.Float(string=_('RTO'), help="Recovery Time Objective", track_visibility='onchange')
+    #rto = fields.Float(string=_('RTO'), help="Recovery Time Objective", tracking=True)
     rto_value = fields.Float(string=_('RTO Value'), help="Numerical value for the recovery time objective duration.")
     rto_unit = fields.Selection([
         ('minutes', 'Minutes'),
@@ -262,14 +274,14 @@ class DataInventoryItInventory(models.Model):
 class ItInventoryItComponent(models.Model):
     _name = 'it.inventory.it.component'
     _rec_name = 'it_component_id'
-    it_inventory_id = fields.Many2one('it.inventory', string='IT Asset', track_visibility='onchange')
-    it_component_id = fields.Many2one('it.components', string='IT Component', track_visibility='onchange')
-    ip = fields.Char(string=_('IP'), track_visibility='onchange')
-    url = fields.Char(string=_('URL'), track_visibility='onchange')
-    is_cloud = fields.Boolean(string=_('Cloud Hosted?'), required=True, track_visibility='onchange')
-    description = fields.Text(string='Description', track_visibility='onchange')
-    responsible = fields.Many2one('hr.employee', string="Responsible", track_visibility='onchange')
-    #xdr_agent = fields.Char(string=_('XDR Agent'), track_visibility='onchange')
+    it_inventory_id = fields.Many2one('it.inventory', string='IT Asset', tracking=True)
+    it_component_id = fields.Many2one('it.components', string='IT Component', tracking=True)
+    ip = fields.Char(string=_('IP'), tracking=True)
+    url = fields.Char(string=_('URL'), tracking=True)
+    is_cloud = fields.Boolean(string=_('Cloud Hosted?'), required=True, tracking=True)
+    description = fields.Text(string='Description', tracking=True)
+    responsible = fields.Many2one('hr.employee', string="Responsible", tracking=True)
+    #xdr_agent = fields.Char(string=_('XDR Agent'), tracking=True)
     color = fields.Integer(string="Color", default=lambda x: x.default_color())
 
     def default_color(self):

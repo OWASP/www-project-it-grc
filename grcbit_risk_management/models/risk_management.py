@@ -16,7 +16,14 @@ class ImpactLevel(models.Model):
     description = fields.Text(string=_('Description'), required=True, help="Classification system that categorizes the potential impact of a security breach on the confidentiality, integrity, or availability of information.")
     value = fields.Integer(string=_('Value'), required=True, help="Classification system that categorizes the potential impact of a security breach on the confidentiality, integrity, or availability of information.")
     active = fields.Boolean(default=True)
-    _sql_constraints = [('name_uniq', 'unique(name)', _("The impact level name already exists.")),('level_uniq', 'unique(value)', _("The impact level value already exists."))]
+    _name_uniq = models.Constraint(
+        'UNIQUE (name)',
+        _("The impact level name already exists."),
+    )
+    _level_uniq = models.Constraint(
+        'UNIQUE (value)',
+        _("The impact level value already exists."),
+    )
 
 class ImpactCategory(models.Model):
     _name = 'impact.category'
@@ -26,7 +33,10 @@ class ImpactCategory(models.Model):
     name = fields.Char(string=_('Impact Category'), required=True, help="Defines a specific type of business consequence that may result from the disruption or unavailability")
     description = fields.Text(string=_('Description'), required=True, help="Defines a specific type of business consequence that may result from the disruption or unavailability")
     active = fields.Boolean(default=True)
-    _sql_constraints = [('name_uniq', 'unique(name)', _("The impact category name already exists."))]
+    _name_uniq = models.Constraint(
+        'UNIQUE (name)',
+        _("The impact category name already exists."),
+    )
 
 class ProbabilityLevel(models.Model):
     _name = 'probability.level'
@@ -37,7 +47,14 @@ class ProbabilityLevel(models.Model):
     description = fields.Text(string=_('Description'), required=True, help="Likelihood that a threat will be able to exploit a vulnerability in a given period of time.")
     value = fields.Integer(string=_('Value'), required=True, help="Likelihood that a threat will be able to exploit a vulnerability in a given period of time.")
     active = fields.Boolean(default=True)
-    _sql_constraints = [('name_uniq', 'unique(name)', _("The probability level name already exists.")),('level_uniq', 'unique(value)', _("The probability level value already exists."))]
+    _name_uniq = models.Constraint(
+        'UNIQUE (name)',
+        _("The probability level name already exists."),
+    )
+    _level_uniq = models.Constraint(
+        'UNIQUE (value)',
+        _("The probability level value already exists."),
+    )
 
 class RiskLevel(models.Model):
     _name = 'risk.level'
@@ -48,7 +65,14 @@ class RiskLevel(models.Model):
     description = fields.Text(string=_('Description'), required=True, help="Measure of how much risk someone is willing to take on in order to achieve a certain reward.")
     value = fields.Integer(string=_('Value'), required=True, help="Measure of how much risk someone is willing to take on in order to achieve a certain reward.")
     active = fields.Boolean(default=True)
-    _sql_constraints = [('name_uniq', 'unique(name)', _("The risk level name already exists.")),('level_uniq', 'unique(value)', _("The risk level value already exists."))]
+    _name_uniq = models.Constraint(
+        'UNIQUE (name)',
+        _("The risk level name already exists."),
+    )
+    _level_uniq = models.Constraint(
+        'UNIQUE (value)',
+        _("The risk level value already exists."),
+    )
 
 class InherentRiskLevel(models.Model):
     _name = 'inherent.risk.level'
@@ -73,11 +97,14 @@ class RiskClassification(models.Model):
     description = fields.Text(string=_('Description'), required=True, help="Way to classify risks based on different activities an organization or business may perform.")
     active = fields.Boolean(default=True)
     company_risk_count = fields.Integer(string=_("Company Risk Count"))
-    _sql_constraints = [('name_uniq', 'unique(name)', _("The risk classification name already exists."))]
+    _name_uniq = models.Constraint(
+        'UNIQUE (name)',
+        _("The risk classification name already exists."),
+    )
 
     @api.model
-    def web_read_group(self, domain, fields, groupby, limit=None, offset=0, orderby=False,lazy=True, expand=False, expand_limit=None, expand_orderby=False):
-        res = super().web_read_group(domain, fields, groupby, limit, offset, orderby, lazy, expand, expand_limit, expand_orderby)
+    def web_read_group(self, domain, groupby, aggregates=(), limit=None, offset=0, order=None, **kwargs):
+        res = super().web_read_group(domain, groupby, aggregates, limit=limit, offset=offset, order=order, **kwargs)
         for i in self.env['risk.classification'].search([]):
             _logger.info('grcbitdebug:' + str(i))
             company_risk = self.env['company.risk'].search([('risk_classification', 'in', [i.id] )])
@@ -95,17 +122,17 @@ class RiskFactor(models.Model):
     name = fields.Text(string=_('Risk Factor'), required=True, help="Collective name for circumstances affecting the likelihood or impact of a security risk.")
     risk_id = fields.Char(string=_('Risk ID'), required=True, index=True, copy=False, default='New')
     # risk_classification_id = fields.Many2many('risk.classification',string=_('Risk Classification'), required=True)
-    data_inventory_id = fields.Many2many('data.inventory',string=_('Data Asset'), track_visibility='always')
-    it_inventory_id = fields.Many2one('it.inventory',string=_('IT Inventory'), track_visibility='always')
-    company_risk_ids = fields.Many2many('company.risk', string=_("Company Risk"), track_visibility="always")
+    data_inventory_id = fields.Many2many('data.inventory',string=_('Data Asset'), tracking=True)
+    it_inventory_id = fields.Many2one('it.inventory',string=_('IT Inventory'), tracking=True)
+    company_risk_ids = fields.Many2many('company.risk', string=_("Company Risk"), tracking=True)
     # cause = fields.Html(string=_('Cause'), required=True)
     consequence = fields.Html(string=_('Consequence'), required=True, help="Effect (change or non-change), usually associated with an event or condition or with the system and usually allowed, facilitated, caused, prevented, changed, or contributed to by the event, condition, or system.")
-    impact_level_id = fields.Many2one('impact.level', string=_('Impact Level'), required=True, track_visibility='always', help="Classification system that categorizes the potential impact of a security breach on the confidentiality, integrity, or availability of information.")
-    probability_level_id = fields.Many2one('probability.level', string=_('Probability Level'), required=True, track_visibility='always', help="Likelihood that a threat will be able to exploit a vulnerability in a given period of time.")
-    responsible = fields.Many2one('hr.employee', string=_('Risk Owner'), required=True, track_visibility='always')
-    quantification = fields.Float(string=_('Quantification'), track_visibility='always', required=True, help="Process that measures and evaluates the potential impact of a risk on a business, often in terms of dollars.")
-    inherent_risk  = fields.Char(string=_('Inherent Risk'), track_visibility='always')
-    residual_risk  = fields.Char(string=_('Residual Risk'), track_visibility='always')
+    impact_level_id = fields.Many2one('impact.level', string=_('Impact Level'), required=True, tracking=True, help="Classification system that categorizes the potential impact of a security breach on the confidentiality, integrity, or availability of information.")
+    probability_level_id = fields.Many2one('probability.level', string=_('Probability Level'), required=True, tracking=True, help="Likelihood that a threat will be able to exploit a vulnerability in a given period of time.")
+    responsible = fields.Many2one('hr.employee', string=_('Risk Owner'), required=True, tracking=True)
+    quantification = fields.Float(string=_('Quantification'), tracking=True, required=True, help="Process that measures and evaluates the potential impact of a risk on a business, often in terms of dollars.")
+    inherent_risk  = fields.Char(string=_('Inherent Risk'), tracking=True)
+    residual_risk  = fields.Char(string=_('Residual Risk'), tracking=True)
     attachment = fields.Many2many('ir.attachment', string=_("Attachment"))
     active = fields.Boolean(default=True)
     inherent_factor_low = fields.Integer(string=_("Inherent Count"))
@@ -114,10 +141,11 @@ class RiskFactor(models.Model):
     residual_risk_count = fields.Integer(string=_("Residual count"))
     risk_factor_company_risk_ids = fields.One2many('risk.factor.company.risk','risk_factor_id', auto_join=True, string='Company Risk')
 
-    @api.model
-    def create(self, vals):
-        vals['risk_id'] = self.env['ir.sequence'].next_by_code('risk.id.sequence')
-        return super(RiskFactor, self).create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            vals['risk_id'] = self.env['ir.sequence'].next_by_code('risk.id.sequence')
+        return super().create(vals_list)
 
     @api.depends('risk_id', 'name')
     def _compute_display_name(self):
@@ -148,8 +176,8 @@ class RiskFactor(models.Model):
                 return ''
 
     @api.model
-    def web_read_group(self, domain, fields, groupby, limit=None, offset=0, orderby=False,lazy=True, expand=False, expand_limit=None, expand_orderby=False):
-        res = super().web_read_group(domain, fields, groupby, limit, offset, orderby, lazy, expand, expand_limit, expand_orderby)
+    def web_read_group(self, domain, groupby, aggregates=(), limit=None, offset=0, order=None, **kwargs):
+        res = super().web_read_group(domain, groupby, aggregates, limit=limit, offset=offset, order=order, **kwargs)
         
         low_inh = 0
         medium_inh = 0

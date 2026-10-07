@@ -5,16 +5,16 @@
     <record id="compliance_version_action" model="ir.actions.act_window">
       <field name="name">Compliance Version</field>
       <field name="res_model">compliance.version</field>
-      <field name="view_mode">kanban,tree,form</field>
+      <field name="view_mode">kanban,list,form</field>
     </record>
     <record model="ir.ui.view" id="compliance_version_view">
       <field name="name">Compliance Version</field>
 	    <field name="model">compliance.version</field>
       <field name="arch" type="xml">
-	      <tree multi_edit="1">
+	      <list multi_edit="1">
           <field name="name"/>
           <field name="description"/>
-        </tree>
+        </list>
       </field>
     </record>
     <record model="ir.ui.view" id="compliance_version_form">
@@ -32,7 +32,7 @@
 	          <notebook>
             <page string="Compliance Objective" name="compliance_objective">
               <group>
-                <field name="compliance_control_objective_ids" widget="section_and_note_one2many" mode="tree">
+                <field name="compliance_control_objective_ids" mode="list">
                   <form>
                     <group>
                       <group>
@@ -44,18 +44,15 @@
                       <field name="compliance_control_ids"/>
                     </group>
                   </form>
-                  <tree class="my_class">
+                  <list class="my_class">
                     <field name="name"/>
                     <field name="description"/>
-                  </tree>
+                  </list>
                 </field>
               </group>
             </page>
 	          </notebook>
-            <div class="oe_chatter">
-              <field name="activity_ids" widget="mail_activity"/>
-              <field name="message_ids" widget="mail_thread"/>
-            </div>
+            <chatter/>
           </sheet>
         </form>
       </field>
@@ -68,7 +65,7 @@
           <field name="name"/>
           <field name="description"/>
           <templates>
-            <t t-name="kanban-box">
+            <t t-name="card">
               <div t-attf-class="oe_kanban_global_click">
                 <div class="oe_kanban_details">
                   <div style="background-color:#5DADE2;">
@@ -101,18 +98,18 @@
     <record id="compliance_control_objective_action" model="ir.actions.act_window">
       <field name="name">Compliance Requirement</field>
       <field name="res_model">compliance.control.objective</field>
-      <field name="view_mode">kanban,tree,form</field>
+      <field name="view_mode">kanban,list,form</field>
       <field name="context">{'search_default_group_by_compliance_version':1}</field>
     </record>
     <record model="ir.ui.view" id="compliance_control_objective_view">
 	    <field name="name">Compliance Requirement</field>
 	    <field name="model">compliance.control.objective</field>
       <field name="arch" type="xml">
-        <tree multi_edit="1">
+        <list multi_edit="1">
           <field name="compliance_version_id"/>
           <field name="name"/>
           <field name="description"/>
-        </tree>
+        </list>
       </field>
     </record>
     <record model="ir.ui.view" id="compliance_control_objective_form">
@@ -131,25 +128,22 @@
 	          <notebook>
             <page string="Compliance Requirement" name="compliance_requirement">
               <group>
-                <field name="compliance_control_ids" widget="section_and_note_one2many" mode="tree">
+                <field name="compliance_control_ids" mode="list">
                   <form>
                     <group>
                       <field name="name"/>
                       <field name="description"/>
                     </group>
                   </form>
-                  <tree multi_edit="1">
+                  <list multi_edit="1">
                     <field name="name"/>
                     <field name="description"/>
-                  </tree>
+                  </list>
                 </field>
               </group>
 		        </page>
 	          </notebook>
-            <div class="oe_chatter">
-              <field name="activity_ids" widget="mail_activity"/>
-              <field name="message_ids" widget="mail_thread"/>
-            </div>
+            <chatter/>
           </sheet>
         </form>
       </field>
@@ -162,7 +156,7 @@
           <field name="name"/>
           <field name="compliance_version_id"/>
           <templates>
-            <t t-name="kanban-box">
+            <t t-name="card">
               <div t-attf-class="oe_kanban_global_click">
                 <div class="oe_kanban_details">
                   <strong class="o_kanban_record_title">
@@ -186,7 +180,7 @@
           <field name="compliance_version_id"/>
           <field name="display_name"/>
           <field name="description"/>
-          <group expand="0" string="Group By">
+          <group>
             <filter string="Compliance Version" name="group_by_compliance_version" context="{'group_by':'compliance_version_id'}"/>
           </group>
         </search>
@@ -197,17 +191,17 @@
     <record id="compliance_control_action" model="ir.actions.act_window">
       <field name="name">Compliance Requirement</field>
       <field name="res_model">compliance.control</field>
-      <field name="view_mode">tree,form,kanban</field>
+      <field name="view_mode">list,form,kanban</field>
     </record>
     <record model="ir.ui.view" id="compliance_control_view">
 	    <field name="name">Compliance Requirement</field>
 	    <field name="model">compliance.control</field>
       <field name="arch" type="xml">
-        <tree multi_edit="1">
+        <list multi_edit="1">
           <field name="compliance_control_objective_id"/>
           <field name="name"/>
           <field name="description"/>
-        </tree>
+        </list>
       </field>
     </record>
     <record model="ir.ui.view" id="compliance_control_form">
@@ -223,10 +217,7 @@
                 <field name="description"/>
               </group>
             </group>
-            <div class="oe_chatter">
-              <field name="activity_ids" widget="mail_activity"/>
-              <field name="message_ids" widget="mail_thread"/>
-            </div>
+            <chatter/>
           </sheet>
         </form>
       </field>
@@ -239,7 +230,7 @@
           <field name="name"/>
           <field name="description"/>
           <templates>
-            <t t-name="kanban-box">
+            <t t-name="card">
               <div t-attf-class="oe_kanban_global_click">
                 <div class="oe_kanban_details">
                   <strong class="o_kanban_record_title">
@@ -271,18 +262,18 @@
     <record id="compliance_iso_control_action" model="ir.actions.act_window">
       <field name="name">Compliance</field>
       <field name="res_model">compliance.iso.control</field>
-      <field name="view_mode">tree,form,kanban</field>
+      <field name="view_mode">list,form,kanban</field>
       <field name="context">{'search_default_group_by_compliance_version':1}</field>
     </record>
     <record model="ir.ui.view" id="compliance_iso_control_view">
 	  <field name="name">Compliance</field>
 	  <field name="model">compliance.iso.control</field>
       <field name="arch" type="xml">
-        <tree multi_edit="1">
+        <list multi_edit="1">
           <field name="compliance_control_id" />
           <field name="iso_control_id" widget="many2many_tags_open"/>
           <field name="description"/>
-        </tree>
+        </list>
       </field>
     </record>
     <record model="ir.ui.view" id="compliance_iso_control_form">
@@ -305,10 +296,7 @@
 		-->
               </group>
             </group>
-            <div class="oe_chatter">
-              <field name="activity_ids" widget="mail_activity"/>
-              <field name="message_ids" widget="mail_thread"/>
-            </div>
+            <chatter/>
           </sheet>
         </form>
       </field>
@@ -320,7 +308,7 @@
 	      <kanban class="o_kanban_mobile" group_create="False" quick_create="False">
           <field name="compliance_control_id"/>
           <templates>
-            <t t-name="kanban-box">
+            <t t-name="card">
               <div t-attf-class="oe_kanban_global_click">
                 <div class="oe_kanban_details">
                   <strong class="o_kanban_record_title">
@@ -342,7 +330,7 @@
           <field name="compliance_control_id" />
           <field name="description"/>
           <field name="iso_control_id"/>
-          <group expand="0" string="Group By">
+          <group>
             <filter string="Compliance Version" name="group_by_compliance_version" context="{'group_by':'compliance_version'}"/>
           </group>
         </search>

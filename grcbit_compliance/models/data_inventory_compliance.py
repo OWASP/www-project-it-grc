@@ -11,4 +11,4 @@ class DataInventoryComplianceVersion(models.Model):
 class DataInventory(models.Model):
     _inherit = 'data.inventory'
     
-    data_inventory_compliance_version_ids = fields.One2many('data.inventory.compliance.version', 'data_inventory_id', string='Compliance Version', auto_join=True, track_visibility='onchange') 
+    data_inventory_compliance_version_ids = fields.One2many('data.inventory.compliance.version', 'data_inventory_id', string='Compliance Version', auto_join=True, tracking=True) 

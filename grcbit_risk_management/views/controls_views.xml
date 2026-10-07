@@ -6,19 +6,19 @@
 	    <field name="name">Control Design</field>
 	    <field name="res_model">control.design</field>
       <field name="limit" eval="10"/>
-	    <field name="view_mode">tree,kanban,form,graph</field>
+	    <field name="view_mode">list,kanban,form,graph</field>
     </record>
     <record model="ir.ui.view" id="control_design_view">
       <field name="name">Control Design</field>
       <field name="model">control.design</field>
       <field name="arch" type="xml">
-        <tree multi_edit="1">
+        <list multi_edit="1">
           <field name="active" invisible="1"  />
           <field name="control_id" widget="badge" />
           <field name="name" />
           <field name="control"/>
           <field name="description" optional="hide"/>
-          <field name="estimated_date" states="draft,designed,implemented" widget="remaining_days" />
+          <field name="estimated_date" invisible="state not in ('draft', 'designed', 'implemented')" />
           <field name="control_design_criteria_id" optional="True" />
           <field name="control_evaluation_criteria_id" optional="True" />
           <field name="risk_factor_id" widget="many2many_tags_open" />
@@ -34,7 +34,7 @@
           <field name="approve_date" readonly="1" force_save="1" optional="hide" />
           <field name="rejected_date" readonly="1" force_save="1" optional="hide" />
           <field name="iso_control_id" optional="True" />
-        </tree>
+        </list>
       </field>
     </record>
     <record model="ir.ui.view" id="control_design_search">
@@ -66,43 +66,43 @@
         <header>
               <field name="state" widget="statusbar"/>
               <button name="action_draft" string="SET TO DRAFT" type="object" class="btn-primary" groups="grcbit_base.group_grc_admin,grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_draft"/>
-              <button name="action_design" string="CONFIRM" type="object" attrs="{'invisible': [('state', 'not in', ['draft'])]}" class="btn-success" groups="grcbit_base.group_grc_admin, grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_draft"/>
-              <button name="action_implemented" string="CONFIRM" type="object" attrs="{'invisible': [('state', 'not in', ['designed'])]}" class="btn-success" groups="grcbit_base.group_grc_admin, grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_draft"/>
-              <button name="action_approved" string="CONFIRM" type="object" attrs="{'invisible': [('state', 'not in', ['implemented'])]}" class="btn-success" groups="grcbit_base.group_grc_admin, grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_approval"/>
-              <button name="action_rejected" string="REJECT" type="object" attrs="{'invisible': [('state', 'not in', ['implemented'])]}" class="btn-success" groups="grcbit_base.group_grc_admin, grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_approval"/>
+              <button name="action_design" string="CONFIRM" type="object" invisible="state not in ('draft',)" class="btn-success" groups="grcbit_base.group_grc_admin, grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_draft"/>
+              <button name="action_implemented" string="CONFIRM" type="object" invisible="state not in ('designed',)" class="btn-success" groups="grcbit_base.group_grc_admin, grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_draft"/>
+              <button name="action_approved" string="CONFIRM" type="object" invisible="state not in ('implemented',)" class="btn-success" groups="grcbit_base.group_grc_admin, grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_approval"/>
+              <button name="action_rejected" string="REJECT" type="object" invisible="state not in ('implemented',)" class="btn-success" groups="grcbit_base.group_grc_admin, grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_approval"/>
   		      </header>
 		      <sheet>
 	  	      <group col="2">
               <group>
                 <field name="active" invisible="1"  />
-                <field name="risk_factor_id" widget="many2many_tags_open" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}" attrs="{'readonly': [('draft_control','=', False)] }"/>
-                <field name="name" attrs="{'readonly': [('draft_control','=', False)] }" />
-                <field name="control" attrs="{'readonly': [('draft_control','=', False)] }" />
-                <field name="description" attrs="{'readonly': [('draft_control','=', False)] }" />
-	              <field name="estimated_date" attrs="{'readonly': [('state','not in', ['designed'])]}"/>
-                <field name="responsible_id" widget="many2one_avatar_user" attrs="{'readonly': [('draft_control','=', False)] }" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}"/>
-                <field name="control_type_id" widget="many2many_tags_open" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}" attrs="{'readonly': [('draft_control','=', False)] }"/>
-                <field name="security_property_id" widget="many2many_tags_open" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}" attrs="{'readonly': [('draft_control','=', False)] }"/>
+                <field name="risk_factor_id" widget="many2many_tags_open" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}" readonly="not draft_control"/>
+                <field name="name" readonly="not draft_control" />
+                <field name="control" readonly="not draft_control" />
+                <field name="description" readonly="not draft_control" />
+	              <field name="estimated_date" readonly="state not in ('designed',)"/>
+                <field name="responsible_id" widget="many2one_avatar_user" readonly="not draft_control" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}"/>
+                <field name="control_type_id" widget="many2many_tags_open" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}" readonly="not draft_control"/>
+                <field name="security_property_id" widget="many2many_tags_open" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}" readonly="not draft_control"/>
               </group>
               <group>
-                <field name="cybersecurity_concept_id" widget="many2many_tags_open" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}" attrs="{'readonly': [('draft_control','=', False)] }"/>
-                <field name="operational_capability_id" widget="many2many_tags_open" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}" attrs="{'readonly': [('draft_control','=', False)] }"/>
-                <field name="security_domain_id" widget="many2many_tags_open" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}" attrs="{'readonly': [('draft_control','=', False)] }"/>
-                <field name="iso_control_id" widget="many2many_tags_open" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}" attrs="{'readonly': [('draft_control','=', False)] }"/>
+                <field name="cybersecurity_concept_id" widget="many2many_tags_open" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}" readonly="not draft_control"/>
+                <field name="operational_capability_id" widget="many2many_tags_open" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}" readonly="not draft_control"/>
+                <field name="security_domain_id" widget="many2many_tags_open" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}" readonly="not draft_control"/>
+                <field name="iso_control_id" widget="many2many_tags_open" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}" readonly="not draft_control"/>
               </group>
             </group>
             <notebook>
               <page string="Control Activity">
                 <field name="draft_control" invisible="1"/>
-                <field name="activity_control_ids" widget="section_and_note_one2many" mode="tree" attrs="{'readonly': [('draft_control','=', False)] }">
-                  <tree editable="bottom">
+                <field name="activity_control_ids" mode="list" readonly="not draft_control">
+                  <list editable="bottom">
                     <field name="control_design_id" invisible="1" />
                     <field name="name"/>
                     <field name="description"/>
                     <field name="responsible_id" widget="many2one_avatar_user" />
                     <field name="policy"/>
                     <field name="policy_upload" widget="binary" filename="policy"/>
-                  </tree>
+                  </list>
 		  <form>
                     <field name="control_design_id" invisible="1" />
                     <field name="name"/>
@@ -114,7 +114,7 @@
                 </field>
               </page>
               <page string="Control Evidence" name="control_evidence_page">
-                <field name="control_evidence_ids" widget="section_and_note_one2many" mode="tree" attrs="{ 'readonly': [('state', 'not in', ('designed') )] }" >
+                <field name="control_evidence_ids" mode="list" readonly="state != 'designed'" >
                   <form>
                     <group>
                       <field name="active" invisible="1" />
@@ -124,20 +124,20 @@
                       <field name="attachment" widget="many2many_binary" />
                     </group>
 		  </form>
-                  <tree editable="bottom">
+                  <list editable="bottom">
                     <field name="active" invisible="1" />
                     <field name="control_design_id" invisible="1" />
                     <field name="name" />
                     <field name="comment" />
                     <field name="attachment" widget="many2many_binary" />
-                  </tree>
+                  </list>
                 </field>      
               </page>
               <page string="Control Evaluation" name="control_evaluation_page">
                 <group>
                     <field name="can_write" invisible="1"/>
-                    <field name="control_design_criteria_id" attrs="{'readonly': [('can_write', '=', False)]}"/>
-                    <field name="control_evaluation_criteria_id" attrs="{'readonly': [('can_write', '=', False)]}"/>
+                    <field name="control_design_criteria_id" readonly="not can_write"/>
+                    <field name="control_evaluation_criteria_id" readonly="not can_write"/>
 		    <!--
                     <field name="design_date" readonly="1" force_save="1" />
                     <field name="implementation_date" readonly="1" force_save="1" />
@@ -151,10 +151,7 @@
 	        </group>
               </page>
             </notebook>
-            <div class="oe_chatter">
-              <field name="activity_ids" widget="mail_activity"/>
-              <field name="message_ids" widget="mail_thread"/>
-            </div>
+            <chatter/>
 	        </sheet>
         </form>
       </field>
@@ -167,7 +164,7 @@
           <field name="name"/>
           <field name="description"/>
           <templates>
-            <t t-name="kanban-box">
+            <t t-name="card">
               <div t-attf-class="oe_kanban_global_click">
                 <div class="oe_kanban_details">
                   <div style="background-color:#5DADE2;">
@@ -203,16 +200,16 @@
     <record id="control_design_criteria_action" model="ir.actions.act_window">
 	    <field name="name">Design Criteria</field>
 	    <field name="res_model">control.design.criteria</field>
-	    <field name="view_mode">kanban,tree,form</field>
+	    <field name="view_mode">kanban,list,form</field>
     </record>
     <record model="ir.ui.view" id="control_design_criteria_view">
       <field name="name">Design Criteria</field>
       <field name="model">control.design.criteria</field>
       <field name="arch" type="xml">
-        <tree multi_edit="1">
+        <list multi_edit="1">
           <field name="name" />
           <field name="description" />
-        </tree>
+        </list>
       </field>
     </record>
     <record model="ir.ui.view" id="control_design_criteria_form">
@@ -227,10 +224,7 @@
                 <field name="description" />
               </group>
             </group>
-            <div class="oe_chatter">
-              <field name="activity_ids" widget="mail_activity"/>
-              <field name="message_ids" widget="mail_thread"/>
-            </div>
+            <chatter/>
           </sheet>
         </form>
       </field>
@@ -243,7 +237,7 @@
           <field name="name"/>
           <field name="description"/>
           <templates>
-            <t t-name="kanban-box">
+            <t t-name="card">
               <div t-attf-class="oe_kanban_global_click">
                 <div class="oe_kanban_details">
                   <div style="background-color:#5DADE2;">
@@ -276,16 +270,16 @@
     <record id="control_evaluation_criteria_action" model="ir.actions.act_window">
 	    <field name="name">Implementation Criteria</field>
 	    <field name="res_model">control.evaluation.criteria</field>
-	    <field name="view_mode">kanban,tree,form</field>
+	    <field name="view_mode">kanban,list,form</field>
     </record>
     <record model="ir.ui.view" id="control_evaluation_criteria_view">
       <field name="name">Implementation Criteria</field>
       <field name="model">control.evaluation.criteria</field>
       <field name="arch" type="xml">
-        <tree multi_edit="1">
+        <list multi_edit="1">
           <field name="name" />
           <field name="description" />
-        </tree>
+        </list>
       </field>
     </record>
     <record model="ir.ui.view" id="control_evaluation_criteria_form">
@@ -300,10 +294,7 @@
                 <field name="description" />
               </group>
             </group>
-            <div class="oe_chatter">
-              <field name="activity_ids" widget="mail_activity"/>
-              <field name="message_ids" widget="mail_thread"/>
-            </div>
+            <chatter/>
           </sheet>
         </form>
       </field>
@@ -316,7 +307,7 @@
           <field name="name"/>
           <field name="description"/>
           <templates>
-            <t t-name="kanban-box">
+            <t t-name="card">
               <div t-attf-class="oe_kanban_global_click">
                 <div class="oe_kanban_details">
                   <div style="background-color:#5DADE2;">
