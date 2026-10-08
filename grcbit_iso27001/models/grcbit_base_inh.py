@@ -21,3 +21,12 @@ class DataInventoryInh(models.Model):
     _inherit = 'data.inventory'
 
     owner = fields.Many2one('hr.employee', string="Asset Owner")
+
+class ControlDesignIso(models.Model):
+    _inherit = 'control.design'
+
+    iso_control_id = fields.Many2many(
+        'iso.control',
+        string='ISO Control',
+        help="Related ISO 27001 controls",
+    )

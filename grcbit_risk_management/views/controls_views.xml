@@ -33,7 +33,6 @@
           <field name="implementation_date" readonly="1" force_save="1" optional="hide" />
           <field name="approve_date" readonly="1" force_save="1" optional="hide" />
           <field name="rejected_date" readonly="1" force_save="1" optional="hide" />
-          <field name="iso_control_id" optional="True" />
         </list>
       </field>
     </record>
@@ -54,7 +53,6 @@
           <field name="cybersecurity_concept_id" />
           <field name="operational_capability_id" />
           <field name="security_domain_id" />
-          <field name="iso_control_id" />
         </search>
       </field>
     </record>
@@ -88,7 +86,6 @@
                 <field name="cybersecurity_concept_id" widget="many2many_tags_open" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}" readonly="not draft_control"/>
                 <field name="operational_capability_id" widget="many2many_tags_open" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}" readonly="not draft_control"/>
                 <field name="security_domain_id" widget="many2many_tags_open" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}" readonly="not draft_control"/>
-                <field name="iso_control_id" widget="many2many_tags_open" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}" readonly="not draft_control"/>
               </group>
             </group>
             <notebook>

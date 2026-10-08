@@ -197,7 +197,6 @@ class ControlDesing(models.Model):
     design_comment = fields.Html(string="Design Comment")
     implemented_comment = fields.Html(string="Implemented Comment")
     approved_comment = fields.Html(string="Approved Comment")
-    iso_control_id = fields.Many2many('iso.control', string='ISO Control', help="Related ISO 27001 controls")
 
     @api.depends('state')
     def edit_now(self):
@@ -298,6 +297,8 @@ class ControlDesing(models.Model):
                 self.env['risk.factor'].search([('id','=',i.id)]).write({'residual_risk':''})
 
     def _status_control(self, statement):
+        if 'statement.applicability' not in self.env:
+            return
         statement_record = self.env['statement.applicability'].search([('control_design_id','=',statement)]) 
         for s in statement_record:
             status = 0

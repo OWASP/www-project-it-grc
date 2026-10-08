@@ -98,5 +98,36 @@
       </field>
     </record>
     -->
+
+    <record model="ir.ui.view" id="control_design_iso_control_list">
+      <field name="name">control.design.iso.control.list</field>
+      <field name="model">control.design</field>
+      <field name="inherit_id" ref="grcbit_risk_management.control_design_view"/>
+      <field name="arch" type="xml">
+        <xpath expr="//field[@name='rejected_date']" position="after">
+          <field name="iso_control_id" optional="True"/>
+        </xpath>
+      </field>
+    </record>
+    <record model="ir.ui.view" id="control_design_iso_control_search">
+      <field name="name">control.design.iso.control.search</field>
+      <field name="model">control.design</field>
+      <field name="inherit_id" ref="grcbit_risk_management.control_design_search"/>
+      <field name="arch" type="xml">
+        <xpath expr="//field[@name='security_domain_id']" position="after">
+          <field name="iso_control_id"/>
+        </xpath>
+      </field>
+    </record>
+    <record model="ir.ui.view" id="control_design_iso_control_form">
+      <field name="name">control.design.iso.control.form</field>
+      <field name="model">control.design</field>
+      <field name="inherit_id" ref="grcbit_risk_management.control_design_form"/>
+      <field name="arch" type="xml">
+        <xpath expr="//field[@name='security_domain_id']" position="after">
+          <field name="iso_control_id" widget="many2many_tags_open" options="{'no_quick_create': True, 'no_create_edit': True, 'no_create': True}" readonly="not draft_control"/>
+        </xpath>
+      </field>
+    </record>
   </data>
 </odoo>
