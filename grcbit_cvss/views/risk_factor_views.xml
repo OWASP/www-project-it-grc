@@ -15,11 +15,21 @@
           <field name="third_party_id" invisible="risk_assessment_type != 'vendor'"/>
         </xpath>
         <xpath expr="//field[@name='it_inventory_id']" position="attributes">
-          <attribute name="attrs">{'invisible': [('risk_assessment_type', 'in', ('process', 'vendor'))]}</attribute>
+          <attribute name="invisible">risk_assessment_type in ('process', 'vendor')</attribute>
         </xpath>
         <xpath expr="//field[@name='residual_risk']" position="after">
           <field name="score" readonly="1" invisible="risk_assessment_type in ('process', 'vendor')"/>
           <field name="vector" readonly="1" invisible="risk_assessment_type in ('process', 'vendor')"/>
+        </xpath>
+      </field>
+    </record>
+    <record id="cve_list_cvss_calculator_button" model="ir.ui.view">
+      <field name="name">cve.list.cvss.calculator.button</field>
+      <field name="model">risk.factor</field>
+      <field name="inherit_id" ref="grcbit_vulnerability_management.cve_formview_inh"/>
+      <field name="arch" type="xml">
+        <xpath expr="//field[@name='common_vulnerability_exposure_ids']/list/field[@name='cve_id']" position="before">
+          <button type="action" name="%(cvss_calculator_action)d" class="btn-primary" string="CVSS Calculator"/>
         </xpath>
       </field>
     </record>
