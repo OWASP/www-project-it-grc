@@ -4,16 +4,27 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 16.0\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-05-30 21:12+0000\n"
-"PO-Revision-Date: 2024-05-30 21:12+0000\n"
+"POT-Creation-Date: 2026-10-09 20:34+0000\n"
+"PO-Revision-Date: 2026-10-09 20:34+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: es_MX\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,help:grcbit_risk_management.field_cybersecurity_concept__description
+#: model:ir.model.fields,help:grcbit_risk_management.field_cybersecurity_concept__name
+msgid ""
+" Cybersecurity concepts is an attribute to view controls from the "
+"perspective of the association of controls to cybersecurity concepts."
+msgstr ""
+"Los conceptos de ciberseguridad permiten ver los controles según su "
+"asociación con esos conceptos."
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__control_line__control_periodicity__1m
@@ -122,6 +133,7 @@ msgstr "<strong>Dueño Riesgo:</strong>"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__message_needaction
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__message_needaction
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__message_needaction
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__message_needaction
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__message_needaction
@@ -130,9 +142,11 @@ msgstr "<strong>Dueño Riesgo:</strong>"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__message_needaction
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__message_needaction
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__message_needaction
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__message_needaction
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__message_needaction
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__message_needaction
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__message_needaction
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__message_needaction
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__message_needaction
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__message_needaction
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__message_needaction
@@ -144,6 +158,18 @@ msgid "Action Needed"
 msgstr "Acción Necesaria"
 
 #. module: grcbit_risk_management
+#: model:ir.model.fields,help:grcbit_risk_management.field_control_design__activity_control_ids
+msgid ""
+"Actions established through policies and procedures that help ensure that "
+"management objectives are achieved."
+msgstr ""
+"Acciones definidas mediante políticas y procedimientos para asegurar que se "
+"cumplan los objetivos de la dirección."
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__active
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__active
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__active
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__active
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__active
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_evaluation_criteria__active
@@ -151,9 +177,11 @@ msgstr "Acción Necesaria"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__active
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__active
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__active
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__active
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__active
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__active
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__active
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__active
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__active
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__active
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__active
@@ -166,6 +194,7 @@ msgstr "Activo"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__activity_ids
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__activity_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__activity_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__activity_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__activity_ids
@@ -174,9 +203,11 @@ msgstr "Activo"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__activity_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__activity_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__activity_ids
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__activity_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__activity_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__activity_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__activity_ids
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__activity_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__activity_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__activity_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__activity_ids
@@ -188,7 +219,18 @@ msgid "Activities"
 msgstr "Actividades"
 
 #. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_activity_control__name
+msgid "Activity"
+msgstr "Actividad"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__activity_control_ids
+msgid "Activity Control"
+msgstr "Actividad de control"
+
+#. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__activity_exception_decoration
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__activity_exception_decoration
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__activity_exception_decoration
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__activity_exception_decoration
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__activity_exception_decoration
@@ -197,9 +239,11 @@ msgstr "Actividades"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__activity_exception_decoration
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__activity_exception_decoration
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__activity_exception_decoration
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__activity_exception_decoration
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__activity_exception_decoration
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__activity_exception_decoration
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__activity_exception_decoration
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__activity_exception_decoration
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__activity_exception_decoration
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__activity_exception_decoration
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__activity_exception_decoration
@@ -212,6 +256,7 @@ msgstr "Decoración de excepción de actividad"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__activity_state
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__activity_state
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__activity_state
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__activity_state
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__activity_state
@@ -220,9 +265,11 @@ msgstr "Decoración de excepción de actividad"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__activity_state
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__activity_state
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__activity_state
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__activity_state
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__activity_state
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__activity_state
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__activity_state
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__activity_state
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__activity_state
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__activity_state
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__activity_state
@@ -235,6 +282,7 @@ msgstr "Estado Actividad"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__activity_type_icon
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__activity_type_icon
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__activity_type_icon
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__activity_type_icon
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__activity_type_icon
@@ -243,9 +291,11 @@ msgstr "Estado Actividad"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__activity_type_icon
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__activity_type_icon
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__activity_type_icon
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__activity_type_icon
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__activity_type_icon
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__activity_type_icon
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__activity_type_icon
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__activity_type_icon
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__activity_type_icon
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__activity_type_icon
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__activity_type_icon
@@ -257,10 +307,13 @@ msgid "Activity Type Icon"
 msgstr "Icono tipo actividad"
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_set_groups_user__control_approval
-#: model:res.groups,name:grcbit_risk_management.group_control_approval
-msgid "Implement"
-msgstr "Implementar"
+#: model:ir.model.fields,help:grcbit_risk_management.field_residual_risk_level__residual_risk_level_id
+msgid ""
+"Amount of risk that remains after actions have been taken to reduce or "
+"eliminate it."
+msgstr ""
+"Riesgo que permanece después de aplicar acciones para reducirlo o "
+"eliminarlo."
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__approve_date
@@ -269,8 +322,8 @@ msgstr "Fecha de aprobación"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__control_design__state__approved
-msgid "Implement"
-msgstr "Implementar"
+msgid "Approved"
+msgstr "Aprobado"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__approved_comment
@@ -278,31 +331,14 @@ msgid "Approved Comment"
 msgstr "Comentario Implementado"
 
 #. module: grcbit_risk_management
-#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.control_design_form
-msgid "Are you sure you want to APPROVE the CONTROL IMPLEMENTATION?"
-msgstr "¿Está seguro que quiere APROBAR la IMPLEMENTACIÓN DE CONTROL?"
+#: model:res.groups,name:grcbit_risk_management.group_control_implementation
+#: model:res.groups.privilege,name:grcbit_risk_management.privilege_control_implementation
+msgid "Assess"
+msgstr "Evaluar"
 
 #. module: grcbit_risk_management
-#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.control_design_form
-msgid "Are you sure you want to REJECT CONTROL IMPLEMENTATION?"
-msgstr "¿Está seguro que quiere RECHAZAR la IMPLEMENTACION de CONTROL?"
-
-#. module: grcbit_risk_management
-#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.control_design_form
-msgid "Are you sure you want to approve the CONTROL DESIGN?"
-msgstr "¿Está seguro que quiere APROBAR el DISEÑO de CONTROL?"
-
-#. module: grcbit_risk_management
-#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.control_design_form
-msgid "Are you sure you want to complete the CONTROL IMPLEMENTATION?"
-msgstr "¿Está seguro que quiere COMPLETAR la IMPLEMENTACION de CONTROL?"
-
-#. module: grcbit_risk_management
-#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.control_design_form
-msgid "Are you sure you want to move on to the DRAFT CONTROL phase?"
-msgstr "¿Está seguro que quiere mover a fase BORRADOR el CONTROL"
-
-#. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_evidence__attachment
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__attachment
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__attachment
@@ -311,6 +347,7 @@ msgstr "Adjunto"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__message_attachment_count
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__message_attachment_count
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__message_attachment_count
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__message_attachment_count
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__message_attachment_count
@@ -319,9 +356,11 @@ msgstr "Adjunto"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__message_attachment_count
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__message_attachment_count
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__message_attachment_count
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__message_attachment_count
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__message_attachment_count
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__message_attachment_count
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__message_attachment_count
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__message_attachment_count
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__message_attachment_count
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__message_attachment_count
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__message_attachment_count
@@ -333,11 +372,73 @@ msgid "Attachment Count"
 msgstr "Número de adjuntos"
 
 #. module: grcbit_risk_management
+#: model:ir.model.fields,help:grcbit_risk_management.field_control_design__control_type_id
+#: model:ir.model.fields,help:grcbit_risk_management.field_control_type__name
+msgid ""
+"Attribute to view controls from the perspective of when and how the control "
+"modifies the risk with regard to the occurrence of an information security "
+"event."
+msgstr ""
+"Atributo para ver los controles según cuándo y cómo modifican el riesgo ante"
+" un evento de seguridad de la información."
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.grcbit_risk_management_data_inventory_form_inherit_impact_category
+msgid "BIA"
+msgstr "BIA"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__business_compliance
+msgid "Business Compliance"
+msgstr "Cumplimiento de negocio"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__business_corporate
+msgid "Business Corporate"
+msgstr "Corporativo de negocio"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__business_geopolitical
+msgid "Business Geopolitical"
+msgstr "Geopolítico de negocio"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__business_market
+msgid "Business Market"
+msgstr "Mercado de negocio"
+
+#. module: grcbit_risk_management
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.control_design_form
 msgid "CONFIRM"
 msgstr "CONFIRMAR"
 
 #. module: grcbit_risk_management
+#: model:ir.model.fields,help:grcbit_risk_management.field_impact_level__description
+#: model:ir.model.fields,help:grcbit_risk_management.field_impact_level__name
+#: model:ir.model.fields,help:grcbit_risk_management.field_impact_level__value
+#: model:ir.model.fields,help:grcbit_risk_management.field_inherent_risk_level__impact_level_id
+#: model:ir.model.fields,help:grcbit_risk_management.field_risk_factor__impact_level_id
+msgid ""
+"Classification system that categorizes the potential impact of a security "
+"breach on the confidentiality, integrity, or availability of information."
+msgstr ""
+"Sistema de clasificación del impacto potencial de un incidente de seguridad "
+"sobre la confidencialidad, la integridad o la disponibilidad de la "
+"información."
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,help:grcbit_risk_management.field_control_design__risk_factor_id
+#: model:ir.model.fields,help:grcbit_risk_management.field_risk_factor__name
+msgid ""
+"Collective name for circumstances affecting the likelihood or impact of a "
+"security risk."
+msgstr ""
+"Nombre colectivo de las circunstancias que afectan la probabilidad o el "
+"impacto de un riesgo de seguridad."
+
+#. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__color
 msgid "Color"
 msgstr "Color"
@@ -354,37 +455,62 @@ msgstr "Comentario/Descripción"
 
 #. module: grcbit_risk_management
 #: model:ir.actions.act_window,name:grcbit_risk_management.company_objective_action
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__company_objective_id
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_company_objective
 msgid "Company Objective"
 msgstr "Objetivo compañia"
 
 #. module: grcbit_risk_management
+#: model:ir.actions.act_window,name:grcbit_risk_management.action_company_product_service
+#: model:ir.model,name:grcbit_risk_management.model_company_product_service
+msgid "Company Product Service"
+msgstr "Producto o servicio de la compañía"
+
+#. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__company_risk_ids
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__risk_factor_company_risk_ids
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor_company_risk__company_risk_id
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_factor_form
 msgid "Company Risk"
 msgstr "Riesgo"
 
 #. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__company_risk_count
 msgid "Company Risk Count"
 msgstr "Conteo de riesgo"
 
 #. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__consequence
 msgid "Consequence"
 msgstr "Consecuencia"
 
 #. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_context
+msgid "Context"
+msgstr "Contexto"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_activity_control__control_design_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__control
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__display_name
 #: model:ir.module.category,name:grcbit_risk_management.module_grcbit_risk_control
-#: model:ir.ui.menu,name:grcbit_risk_management.menu_control
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_control_design
-#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.control_set_groups_formview_inh
 msgid "Control"
 msgstr "Control"
 
 #. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.control_design_form
+msgid "Control Activity"
+msgstr "Actividad de control"
+
+#. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__display_name
 msgid "Control Category"
 msgstr "Categoria Control"
@@ -420,6 +546,8 @@ msgid "Control ID"
 msgstr "ID Control"
 
 #. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__control_evaluation_criteria_id
 msgid "Control Implementation Criteria"
 msgstr "Criterio de implementación del control"
@@ -446,7 +574,24 @@ msgid "Control Type"
 msgstr "Tipo de control"
 
 #. module: grcbit_risk_management
+#: model:ir.model.fields,help:grcbit_risk_management.field_control_type__description
+msgid ""
+"Control type is an attribute to view controls from the perspective of when "
+"and how the control modifies the risk with regard to the occurrence of an "
+"information security event."
+msgstr ""
+"El tipo de control permite ver los controles según cuándo y cómo modifican "
+"el riesgo ante un evento de seguridad de la información."
+
+#. module: grcbit_risk_management
+#: model_terms:ir.actions.act_window,help:grcbit_risk_management.action_company_product_service
+msgid "Create your first company product service"
+msgstr "Cree el primer producto o servicio de la compañía"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_activity_control__create_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__create_uid
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__create_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__create_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__create_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__create_uid
@@ -455,13 +600,17 @@ msgstr "Tipo de control"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__create_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__create_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__create_uid
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_data_inventory_impact_category__create_uid
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__create_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__create_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__create_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__create_uid
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__create_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__create_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__create_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__create_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__create_uid
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor_company_risk__create_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_level__create_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_security_domain__create_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_security_property__create_uid
@@ -469,7 +618,9 @@ msgid "Created by"
 msgstr "Creado por"
 
 #. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_activity_control__create_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__create_date
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__create_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__create_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__create_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__create_date
@@ -478,13 +629,17 @@ msgstr "Creado por"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__create_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__create_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__create_date
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_data_inventory_impact_category__create_date
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__create_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__create_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__create_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__create_date
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__create_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__create_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__create_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__create_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__create_date
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor_company_risk__create_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_level__create_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_security_domain__create_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_security_property__create_date
@@ -498,32 +653,77 @@ msgid "Cybersecurity Concept"
 msgstr "Concepto de ciberseguridad"
 
 #. module: grcbit_risk_management
+#: model:ir.model.fields,help:grcbit_risk_management.field_control_design__cybersecurity_concept_id
+msgid ""
+"Cybersecurity concepts is an attribute to view controls from the perspective"
+" of the association of controls to cybersecurity concepts."
+msgstr ""
+"Los conceptos de ciberseguridad permiten ver los controles según su "
+"asociación con esos conceptos."
+
+#. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__data_inventory_id
 msgid "Data Asset"
 msgstr "Activo de datos"
 
 #. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/data_inventory_impact_category.py:0
 #: model:ir.model,name:grcbit_risk_management.model_control_type
 #: model:ir.model,name:grcbit_risk_management.model_cybersecurity_concept
+#: model:ir.model,name:grcbit_risk_management.model_data_inventory
 #: model:ir.model,name:grcbit_risk_management.model_operational_capability
 #: model:ir.model,name:grcbit_risk_management.model_security_domain
 #: model:ir.model,name:grcbit_risk_management.model_security_property
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_data_inventory_impact_category__data_inventory_id
 msgid "Data Inventory"
 msgstr "Inventario de datos"
 
 #. module: grcbit_risk_management
+#: model:ir.model,name:grcbit_risk_management.model_data_inventory_impact_category
+msgid "Data Inventory Impact Category"
+msgstr "Categoría de impacto del activo"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__data_inventory_impact_category__disruption_unit__days
+msgid "Days"
+msgstr "Días"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,help:grcbit_risk_management.field_impact_category__description
+#: model:ir.model.fields,help:grcbit_risk_management.field_impact_category__name
+msgid ""
+"Defines a specific type of business consequence that may result from the "
+"disruption or unavailability"
+msgstr ""
+"Define un tipo de consecuencia de negocio que puede resultar de la "
+"interrupción o la indisponibilidad."
+
+#. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/controls.py:0
+#: code:addons/grcbit_risk_management/models/data_inventory_impact_category.py:0
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_activity_control__description
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__objective_description
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__description
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__risk_description
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__description
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_evaluation_criteria__description
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__description
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__description
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__description
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_data_inventory_impact_category__description
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__description
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__description
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__description
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__description
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__description
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__description
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__description
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor_company_risk__description
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_level__description
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_security_domain__description
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_security_property__description
@@ -531,8 +731,8 @@ msgid "Description"
 msgstr "Descripción"
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_set_groups_user__control_design
 #: model:res.groups,name:grcbit_risk_management.group_control_design
+#: model:res.groups.privilege,name:grcbit_risk_management.privilege_control_design
 msgid "Design"
 msgstr "Diseñar"
 
@@ -555,18 +755,20 @@ msgstr "Fecha Diseño"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__control_design_criteria_id
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_set_groups_user__control_design_evaluation
 #: model:res.groups,name:grcbit_risk_management.group_control_design_evaluation
+#: model:res.groups.privilege,name:grcbit_risk_management.privilege_control_design_evaluation
 msgid "Design Evaluation"
 msgstr "Evaluación Diseño"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__control_design__state__designed
-msgid "Design"
-msgstr "Diseñar"
+msgid "Designed"
+msgstr "Diseñado"
 
 #. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_activity_control__display_name
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__display_name
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__display_name
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__display_name
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__display_name
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_evaluation_criteria__display_name
@@ -574,12 +776,17 @@ msgstr "Diseñar"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__display_name
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__display_name
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__display_name
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_data_inventory__display_name
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_data_inventory_impact_category__display_name
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__display_name
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__display_name
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__display_name
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__display_name
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__display_name
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__display_name
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__display_name
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__display_name
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor_company_risk__display_name
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_level__display_name
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_security_domain__display_name
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_security_property__display_name
@@ -587,9 +794,40 @@ msgid "Display Name"
 msgstr "Nombre a mostrar"
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_set_groups_user__control_draft
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/data_inventory_impact_category.py:0
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_data_inventory_impact_category__disruption_total_hours
+msgid "Disruption Duration Total Hours"
+msgstr "Duración de la interrupción en horas totales"
+
+#. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/data_inventory_impact_category.py:0
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_data_inventory_impact_category__disruption_unit
+msgid "Disruption Time Unit"
+msgstr "Unidad de tiempo de la interrupción"
+
+#. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/data_inventory_impact_category.py:0
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_data_inventory_impact_category__disruption_value
+msgid "Disruption Time Value"
+msgstr "Valor de tiempo de la interrupción"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,help:grcbit_risk_management.field_data_inventory_impact_category__disruption_value
+msgid "Disruption duration numerical value."
+msgstr "Valor numérico de la duración de la interrupción."
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,help:grcbit_risk_management.field_data_inventory_impact_category__disruption_unit
+msgid "Disruption duration time unit."
+msgstr "Unidad de tiempo de la duración de la interrupción."
+
+#. module: grcbit_risk_management
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__control_design__state__draft
 #: model:res.groups,name:grcbit_risk_management.group_control_draft
+#: model:res.groups.privilege,name:grcbit_risk_management.privilege_control_draft
 msgid "Draft"
 msgstr "Borrador"
 
@@ -599,9 +837,25 @@ msgid "Draft Comment"
 msgstr "Comentarios Borrador"
 
 #. module: grcbit_risk_management
+#: model:ir.model.fields,help:grcbit_risk_management.field_data_inventory_impact_category__disruption_total_hours
+msgid "Duration of the disruption."
+msgstr "Duración de la interrupción."
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,help:grcbit_risk_management.field_risk_factor__consequence
+msgid ""
+"Effect (change or non-change), usually associated with an event or condition"
+" or with the system and usually allowed, facilitated, caused, prevented, "
+"changed, or contributed to by the event, condition, or system."
+msgstr ""
+"Efecto (cambio o ausencia de cambio), normalmente asociado a un evento, una "
+"condición o el sistema, y que ese evento, condición o sistema permite, "
+"facilita, causa, previene, cambia o al que contribuye."
+
+#. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__control_evaluation_criteria_id
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_set_groups_user__control_effectiveness_evaluation
 #: model:res.groups,name:grcbit_risk_management.group_control_effectiveness_evaluation
+#: model:res.groups.privilege,name:grcbit_risk_management.privilege_control_effectiveness_evaluation
 msgid "Effectiveness Evaluation"
 msgstr "Evaluación de eficacia"
 
@@ -622,6 +876,7 @@ msgstr "Evidencia Pendiente"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__message_follower_ids
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__message_follower_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__message_follower_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__message_follower_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__message_follower_ids
@@ -630,9 +885,11 @@ msgstr "Evidencia Pendiente"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__message_follower_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__message_follower_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__message_follower_ids
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__message_follower_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__message_follower_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__message_follower_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__message_follower_ids
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__message_follower_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__message_follower_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__message_follower_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__message_follower_ids
@@ -645,6 +902,7 @@ msgstr "Seguidores"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__message_partner_ids
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__message_partner_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__message_partner_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__message_partner_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__message_partner_ids
@@ -653,9 +911,11 @@ msgstr "Seguidores"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__message_partner_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__message_partner_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__message_partner_ids
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__message_partner_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__message_partner_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__message_partner_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__message_partner_ids
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__message_partner_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__message_partner_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__message_partner_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__message_partner_ids
@@ -668,6 +928,7 @@ msgstr "Seguidores (Socios)"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_company_objective__activity_type_icon
+#: model:ir.model.fields,help:grcbit_risk_management.field_company_product_service__activity_type_icon
 #: model:ir.model.fields,help:grcbit_risk_management.field_company_risk__activity_type_icon
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design__activity_type_icon
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design_criteria__activity_type_icon
@@ -676,9 +937,11 @@ msgstr "Seguidores (Socios)"
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_line__activity_type_icon
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_type__activity_type_icon
 #: model:ir.model.fields,help:grcbit_risk_management.field_cybersecurity_concept__activity_type_icon
+#: model:ir.model.fields,help:grcbit_risk_management.field_impact_category__activity_type_icon
 #: model:ir.model.fields,help:grcbit_risk_management.field_impact_level__activity_type_icon
 #: model:ir.model.fields,help:grcbit_risk_management.field_inherent_risk_level__activity_type_icon
 #: model:ir.model.fields,help:grcbit_risk_management.field_operational_capability__activity_type_icon
+#: model:ir.model.fields,help:grcbit_risk_management.field_organizational_profile__activity_type_icon
 #: model:ir.model.fields,help:grcbit_risk_management.field_probability_level__activity_type_icon
 #: model:ir.model.fields,help:grcbit_risk_management.field_residual_risk_level__activity_type_icon
 #: model:ir.model.fields,help:grcbit_risk_management.field_risk_classification__activity_type_icon
@@ -687,10 +950,11 @@ msgstr "Seguidores (Socios)"
 #: model:ir.model.fields,help:grcbit_risk_management.field_security_domain__activity_type_icon
 #: model:ir.model.fields,help:grcbit_risk_management.field_security_property__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
+msgstr "Icono de Font Awesome p. ej. fa-tasks"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__has_message
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__has_message
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__has_message
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__has_message
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__has_message
@@ -699,9 +963,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__has_message
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__has_message
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__has_message
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__has_message
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__has_message
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__has_message
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__has_message
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__has_message
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__has_message
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__has_message
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__has_message
@@ -713,7 +979,14 @@ msgid "Has Message"
 msgstr "Tiene mensaje"
 
 #. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__data_inventory_impact_category__disruption_unit__hours
+msgid "Hours"
+msgstr "Horas"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_activity_control__id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__id
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__id
@@ -722,13 +995,18 @@ msgstr "Tiene mensaje"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__id
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_data_inventory__id
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_data_inventory_impact_category__id
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__id
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__id
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor_company_risk__id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_level__id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_security_domain__id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_security_property__id
@@ -736,9 +1014,16 @@ msgid "ID"
 msgstr "ID"
 
 #. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__it_inventory_id
 msgid "IT Inventory"
 msgstr "Inventario TI"
+
+#. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_factor
+msgid "IT Risk Factor"
+msgstr "Factor de riesgo de TI"
 
 #. module: grcbit_risk_management
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_factor_print_template
@@ -747,6 +1032,7 @@ msgstr "Sistema TI"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__activity_exception_icon
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__activity_exception_icon
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__activity_exception_icon
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__activity_exception_icon
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__activity_exception_icon
@@ -755,9 +1041,11 @@ msgstr "Sistema TI"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__activity_exception_icon
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__activity_exception_icon
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__activity_exception_icon
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__activity_exception_icon
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__activity_exception_icon
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__activity_exception_icon
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__activity_exception_icon
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__activity_exception_icon
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__activity_exception_icon
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__activity_exception_icon
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__activity_exception_icon
@@ -770,6 +1058,7 @@ msgstr "Icono"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_company_objective__activity_exception_icon
+#: model:ir.model.fields,help:grcbit_risk_management.field_company_product_service__activity_exception_icon
 #: model:ir.model.fields,help:grcbit_risk_management.field_company_risk__activity_exception_icon
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design__activity_exception_icon
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design_criteria__activity_exception_icon
@@ -778,9 +1067,11 @@ msgstr "Icono"
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_line__activity_exception_icon
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_type__activity_exception_icon
 #: model:ir.model.fields,help:grcbit_risk_management.field_cybersecurity_concept__activity_exception_icon
+#: model:ir.model.fields,help:grcbit_risk_management.field_impact_category__activity_exception_icon
 #: model:ir.model.fields,help:grcbit_risk_management.field_impact_level__activity_exception_icon
 #: model:ir.model.fields,help:grcbit_risk_management.field_inherent_risk_level__activity_exception_icon
 #: model:ir.model.fields,help:grcbit_risk_management.field_operational_capability__activity_exception_icon
+#: model:ir.model.fields,help:grcbit_risk_management.field_organizational_profile__activity_exception_icon
 #: model:ir.model.fields,help:grcbit_risk_management.field_probability_level__activity_exception_icon
 #: model:ir.model.fields,help:grcbit_risk_management.field_residual_risk_level__activity_exception_icon
 #: model:ir.model.fields,help:grcbit_risk_management.field_risk_classification__activity_exception_icon
@@ -793,6 +1084,7 @@ msgstr "Icono para indicar un actividad de excepción"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_company_objective__message_needaction
+#: model:ir.model.fields,help:grcbit_risk_management.field_company_product_service__message_needaction
 #: model:ir.model.fields,help:grcbit_risk_management.field_company_risk__message_needaction
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design__message_needaction
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design_criteria__message_needaction
@@ -801,9 +1093,11 @@ msgstr "Icono para indicar un actividad de excepción"
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_line__message_needaction
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_type__message_needaction
 #: model:ir.model.fields,help:grcbit_risk_management.field_cybersecurity_concept__message_needaction
+#: model:ir.model.fields,help:grcbit_risk_management.field_impact_category__message_needaction
 #: model:ir.model.fields,help:grcbit_risk_management.field_impact_level__message_needaction
 #: model:ir.model.fields,help:grcbit_risk_management.field_inherent_risk_level__message_needaction
 #: model:ir.model.fields,help:grcbit_risk_management.field_operational_capability__message_needaction
+#: model:ir.model.fields,help:grcbit_risk_management.field_organizational_profile__message_needaction
 #: model:ir.model.fields,help:grcbit_risk_management.field_probability_level__message_needaction
 #: model:ir.model.fields,help:grcbit_risk_management.field_residual_risk_level__message_needaction
 #: model:ir.model.fields,help:grcbit_risk_management.field_risk_classification__message_needaction
@@ -817,6 +1111,8 @@ msgstr "Si está marcado, mensajes nuevos requieren de su atención"
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_company_objective__message_has_error
 #: model:ir.model.fields,help:grcbit_risk_management.field_company_objective__message_has_sms_error
+#: model:ir.model.fields,help:grcbit_risk_management.field_company_product_service__message_has_error
+#: model:ir.model.fields,help:grcbit_risk_management.field_company_product_service__message_has_sms_error
 #: model:ir.model.fields,help:grcbit_risk_management.field_company_risk__message_has_error
 #: model:ir.model.fields,help:grcbit_risk_management.field_company_risk__message_has_sms_error
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design__message_has_error
@@ -833,12 +1129,16 @@ msgstr "Si está marcado, mensajes nuevos requieren de su atención"
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_type__message_has_sms_error
 #: model:ir.model.fields,help:grcbit_risk_management.field_cybersecurity_concept__message_has_error
 #: model:ir.model.fields,help:grcbit_risk_management.field_cybersecurity_concept__message_has_sms_error
+#: model:ir.model.fields,help:grcbit_risk_management.field_impact_category__message_has_error
+#: model:ir.model.fields,help:grcbit_risk_management.field_impact_category__message_has_sms_error
 #: model:ir.model.fields,help:grcbit_risk_management.field_impact_level__message_has_error
 #: model:ir.model.fields,help:grcbit_risk_management.field_impact_level__message_has_sms_error
 #: model:ir.model.fields,help:grcbit_risk_management.field_inherent_risk_level__message_has_error
 #: model:ir.model.fields,help:grcbit_risk_management.field_inherent_risk_level__message_has_sms_error
 #: model:ir.model.fields,help:grcbit_risk_management.field_operational_capability__message_has_error
 #: model:ir.model.fields,help:grcbit_risk_management.field_operational_capability__message_has_sms_error
+#: model:ir.model.fields,help:grcbit_risk_management.field_organizational_profile__message_has_error
+#: model:ir.model.fields,help:grcbit_risk_management.field_organizational_profile__message_has_sms_error
 #: model:ir.model.fields,help:grcbit_risk_management.field_probability_level__message_has_error
 #: model:ir.model.fields,help:grcbit_risk_management.field_probability_level__message_has_sms_error
 #: model:ir.model.fields,help:grcbit_risk_management.field_residual_risk_level__message_has_error
@@ -857,8 +1157,31 @@ msgid "If checked, some messages have a delivery error."
 msgstr "Si está marcado, algunos mensajes tienen error de entrega"
 
 #. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/data_inventory_impact_category.py:0
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_data_inventory__data_inventory_impact_category_ids
+msgid "Impact"
+msgstr "Impacto"
+
+#. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/data_inventory_impact_category.py:0
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
+#: model:ir.actions.act_window,name:grcbit_risk_management.impact_category_action
+#: model:ir.model,name:grcbit_risk_management.model_impact_category
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_data_inventory_impact_category__impact_category_id
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__name
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_impact_category
+msgid "Impact Category"
+msgstr "Categoría de impacto"
+
+#. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/data_inventory_impact_category.py:0
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.actions.act_window,name:grcbit_risk_management.impact_level_action
 #: model:ir.model,name:grcbit_risk_management.model_impact_level
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_data_inventory_impact_category__impact_level_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__name
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__impact_level_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__impact_level_id
@@ -867,10 +1190,10 @@ msgid "Impact Level"
 msgstr "Nivel Impacto"
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_set_groups_user__control_implementation
-#: model:res.groups,name:grcbit_risk_management.group_control_implementation
-msgid "Assess"
-msgstr "Evaluar"
+#: model:res.groups,name:grcbit_risk_management.group_control_approval
+#: model:res.groups.privilege,name:grcbit_risk_management.privilege_control_approval
+msgid "Implement"
+msgstr "Implementar"
 
 #. module: grcbit_risk_management
 #: model:ir.actions.act_window,name:grcbit_risk_management.control_evaluation_criteria_action
@@ -885,16 +1208,34 @@ msgid "Implementation Date"
 msgstr "Fecha Implementación"
 
 #. module: grcbit_risk_management
+#: model:ir.model.fields,help:grcbit_risk_management.field_control_design__estimated_date
+msgid "Implementation control estimated date."
+msgstr "Fecha estimada de implementación del control."
+
+#. module: grcbit_risk_management
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__control_design__state__implemented
-msgid "Assess"
-msgstr "Evaluar"
+msgid "Implemented"
+msgstr "Implementado"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__implemented_comment
-msgid "Assess Comment"
-msgstr "Evaluar Comentarios"
+msgid "Implemented Comment"
+msgstr "Comentario de implementación"
 
 #. module: grcbit_risk_management
+#: model:ir.model.fields,help:grcbit_risk_management.field_control_design__security_property_id
+#: model:ir.model.fields,help:grcbit_risk_management.field_security_property__description
+#: model:ir.model.fields,help:grcbit_risk_management.field_security_property__name
+msgid ""
+"Information security properties is an attribute to view controls from the "
+"perspective of which characteristic of information the control safeguards."
+msgstr ""
+"Las propiedades de seguridad de la información permiten ver qué "
+"característica de la información protege el control."
+
+#. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__inherent_factor_high
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__inherent_factor_low
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__inherent_factor_medium
@@ -902,6 +1243,8 @@ msgid "Inherent Count"
 msgstr "Contador inherente"
 
 #. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.actions.act_window,name:grcbit_risk_management.risk_factor_dash
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__inherent_risk_level_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__inherent_risk
@@ -918,6 +1261,7 @@ msgstr "Nivel Riesgo Inherente"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__message_is_follower
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__message_is_follower
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__message_is_follower
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__message_is_follower
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__message_is_follower
@@ -926,9 +1270,11 @@ msgstr "Nivel Riesgo Inherente"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__message_is_follower
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__message_is_follower
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__message_is_follower
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__message_is_follower
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__message_is_follower
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__message_is_follower
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__message_is_follower
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__message_is_follower
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__message_is_follower
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__message_is_follower
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__message_is_follower
@@ -950,30 +1296,9 @@ msgid "Key Control"
 msgstr "Control clave"
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective____last_update
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk____last_update
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design____last_update
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria____last_update
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_control_evaluation_criteria____last_update
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_control_evidence____last_update
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line____last_update
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type____last_update
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept____last_update
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level____last_update
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level____last_update
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability____last_update
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level____last_update
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level____last_update
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification____last_update
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor____last_update
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_level____last_update
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_security_domain____last_update
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_security_property____last_update
-msgid "Last Modified on"
-msgstr "Última modificación el"
-
-#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_activity_control__write_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__write_uid
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__write_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__write_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__write_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__write_uid
@@ -982,13 +1307,17 @@ msgstr "Última modificación el"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__write_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__write_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__write_uid
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_data_inventory_impact_category__write_uid
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__write_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__write_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__write_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__write_uid
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__write_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__write_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__write_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__write_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__write_uid
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor_company_risk__write_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_level__write_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_security_domain__write_uid
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_security_property__write_uid
@@ -996,7 +1325,9 @@ msgid "Last Updated by"
 msgstr "Última actualización por"
 
 #. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_activity_control__write_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__write_date
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__write_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__write_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__write_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__write_date
@@ -1005,13 +1336,17 @@ msgstr "Última actualización por"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__write_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__write_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__write_date
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_data_inventory_impact_category__write_date
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__write_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__write_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__write_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__write_date
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__write_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__write_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__write_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__write_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__write_date
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor_company_risk__write_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_level__write_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_security_domain__write_date
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_security_property__write_date
@@ -1019,35 +1354,62 @@ msgid "Last Updated on"
 msgstr "Última actualización el"
 
 #. module: grcbit_risk_management
+#: model:ir.model.fields,help:grcbit_risk_management.field_residual_risk_level__inherent_risk_level_id
+msgid ""
+"Level of risk an entity faces before taking actions to change its likelihood"
+" or impact."
+msgstr ""
+"Nivel de riesgo que enfrenta una entidad antes de tomar acciones para "
+"cambiar su probabilidad o su impacto."
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,help:grcbit_risk_management.field_inherent_risk_level__probability_level_id
+#: model:ir.model.fields,help:grcbit_risk_management.field_probability_level__description
+#: model:ir.model.fields,help:grcbit_risk_management.field_probability_level__name
+#: model:ir.model.fields,help:grcbit_risk_management.field_probability_level__value
+#: model:ir.model.fields,help:grcbit_risk_management.field_risk_factor__probability_level_id
+msgid ""
+"Likelihood that a threat will be able to exploit a vulnerability in a given "
+"period of time."
+msgstr ""
+"Probabilidad de que una amenaza explote una vulnerabilidad en un periodo "
+"determinado."
+
+#. module: grcbit_risk_management
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_factor_print_template
 msgid "Logo"
 msgstr "Logotipo"
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__message_main_attachment_id
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__message_main_attachment_id
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__message_main_attachment_id
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__message_main_attachment_id
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_control_evaluation_criteria__message_main_attachment_id
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_control_evidence__message_main_attachment_id
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__message_main_attachment_id
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__message_main_attachment_id
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__message_main_attachment_id
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__message_main_attachment_id
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__message_main_attachment_id
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__message_main_attachment_id
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__message_main_attachment_id
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__message_main_attachment_id
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__message_main_attachment_id
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__message_main_attachment_id
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_level__message_main_attachment_id
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_security_domain__message_main_attachment_id
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_security_property__message_main_attachment_id
-msgid "Main Attachment"
-msgstr "Adjunto principal"
+#: model:ir.model.fields,help:grcbit_risk_management.field_inherent_risk_level__risk_level_id
+#: model:ir.model.fields,help:grcbit_risk_management.field_inherent_risk_level__risk_level_name
+#: model:ir.model.fields,help:grcbit_risk_management.field_residual_risk_level__residual_risk_level_name
+#: model:ir.model.fields,help:grcbit_risk_management.field_risk_level__description
+#: model:ir.model.fields,help:grcbit_risk_management.field_risk_level__name
+#: model:ir.model.fields,help:grcbit_risk_management.field_risk_level__value
+msgid ""
+"Measure of how much risk someone is willing to take on in order to achieve a"
+" certain reward."
+msgstr ""
+"Medida del riesgo que alguien está dispuesto a asumir para obtener un "
+"resultado."
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,help:grcbit_risk_management.field_control_design_criteria__description
+#: model:ir.model.fields,help:grcbit_risk_management.field_control_design_criteria__name
+#: model:ir.model.fields,help:grcbit_risk_management.field_control_evaluation_criteria__description
+#: model:ir.model.fields,help:grcbit_risk_management.field_control_evaluation_criteria__name
+msgid ""
+"Measure that maintains and/or modifies risk. Controls include, but are not "
+"limited to, any process, policy, device, practice or other conditions."
+msgstr ""
+"Medida que mantiene o modifica el riesgo. Los controles incluyen, entre "
+"otros, cualquier proceso, política, dispositivo, práctica u otras "
+"condiciones."
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__message_has_error
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__message_has_error
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__message_has_error
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__message_has_error
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__message_has_error
@@ -1056,9 +1418,11 @@ msgstr "Adjunto principal"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__message_has_error
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__message_has_error
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__message_has_error
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__message_has_error
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__message_has_error
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__message_has_error
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__message_has_error
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__message_has_error
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__message_has_error
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__message_has_error
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__message_has_error
@@ -1071,6 +1435,7 @@ msgstr "Error de entrega de mensaje"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__message_ids
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__message_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__message_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__message_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__message_ids
@@ -1079,9 +1444,11 @@ msgstr "Error de entrega de mensaje"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__message_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__message_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__message_ids
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__message_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__message_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__message_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__message_ids
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__message_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__message_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__message_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__message_ids
@@ -1093,7 +1460,18 @@ msgid "Messages"
 msgstr "Mensajes"
 
 #. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_metric
+msgid "Metric"
+msgstr "Métrica"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__data_inventory_impact_category__disruption_unit__minutes
+msgid "Minutes"
+msgstr "Minutos"
+
+#. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__my_activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__my_activity_date_deadline
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__my_activity_date_deadline
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__my_activity_date_deadline
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__my_activity_date_deadline
@@ -1102,9 +1480,11 @@ msgstr "Mensajes"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__my_activity_date_deadline
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__my_activity_date_deadline
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__my_activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__my_activity_date_deadline
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__my_activity_date_deadline
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__my_activity_date_deadline
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__my_activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__my_activity_date_deadline
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__my_activity_date_deadline
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__my_activity_date_deadline
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__my_activity_date_deadline
@@ -1113,20 +1493,23 @@ msgstr "Mensajes"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_security_domain__my_activity_date_deadline
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_security_property__my_activity_date_deadline
 msgid "My Activity Deadline"
-msgstr ""
+msgstr "Fecha límite de mi actividad"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__objective_name
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__name
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__risk_name
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__name
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_evaluation_criteria__name
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_evidence__name
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__name
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__name
 msgid "Name"
 msgstr "Nombre"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__activity_date_deadline
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__activity_date_deadline
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__activity_date_deadline
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__activity_date_deadline
@@ -1135,9 +1518,11 @@ msgstr "Nombre"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__activity_date_deadline
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__activity_date_deadline
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__activity_date_deadline
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__activity_date_deadline
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__activity_date_deadline
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__activity_date_deadline
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__activity_date_deadline
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__activity_date_deadline
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__activity_date_deadline
@@ -1146,10 +1531,11 @@ msgstr "Nombre"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_security_domain__activity_date_deadline
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_security_property__activity_date_deadline
 msgid "Next Activity Deadline"
-msgstr ""
+msgstr "Fecha límite de la siguiente actividad"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__activity_summary
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__activity_summary
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__activity_summary
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__activity_summary
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__activity_summary
@@ -1158,9 +1544,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__activity_summary
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__activity_summary
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__activity_summary
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__activity_summary
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__activity_summary
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__activity_summary
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__activity_summary
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__activity_summary
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__activity_summary
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__activity_summary
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__activity_summary
@@ -1169,10 +1557,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_security_domain__activity_summary
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_security_property__activity_summary
 msgid "Next Activity Summary"
-msgstr ""
+msgstr "Resumen de la siguiente actividad"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__activity_type_id
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__activity_type_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__activity_type_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__activity_type_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__activity_type_id
@@ -1181,9 +1570,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__activity_type_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__activity_type_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__activity_type_id
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__activity_type_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__activity_type_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__activity_type_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__activity_type_id
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__activity_type_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__activity_type_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__activity_type_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__activity_type_id
@@ -1192,10 +1583,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_security_domain__activity_type_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_security_property__activity_type_id
 msgid "Next Activity Type"
-msgstr ""
+msgstr "Tipo de la siguiente actividad"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__message_needaction_counter
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__message_needaction_counter
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__message_needaction_counter
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__message_needaction_counter
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__message_needaction_counter
@@ -1204,9 +1596,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__message_needaction_counter
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__message_needaction_counter
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__message_needaction_counter
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__message_needaction_counter
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__message_needaction_counter
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__message_needaction_counter
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__message_needaction_counter
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__message_needaction_counter
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__message_needaction_counter
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__message_needaction_counter
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__message_needaction_counter
@@ -1219,6 +1613,7 @@ msgstr "Número de acciones"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__message_has_error_counter
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__message_has_error_counter
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__message_has_error_counter
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__message_has_error_counter
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__message_has_error_counter
@@ -1227,9 +1622,11 @@ msgstr "Número de acciones"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__message_has_error_counter
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__message_has_error_counter
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__message_has_error_counter
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__message_has_error_counter
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__message_has_error_counter
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__message_has_error_counter
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__message_has_error_counter
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__message_has_error_counter
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__message_has_error_counter
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__message_has_error_counter
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__message_has_error_counter
@@ -1242,6 +1639,7 @@ msgstr "Número de errores"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_company_objective__message_needaction_counter
+#: model:ir.model.fields,help:grcbit_risk_management.field_company_product_service__message_needaction_counter
 #: model:ir.model.fields,help:grcbit_risk_management.field_company_risk__message_needaction_counter
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design__message_needaction_counter
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design_criteria__message_needaction_counter
@@ -1250,9 +1648,11 @@ msgstr "Número de errores"
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_line__message_needaction_counter
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_type__message_needaction_counter
 #: model:ir.model.fields,help:grcbit_risk_management.field_cybersecurity_concept__message_needaction_counter
+#: model:ir.model.fields,help:grcbit_risk_management.field_impact_category__message_needaction_counter
 #: model:ir.model.fields,help:grcbit_risk_management.field_impact_level__message_needaction_counter
 #: model:ir.model.fields,help:grcbit_risk_management.field_inherent_risk_level__message_needaction_counter
 #: model:ir.model.fields,help:grcbit_risk_management.field_operational_capability__message_needaction_counter
+#: model:ir.model.fields,help:grcbit_risk_management.field_organizational_profile__message_needaction_counter
 #: model:ir.model.fields,help:grcbit_risk_management.field_probability_level__message_needaction_counter
 #: model:ir.model.fields,help:grcbit_risk_management.field_residual_risk_level__message_needaction_counter
 #: model:ir.model.fields,help:grcbit_risk_management.field_risk_classification__message_needaction_counter
@@ -1265,6 +1665,7 @@ msgstr "Número de mensajes que requieren accion"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_company_objective__message_has_error_counter
+#: model:ir.model.fields,help:grcbit_risk_management.field_company_product_service__message_has_error_counter
 #: model:ir.model.fields,help:grcbit_risk_management.field_company_risk__message_has_error_counter
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design__message_has_error_counter
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design_criteria__message_has_error_counter
@@ -1273,9 +1674,11 @@ msgstr "Número de mensajes que requieren accion"
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_line__message_has_error_counter
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_type__message_has_error_counter
 #: model:ir.model.fields,help:grcbit_risk_management.field_cybersecurity_concept__message_has_error_counter
+#: model:ir.model.fields,help:grcbit_risk_management.field_impact_category__message_has_error_counter
 #: model:ir.model.fields,help:grcbit_risk_management.field_impact_level__message_has_error_counter
 #: model:ir.model.fields,help:grcbit_risk_management.field_inherent_risk_level__message_has_error_counter
 #: model:ir.model.fields,help:grcbit_risk_management.field_operational_capability__message_has_error_counter
+#: model:ir.model.fields,help:grcbit_risk_management.field_organizational_profile__message_has_error_counter
 #: model:ir.model.fields,help:grcbit_risk_management.field_probability_level__message_has_error_counter
 #: model:ir.model.fields,help:grcbit_risk_management.field_residual_risk_level__message_has_error_counter
 #: model:ir.model.fields,help:grcbit_risk_management.field_risk_classification__message_has_error_counter
@@ -1287,10 +1690,40 @@ msgid "Number of messages with delivery error"
 msgstr "Número de mensajes con error de entrega"
 
 #. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__company_objective_id
+msgid "Objective Affected"
+msgstr "Objetivo afectado"
+
+#. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/controls.py:0
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__operational_capability_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__name
 msgid "Operational Capability"
 msgstr "Capacidad Operacional"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,help:grcbit_risk_management.field_control_design__operational_capability_id
+#: model:ir.model.fields,help:grcbit_risk_management.field_operational_capability__description
+#: model:ir.model.fields,help:grcbit_risk_management.field_operational_capability__name
+msgid ""
+"Operational capabilities is an attribute to view controls from the "
+"practitioner's perspective of information security operational aspects and "
+"capabilities."
+msgstr ""
+"Las capacidades operativas permiten ver los controles desde la operación y "
+"las capacidades de seguridad de la información."
+
+#. module: grcbit_risk_management
+#: model:ir.actions.act_window,name:grcbit_risk_management.organizational_profile_action
+#: model:ir.model,name:grcbit_risk_management.model_organizational_profile
+msgid "Organizational Profile"
+msgstr "Perfil organizacional"
+
+#. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_organizational_profile
+msgid "Organizational profile"
+msgstr "Perfil organizacional"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__control_line__control_periodicity__pe
@@ -1298,6 +1731,18 @@ msgid "Per event"
 msgstr "Por evento"
 
 #. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_activity_control__policy
+msgid "Policy"
+msgstr "Política"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_activity_control__policy_upload
+msgid "Policy Document"
+msgstr "Documento de política"
+
+#. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.actions.act_window,name:grcbit_risk_management.probability_level_action
 #: model:ir.model,name:grcbit_risk_management.model_probability_level
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__probability_level_id
@@ -1308,11 +1753,46 @@ msgid "Probability Level"
 msgstr "Nivel Probabilidad"
 
 #. module: grcbit_risk_management
+#: model:ir.model.fields,help:grcbit_risk_management.field_risk_factor__quantification
+msgid ""
+"Process that measures and evaluates the potential impact of a risk on a "
+"business, often in terms of dollars."
+msgstr ""
+"Proceso que mide y evalúa el impacto potencial de un riesgo en el negocio."
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__company_product_service__type_product_service__product
+msgid "Product"
+msgstr "Producto"
+
+#. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_company_product_service
+msgid "Product/Service"
+msgstr "Producto/Servicio"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.company_product_service_search_view
+msgid "Products"
+msgstr "Productos"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__can_write
+msgid "Puede editar Approval"
+msgstr "Puede editar Aprobado"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__draft_control
+msgid "Puede editar Draft"
+msgstr "Puede editar Borrador"
+
+#. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__description
 msgid "Purpose"
 msgstr "Descripción/Objetivo"
 
 #. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__quantification
 msgid "Quantification"
 msgstr "Cuantificación"
@@ -1323,8 +1803,8 @@ msgid "REJECT"
 msgstr "RECHAZAR"
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_set_groups_user__control_reject
 #: model:res.groups,name:grcbit_risk_management.group_control_reject
+#: model:res.groups.privilege,name:grcbit_risk_management.privilege_control_reject
 msgid "Reject"
 msgstr "Rechazar"
 
@@ -1334,6 +1814,8 @@ msgid "Rejected Date"
 msgstr "Fecha Rechazo"
 
 #. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.actions.act_window,name:grcbit_risk_management.risk_factor_dash_residual
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__residual_risk_level_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__residual_risk_level_name
@@ -1350,18 +1832,21 @@ msgid "Residual Risk Level"
 msgstr "Nivel Riesgo Residual"
 
 #. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__residual_risk_count
 msgid "Residual count"
 msgstr "Contador residual"
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__responsible
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_activity_control__responsible_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__responsible_id
 msgid "Responsible"
 msgstr "Responsable"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__activity_user_id
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__activity_user_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__activity_user_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__activity_user_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__activity_user_id
@@ -1370,9 +1855,11 @@ msgstr "Responsable"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__activity_user_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__activity_user_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__activity_user_id
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__activity_user_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__activity_user_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__activity_user_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__activity_user_id
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__activity_user_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__activity_user_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__activity_user_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__activity_user_id
@@ -1384,26 +1871,33 @@ msgid "Responsible User"
 msgstr "Usuario responsable"
 
 #. module: grcbit_risk_management
-#: model:ir.actions.act_window,name:grcbit_risk_management.company_risk_action
-#: model:ir.ui.menu,name:grcbit_risk_management.menu_company_risk
-msgid "Risk"
-msgstr "Riesgo"
-
-#. module: grcbit_risk_management
 #: model:ir.actions.act_window,name:grcbit_risk_management.risk_classification_action
-#: model:ir.model,name:grcbit_risk_management.model_risk_classification
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__risk_classification
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__name
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_classification
 msgid "Risk Category"
 msgstr "Categoría Riesgo"
 
 #. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
+#: model:ir.model,name:grcbit_risk_management.model_risk_classification
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__name
+msgid "Risk Classification"
+msgstr "Clasificación de riesgo"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__risk_consequence
+msgid "Risk Consequence"
+msgstr "Consecuencia del riesgo"
+
+#. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.actions.act_window,name:grcbit_risk_management.risk_factor_action
 #: model:ir.model,name:grcbit_risk_management.model_risk_factor
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__risk_factor_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__name
-#: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_factor
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor_company_risk__risk_factor_id
 msgid "Risk Factor"
 msgstr "Factor Riesgo"
 
@@ -1414,11 +1908,15 @@ msgid "Risk Factor Report"
 msgstr "Resporte Factor Riesgo"
 
 #. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__risk_id
 msgid "Risk ID"
 msgstr "ID Riesgo"
 
 #. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.actions.act_window,name:grcbit_risk_management.risk_level_action
 #: model:ir.model,name:grcbit_risk_management.model_risk_level
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__risk_level_id
@@ -1434,9 +1932,16 @@ msgid "Risk Management"
 msgstr "Gestión Riesgo"
 
 #. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__responsible
 msgid "Risk Owner"
 msgstr "Dueño Riesgo"
+
+#. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_assessment
+msgid "Risk Register"
+msgstr "Registro de riesgos"
 
 #. module: grcbit_risk_management
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_factor_print_template
@@ -1450,6 +1955,7 @@ msgstr "ENVIAR A BORRADOR"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__message_has_sms_error
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__message_has_sms_error
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__message_has_sms_error
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__message_has_sms_error
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__message_has_sms_error
@@ -1458,9 +1964,11 @@ msgstr "ENVIAR A BORRADOR"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__message_has_sms_error
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__message_has_sms_error
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__message_has_sms_error
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__message_has_sms_error
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__message_has_sms_error
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__message_has_sms_error
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__message_has_sms_error
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__message_has_sms_error
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__message_has_sms_error
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__message_has_sms_error
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__message_has_sms_error
@@ -1484,6 +1992,35 @@ msgid "Security Property"
 msgstr "Propiedad Seguridad"
 
 #. module: grcbit_risk_management
+#: model:ir.model.fields,help:grcbit_risk_management.field_control_design__security_domain_id
+#: model:ir.model.fields,help:grcbit_risk_management.field_security_domain__description
+#: model:ir.model.fields,help:grcbit_risk_management.field_security_domain__name
+msgid ""
+"Security domains is an attribute to view controls from the perspective of "
+"four information security domains: Governance and Ecosystem, Asset "
+"Management, Threat and Vulnerability Management, and Protective Processes."
+msgstr ""
+"Los dominios de seguridad permiten ver los controles desde cuatro dominios: "
+"gobierno y ecosistema, gestión de activos, gestión de amenazas y "
+"vulnerabilidades, y procesos de protección."
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__company_product_service__type_product_service__service
+msgid "Service"
+msgstr "Servicio"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.company_product_service_search_view
+msgid "Services"
+msgstr "Servicios"
+
+#. module: grcbit_risk_management
+#: model:res.groups,name:grcbit_risk_management.group_control_setdraft
+#: model:res.groups.privilege,name:grcbit_risk_management.privilege_control_setdraft
+msgid "Set to draft"
+msgstr "Enviar a borrador"
+
+#. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design__name
 msgid "Short name of the control"
 msgstr "Nombre corto de control"
@@ -1495,6 +2032,7 @@ msgstr "Estatus"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_company_objective__activity_state
+#: model:ir.model.fields,help:grcbit_risk_management.field_company_product_service__activity_state
 #: model:ir.model.fields,help:grcbit_risk_management.field_company_risk__activity_state
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design__activity_state
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design_criteria__activity_state
@@ -1503,9 +2041,11 @@ msgstr "Estatus"
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_line__activity_state
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_type__activity_state
 #: model:ir.model.fields,help:grcbit_risk_management.field_cybersecurity_concept__activity_state
+#: model:ir.model.fields,help:grcbit_risk_management.field_impact_category__activity_state
 #: model:ir.model.fields,help:grcbit_risk_management.field_impact_level__activity_state
 #: model:ir.model.fields,help:grcbit_risk_management.field_inherent_risk_level__activity_state
 #: model:ir.model.fields,help:grcbit_risk_management.field_operational_capability__activity_state
+#: model:ir.model.fields,help:grcbit_risk_management.field_organizational_profile__activity_state
 #: model:ir.model.fields,help:grcbit_risk_management.field_probability_level__activity_state
 #: model:ir.model.fields,help:grcbit_risk_management.field_residual_risk_level__activity_state
 #: model:ir.model.fields,help:grcbit_risk_management.field_risk_classification__activity_state
@@ -1519,6 +2059,18 @@ msgid ""
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
+"Estado según las actividades\n"
+"Vencida: la fecha límite ya ha pasado\n"
+"Hoy: la fecha límite es hoy\n"
+"Planificada: actividades futuras."
+
+#. module: grcbit_risk_management
+#: model:ir.actions.act_window,name:grcbit_risk_management.company_risk_action
+#: model:ir.model,name:grcbit_risk_management.model_company_risk
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_company_risk
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_factor_form
+msgid "Strategic Risk"
+msgstr "Riesgo estratégico"
 
 #. module: grcbit_risk_management
 #: model:ir.model.constraint,message:grcbit_risk_management.constraint_control_type_name_uniq
@@ -1531,41 +2083,64 @@ msgid "The cybersecurty concept name already exists."
 msgstr "El nombre del concepto de ciberseguridad ya existe."
 
 #. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
+#: model:ir.model.constraint,message:grcbit_risk_management.constraint_impact_category_name_uniq
+msgid "The impact category name already exists."
+msgstr "El nombre de la categoría de impacto ya existe."
+
+#. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.model.constraint,message:grcbit_risk_management.constraint_impact_level_name_uniq
 msgid "The impact level name already exists."
 msgstr "El nombre del nivel de impacto ya existe."
 
 #. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.model.constraint,message:grcbit_risk_management.constraint_impact_level_level_uniq
 msgid "The impact level value already exists."
 msgstr "El valor del nivel de impacto ya existe."
 
 #. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/controls.py:0
 #: model:ir.model.constraint,message:grcbit_risk_management.constraint_operational_capability_name_uniq
 msgid "The operational capability name already exists."
 msgstr "El nombre de la capacidad operacional ya existe."
 
 #. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.model.constraint,message:grcbit_risk_management.constraint_probability_level_name_uniq
 msgid "The probability level name already exists."
 msgstr "El nombre del nivel de probabilidad ya existe."
 
 #. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.model.constraint,message:grcbit_risk_management.constraint_probability_level_level_uniq
 msgid "The probability level value already exists."
 msgstr "El nombre del valor de probabilidad ya existe."
 
 #. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.model.constraint,message:grcbit_risk_management.constraint_risk_classification_name_uniq
 msgid "The risk classification name already exists."
 msgstr "El nombre de la Clasificación de riesgo ya existe."
 
 #. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.model.constraint,message:grcbit_risk_management.constraint_risk_level_name_uniq
 msgid "The risk level name already exists."
 msgstr "El nombre del nivel de riesgo ya existe."
 
 #. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.model.constraint,message:grcbit_risk_management.constraint_risk_level_level_uniq
 msgid "The risk level value already exists."
 msgstr "El valor del nivel de riesgo ya existe."
@@ -1581,7 +2156,13 @@ msgid "The security property name already exists."
 msgstr "El nombre de la propiedad de seguridad ya existe."
 
 #. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__type_product_service
+msgid "Type"
+msgstr "Tipo"
+
+#. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_company_objective__activity_exception_decoration
+#: model:ir.model.fields,help:grcbit_risk_management.field_company_product_service__activity_exception_decoration
 #: model:ir.model.fields,help:grcbit_risk_management.field_company_risk__activity_exception_decoration
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design__activity_exception_decoration
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design_criteria__activity_exception_decoration
@@ -1590,9 +2171,11 @@ msgstr "El nombre de la propiedad de seguridad ya existe."
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_line__activity_exception_decoration
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_type__activity_exception_decoration
 #: model:ir.model.fields,help:grcbit_risk_management.field_cybersecurity_concept__activity_exception_decoration
+#: model:ir.model.fields,help:grcbit_risk_management.field_impact_category__activity_exception_decoration
 #: model:ir.model.fields,help:grcbit_risk_management.field_impact_level__activity_exception_decoration
 #: model:ir.model.fields,help:grcbit_risk_management.field_inherent_risk_level__activity_exception_decoration
 #: model:ir.model.fields,help:grcbit_risk_management.field_operational_capability__activity_exception_decoration
+#: model:ir.model.fields,help:grcbit_risk_management.field_organizational_profile__activity_exception_decoration
 #: model:ir.model.fields,help:grcbit_risk_management.field_probability_level__activity_exception_decoration
 #: model:ir.model.fields,help:grcbit_risk_management.field_residual_risk_level__activity_exception_decoration
 #: model:ir.model.fields,help:grcbit_risk_management.field_risk_classification__activity_exception_decoration
@@ -1601,9 +2184,11 @@ msgstr "El nombre de la propiedad de seguridad ya existe."
 #: model:ir.model.fields,help:grcbit_risk_management.field_security_domain__activity_exception_decoration
 #: model:ir.model.fields,help:grcbit_risk_management.field_security_property__activity_exception_decoration
 msgid "Type of the exception activity on record."
-msgstr ""
+msgstr "Tipo de actividad de excepción en el registro."
 
 #. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__value
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__value
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_level__value
@@ -1611,7 +2196,18 @@ msgid "Value"
 msgstr "Valor"
 
 #. module: grcbit_risk_management
+#: model:ir.model.fields,help:grcbit_risk_management.field_risk_classification__description
+#: model:ir.model.fields,help:grcbit_risk_management.field_risk_classification__name
+msgid ""
+"Way to classify risks based on different activities an organization or "
+"business may perform."
+msgstr ""
+"Forma de clasificar los riesgos según las actividades que realiza la "
+"organización."
+
+#. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__website_message_ids
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__website_message_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__website_message_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__website_message_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design_criteria__website_message_ids
@@ -1620,9 +2216,11 @@ msgstr "Valor"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__website_message_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_type__website_message_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__website_message_ids
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__website_message_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__website_message_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__website_message_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__website_message_ids
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__website_message_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__website_message_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__website_message_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_classification__website_message_ids
@@ -1631,10 +2229,11 @@ msgstr "Valor"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_security_domain__website_message_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_security_property__website_message_ids
 msgid "Website Messages"
-msgstr ""
+msgstr "Mensajes del sitio web"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_company_objective__website_message_ids
+#: model:ir.model.fields,help:grcbit_risk_management.field_company_product_service__website_message_ids
 #: model:ir.model.fields,help:grcbit_risk_management.field_company_risk__website_message_ids
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design__website_message_ids
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design_criteria__website_message_ids
@@ -1643,9 +2242,11 @@ msgstr ""
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_line__website_message_ids
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_type__website_message_ids
 #: model:ir.model.fields,help:grcbit_risk_management.field_cybersecurity_concept__website_message_ids
+#: model:ir.model.fields,help:grcbit_risk_management.field_impact_category__website_message_ids
 #: model:ir.model.fields,help:grcbit_risk_management.field_impact_level__website_message_ids
 #: model:ir.model.fields,help:grcbit_risk_management.field_inherent_risk_level__website_message_ids
 #: model:ir.model.fields,help:grcbit_risk_management.field_operational_capability__website_message_ids
+#: model:ir.model.fields,help:grcbit_risk_management.field_organizational_profile__website_message_ids
 #: model:ir.model.fields,help:grcbit_risk_management.field_probability_level__website_message_ids
 #: model:ir.model.fields,help:grcbit_risk_management.field_residual_risk_level__website_message_ids
 #: model:ir.model.fields,help:grcbit_risk_management.field_risk_classification__website_message_ids
@@ -1654,7 +2255,12 @@ msgstr ""
 #: model:ir.model.fields,help:grcbit_risk_management.field_security_domain__website_message_ids
 #: model:ir.model.fields,help:grcbit_risk_management.field_security_property__website_message_ids
 msgid "Website communication history"
-msgstr ""
+msgstr "Historial de comunicación del sitio web"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__data_inventory_impact_category__disruption_unit__weeks
+msgid "Weeks"
+msgstr "Semanas"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design__control
@@ -1663,15 +2269,23 @@ msgstr "¿Qué es el control?"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design__description
-msgid "Why the control should be implemented"
-msgstr "¿Por que el control debe ser implementado?"
+msgid ""
+"What the control is. Why the control should be implemented. How the control "
+"should be implemented."
+msgstr ""
+"Qué es el control, por qué debe implementarse y cómo debe implementarse."
+
+#. module: grcbit_risk_management
+#: model:ir.model,name:grcbit_risk_management.model_activity_control
+msgid "activity.control"
+msgstr "Actividad de control"
 
 #. module: grcbit_risk_management
 #: model:ir.model,name:grcbit_risk_management.model_company_objective
 msgid "company.objective"
-msgstr ""
+msgstr "Objetivo de la compañía"
 
 #. module: grcbit_risk_management
-#: model:ir.model,name:grcbit_risk_management.model_company_risk
-msgid "company.risk"
-msgstr ""
+#: model:ir.model,name:grcbit_risk_management.model_risk_factor_company_risk
+msgid "risk.factor.company.risk"
+msgstr "Riesgo de la compañía"

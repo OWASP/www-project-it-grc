@@ -4,21 +4,17 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 16.0\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-12-15 18:28+0000\n"
-"PO-Revision-Date: 2023-12-15 18:28+0000\n"
+"POT-Creation-Date: 2026-10-09 20:34+0000\n"
+"PO-Revision-Date: 2026-10-09 20:34+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: es_MX\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: \n"
-
-#. module: grcbit_base
-#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__retention_period__1m
-msgid "1 month"
-msgstr "1 Mes"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: grcbit_base
 #: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__retention_period__1y
@@ -26,19 +22,34 @@ msgid "1 year"
 msgstr "1 Año"
 
 #. module: grcbit_base
-#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__retention_period__10m
-msgid "10 months"
-msgstr "10 Mes"
+#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__retention_period__10y
+msgid "10 years"
+msgstr "10 años"
 
 #. module: grcbit_base
-#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__retention_period__11m
-msgid "11 months"
-msgstr "11 Mes"
+#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__retention_period__11y
+msgid "11 years"
+msgstr "11 años"
 
 #. module: grcbit_base
-#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__retention_period__2m
-msgid "2 months"
-msgstr "2 Mes"
+#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__retention_period__12y
+msgid "12 years"
+msgstr "12 años"
+
+#. module: grcbit_base
+#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__retention_period__13y
+msgid "13 years"
+msgstr "13 años"
+
+#. module: grcbit_base
+#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__retention_period__14y
+msgid "14 years"
+msgstr "14 años"
+
+#. module: grcbit_base
+#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__retention_period__15y
+msgid "15 years"
+msgstr "15 años"
 
 #. module: grcbit_base
 #: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__retention_period__2y
@@ -46,19 +57,9 @@ msgid "2 years"
 msgstr "2 Año"
 
 #. module: grcbit_base
-#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__retention_period__3m
-msgid "3 months"
-msgstr "3 Mes"
-
-#. module: grcbit_base
 #: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__retention_period__3y
 msgid "3 years"
 msgstr "3 Año"
-
-#. module: grcbit_base
-#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__retention_period__4m
-msgid "4 months"
-msgstr "4 Mes"
 
 #. module: grcbit_base
 #: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__retention_period__4y
@@ -66,86 +67,115 @@ msgid "4 years"
 msgstr "4 Año"
 
 #. module: grcbit_base
-#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__retention_period__5m
-msgid "5 months"
-msgstr "5 Mes"
-
-#. module: grcbit_base
 #: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__retention_period__5y
 msgid "5 years"
 msgstr "5 Año"
 
 #. module: grcbit_base
-#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__retention_period__6m
-msgid "6 months"
-msgstr "6 Mes"
+#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__retention_period__6y
+msgid "6 years"
+msgstr "6 años"
 
 #. module: grcbit_base
-#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__retention_period__7m
-msgid "7 months"
-msgstr "7 Mes"
+#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__retention_period__7y
+msgid "7 years"
+msgstr "7 años"
 
 #. module: grcbit_base
-#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__retention_period__8m
-msgid "8 months"
-msgstr "8 Mes"
+#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__retention_period__8y
+msgid "8 years"
+msgstr "8 años"
 
 #. module: grcbit_base
-#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__retention_period__9m
-msgid "9 months"
-msgstr "9 Mes"
+#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__retention_period__9y
+msgid "9 years"
+msgstr "9 años"
 
 #. module: grcbit_base
-#: model_terms:ir.ui.view,arch_db:grcbit_base.data_asset_print_template
-msgid "<br/> Data Asset:"
-msgstr "<br/> Activo Dato:"
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__message_needaction
+#: model:ir.model.fields,field_description:grcbit_base.field_data_classification__message_needaction
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__message_needaction
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__message_needaction
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__message_needaction
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__message_needaction
+#: model:ir.model.fields,field_description:grcbit_base.field_third_party__message_needaction
+msgid "Action Needed"
+msgstr "Acción requerida"
 
 #. module: grcbit_base
-#: model_terms:ir.ui.view,arch_db:grcbit_base.data_asset_print_template
-msgid "<strong>Asset Owner:</strong>"
-msgstr "<strong>Propietario Activo:</strong>"
-
-#. module: grcbit_base
-#: model_terms:ir.ui.view,arch_db:grcbit_base.data_asset_print_template
-msgid "<strong>Data Asset Name:</strong>"
-msgstr "<strong>Nombre Activo Dato:</strong>"
-
-#. module: grcbit_base
-#: model_terms:ir.ui.view,arch_db:grcbit_base.data_asset_print_template
-msgid "<strong>Data Classification:</strong>"
-msgstr "<strong>Clasificación Datos:</strong>"
-
-#. module: grcbit_base
-#: model_terms:ir.ui.view,arch_db:grcbit_base.data_asset_print_template
-msgid "<strong>Description:</strong>"
-msgstr "<strong>Descripción:</strong>"
-
-#. module: grcbit_base
-#: model_terms:ir.ui.view,arch_db:grcbit_base.data_asset_print_template
-msgid "<strong>Retention Period:</strong>"
-msgstr "<strong>Periodo Retención:</strong>"
-
-#. module: grcbit_base
-#: model_terms:ir.ui.view,arch_db:grcbit_base.data_asset_print_template
-msgid "<strong>Security Requirement:</strong>"
-msgstr "<strong>Requerimiento Seguridad:</strong>"
-
-#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__active
 #: model:ir.model.fields,field_description:grcbit_base.field_data_classification__active
 #: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__active
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__active
 #: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__active
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__active
 #: model:ir.model.fields,field_description:grcbit_base.field_third_party__active
 msgid "Active"
 msgstr "Activo"
 
 #. module: grcbit_base
-#: model:ir.model.fields,field_description:grcbit_base.field_set_groups_user__asset_management_check
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__activity_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_data_classification__activity_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__activity_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__activity_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__activity_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__activity_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_third_party__activity_ids
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__activity_exception_decoration
+#: model:ir.model.fields,field_description:grcbit_base.field_data_classification__activity_exception_decoration
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__activity_exception_decoration
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__activity_exception_decoration
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__activity_exception_decoration
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__activity_exception_decoration
+#: model:ir.model.fields,field_description:grcbit_base.field_third_party__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decoración de Actividad de Excepción"
+
+#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__activity_state
+#: model:ir.model.fields,field_description:grcbit_base.field_data_classification__activity_state
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__activity_state
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__activity_state
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__activity_state
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__activity_state
+#: model:ir.model.fields,field_description:grcbit_base.field_third_party__activity_state
+msgid "Activity State"
+msgstr "Estado de la actividad"
+
+#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__activity_type_icon
+#: model:ir.model.fields,field_description:grcbit_base.field_data_classification__activity_type_icon
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__activity_type_icon
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__activity_type_icon
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__activity_type_icon
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__activity_type_icon
+#: model:ir.model.fields,field_description:grcbit_base.field_third_party__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icono de tipo de actividad"
+
+#. module: grcbit_base
+#: model:ir.model.fields,help:grcbit_base.field_data_inventory__retention_period
+msgid ""
+"Amount of time an organization keeps certain types of data before deleting "
+"or archiving it."
+msgstr ""
+"Tiempo que una organización conserva ciertos tipos de datos antes de "
+"eliminarlos o archivarlos."
+
+#. module: grcbit_base
 #: model:ir.ui.menu,name:grcbit_base.menu_asset_management
 #: model:res.groups,name:grcbit_base.group_asset_management
+#: model:res.groups.privilege,name:grcbit_base.privilege_asset_management
 msgid "Asset Management"
 msgstr "Administración Activo"
 
 #. module: grcbit_base
+#. odoo-python
+#: code:addons/grcbit_base/models/asset_management.py:0
 #: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__name
 msgid "Asset Name"
 msgstr "Nombre Activo"
@@ -156,6 +186,8 @@ msgid "Asset Owner"
 msgstr "Propietario Activo"
 
 #. module: grcbit_base
+#. odoo-python
+#: code:addons/grcbit_base/models/asset_management.py:0
 #: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__attachment
 #: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__attachment
 #: model:ir.model.fields,field_description:grcbit_base.field_third_party__attachment
@@ -163,52 +195,114 @@ msgid "Attachment"
 msgstr "Adjunto"
 
 #. module: grcbit_base
-#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__is_cloud
-#: model_terms:ir.ui.view,arch_db:grcbit_base.data_asset_print_template
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__message_attachment_count
+#: model:ir.model.fields,field_description:grcbit_base.field_data_classification__message_attachment_count
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__message_attachment_count
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__message_attachment_count
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__message_attachment_count
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__message_attachment_count
+#: model:ir.model.fields,field_description:grcbit_base.field_third_party__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de archivos adjuntos"
+
+#. module: grcbit_base
+#: model_terms:ir.ui.view,arch_db:grcbit_base.it_inventory_form
+msgid "Business Justification"
+msgstr "Justificación de negocio"
+
+#. module: grcbit_base
+#: model:ir.actions.act_window,name:grcbit_base.business_process_action
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__data_inventory_business_process_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_business_process__business_process_id
+#: model:ir.ui.menu,name:grcbit_base.menu_business_process
+#: model_terms:ir.ui.view,arch_db:grcbit_base.data_inventory_form
+msgid "Business Process"
+msgstr "Proceso de negocio"
+
+#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_tcp_ports_grc__business_justification
+msgid "Bussiness justification"
+msgstr "Justificación de negocio"
+
+#. module: grcbit_base
+#: model:ir.model.fields,help:grcbit_base.field_data_classification__description
+#: model:ir.model.fields,help:grcbit_base.field_data_classification__name
+#: model:ir.model.fields,help:grcbit_base.field_data_inventory__data_classification_id
+msgid ""
+"Categorizing data based on its sensitivity, importance, and predefined "
+"criteria."
+msgstr ""
+"Clasificación de los datos según su sensibilidad, importancia y criterios "
+"definidos."
+
+#. module: grcbit_base
+#. odoo-python
+#: code:addons/grcbit_base/models/asset_management.py:0
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_it_component__is_cloud
 msgid "Cloud Hosted?"
 msgstr "¿Alojamiento Nube?"
 
 #. module: grcbit_base
-#: model:ir.model.fields,field_description:grcbit_base.field_set_groups_user__compliance_check
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_it_component__color
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_tcp_ports_grc__color
+msgid "Color"
+msgstr "Color"
+
+#. module: grcbit_base
 #: model:res.groups,name:grcbit_base.group_compliance
+#: model:res.groups.privilege,name:grcbit_base.privilege_compliance
 msgid "Compliance"
 msgstr "Cumplimiento"
 
 #. module: grcbit_base
-#: model:ir.model.fields,field_description:grcbit_base.field_set_groups_user__control_check
+#: model:ir.model,name:grcbit_base.model_res_partner
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: grcbit_base
 #: model:res.groups,name:grcbit_base.group_control
+#: model:res.groups.privilege,name:grcbit_base.privilege_control
 msgid "Control"
 msgstr "Control"
 
 #. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__create_uid
 #: model:ir.model.fields,field_description:grcbit_base.field_data_classification__create_uid
 #: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__create_uid
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_business_process__create_uid
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_it_inventory__create_uid
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_security_requirement__create_uid
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_third_party__create_uid
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__create_uid
 #: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__create_uid
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_it_component__create_uid
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_tcp_ports_grc__create_uid
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__create_uid
 #: model:ir.model.fields,field_description:grcbit_base.field_third_party__create_uid
 msgid "Created by"
 msgstr "Creado Por"
 
 #. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__create_date
 #: model:ir.model.fields,field_description:grcbit_base.field_data_classification__create_date
 #: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__create_date
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_business_process__create_date
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_it_inventory__create_date
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_security_requirement__create_date
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_third_party__create_date
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__create_date
 #: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__create_date
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_it_component__create_date
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_tcp_ports_grc__create_date
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__create_date
 #: model:ir.model.fields,field_description:grcbit_base.field_third_party__create_date
 msgid "Created on"
 msgstr "Creado El"
 
 #. module: grcbit_base
-#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__db_version
-#: model_terms:ir.ui.view,arch_db:grcbit_base.data_asset_print_template
-msgid "DB Version"
-msgstr "Versión Base Datos"
-
-#. module: grcbit_base
-#: model:ir.actions.act_window,name:grcbit_base.data_inventory_action
-#: model:ir.ui.menu,name:grcbit_base.menu_data_inventory
-msgid "Data Asset"
-msgstr "Activo Dato"
-
-#. module: grcbit_base
+#. odoo-python
+#: code:addons/grcbit_base/models/asset_management.py:0
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__data_inventory_count
 #: model:ir.model.fields,field_description:grcbit_base.field_data_classification__data_inventory_count
 #: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__data_inventory_count
 #: model:ir.model.fields,field_description:grcbit_base.field_third_party__data_inventory_count
@@ -216,12 +310,14 @@ msgid "Data Asset Count"
 msgstr "Contador Activo Dato"
 
 #. module: grcbit_base
-#: model:ir.actions.report,name:grcbit_base.print_data_asset
-#: model_terms:ir.ui.view,arch_db:grcbit_base.data_asset_print_template
-msgid "Data Asset Report"
-msgstr "Reporte Activo Dato"
+#: model:ir.actions.act_window,name:grcbit_base.data_inventory_action
+#: model:ir.ui.menu,name:grcbit_base.menu_data_inventory
+msgid "Data Assets"
+msgstr "Activos de datos"
 
 #. module: grcbit_base
+#. odoo-python
+#: code:addons/grcbit_base/models/asset_management.py:0
 #: model:ir.actions.act_window,name:grcbit_base.data_classification_action
 #: model:ir.actions.act_window,name:grcbit_base.data_classification_dash
 #: model:ir.model,name:grcbit_base.model_data_classification
@@ -234,15 +330,37 @@ msgstr "Clasificación Dato"
 
 #. module: grcbit_base
 #: model:ir.model,name:grcbit_base.model_data_inventory
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_business_process__data_inventory_id
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_it_inventory__data_inventory_id
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_security_requirement__data_inventory_id
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_third_party__data_inventory_id
 msgid "Data Inventory"
 msgstr "Inventario Dato"
 
 #. module: grcbit_base
+#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__rpo_unit__days
+#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory_business_process__rto_unit__days
+#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory_it_inventory__rto_unit__days
+msgid "Days"
+msgstr "Días"
+
+#. module: grcbit_base
+#. odoo-python
+#: code:addons/grcbit_base/models/asset_management.py:0
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__description
 #: model:ir.model.fields,field_description:grcbit_base.field_data_classification__description
 #: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__description
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_business_process__description
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_it_inventory__description
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_security_requirement__description
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_third_party__description
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__description
 #: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__description
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_it_component__description
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__description
 #: model:ir.model.fields,field_description:grcbit_base.field_third_party__description
-#: model_terms:ir.ui.view,arch_db:grcbit_base.data_asset_print_template
+#: model_terms:ir.ui.view,arch_db:grcbit_base.data_inventory_form
+#: model_terms:ir.ui.view,arch_db:grcbit_base.it_inventory_form
 msgid "Description"
 msgstr "Descripción"
 
@@ -252,34 +370,78 @@ msgid "Development"
 msgstr "Desarrollo"
 
 #. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__display_name
 #: model:ir.model.fields,field_description:grcbit_base.field_data_classification__display_name
 #: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__display_name
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_business_process__display_name
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_it_inventory__display_name
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_security_requirement__display_name
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_third_party__display_name
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__display_name
 #: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__display_name
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_it_component__display_name
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_tcp_ports_grc__display_name
+#: model:ir.model.fields,field_description:grcbit_base.field_res_partner__display_name
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__display_name
 #: model:ir.model.fields,field_description:grcbit_base.field_third_party__display_name
 msgid "Display Name"
 msgstr "Nombre Mostrar"
 
 #. module: grcbit_base
+#. odoo-python
+#: code:addons/grcbit_base/models/asset_management.py:0
 #: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__environment
 msgid "Enviroment"
 msgstr "Ambiente"
 
 #. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__message_follower_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_data_classification__message_follower_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__message_follower_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__message_follower_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__message_follower_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__message_follower_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_third_party__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__message_partner_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_data_classification__message_partner_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__message_partner_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__message_partner_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__message_partner_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__message_partner_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_third_party__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (Contactos)"
+
+#. module: grcbit_base
+#: model:ir.model.fields,help:grcbit_base.field_business_process__activity_type_icon
+#: model:ir.model.fields,help:grcbit_base.field_data_classification__activity_type_icon
+#: model:ir.model.fields,help:grcbit_base.field_data_inventory__activity_type_icon
+#: model:ir.model.fields,help:grcbit_base.field_it_components__activity_type_icon
+#: model:ir.model.fields,help:grcbit_base.field_it_inventory__activity_type_icon
+#: model:ir.model.fields,help:grcbit_base.field_tcp_ports__activity_type_icon
+#: model:ir.model.fields,help:grcbit_base.field_third_party__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Icono de Font Awesome p. ej. fa-tasks"
+
+#. module: grcbit_base
 #: model:ir.module.category,name:grcbit_base.module_grcbit_base
 #: model:ir.ui.menu,name:grcbit_base.menu_root
-#: model_terms:ir.ui.view,arch_db:grcbit_base.grcbit_base_set_groups_formview_inh
 msgid "GRC"
 msgstr "GRC"
 
 #. module: grcbit_base
-#: model:ir.model.fields,field_description:grcbit_base.field_set_groups_user__grc_admin_check
 #: model:res.groups,name:grcbit_base.group_grc_admin
+#: model:res.groups.privilege,name:grcbit_base.privilege_grc_admin
 msgid "GRC Admin"
 msgstr "Administrador GRC"
 
 #. module: grcbit_base
-#: model:ir.model.fields,field_description:grcbit_base.field_set_groups_user__grc_consultant_check
 #: model:res.groups,name:grcbit_base.group_grc_consultant
+#: model:res.groups.privilege,name:grcbit_base.privilege_grc_consultant
 msgid "GRC Consultant"
 msgstr "Consultor GRC"
 
@@ -294,51 +456,160 @@ msgid "GRC Module Base"
 msgstr "Módulo Base GRC"
 
 #. module: grcbit_base
-#: model:ir.model.fields,field_description:grcbit_base.field_set_groups_user__guest_check
 #: model:res.groups,name:grcbit_base.group_guest
+#: model:res.groups.privilege,name:grcbit_base.privilege_guest
 msgid "Guest"
 msgstr "Invitado"
 
 #. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__has_message
+#: model:ir.model.fields,field_description:grcbit_base.field_data_classification__has_message
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__has_message
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__has_message
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__has_message
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__has_message
+#: model:ir.model.fields,field_description:grcbit_base.field_third_party__has_message
+msgid "Has Message"
+msgstr "Tiene un mensaje"
+
+#. module: grcbit_base
+#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__rpo_unit__hours
+#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory_business_process__rto_unit__hours
+#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory_it_inventory__rto_unit__hours
+msgid "Hours"
+msgstr "Horas"
+
+#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__id
 #: model:ir.model.fields,field_description:grcbit_base.field_data_classification__id
 #: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__id
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_business_process__id
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_it_inventory__id
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_security_requirement__id
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_third_party__id
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__id
 #: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__id
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_it_component__id
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_tcp_ports_grc__id
+#: model:ir.model.fields,field_description:grcbit_base.field_res_partner__id
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__id
 #: model:ir.model.fields,field_description:grcbit_base.field_third_party__id
 msgid "ID"
 msgstr "ID"
 
 #. module: grcbit_base
-#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__ip
-#: model_terms:ir.ui.view,arch_db:grcbit_base.data_asset_print_template
+#. odoo-python
+#: code:addons/grcbit_base/models/asset_management.py:0
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_it_component__ip
 msgid "IP"
 msgstr "IP"
 
 #. module: grcbit_base
-#: model:ir.model.fields,field_description:grcbit_base.field_set_groups_user__isms_check
 #: model:res.groups,name:grcbit_base.group_isms
+#: model:res.groups.privilege,name:grcbit_base.privilege_isms
 msgid "ISMS"
 msgstr "ISMS"
 
 #. module: grcbit_base
-#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__responsible
-#: model_terms:ir.ui.view,arch_db:grcbit_base.data_asset_print_template
-msgid "IT Admin"
-msgstr "Administrador TI"
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_it_component__it_inventory_id
+#: model_terms:ir.ui.view,arch_db:grcbit_base.data_inventory_form
+msgid "IT Asset"
+msgstr "Activo de TI"
+
+#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__it_component_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_it_component__it_component_id
+#: model_terms:ir.ui.view,arch_db:grcbit_base.it_inventory_form
+msgid "IT Component"
+msgstr "Componente de TI"
+
+#. module: grcbit_base
+#: model:ir.model.constraint,message:grcbit_base.constraint_it_components_unique_name
+msgid "IT Component name already exist.!"
+msgstr "El nombre del componente de TI ya existe."
+
+#. module: grcbit_base
+#: model:ir.actions.act_window,name:grcbit_base.it_components_action
+#: model:ir.ui.menu,name:grcbit_base.menu_it_components
+msgid "IT Components"
+msgstr "Componentes de TI"
 
 #. module: grcbit_base
 #: model:ir.model,name:grcbit_base.model_it_inventory
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__data_inventory_it_inventory_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_it_inventory__it_inventory_id
 msgid "IT Inventory"
 msgstr "Inventario TI"
 
 #. module: grcbit_base
-#: model:ir.actions.act_window,name:grcbit_base.it_inventory_action
-#: model:ir.actions.act_window,name:grcbit_base.it_inventory_dash
-#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__it_inventory_id
-#: model:ir.ui.menu,name:grcbit_base.menu_it_inventory
-#: model_terms:ir.ui.view,arch_db:grcbit_base.data_asset_print_template
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__it_inventory_count
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__it_inventory_count
+msgid "IT Inventory Count"
+msgstr "Cantidad de sistemas de TI"
+
+#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_tcp_ports_grc__it_inventory_id
 #: model_terms:ir.ui.view,arch_db:grcbit_base.main_dashboard
 msgid "IT System"
 msgstr "Sistema TI"
+
+#. module: grcbit_base
+#: model:ir.actions.act_window,name:grcbit_base.it_inventory_action
+#: model:ir.actions.act_window,name:grcbit_base.it_inventory_dash
+#: model:ir.ui.menu,name:grcbit_base.menu_it_inventory
+msgid "IT Systems"
+msgstr "Sistemas de TI"
+
+#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__activity_exception_icon
+#: model:ir.model.fields,field_description:grcbit_base.field_data_classification__activity_exception_icon
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__activity_exception_icon
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__activity_exception_icon
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__activity_exception_icon
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__activity_exception_icon
+#: model:ir.model.fields,field_description:grcbit_base.field_third_party__activity_exception_icon
+msgid "Icon"
+msgstr "Icono"
+
+#. module: grcbit_base
+#: model:ir.model.fields,help:grcbit_base.field_business_process__activity_exception_icon
+#: model:ir.model.fields,help:grcbit_base.field_data_classification__activity_exception_icon
+#: model:ir.model.fields,help:grcbit_base.field_data_inventory__activity_exception_icon
+#: model:ir.model.fields,help:grcbit_base.field_it_components__activity_exception_icon
+#: model:ir.model.fields,help:grcbit_base.field_it_inventory__activity_exception_icon
+#: model:ir.model.fields,help:grcbit_base.field_tcp_ports__activity_exception_icon
+#: model:ir.model.fields,help:grcbit_base.field_third_party__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Icono para indicar una actividad de excepción."
+
+#. module: grcbit_base
+#: model:ir.model.fields,help:grcbit_base.field_business_process__message_needaction
+#: model:ir.model.fields,help:grcbit_base.field_data_classification__message_needaction
+#: model:ir.model.fields,help:grcbit_base.field_data_inventory__message_needaction
+#: model:ir.model.fields,help:grcbit_base.field_it_components__message_needaction
+#: model:ir.model.fields,help:grcbit_base.field_it_inventory__message_needaction
+#: model:ir.model.fields,help:grcbit_base.field_tcp_ports__message_needaction
+#: model:ir.model.fields,help:grcbit_base.field_third_party__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcada, hay nuevos mensajes que requieren su atención."
+
+#. module: grcbit_base
+#: model:ir.model.fields,help:grcbit_base.field_business_process__message_has_error
+#: model:ir.model.fields,help:grcbit_base.field_business_process__message_has_sms_error
+#: model:ir.model.fields,help:grcbit_base.field_data_classification__message_has_error
+#: model:ir.model.fields,help:grcbit_base.field_data_classification__message_has_sms_error
+#: model:ir.model.fields,help:grcbit_base.field_data_inventory__message_has_error
+#: model:ir.model.fields,help:grcbit_base.field_data_inventory__message_has_sms_error
+#: model:ir.model.fields,help:grcbit_base.field_it_components__message_has_error
+#: model:ir.model.fields,help:grcbit_base.field_it_components__message_has_sms_error
+#: model:ir.model.fields,help:grcbit_base.field_it_inventory__message_has_error
+#: model:ir.model.fields,help:grcbit_base.field_it_inventory__message_has_sms_error
+#: model:ir.model.fields,help:grcbit_base.field_tcp_ports__message_has_error
+#: model:ir.model.fields,help:grcbit_base.field_tcp_ports__message_has_sms_error
+#: model:ir.model.fields,help:grcbit_base.field_third_party__message_has_error
+#: model:ir.model.fields,help:grcbit_base.field_third_party__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcada, algunos mensajes tienen error de envío."
 
 #. module: grcbit_base
 #: model_terms:ir.ui.view,arch_db:grcbit_base.main_dashboard
@@ -346,50 +617,225 @@ msgid "Information Security Management System"
 msgstr "Sistema Gestión Seguridad Información"
 
 #. module: grcbit_base
-#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__is_internet_exposed
-#: model_terms:ir.ui.view,arch_db:grcbit_base.data_asset_print_template
-msgid "Internet Exposed?"
-msgstr "¿Expuesto Internet?"
+#: model_terms:ir.ui.view,arch_db:grcbit_base.it_inventory_form
+msgid "Internet Exposed"
+msgstr "Expuesto a internet"
 
 #. module: grcbit_base
-#: model:ir.model.fields,field_description:grcbit_base.field_data_classification____last_update
-#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory____last_update
-#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory____last_update
-#: model:ir.model.fields,field_description:grcbit_base.field_third_party____last_update
-msgid "Last Modified on"
-msgstr "Última Modificación El"
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__message_is_follower
+#: model:ir.model.fields,field_description:grcbit_base.field_data_classification__message_is_follower
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__message_is_follower
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__message_is_follower
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__message_is_follower
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__message_is_follower
+#: model:ir.model.fields,field_description:grcbit_base.field_third_party__message_is_follower
+msgid "Is Follower"
+msgstr "Es un seguidor"
 
 #. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_tcp_ports_grc__is_open
+msgid "Is open"
+msgstr "Está abierto"
+
+#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__write_uid
 #: model:ir.model.fields,field_description:grcbit_base.field_data_classification__write_uid
 #: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__write_uid
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_business_process__write_uid
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_it_inventory__write_uid
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_security_requirement__write_uid
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_third_party__write_uid
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__write_uid
 #: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__write_uid
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_it_component__write_uid
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_tcp_ports_grc__write_uid
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__write_uid
 #: model:ir.model.fields,field_description:grcbit_base.field_third_party__write_uid
 msgid "Last Updated by"
 msgstr "Última Actualización Por"
 
 #. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__write_date
 #: model:ir.model.fields,field_description:grcbit_base.field_data_classification__write_date
 #: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__write_date
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_business_process__write_date
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_it_inventory__write_date
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_security_requirement__write_date
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_third_party__write_date
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__write_date
 #: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__write_date
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_it_component__write_date
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_tcp_ports_grc__write_date
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__write_date
 #: model:ir.model.fields,field_description:grcbit_base.field_third_party__write_date
 msgid "Last Updated on"
 msgstr "Última Actualización El"
 
 #. module: grcbit_base
-#: model_terms:ir.ui.view,arch_db:grcbit_base.data_asset_print_template
-msgid "Logo"
-msgstr "Logotipo"
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__message_has_error
+#: model:ir.model.fields,field_description:grcbit_base.field_data_classification__message_has_error
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__message_has_error
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__message_has_error
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__message_has_error
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__message_has_error
+#: model:ir.model.fields,field_description:grcbit_base.field_third_party__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de envío de mensaje"
 
 #. module: grcbit_base
-#: model_terms:ir.ui.view,arch_db:grcbit_base.data_asset_print_template
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__message_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_data_classification__message_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__message_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__message_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__message_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__message_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_third_party__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: grcbit_base
+#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__rpo_unit__minutes
+#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory_business_process__rto_unit__minutes
+#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory_it_inventory__rto_unit__minutes
+msgid "Minutes"
+msgstr "Minutos"
+
+#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__my_activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_base.field_data_classification__my_activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__my_activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__my_activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__my_activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__my_activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_base.field_third_party__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Fecha límite de mi actividad"
+
+#. module: grcbit_base
+#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__retention_period__na
+msgid "N/A (Not applicable)"
+msgstr "N/A (No aplica)"
+
+#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__name
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__name
 msgid "Name"
 msgstr "Nombre"
 
 #. module: grcbit_base
-#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__os_version
-#: model_terms:ir.ui.view,arch_db:grcbit_base.data_asset_print_template
-msgid "OS Version"
-msgstr "Versión Sistema Operativo"
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_base.field_data_classification__activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_base.field_third_party__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Fecha límite de la siguiente actividad"
+
+#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__activity_summary
+#: model:ir.model.fields,field_description:grcbit_base.field_data_classification__activity_summary
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__activity_summary
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__activity_summary
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__activity_summary
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__activity_summary
+#: model:ir.model.fields,field_description:grcbit_base.field_third_party__activity_summary
+msgid "Next Activity Summary"
+msgstr "Resumen de la siguiente actividad"
+
+#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__activity_type_id
+#: model:ir.model.fields,field_description:grcbit_base.field_data_classification__activity_type_id
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__activity_type_id
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__activity_type_id
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__activity_type_id
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__activity_type_id
+#: model:ir.model.fields,field_description:grcbit_base.field_third_party__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tipo de la siguiente actividad"
+
+#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__message_needaction_counter
+#: model:ir.model.fields,field_description:grcbit_base.field_data_classification__message_needaction_counter
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__message_needaction_counter
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__message_needaction_counter
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__message_needaction_counter
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__message_needaction_counter
+#: model:ir.model.fields,field_description:grcbit_base.field_third_party__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__message_has_error_counter
+#: model:ir.model.fields,field_description:grcbit_base.field_data_classification__message_has_error_counter
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__message_has_error_counter
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__message_has_error_counter
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__message_has_error_counter
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__message_has_error_counter
+#: model:ir.model.fields,field_description:grcbit_base.field_third_party__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: grcbit_base
+#: model:ir.model.fields,help:grcbit_base.field_business_process__message_needaction_counter
+#: model:ir.model.fields,help:grcbit_base.field_data_classification__message_needaction_counter
+#: model:ir.model.fields,help:grcbit_base.field_data_inventory__message_needaction_counter
+#: model:ir.model.fields,help:grcbit_base.field_it_components__message_needaction_counter
+#: model:ir.model.fields,help:grcbit_base.field_it_inventory__message_needaction_counter
+#: model:ir.model.fields,help:grcbit_base.field_tcp_ports__message_needaction_counter
+#: model:ir.model.fields,help:grcbit_base.field_third_party__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren una acción"
+
+#. module: grcbit_base
+#: model:ir.model.fields,help:grcbit_base.field_business_process__message_has_error_counter
+#: model:ir.model.fields,help:grcbit_base.field_data_classification__message_has_error_counter
+#: model:ir.model.fields,help:grcbit_base.field_data_inventory__message_has_error_counter
+#: model:ir.model.fields,help:grcbit_base.field_it_components__message_has_error_counter
+#: model:ir.model.fields,help:grcbit_base.field_it_inventory__message_has_error_counter
+#: model:ir.model.fields,help:grcbit_base.field_tcp_ports__message_has_error_counter
+#: model:ir.model.fields,help:grcbit_base.field_third_party__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de envío"
+
+#. module: grcbit_base
+#: model:ir.model.fields,help:grcbit_base.field_data_inventory__rpo_value
+msgid "Numerical value for the recovery point objective duration."
+msgstr "Valor numérico de la duración del objetivo de punto de recuperación."
+
+#. module: grcbit_base
+#: model:ir.model.fields,help:grcbit_base.field_data_inventory_business_process__rto_value
+#: model:ir.model.fields,help:grcbit_base.field_data_inventory_it_inventory__rto_value
+msgid "Numerical value for the recovery time objective duration."
+msgstr "Valor numérico de la duración del objetivo de tiempo de recuperación."
+
+#. module: grcbit_base
+#. odoo-javascript
+#: code:addons/grcbit_base/static/src/js/many2many.js:0
+#: code:addons/grcbit_base/static/src/js/many2many_open.js:0
+msgid "Open: "
+msgstr "Abierto: "
+
+#. module: grcbit_base
+#: model:ir.model.fields,help:grcbit_base.field_third_party__description
+#: model:ir.model.fields,help:grcbit_base.field_third_party__name
+msgid ""
+"Organizations that do not directly interact with customers or business data "
+"consumers."
+msgstr ""
+"Organizaciones que no interactúan directamente con los clientes ni con los "
+"consumidores de datos del negocio."
+
+#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__process_name
+msgid "Process Name"
+msgstr "Nombre del proceso"
+
+#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__process_owner
+msgid "Process Owner"
+msgstr "Propietario del proceso"
 
 #. module: grcbit_base
 #: model:ir.model.fields.selection,name:grcbit_base.selection__it_inventory__environment__prod
@@ -397,18 +843,108 @@ msgid "Production"
 msgstr "Producción"
 
 #. module: grcbit_base
+#. odoo-python
+#: code:addons/grcbit_base/models/asset_management.py:0
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__rpo_total_hours
+msgid "RPO Total Hours"
+msgstr "RPO en horas totales"
+
+#. module: grcbit_base
+#. odoo-python
+#: code:addons/grcbit_base/models/asset_management.py:0
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__rpo_unit
+msgid "RPO Unit"
+msgstr "Unidad de RPO"
+
+#. module: grcbit_base
+#. odoo-python
+#: code:addons/grcbit_base/models/asset_management.py:0
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__rpo_value
+msgid "RPO Value"
+msgstr "Valor de RPO"
+
+#. module: grcbit_base
+#. odoo-python
+#: code:addons/grcbit_base/models/asset_management.py:0
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_business_process__rto_total_hours
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_it_inventory__rto_total_hours
+msgid "RTO Total Hours"
+msgstr "RTO en horas totales"
+
+#. module: grcbit_base
+#. odoo-python
+#: code:addons/grcbit_base/models/asset_management.py:0
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_business_process__rto_unit
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_it_inventory__rto_unit
+msgid "RTO Unit"
+msgstr "Unidad de RTO"
+
+#. module: grcbit_base
+#. odoo-python
+#: code:addons/grcbit_base/models/asset_management.py:0
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_business_process__rto_value
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_it_inventory__rto_value
+msgid "RTO Value"
+msgstr "Valor de RTO"
+
+#. module: grcbit_base
+#: model_terms:ir.ui.view,arch_db:grcbit_base.data_inventory_form
+msgid "Recovery Point Objective"
+msgstr "Objetivo de punto de recuperación"
+
+#. module: grcbit_base
+#: model:ir.model.fields,help:grcbit_base.field_data_inventory__rpo_total_hours
+msgid "Recovery point objective expressed in total hours."
+msgstr "Objetivo de punto de recuperación expresado en horas totales."
+
+#. module: grcbit_base
+#: model:ir.model.fields,help:grcbit_base.field_data_inventory_business_process__rto_total_hours
+#: model:ir.model.fields,help:grcbit_base.field_data_inventory_it_inventory__rto_total_hours
+msgid "Recovery time objective expressed in total hours."
+msgstr "Objetivo de tiempo de recuperación expresado en horas totales."
+
+#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_it_component__responsible
+msgid "Responsible"
+msgstr "Responsable"
+
+#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__activity_user_id
+#: model:ir.model.fields,field_description:grcbit_base.field_data_classification__activity_user_id
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__activity_user_id
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__activity_user_id
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__activity_user_id
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__activity_user_id
+#: model:ir.model.fields,field_description:grcbit_base.field_third_party__activity_user_id
+msgid "Responsible User"
+msgstr "Usuario responsable"
+
+#. module: grcbit_base
 #: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__retention_period
 msgid "Retention Period"
 msgstr "Periodo Retención"
 
 #. module: grcbit_base
-#: model:ir.model.fields,field_description:grcbit_base.field_set_groups_user__risk_management_check
 #: model:res.groups,name:grcbit_base.group_risk_management
+#: model:res.groups.privilege,name:grcbit_base.privilege_risk_management
 msgid "Risk Management"
 msgstr "Gestión Riesgo"
 
 #. module: grcbit_base
-#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__security_requirement
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__message_has_sms_error
+#: model:ir.model.fields,field_description:grcbit_base.field_data_classification__message_has_sms_error
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__message_has_sms_error
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__message_has_sms_error
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__message_has_sms_error
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__message_has_sms_error
+#: model:ir.model.fields,field_description:grcbit_base.field_third_party__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de envío del SMS"
+
+#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__data_inventory_security_requirement_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_security_requirement__security_requirement
+#: model_terms:ir.ui.view,arch_db:grcbit_base.data_inventory_form
 msgid "Security Requirement"
 msgstr "Requerimiento Seguridad"
 
@@ -418,60 +954,153 @@ msgid "Settings"
 msgstr "Configuraciones"
 
 #. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_res_partner__signup_expiration
+#: model:ir.model.fields,field_description:grcbit_base.field_res_users__signup_expiration
+msgid "Signup Expiration"
+msgstr "Expiración del registro"
+
+#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_res_partner__signup_token
+#: model:ir.model.fields,field_description:grcbit_base.field_res_users__signup_token
+msgid "Signup Token"
+msgstr "Token de registro"
+
+#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_res_partner__signup_type
+#: model:ir.model.fields,field_description:grcbit_base.field_res_users__signup_type
+msgid "Signup Token Type"
+msgstr "Tipo de token de registro"
+
+#. module: grcbit_base
 #: model:ir.model.fields.selection,name:grcbit_base.selection__it_inventory__environment__stg
 msgid "Staging"
 msgstr "Staging"
 
 #. module: grcbit_base
+#: model:ir.model.fields,help:grcbit_base.field_business_process__activity_state
+#: model:ir.model.fields,help:grcbit_base.field_data_classification__activity_state
+#: model:ir.model.fields,help:grcbit_base.field_data_inventory__activity_state
+#: model:ir.model.fields,help:grcbit_base.field_it_components__activity_state
+#: model:ir.model.fields,help:grcbit_base.field_it_inventory__activity_state
+#: model:ir.model.fields,help:grcbit_base.field_tcp_ports__activity_state
+#: model:ir.model.fields,help:grcbit_base.field_third_party__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Estado según las actividades\n"
+"Vencida: la fecha límite ya ha pasado\n"
+"Hoy: la fecha límite es hoy\n"
+"Planificada: actividades futuras."
+
+#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__data_inventory_third_party_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_third_party__third_party_id
+#: model_terms:ir.ui.view,arch_db:grcbit_base.data_inventory_form
+msgid "Supplier"
+msgstr "Proveedor"
+
+#. module: grcbit_base
+#. odoo-python
+#: code:addons/grcbit_base/models/asset_management.py:0
 #: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__name
 msgid "System Name"
 msgstr "Nombre Sistema"
 
 #. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__tcp_inventory_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_tcp_ports_grc__tcp_ports_id
+msgid "TCP Port"
+msgstr "Puerto TCP"
+
+#. module: grcbit_base
+#: model:ir.model.constraint,message:grcbit_base.constraint_tcp_ports_unique_name
+msgid "TCP Port name already exist.!"
+msgstr "El nombre del puerto TCP ya existe."
+
+#. module: grcbit_base
+#: model:ir.actions.act_window,name:grcbit_base.tcp_ports_action
+#: model:ir.ui.menu,name:grcbit_base.menu_tcp_ports
+#: model_terms:ir.ui.view,arch_db:grcbit_base.it_inventory_form
+msgid "TCP Ports"
+msgstr "Puertos TCP"
+
+#. module: grcbit_base
+#. odoo-python
+#: code:addons/grcbit_base/models/asset_management.py:0
 #: model:ir.model.constraint,message:grcbit_base.constraint_it_inventory_name_uniq
 msgid "The IT system name already exists."
 msgstr "El Nombre Sistema TI Ya Existe."
 
 #. module: grcbit_base
+#. odoo-python
+#: code:addons/grcbit_base/models/asset_management.py:0
 #: model:ir.model.constraint,message:grcbit_base.constraint_data_classification_name_uniq
 msgid "The data classification name already exists."
 msgstr "El Nombre Clasificación Datos Ya Existe."
 
 #. module: grcbit_base
+#. odoo-python
+#: code:addons/grcbit_base/models/asset_management.py:0
 #: model:ir.model.constraint,message:grcbit_base.constraint_data_inventory_name_uniq
 msgid "The data inventory name already exists."
 msgstr "El Nombre Inventario Datos Ya Existe."
 
 #. module: grcbit_base
+#. odoo-python
+#: code:addons/grcbit_base/models/asset_management.py:0
 #: model:ir.model.constraint,message:grcbit_base.constraint_third_party_name_uniq
 msgid "The third party name already exists."
 msgstr "El Nombre Proveedor TI Ya Existe."
 
 #. module: grcbit_base
-#: model:ir.actions.act_window,name:grcbit_base.third_party_action
-#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__third_party_id
-#: model:ir.ui.menu,name:grcbit_base.menu_third_party
-#: model_terms:ir.ui.view,arch_db:grcbit_base.data_asset_print_template
-msgid "Third Party"
-msgstr "Proveedor TI"
-
-#. module: grcbit_base
+#. odoo-python
+#: code:addons/grcbit_base/models/asset_management.py:0
 #: model:ir.model.fields,field_description:grcbit_base.field_third_party__name
 msgid "Third Party Vendor"
 msgstr "Proveedor TI"
 
 #. module: grcbit_base
-#: model:ir.actions.act_window,name:grcbit_base.third_party_dash
 #: model_terms:ir.ui.view,arch_db:grcbit_base.main_dashboard
 msgid "Third-Party"
 msgstr "Tercero"
 
 #. module: grcbit_base
-#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__url
+#: model:ir.model.fields,help:grcbit_base.field_data_inventory__rpo_unit
+msgid "Time unit for the recovery point objective duration."
+msgstr ""
+"Unidad de tiempo de la duración del objetivo de punto de recuperación."
+
+#. module: grcbit_base
+#: model:ir.model.fields,help:grcbit_base.field_data_inventory_business_process__rto_unit
+#: model:ir.model.fields,help:grcbit_base.field_data_inventory_it_inventory__rto_unit
+msgid "Time unit for the recovery time objective duration."
+msgstr ""
+"Unidad de tiempo de la duración del objetivo de tiempo de recuperación."
+
+#. module: grcbit_base
+#: model:ir.model.fields,help:grcbit_base.field_business_process__activity_exception_decoration
+#: model:ir.model.fields,help:grcbit_base.field_data_classification__activity_exception_decoration
+#: model:ir.model.fields,help:grcbit_base.field_data_inventory__activity_exception_decoration
+#: model:ir.model.fields,help:grcbit_base.field_it_components__activity_exception_decoration
+#: model:ir.model.fields,help:grcbit_base.field_it_inventory__activity_exception_decoration
+#: model:ir.model.fields,help:grcbit_base.field_tcp_ports__activity_exception_decoration
+#: model:ir.model.fields,help:grcbit_base.field_third_party__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipo de actividad de excepción en el registro."
+
+#. module: grcbit_base
+#. odoo-python
+#: code:addons/grcbit_base/models/asset_management.py:0
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_it_component__url
 msgid "URL"
 msgstr "URL"
 
 #. module: grcbit_base
+#. odoo-python
+#: code:addons/grcbit_base/models/asset_management.py:0
 #: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__users_qty
 msgid "User Quantity"
 msgstr "Cantidad Usuario"
@@ -482,11 +1111,92 @@ msgid "Users"
 msgstr "Usuario"
 
 #. module: grcbit_base
-#: model:ir.model,name:grcbit_base.model_theme_data
-msgid "theme.data"
-msgstr ""
+#: model:ir.actions.act_window,name:grcbit_base.third_party_action
+#: model:ir.actions.act_window,name:grcbit_base.third_party_dash
+#: model:ir.ui.menu,name:grcbit_base.menu_third_party
+msgid "Vendors"
+msgstr "Proveedores"
+
+#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_business_process__website_message_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_data_classification__website_message_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__website_message_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_it_components__website_message_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__website_message_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__website_message_ids
+#: model:ir.model.fields,field_description:grcbit_base.field_third_party__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: grcbit_base
+#: model:ir.model.fields,help:grcbit_base.field_business_process__website_message_ids
+#: model:ir.model.fields,help:grcbit_base.field_data_classification__website_message_ids
+#: model:ir.model.fields,help:grcbit_base.field_data_inventory__website_message_ids
+#: model:ir.model.fields,help:grcbit_base.field_it_components__website_message_ids
+#: model:ir.model.fields,help:grcbit_base.field_it_inventory__website_message_ids
+#: model:ir.model.fields,help:grcbit_base.field_tcp_ports__website_message_ids
+#: model:ir.model.fields,help:grcbit_base.field_third_party__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicación del sitio web"
+
+#. module: grcbit_base
+#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__rpo_unit__weeks
+#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory_business_process__rto_unit__weeks
+#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory_it_inventory__rto_unit__weeks
+msgid "Weeks"
+msgstr "Semanas"
+
+#. module: grcbit_base
+#: model:ir.model,name:grcbit_base.model_business_process
+msgid "business.process"
+msgstr "Proceso de negocio"
+
+#. module: grcbit_base
+#: model:ir.model,name:grcbit_base.model_data_inventory_business_process
+msgid "data.inventory.business.process"
+msgstr "Proceso de negocio del activo"
+
+#. module: grcbit_base
+#: model:ir.model,name:grcbit_base.model_data_inventory_it_inventory
+msgid "data.inventory.it.inventory"
+msgstr "Activo de TI del inventario"
+
+#. module: grcbit_base
+#: model:ir.model,name:grcbit_base.model_data_inventory_security_requirement
+msgid "data.inventory.security.requirement"
+msgstr "Requisito de seguridad del activo"
+
+#. module: grcbit_base
+#: model:ir.model,name:grcbit_base.model_data_inventory_third_party
+msgid "data.inventory.third.party"
+msgstr "Proveedor del activo"
+
+#. module: grcbit_base
+#: model_terms:ir.ui.view,arch_db:grcbit_base.data_inventory_form
+msgid "description"
+msgstr "Descripción"
+
+#. module: grcbit_base
+#: model:ir.model,name:grcbit_base.model_it_components
+msgid "it.components"
+msgstr "Componentes de TI"
+
+#. module: grcbit_base
+#: model:ir.model,name:grcbit_base.model_it_inventory_it_component
+msgid "it.inventory.it.component"
+msgstr "Componente del sistema de TI"
+
+#. module: grcbit_base
+#: model:ir.model,name:grcbit_base.model_it_inventory_tcp_ports_grc
+msgid "it_inventory.tcp_ports.grc"
+msgstr "Puertos TCP del sistema de TI"
+
+#. module: grcbit_base
+#: model:ir.model,name:grcbit_base.model_tcp_ports
+msgid "tcp.ports"
+msgstr "Puertos TCP"
 
 #. module: grcbit_base
 #: model:ir.model,name:grcbit_base.model_third_party
-#msgid "third.party"
-#msgstr ""
+msgid "third.party"
+msgstr "Tercero"

@@ -485,8 +485,3 @@ msgstr ""
 #: model:ir.model,name:grcbit_base.model_theme_data
 msgid "theme.data"
 msgstr ""
-
-#. module: grcbit_base
-#: model:ir.model,name:grcbit_base.model_third_party
-#msgid "third.party"
-#msgstr ""

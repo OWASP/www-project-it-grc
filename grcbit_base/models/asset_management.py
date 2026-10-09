@@ -182,7 +182,7 @@ class BusinessProcess(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _rec_name = 'process_name'
 
-    process_name = fields.Char(string="Process Name", tracking=True)
+    process_name = fields.Char(string="Process Name", required=True, tracking=True)
     process_owner = fields.Many2one('hr.employee', string="Process Owner", tracking=True)
     description = fields.Text(string="Description", tracking=True)
     data_inventory_count = fields.Integer(string=_("Data Asset Count"))

@@ -4,16 +4,17 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 16.0\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2023-12-15 18:43+0000\n"
-"PO-Revision-Date: 2023-12-15 18:43+0000\n"
+"POT-Creation-Date: 2026-10-09 20:34+0000\n"
+"PO-Revision-Date: 2026-10-09 20:34+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: es_MX\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: grcbit_cvss
 #: model_terms:ir.ui.view,arch_db:grcbit_cvss.cvss_report_risk_factor_custom
@@ -46,7 +47,13 @@ msgid "Availability (A)"
 msgstr "Disponibilidad (A)"
 
 #. module: grcbit_cvss
+#: model:ir.model.fields,field_description:grcbit_cvss.field_risk_factor__business_process_id
+msgid "Business Process"
+msgstr "Proceso de negocio"
+
+#. module: grcbit_cvss
 #: model:ir.actions.act_window,name:grcbit_cvss.cvss_calculator_action
+#: model_terms:ir.ui.view,arch_db:grcbit_cvss.cve_list_cvss_calculator_button
 #: model_terms:ir.ui.view,arch_db:grcbit_cvss.cvss_calculator_risk_factor_inherit_form
 msgid "CVSS Calculator"
 msgstr "Calculadora CVSS"
@@ -60,6 +67,11 @@ msgstr "Cambiado (C)"
 #: model:ir.model.fields,field_description:grcbit_cvss.field_cvss_calculator__confidentiality
 msgid "Confidentiality (C)"
 msgstr "Confidencial (C)"
+
+#. module: grcbit_cvss
+#: model:ir.model.fields,field_description:grcbit_cvss.field_risk_factor__display_name
+msgid "Control Category"
+msgstr "Categoría de control"
 
 #. module: grcbit_cvss
 #: model:ir.model.fields,field_description:grcbit_cvss.field_cvss_calculator__create_uid
@@ -92,18 +104,19 @@ msgstr "Alto (H)"
 
 #. module: grcbit_cvss
 #: model:ir.model.fields,field_description:grcbit_cvss.field_cvss_calculator__id
+#: model:ir.model.fields,field_description:grcbit_cvss.field_risk_factor__id
 msgid "ID"
 msgstr "ID"
+
+#. module: grcbit_cvss
+#: model:ir.model.fields.selection,name:grcbit_cvss.selection__risk_factor__risk_assessment_type__it
+msgid "IT"
+msgstr "TI"
 
 #. module: grcbit_cvss
 #: model:ir.model.fields,field_description:grcbit_cvss.field_cvss_calculator__integrity
 msgid "Integrity (I)"
 msgstr "Integridad (I)"
-
-#. module: grcbit_cvss
-#: model:ir.model.fields,field_description:grcbit_cvss.field_cvss_calculator____last_update
-msgid "Last Modified on"
-msgstr "Última Modificación El"
 
 #. module: grcbit_cvss
 #: model:ir.model.fields,field_description:grcbit_cvss.field_cvss_calculator__write_uid
@@ -154,9 +167,19 @@ msgid "Privileges Required (PR)"
 msgstr "Privilegio Requerido (PR)"
 
 #. module: grcbit_cvss
+#: model:ir.model.fields.selection,name:grcbit_cvss.selection__risk_factor__risk_assessment_type__process
+msgid "Process"
+msgstr "Procesar"
+
+#. module: grcbit_cvss
 #: model:ir.model.fields.selection,name:grcbit_cvss.selection__cvss_calculator__user_interaction__required
 msgid "Required (R)"
 msgstr "Requerido (R)"
+
+#. module: grcbit_cvss
+#: model:ir.model.fields,field_description:grcbit_cvss.field_risk_factor__risk_assessment_type
+msgid "Risk Assessment Type"
+msgstr "Tipo de evaluación de riesgo"
 
 #. module: grcbit_cvss
 #: model:ir.model,name:grcbit_cvss.model_risk_factor
@@ -181,6 +204,11 @@ msgid "Score"
 msgstr "Score CVSS"
 
 #. module: grcbit_cvss
+#: model:ir.model.fields,field_description:grcbit_cvss.field_risk_factor__third_party_id
+msgid "Third Party"
+msgstr "Tercero"
+
+#. module: grcbit_cvss
 #: model:ir.model.fields.selection,name:grcbit_cvss.selection__cvss_calculator__scope__unchanged
 msgid "Unchanged (U)"
 msgstr "Sin alterar (U)"
@@ -197,6 +225,16 @@ msgid "Vector"
 msgstr "Vector CVSS"
 
 #. module: grcbit_cvss
+#: model:ir.model.fields.selection,name:grcbit_cvss.selection__risk_factor__risk_assessment_type__vendor
+msgid "Vendor"
+msgstr "Proveedor"
+
+#. module: grcbit_cvss
+#: model:ir.model.fields,field_description:grcbit_cvss.field_cvss_calculator__cve_id
+msgid "Vulnerability"
+msgstr "Vulnerabilidad"
+
+#. module: grcbit_cvss
 #: model:ir.model,name:grcbit_cvss.model_cvss_calculator
 msgid "cvss.calculator"
-msgstr ""
+msgstr "Calculadora CVSS"
