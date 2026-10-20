@@ -149,8 +149,10 @@ class RiskFactor(models.Model):
 
     @api.depends('risk_id', 'name')
     def _compute_display_name(self):
-        for i in self:
-            i.display_name = i.risk_id + ' ' + i.name
+        for record in self:
+            record.display_name = ' '.join(
+                part for part in (record.risk_id, record.name) if part
+            )
 
     @api.onchange('probability_level_id','impact_level_id')
     def _compute_inherent_risk(self):
