@@ -13,7 +13,7 @@
       <field name="model">statement.applicability</field>
       <field name="arch" type="xml">
         <list multi_edit="1" class="my_class">
-          <field name="active" invisible="1"/>
+          <field name="active" column_invisible="1"/>
           <field name="name"/>
           <field name="is_applicable" widget="boolean_toggle" />
           <field name="reason_selection" />
@@ -49,9 +49,9 @@
                 <field name="name" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}"  />
                 <field name="control_category_id" invisible="1"/>
                 <field name="is_applicable" widget="boolean_toggle"/>
+                <field name="reason_selection"/>
               </group>
               <group>
-                <field name="reason_selection"/>
                 <field name="control_design_id"  widget="many2many_tags_open" options="{'no_create_edit' : True, 'no_create':True}"  />
 	        <field name="control_status" widget="percentpie" force_save="1"/> 
                 <field name="control_real_status" />
@@ -111,7 +111,7 @@
         <field name="model">iso.control</field>
         <field name="arch" type="xml">
         <list multi_edit="1">
-          <field name="active" invisible="1"/>
+          <field name="active" column_invisible="1"/>
           <field name="id_iso_control"/>
           <field name="control_category_id" />
           <field name="name"/>

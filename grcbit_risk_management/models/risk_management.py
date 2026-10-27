@@ -9,8 +9,9 @@ _logger = logging.getLogger(__name__)
 
 class ImpactLevel(models.Model):
     _name = 'impact.level'
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ['mail.thread', 'mail.activity.mixin', 'risk.matrix.level.mixin']
     _description = 'Impact Level'
+    _order = 'value, id'
 
     name = fields.Char(string=_('Impact Level'), required=True, help="Classification system that categorizes the potential impact of a security breach on the confidentiality, integrity, or availability of information.")
     description = fields.Text(string=_('Description'), required=True, help="Classification system that categorizes the potential impact of a security breach on the confidentiality, integrity, or availability of information.")
@@ -24,6 +25,16 @@ class ImpactLevel(models.Model):
         'UNIQUE (value)',
         _("The impact level value already exists."),
     )
+
+    @api.model
+    def _default_level_values(self):
+        return [
+            (1, 'Low', 'Limited impact on the business.', 3),
+            (2, 'Medium', 'Moderate impact on the business.', 3),
+            (3, 'High', 'Serious impact on the business.', 3),
+            (4, 'Very High', 'Severe impact on the business.', 5),
+            (5, 'Critical', 'Critical impact that can stop business operations.', 5),
+        ]
 
 class ImpactCategory(models.Model):
     _name = 'impact.category'
@@ -40,8 +51,9 @@ class ImpactCategory(models.Model):
 
 class ProbabilityLevel(models.Model):
     _name = 'probability.level'
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ['mail.thread', 'mail.activity.mixin', 'risk.matrix.level.mixin']
     _description = 'Probability Level'
+    _order = 'value, id'
 
     name = fields.Char(string=_('Probability Level'), required=True, help="Likelihood that a threat will be able to exploit a vulnerability in a given period of time.")
     description = fields.Text(string=_('Description'), required=True, help="Likelihood that a threat will be able to exploit a vulnerability in a given period of time.")
@@ -56,10 +68,21 @@ class ProbabilityLevel(models.Model):
         _("The probability level value already exists."),
     )
 
+    @api.model
+    def _default_level_values(self):
+        return [
+            (1, 'Low', 'Unlikely to occur.', 3),
+            (2, 'Medium', 'Possible within the period under review.', 3),
+            (3, 'High', 'Likely to occur.', 3),
+            (4, 'Very High', 'Expected to occur.', 5),
+            (5, 'Critical', 'Almost certain to occur.', 5),
+        ]
+
 class RiskLevel(models.Model):
     _name = 'risk.level'
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ['mail.thread', 'mail.activity.mixin', 'risk.matrix.level.mixin']
     _description = 'Risk Level'
+    _order = 'value, id'
 
     name = fields.Char(string=_('Risk Level'), required=True, help="Measure of how much risk someone is willing to take on in order to achieve a certain reward.")
     description = fields.Text(string=_('Description'), required=True, help="Measure of how much risk someone is willing to take on in order to achieve a certain reward.")
@@ -73,6 +96,16 @@ class RiskLevel(models.Model):
         'UNIQUE (value)',
         _("The risk level value already exists."),
     )
+
+    @api.model
+    def _default_level_values(self):
+        return [
+            (1, 'Low', 'Low risk.', 3),
+            (2, 'Medium', 'Medium risk.', 3),
+            (3, 'High', 'High risk.', 3),
+            (4, 'Very High', 'Very high risk.', 5),
+            (5, 'Critical', 'Critical risk.', 5),
+        ]
 
 class InherentRiskLevel(models.Model):
     _name = 'inherent.risk.level'

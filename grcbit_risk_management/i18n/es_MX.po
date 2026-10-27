@@ -2289,3 +2289,25 @@ msgstr "Objetivo de la compañía"
 #: model:ir.model,name:grcbit_risk_management.model_risk_factor_company_risk
 msgid "risk.factor.company.risk"
 msgstr "Riesgo de la compañía"
+
+#. module: grcbit_risk_management
+#: model:ir.actions.act_window,name:grcbit_risk_management.risk_matrix_setting_action
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_matrix_setting__risk_matrix_level
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_matrix_level
+msgid "Risk Matrix Level"
+msgstr "Nivel de matriz de riesgo"
+
+#. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_configuration
+msgid "Configuration"
+msgstr "Configuración"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_matrix_setting_view_form
+msgid "Save"
+msgstr "Guardar"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_matrix_setting_view_form
+msgid "Discard"
+msgstr "Descartar"

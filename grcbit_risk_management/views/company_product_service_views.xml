@@ -21,12 +21,10 @@
             <field name="arch" type="xml">
                 <form>
                     <sheet>
-                        <group col="2">
-                            <group>
-                                <field name="name"/>
-                                <field name="type_product_service"/>
-                                <field name="description"/>
-                            </group>
+                        <group>
+                            <field name="name"/>
+                            <field name="type_product_service"/>
+                            <field name="description"/>
                         </group>
                         <chatter/>
                     </sheet>
