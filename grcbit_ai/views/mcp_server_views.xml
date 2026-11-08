@@ -33,7 +33,7 @@
             <field name="name">MCP Servers</field>
             <field name="res_model">mcp.server</field>
             <field name="view_mode">list,form</field>
-            <field name="groups_id" eval="[(4, ref('group_ai'))]"/>
+            <field name="group_ids" eval="[(4, ref('group_ai'))]"/>
         </record>
 
         <menuitem id="mcp_server_menu_root" name="MCP Servers" sequence="90"
