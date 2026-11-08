@@ -36,9 +36,9 @@
             <field name="group_ids" eval="[(4, ref('group_ai'))]"/>
         </record>
 
-        <menuitem id="mcp_server_menu_root" name="MCP Servers" sequence="90"
+        <menuitem id="mcp_server_menu_root" name="IA" sequence="90"
                   parent="grcbit_base.menu_root" groups="grcbit_ai.group_ai"/>
-        <menuitem id="mcp_server_menu" name="Servers" parent="mcp_server_menu_root"
+        <menuitem id="mcp_server_menu" name="MCP Server" parent="mcp_server_menu_root"
                   action="mcp_server_action" sequence="10" groups="grcbit_ai.group_ai"/>
     </data>
 </odoo>
