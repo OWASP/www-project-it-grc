@@ -37,7 +37,7 @@
         </record>
 
         <menuitem id="mcp_server_menu_root" name="MCP Servers" sequence="90"
-                  groups="grcbit_ai.group_ai"/>
+                  parent="grcbit_base.menu_root" groups="grcbit_ai.group_ai"/>
         <menuitem id="mcp_server_menu" name="Servers" parent="mcp_server_menu_root"
                   action="mcp_server_action" sequence="10" groups="grcbit_ai.group_ai"/>
     </data>
