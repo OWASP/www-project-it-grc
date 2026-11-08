@@ -1,0 +1,18 @@
+# -*- coding: utf-8 -*-
+{
+    'name': 'GRCBIT AI',
+    'summary': 'Manage MCP server configurations',
+    'description': 'Stores MCP server names, endpoints, and descriptions.',
+    'author': 'grc4ciso',
+    'website': 'https://grc4ciso.com/',
+    'category': 'grc4ciso',
+    'version': '19.0.1.0.0',
+    'depends': ['base'],
+    'data': [
+        'security/res_groups.xml',
+        'security/ir.model.access.csv',
+        'views/mcp_server_views.xml',
+    ],
+    'installable': True,
+    'application': True,
+}

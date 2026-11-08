@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="module_grcbit_ai" model="ir.module.category">
+            <field name="name">AI</field>
+            <field name="sequence">40</field>
+        </record>
+
+        <record id="group_ai" model="res.groups">
+            <field name="name">AI</field>
+            <field name="category_id" ref="module_grcbit_ai"/>
+        </record>
+    </data>
+</odoo>
