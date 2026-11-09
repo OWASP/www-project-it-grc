@@ -12,6 +12,7 @@
         'security/res_groups.xml',
         'security/ir.model.access.csv',
         'views/mcp_server_views.xml',
+        'views/ai_host_views.xml',
     ],
     'installable': True,
     'application': True,

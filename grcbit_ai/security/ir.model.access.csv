@@ -3,3 +3,7 @@ access_mcp_server_group_ai,mcp.server group ai,model_mcp_server,grcbit_ai.group_
 access_mcp_server_tool_group_ai,mcp.server.tool group ai,model_mcp_server_tool,grcbit_ai.group_ai,1,1,1,1
 access_mcp_server_resource_group_ai,mcp.server.resource group ai,model_mcp_server_resource,grcbit_ai.group_ai,1,1,1,1
 access_mcp_server_prompt_group_ai,mcp.server.prompt group ai,model_mcp_server_prompt,grcbit_ai.group_ai,1,1,1,1
+access_ai_host_group_ai,ai.host group ai,model_ai_host,grcbit_ai.group_ai,1,1,1,1
+access_llm_model_group_ai,llm.model group ai,model_llm_model,grcbit_ai.group_ai,1,1,1,1
+access_mcp_client_capability_group_ai,mcp.client.capability group ai,model_mcp_client_capability,grcbit_ai.group_ai,1,1,1,1
+access_ai_app_group_ai,ai.app group ai,model_ai_app,grcbit_ai.group_ai,1,1,1,1

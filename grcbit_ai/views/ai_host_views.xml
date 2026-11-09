@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="ai_host_view_list" model="ir.ui.view">
+            <field name="name">ai.host.list</field>
+            <field name="model">ai.host</field>
+            <field name="arch" type="xml">
+                <list string="AI Hosts">
+                    <field name="name"/>
+                    <field name="description"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="ai_host_view_form" model="ir.ui.view">
+            <field name="name">ai.host.form</field>
+            <field name="model">ai.host</field>
+            <field name="arch" type="xml">
+                <form string="AI Host">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="description"/>
+                        </group>
+                        <notebook>
+                            <page string="LLM Models">
+                                <field name="llm_model_ids">
+                                    <list editable="bottom">
+                                        <field name="name"/>
+                                        <field name="description"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="MCP Client Capabilities">
+                                <field name="mcp_client_capability_ids">
+                                    <list editable="bottom">
+                                        <field name="name"/>
+                                        <field name="description"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="AI Applications">
+                                <field name="ai_app_ids">
+                                    <list editable="bottom">
+                                        <field name="name"/>
+                                        <field name="description"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="ai_host_action" model="ir.actions.act_window">
+            <field name="name">AI Hosts</field>
+            <field name="res_model">ai.host</field>
+            <field name="view_mode">list,form</field>
+            <field name="group_ids" eval="[(4, ref('group_ai'))]"/>
+        </record>
+
+        <menuitem id="ai_host_menu" name="AI Hosts"
+                  parent="mcp_server_menu_root" action="ai_host_action"
+                  sequence="20" groups="grcbit_ai.group_ai"/>
+    </data>
+</odoo>
