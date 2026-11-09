@@ -29,7 +29,11 @@ class McpServerTool(models.Model):
     _order = 'name'
     _inherit = ['mail.thread', 'mail.activity.mixin']
 
-    name = fields.Char(string='Name', required=True)
+    name = fields.Char(
+        string='Name',
+        required=True,
+        help='Executable functions that AI applications can invoke to perform actions (e.g., file operations, API calls, database queries)',
+    )
     description = fields.Text(string='Description')
     active = fields.Boolean(default=True)
     server_id = fields.Many2one(
@@ -43,7 +47,11 @@ class McpServerResource(models.Model):
     _order = 'name'
     _inherit = ['mail.thread', 'mail.activity.mixin']
 
-    name = fields.Char(string='Name', required=True)
+    name = fields.Char(
+        string='Name',
+        required=True,
+        help='Data sources that provide contextual information to AI applications (e.g., file contents, database records, API responses)',
+    )
     description = fields.Text(string='Description')
     active = fields.Boolean(default=True)
     server_id = fields.Many2one(
@@ -57,7 +65,11 @@ class McpServerPrompt(models.Model):
     _order = 'name'
     _inherit = ['mail.thread', 'mail.activity.mixin']
 
-    name = fields.Char(string='Name', required=True)
+    name = fields.Char(
+        string='Name',
+        required=True,
+        help='Reusable templates that help structure interactions with language models (e.g., system prompts, few-shot examples)',
+    )
     description = fields.Text(string='Description')
     active = fields.Boolean(default=True)
     server_id = fields.Many2one(
