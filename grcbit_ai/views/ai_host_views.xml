@@ -27,7 +27,6 @@
                                 <field name="llm_model_ids" context="{'active_test': False}">
                                     <list>
                                         <field name="name"/>
-                                        <field name="description"/>
                                         <field name="active" optional="hide"/>
                                     </list>
                                 </field>
@@ -42,6 +41,14 @@
                             </page>
                             <page string="AI Applications">
                                 <field name="ai_app_ids">
+                                    <list editable="bottom">
+                                        <field name="name"/>
+                                        <field name="description"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="AI Use Cases">
+                                <field name="ai_use_case_ids">
                                     <list editable="bottom">
                                         <field name="name"/>
                                         <field name="description"/>

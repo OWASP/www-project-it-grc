@@ -7,3 +7,4 @@ access_ai_host_group_ai,ai.host group ai,model_ai_host,grcbit_ai.group_ai,1,1,1,
 access_llm_model_group_ai,llm.model group ai,model_llm_model,grcbit_ai.group_ai,1,1,1,1
 access_mcp_client_capability_group_ai,mcp.client.capability group ai,model_mcp_client_capability,grcbit_ai.group_ai,1,1,1,1
 access_ai_app_group_ai,ai.app group ai,model_ai_app,grcbit_ai.group_ai,1,1,1,1
+access_ai_use_case_group_ai,ai.use.case group ai,model_ai_use_case,grcbit_ai.group_ai,1,1,1,1
