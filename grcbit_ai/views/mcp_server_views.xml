@@ -24,6 +24,32 @@
                             <field name="url"/>
                             <field name="description" placeholder="Describe this MCP server..."/>
                         </group>
+                        <notebook>
+                            <page string="Tools">
+                                <field name="tool_ids">
+                                    <list editable="bottom">
+                                        <field name="name"/>
+                                        <field name="description"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Resources">
+                                <field name="resource_ids">
+                                    <list editable="bottom">
+                                        <field name="name"/>
+                                        <field name="description"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Prompts">
+                                <field name="prompt_ids">
+                                    <list editable="bottom">
+                                        <field name="name"/>
+                                        <field name="description"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
                     </sheet>
                 </form>
             </field>
