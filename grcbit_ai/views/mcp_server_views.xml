@@ -7,6 +7,7 @@
             <field name="arch" type="xml">
                 <list string="MCP Servers">
                     <field name="name"/>
+                    <field name="server_type"/>
                     <field name="url"/>
                     <field name="description"/>
                 </list>
@@ -21,6 +22,7 @@
                     <sheet>
                         <group>
                             <field name="name"/>
+                            <field name="server_type"/>
                             <field name="url"/>
                             <field name="description" placeholder="Describe this MCP server..."/>
                         </group>
@@ -51,6 +53,7 @@
                             </page>
                         </notebook>
                     </sheet>
+                    <chatter/>
                 </form>
             </field>
         </record>

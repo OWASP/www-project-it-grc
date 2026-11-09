@@ -7,7 +7,7 @@
     'website': 'https://grc4ciso.com/',
     'category': 'grc4ciso',
     'version': '19.0.1.0.0',
-    'depends': ['base'],
+    'depends': ['base', 'mail'],
     'data': [
         'security/res_groups.xml',
         'security/ir.model.access.csv',
