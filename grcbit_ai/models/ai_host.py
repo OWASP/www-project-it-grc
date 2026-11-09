@@ -11,7 +11,7 @@ class AiHost(models.Model):
     name = fields.Char(string='Name', required=True)
     description = fields.Text(string='Description')
     active = fields.Boolean(default=True)
-    llm_model_ids = fields.One2many('llm.model', 'ai_host_id', string='LLM Models')
+    llm_model_ids = fields.Many2many('llm.model', string='LLM Models')
     mcp_client_capability_ids = fields.One2many(
         'mcp.client.capability', 'ai_host_id', string='MCP Client Capabilities'
     )
@@ -27,9 +27,6 @@ class LlmModel(models.Model):
     name = fields.Char(string='Name', required=True)
     description = fields.Text(string='Description')
     active = fields.Boolean(default=True)
-    ai_host_id = fields.Many2one(
-        'ai.host', string='AI Host', required=True, ondelete='cascade'
-    )
 
 
 class McpClientCapability(models.Model):

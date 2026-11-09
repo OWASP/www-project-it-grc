@@ -24,10 +24,11 @@
                         </group>
                         <notebook>
                             <page string="LLM Models">
-                                <field name="llm_model_ids">
-                                    <list editable="bottom">
+                                <field name="llm_model_ids" context="{'active_test': False}">
+                                    <list>
                                         <field name="name"/>
                                         <field name="description"/>
+                                        <field name="active" optional="hide"/>
                                     </list>
                                 </field>
                             </page>
