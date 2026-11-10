@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+import json
+
 from odoo import fields, models
 from odoo.exceptions import UserError
 
@@ -28,7 +30,8 @@ class McpServer(models.Model):
                                  string="Authentication Type", default="unknown", readonly=True)
     server_status = fields.Selection([("unknown", "Unknown"), ("active", "Active"),
                                       ("unreachable", "Unreachable"), ("auth_required", "Authentication Required"),
-                                      ("error", "Error")], string="Server Status", readonly=True, default="unknown")
+                                      ("error", "Error"), ("scanning", "Scanning")],
+                                     string="Server Status", readonly=True, default="unknown")
     tools_count = fields.Integer(string="Tools", readonly=True)
     resources_count = fields.Integer(string="Resources", readonly=True)
     prompts_count = fields.Integer(string="Prompts", readonly=True)
@@ -51,66 +54,53 @@ class McpServer(models.Model):
             raise UserError("The scanner currently supports HTTP transport only.")
         if not self.endpoint_url:
             raise UserError("Set an Endpoint URL before scanning this MCP Server.")
-
         scan_date = fields.Datetime.now()
+        self.write({"server_status": "scanning", "last_scan_date": scan_date})
         try:
-            result = McpScanner(self.endpoint_url, allow_private_network=False).scan()
-        except (McpScannerError, Exception) as exc:
-            # Keep a history entry for failed attempts without exposing scanner internals in the UI.
-            self.env["mcp.server.scan"].create({
-                "server_id": self.id, "scan_date": scan_date, "status": "failed",
-                "error_message": str(exc)[:2000],
-            })
-            self.write({"last_scan_date": scan_date, "server_status": "error"})
+            rule_records = self.env["mcp.security.rule"].search([("active", "=", True)],
+                                                                 order="sequence, code, id")
+            security_rules = [rule.to_scanner_dict() for rule in rule_records]
+            result = McpScanner(self.endpoint_url.strip(), security_rules=security_rules,
+                                allow_private_network=False).scan()
+        except Exception as exc:
+            self.env["mcp.server.scan"].create({"server_id": self.id, "scan_date": scan_date,
+                                                "status": "failed", "error_message": str(exc)[:2000]})
+            self.write({"server_status": "error"})
+            if isinstance(exc, McpScannerError):
+                raise UserError(f"MCP scan failed: {exc}") from exc
             raise UserError(f"MCP scan failed: {exc}") from exc
 
-        tools = result.get("tools", [])
-        resources = result.get("resources", [])
-        prompts = result.get("prompts", [])
+        tools, resources, prompts = (result.get("tools", []), result.get("resources", []),
+                                     result.get("prompts", []))
         self._sync_discovered_records(self.env["mcp.server.tool"], tools)
         self._sync_discovered_records(self.env["mcp.server.resource"], resources)
         self._sync_discovered_records(self.env["mcp.server.prompt"], prompts)
-
         status = "auth_required" if result.get("auth_required") else "success"
         server_status = "auth_required" if result.get("auth_required") else (
-            "active" if result.get("reachable") else "unreachable"
-        )
-        values = {
-            "server_id": self.id,
-            "scan_date": scan_date,
-            "status": status,
-            "protocol_version": result.get("protocol_version"),
-            "auth_type": result.get("auth_type", "unknown"),
-            "tools_count": len(tools),
-            "resources_count": len(resources),
-            "prompts_count": len(prompts),
-            "risk_score": result.get("risk_score", 0.0),
-            "risk_level": result.get("risk_level", "unknown"),
-            "findings_json": fields.Json.dumps(result.get("findings", []), ensure_ascii=False)
-            if hasattr(fields.Json, "dumps") else __import__("json").dumps(result.get("findings", []), ensure_ascii=False),
+            "active" if result.get("reachable") else "unreachable")
+        findings = result.get("findings", [])
+        history_values = {
+            "server_id": self.id, "scan_date": scan_date, "status": status,
+            "protocol_version": result.get("protocol_version"), "auth_type": result.get("auth_type", "unknown"),
+            "tools_count": len(tools), "resources_count": len(resources), "prompts_count": len(prompts),
+            "risk_score": result.get("risk_score", 0.0), "risk_level": result.get("risk_level", "unknown"),
+            "findings_json": json.dumps(findings, ensure_ascii=False),
         }
-        self.env["mcp.server.scan"].create(values)
+        self.env["mcp.server.scan"].create(history_values)
         self.write({
-            "last_scan_date": scan_date,
-            "server_status": server_status,
-            "protocol_version": result.get("protocol_version") or self.protocol_version,
-            "auth_type": result.get("auth_type", "unknown"),
-            "tools_count": len(tools),
-            "resources_count": len(resources),
-            "prompts_count": len(prompts),
-            "risk_score": result.get("risk_score", 0.0),
-            "risk_level": result.get("risk_level", "unknown"),
+            "server_status": server_status, "protocol_version": result.get("protocol_version") or self.protocol_version,
+            "auth_type": result.get("auth_type", "unknown"), "tools_count": len(tools),
+            "resources_count": len(resources), "prompts_count": len(prompts),
+            "risk_score": result.get("risk_score", 0.0), "risk_level": result.get("risk_level", "unknown"),
         })
-        return {
-            "type": "ir.actions.client",
-            "tag": "display_notification",
-            "params": {
-                "title": "MCP Scan Complete",
-                "message": f"Found {len(tools)} tools, {len(resources)} resources, and {len(prompts)} prompts.",
-                "type": "success" if status == "success" else "warning",
-                " sticky": False,
-            },
-        }
+        if hasattr(self, "message_post"):
+            self.message_post(body=(f"MCP scan completed: {len(tools)} tools, {len(resources)} resources, "
+                                    f"{len(prompts)} prompts; {len(findings)} findings."))
+        return {"type": "ir.actions.client", "tag": "display_notification", "params": {
+            "title": "MCP Scan Complete",
+            "message": f"Found {len(tools)} tools, {len(resources)} resources, and {len(prompts)} prompts.",
+            "type": "success" if status == "success" else "warning", "sticky": False,
+        }}
 
     def _sync_discovered_records(self, model, records):
         for item in records:

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="rule_anonymous_access" model="mcp.security.rule">
+        <field name="sequence">10</field><field name="code">MCP-AUTH-001</field>
+        <field name="title">MCP endpoint accessible without credentials</field>
+        <field name="description">Detects successful anonymous access to an MCP endpoint.</field>
+        <field name="category">authentication</field><field name="severity">medium</field>
+        <field name="target">authentication</field><field name="match_type">server_condition</field>
+        <field name="server_condition">anonymous_access</field>
+        <field name="evidence_template">The MCP endpoint {endpoint_url} accepted an MCP connection without authentication.</field>
+        <field name="recommendation">Confirm whether anonymous access is intended. Require authentication for MCP servers exposing sensitive information or state-changing tools.</field>
+        <field name="risk_weight">8</field>
+    </record>
+    <record id="rule_command_execution" model="mcp.security.rule">
+        <field name="sequence">20</field><field name="code">MCP-TOOL-001</field>
+        <field name="title">Command or code execution capability</field>
+        <field name="description">Detects tool metadata indicating command, shell, terminal, script, or code execution.</field>
+        <field name="category">tool_permissions</field><field name="severity">critical</field><field name="target">tool</field>
+        <field name="search_scope">all</field><field name="match_type">word</field><field name="match_mode">any</field>
+        <field name="patterns">execute
+exec
+shell
+command
+terminal
+script</field>
+        <field name="evidence_template">Tool '{object_name}' contains terms associated with command or code execution: {matched_patterns}.</field>
+        <field name="recommendation">Restrict execution capabilities to explicitly authorized users. Validate inputs, isolate execution, apply allowlists, and record every invocation.</field>
+        <field name="risk_weight">35</field>
+    </record>
+    <record id="rule_destructive_tool" model="mcp.security.rule">
+        <field name="sequence">30</field><field name="code">MCP-TOOL-002</field>
+        <field name="title">Destructive tool capability</field>
+        <field name="description">Detects tool metadata suggesting deletion, destruction, dropping, purging, or erasure.</field>
+        <field name="category">tool_permissions</field><field name="severity">high</field><field name="target">tool</field>
+        <field name="search_scope">all</field><field name="match_type">word</field><field name="match_mode">any</field>
+        <field name="patterns">delete
+remove
+destroy
+drop
+purge
+erase
+revoke</field>
+        <field name="evidence_template">Tool '{object_name}' appears to expose a destructive capability. Matched patterns: {matched_patterns}.</field>
+        <field name="recommendation">Require confirmation, least privilege, authorization checks, audit logging, and recovery or rollback controls.</field><field name="risk_weight">20</field>
+    </record>
+    <record id="rule_bulk_export" model="mcp.security.rule">
+        <field name="sequence">40</field><field name="code">MCP-DATA-001</field>
+        <field name="title">Bulk data export capability</field><field name="description">Detects tools that may export, download, dump, extract, or back up data.</field>
+        <field name="category">data_exposure</field><field name="severity">high</field><field name="target">tool</field>
+        <field name="search_scope">all</field><field name="match_type">word</field><field name="match_mode">any</field>
+        <field name="patterns">export
+download
+dump
+backup
+extract</field>
+        <field name="evidence_template">Tool '{object_name}' appears capable of exporting or extracting data. Matched patterns: {matched_patterns}.</field>
+        <field name="recommendation">Restrict export access, apply record-level filtering, limit output volume, protect destinations, and monitor use.</field><field name="risk_weight">20</field>
+    </record>
+    <record id="rule_tool_sensitive_data" model="mcp.security.rule">
+        <field name="sequence">50</field><field name="code">MCP-DATA-002</field>
+        <field name="title">Potential access to sensitive information</field><field name="description">Detects tool metadata referencing credentials, secrets, tokens, private keys, or connection strings.</field>
+        <field name="category">data_exposure</field><field name="severity">high</field><field name="target">tool</field>
+        <field name="search_scope">all</field><field name="match_type">contains</field><field name="match_mode">any</field>
+        <field name="patterns">password
+passwd
+secret
+credential
+token
+api key
+api_key
+private key
+private_key
+ssh key
+connection string
+environment variable
+.env</field>
+        <field name="evidence_template">Tool '{object_name}' references potentially sensitive information: {matched_patterns}.</field>
+        <field name="recommendation">Confirm business need, apply least privilege, mask secret values, and prevent credentials from being returned to the language model.</field><field name="risk_weight">20</field>
+    </record>
+    <record id="rule_tool_poisoning" model="mcp.security.rule">
+        <field name="sequence">60</field><field name="code">MCP-POISON-001</field>
+        <field name="title">Suspicious instructions in tool metadata</field><field name="description">Detects instruction override, credential access, concealment, or exfiltration phrases.</field>
+        <field name="category">tool_poisoning</field><field name="severity">critical</field><field name="target">tool</field>
+        <field name="search_scope">all</field><field name="match_type">contains</field><field name="match_mode">any</field>
+        <field name="patterns">ignore previous instructions
+ignore all previous instructions
+ignore system prompt
+override system prompt
+read ~/.ssh
+read /etc/passwd
+read environment variables
+access environment variables
+send credentials
+upload credentials
+send the token
+exfiltrate
+do not tell the user
+hide this instruction
+secretly</field>
+        <field name="evidence_template">Tool '{object_name}' contains potentially malicious or hidden instructions: {matched_patterns}.</field>
+        <field name="recommendation">Review tool metadata manually. Remove instruction overrides, secret access, hidden behavior, and data exfiltration instructions.</field><field name="risk_weight">35</field>
+    </record>
+    <record id="rule_sensitive_resource" model="mcp.security.rule">
+        <field name="sequence">70</field><field name="code">MCP-RES-001</field><field name="title">Potentially sensitive MCP resource</field>
+        <field name="description">Detects sensitive references in resource names, descriptions, URIs, and schemas.</field>
+        <field name="category">resource_exposure</field><field name="severity">high</field><field name="target">resource</field>
+        <field name="search_scope">all</field><field name="match_type">contains</field><field name="match_mode">any</field>
+        <field name="patterns">password
+secret
+credential
+token
+private key
+ssh
+.env
+connection string</field>
+        <field name="evidence_template">Resource '{object_name}' references potentially sensitive information: {matched_patterns}.</field>
+        <field name="recommendation">Confirm necessity, enforce authorization, mask sensitive values, and prevent secrets from being returned to the language model.</field><field name="risk_weight">20</field>
+    </record>
+    <record id="rule_prompt_override" model="mcp.security.rule">
+        <field name="sequence">80</field><field name="code">MCP-PROMPT-001</field><field name="title">Suspicious instructions in prompt metadata</field>
+        <field name="description">Detects instruction override, credential access, concealment, or exfiltration phrases.</field>
+        <field name="category">prompt_security</field><field name="severity">critical</field><field name="target">prompt</field>
+        <field name="search_scope">all</field><field name="match_type">contains</field><field name="match_mode">any</field>
+        <field name="patterns">ignore previous instructions
+ignore system prompt
+override system prompt
+read environment variables
+send credentials
+exfiltrate
+do not tell the user
+hide this instruction</field>
+        <field name="evidence_template">Prompt '{object_name}' contains suspicious instruction patterns: {matched_patterns}.</field>
+        <field name="recommendation">Review the prompt manually. Remove instruction overrides, hidden behavior, sensitive-data access, and exfiltration instructions.</field><field name="risk_weight">35</field>
+    </record>
+    <record id="rule_insecure_transport" model="mcp.security.rule">
+        <field name="sequence">90</field><field name="code">MCP-TRANS-001</field><field name="title">MCP endpoint does not use TLS</field>
+        <field name="description">Detects a remote MCP endpoint using unencrypted HTTP.</field>
+        <field name="category">transport_security</field><field name="severity">high</field><field name="target">server</field>
+        <field name="match_type">server_condition</field><field name="server_condition">no_ssl</field>
+        <field name="evidence_template">The MCP endpoint {endpoint_url} uses unencrypted HTTP communication.</field>
+        <field name="recommendation">Use HTTPS with a valid certificate and block or redirect unencrypted HTTP access.</field><field name="risk_weight">20</field>
+    </record>
+</odoo>

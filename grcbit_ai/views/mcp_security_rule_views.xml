@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_view_list" model="ir.ui.view">
+        <field name="name">mcp.security.rule.list</field><field name="model">mcp.security.rule</field>
+        <field name="arch" type="xml">
+            <list string="MCP Security Rules" decoration-danger="severity == 'critical'" decoration-warning="severity == 'high'">
+                <field name="sequence" widget="handle"/><field name="active"/><field name="code"/>
+                <field name="title"/><field name="target"/><field name="category"/>
+                <field name="severity"/><field name="match_type"/><field name="risk_weight"/>
+            </list>
+        </field>
+    </record>
+    <record id="rule_view_form" model="ir.ui.view">
+        <field name="name">mcp.security.rule.form</field><field name="model">mcp.security.rule</field>
+        <field name="arch" type="xml">
+            <form string="MCP Security Rule"><sheet>
+                <div class="oe_title"><label for="title"/><h1><field name="title"/></h1></div>
+                <group><group string="Identification"><field name="active"/><field name="sequence"/><field name="code"/>
+                    <field name="category"/><field name="severity"/><field name="risk_weight"/></group>
+                    <group string="Evaluation"><field name="target"/><field name="match_type"/>
+                        <field name="search_scope" invisible="match_type == 'server_condition'"/>
+                        <field name="match_mode" invisible="match_type == 'server_condition'"/>
+                        <field name="server_condition" invisible="match_type != 'server_condition'" required="match_type == 'server_condition'"/>
+                        <field name="max_findings"/><field name="stop_after_match"/></group></group>
+                <notebook><page string="Detection"><group><field name="description"/>
+                    <field name="patterns" placeholder="One pattern per line..." invisible="match_type == 'server_condition'" required="match_type != 'server_condition'"/></group></page>
+                    <page string="Finding"><group><field name="evidence_template"/><field name="recommendation"/></group></page>
+                    <page string="Classification"><group><field name="tags"/></group></page></notebook>
+            </sheet></form>
+        </field>
+    </record>
+    <record id="rule_action" model="ir.actions.act_window">
+        <field name="name">Security Rules</field><field name="res_model">mcp.security.rule</field><field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="mcp_security_rule_menu" name="Security Rules" parent="mcp_server_menu"
+              action="rule_action" sequence="30" groups="grcbit_ai.group_ai_admin"/>
+</odoo>

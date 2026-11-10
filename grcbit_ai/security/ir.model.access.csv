@@ -9,3 +9,5 @@ access_mcp_client_capability_group_ai,mcp.client.capability group ai,model_mcp_c
 access_ai_app_group_ai,ai.app group ai,model_ai_app,grcbit_ai.group_ai,1,1,1,1
 access_ai_use_case_group_ai,ai.use.case group ai,model_ai_use_case,grcbit_ai.group_ai,1,1,1,1
 access_mcp_server_scan_group_ai,mcp.server.scan group ai,model_mcp_server_scan,grcbit_ai.group_ai,1,1,1,1
+access_mcp_security_rule_user,mcp.security.rule.user,model_mcp_security_rule,grcbit_ai.group_ai,1,0,0,0
+access_mcp_security_rule_admin,mcp.security.rule.admin,model_mcp_security_rule,grcbit_ai.group_ai_admin,1,1,1,1
