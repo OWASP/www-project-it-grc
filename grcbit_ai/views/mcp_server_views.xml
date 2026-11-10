@@ -7,9 +7,11 @@
             <field name="arch" type="xml">
                 <list string="MCP Servers">
                     <field name="name"/>
-                    <field name="server_type"/>
-                    <field name="url"/>
-                    <field name="description"/>
+                    <field name="transport"/>
+                    <field name="endpoint_url"/>
+                    <field name="environment"/>
+                    <field name="server_status"/>
+                    <field name="risk_level"/>
                 </list>
             </field>
         </record>
@@ -21,12 +23,46 @@
                 <form string="MCP Server">
                     <sheet>
                         <group>
-                            <field name="name"/>
-                            <field name="server_type"/>
-                            <field name="url"/>
-                            <field name="description" placeholder="Describe this MCP server..."/>
+                            <group string="Server">
+                                <field name="name"/>
+                                <field name="active"/>
+                                <field name="description" placeholder="Describe this MCP server..."/>
+                            </group>
+                            <group string="Connection and Ownership">
+                                <field name="transport"/>
+                                <field name="endpoint_url"/>
+                                <field name="owner_id"/>
+                                <field name="environment"/>
+                            </group>
                         </group>
                         <notebook>
+                            <page string="Security Posture">
+                                <group>
+                                    <group string="Status">
+                                        <field name="protocol_version"/>
+                                        <field name="auth_type"/>
+                                        <field name="server_status"/>
+                                    </group>
+                                    <group string="Risk">
+                                        <field name="risk_score"/>
+                                        <field name="risk_level"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Scanning">
+                                <group>
+                                    <field name="scan_frequency"/>
+                                    <field name="last_scan_date"/>
+                                    <field name="next_scan_date"/>
+                                </group>
+                            </page>
+                            <page string="Discovered Components">
+                                <group>
+                                    <field name="tools_count"/>
+                                    <field name="resources_count"/>
+                                    <field name="prompts_count"/>
+                                </group>
+                            </page>
                             <page string="Tools">
                                 <field name="tool_ids">
                                     <list editable="bottom">
