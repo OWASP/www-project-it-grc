@@ -18,7 +18,8 @@
         </record>
 
         <record id="ai_host_view_form" model="ir.ui.view">
-            <field name="name">ai.host.form</field><field name="model">ai.host</field>
+            <field name="name">ai.host.form</field>
+            <field name="model">ai.host</field>
             <field name="arch" type="xml">
                 <form string="AI Host">
                     <header><field name="status" widget="statusbar" statusbar_visible="draft,active,restricted,suspended,retired"/></header>
@@ -60,36 +61,21 @@
         </record>
 
         <record id="ai_host_search_view" model="ir.ui.view">
-            <field name="name">ai.host.search</field><field name="model">ai.host</field>
+            <field name="name">ai.host.search</field>
+            <field name="model">ai.host</field>
             <field name="arch" type="xml">
                 <search string="AI Hosts">
-                    <field name="name"/><field name="asset_identifier"/><field name="product"/>
-                    <field name="vendor"/><field name="owner_id"/>
-                    <filter string="Production" name="production" domain="[('environment', '=', 'production')]"/>
-                    <filter string="Internet Exposed" name="internet_exposed"
-                            domain="[('network_exposure', 'in', ['internet_authenticated', 'internet_public'])]"/>
-                    <filter string="Autonomous Actions" name="autonomous" domain="[('autonomous_actions_enabled', '=', True)]"/>
-                    <filter string="Processes Sensitive Data" name="sensitive_data"
-                            domain="[('data_classification', 'in', ['confidential', 'restricted', 'mixed'])]"/>
-                    <filter string="High/Critical Risk" name="high_risk"
-                            domain="[('risk_level', 'in', ['high', 'critical'])]"/>
-                    <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
-                    <group expand="0" string="Group By">
-                        <filter string="Environment" name="group_environment" context="{'group_by': 'environment'}"/>
-                        <filter string="Status" name="group_status" context="{'group_by': 'status'}"/>
-                        <filter string="Host Type" name="group_host_type" context="{'group_by': 'host_type'}"/>
-                        <filter string="Owner" name="group_owner" context="{'group_by': 'owner_id'}"/>
-                        <filter string="Risk Level" name="group_risk" context="{'group_by': 'risk_level'}"/>
-                        <filter string="Company" name="group_company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
-                    </group>
+                    <field name="name"/>
+                    <field name="product"/>
                 </search>
             </field>
         </record>
 
         <record id="ai_host_action" model="ir.actions.act_window">
-            <field name="name">AI Hosts</field><field name="res_model">ai.host</field>
-            <field name="view_mode">list,form</field><field name="search_view_id" ref="ai_host_search_view"/>
-            <field name="context">{'search_default_group_environment': 1}</field>
+            <field name="name">AI Hosts</field>
+            <field name="res_model">ai.host</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="ai_host_search_view"/>
             <field name="group_ids" eval="[(4, ref('group_ai'))]"/>
         </record>
         <menuitem id="ai_host_menu" name="AI Hosts" parent="mcp_server_menu_root"
