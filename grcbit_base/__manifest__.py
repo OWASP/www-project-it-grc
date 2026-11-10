@@ -19,6 +19,7 @@
     'data': [
         'security/res_groups.xml',
         'security/ir.model.access.csv',
+        'data/tcp.ports.csv',
         'views/asset_management_views.xml',
         'views/dashboard_view.xml',
         'views/menuitems.xml',
