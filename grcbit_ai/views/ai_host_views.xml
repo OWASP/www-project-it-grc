@@ -1,76 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<odoo>
-    <data>
-        <record id="ai_host_view_list" model="ir.ui.view">
-            <field name="name">ai.host.list</field>
-            <field name="model">ai.host</field>
-            <field name="arch" type="xml">
-                <list string="AI Hosts">
-                    <field name="name"/>
-                    <field name="description"/>
-                </list>
-            </field>
-        </record>
-
-        <record id="ai_host_view_form" model="ir.ui.view">
-            <field name="name">ai.host.form</field>
-            <field name="model">ai.host</field>
-            <field name="arch" type="xml">
-                <form string="AI Host">
-                    <sheet>
-                        <group>
-                            <field name="name"/>
-                            <field name="description"/>
-                        </group>
-                        <notebook>
-                            <page string="LLM Models">
-                                <field name="llm_model_ids" context="{'active_test': False}">
-                                    <list>
-                                        <field name="name"/>
-                                        <field name="active" optional="hide"/>
-                                    </list>
-                                </field>
-                            </page>
-                            <page string="MCP Client Capabilities">
-                                <field name="mcp_client_capability_ids">
-                                    <list editable="bottom">
-                                        <field name="name"/>
-                                        <field name="description"/>
-                                    </list>
-                                </field>
-                            </page>
-                            <page string="AI Applications">
-                                <field name="ai_app_ids">
-                                    <list editable="bottom">
-                                        <field name="name"/>
-                                        <field name="description"/>
-                                    </list>
-                                </field>
-                            </page>
-                            <page string="AI Use Cases">
-                                <field name="ai_use_case_ids">
-                                    <list editable="bottom">
-                                        <field name="name"/>
-                                        <field name="description"/>
-                                    </list>
-                                </field>
-                            </page>
-                        </notebook>
-                    </sheet>
-                    <chatter/>
-                </form>
-            </field>
-        </record>
-
-        <record id="ai_host_action" model="ir.actions.act_window">
-            <field name="name">AI Hosts</field>
-            <field name="res_model">ai.host</field>
-            <field name="view_mode">list,form</field>
-            <field name="group_ids" eval="[(4, ref('group_ai'))]"/>
-        </record>
-
-        <menuitem id="ai_host_menu" name="AI Hosts"
-                  parent="mcp_server_menu_root" action="ai_host_action"
-                  sequence="20" groups="grcbit_ai.group_ai"/>
-    </data>
-</odoo>
+<odoo><data>
+    <record id="ai_host_view_list" model="ir.ui.view"><field name="name">ai.host.list</field><field name="model">ai.host</field><field name="arch" type="xml">
+        <list string="AI Hosts" decoration-danger="risk_level == 'critical'" decoration-warning="risk_level == 'high'" decoration-muted="status == 'retired'">
+            <field name="name"/><field name="product"/><field name="vendor" optional="show"/><field name="host_type"/><field name="environment" widget="badge"/>
+            <field name="status" widget="badge"/><field name="network_exposure" optional="show"/><field name="data_classification" optional="show"/>
+            <field name="owner_id" optional="show"/><field name="mcp_server_count"/><field name="risk_level" widget="badge"/><field name="company_id" groups="base.group_multi_company"/>
+        </list></field></record>
+    <record id="ai_host_view_form" model="ir.ui.view"><field name="name">ai.host.form</field><field name="model">ai.host</field><field name="arch" type="xml">
+        <form string="AI Host"><header><field name="status" widget="statusbar" statusbar_visible="draft,active,restricted,suspended,retired"/></header><sheet>
+            <div class="oe_button_box" name="button_box"><button class="oe_stat_button" type="object" name="action_open_mcp_connections" icon="fa-plug"><field name="mcp_server_count" widget="statinfo" string="MCP Servers"/></button></div>
+            <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/><div class="oe_title"><label for="name"/><h1><field name="name"/></h1></div>
+            <group><group><field name="asset_identifier"/><field name="product"/><field name="vendor"/><field name="version"/><field name="host_type"/></group>
+                <group><field name="environment"/><field name="deployment_model"/><field name="company_id" groups="base.group_multi_company"/><field name="owner_id"/><field name="technical_owner_id"/><field name="active" invisible="1"/></group></group>
+            <field name="description"/><notebook>
+                <page string="Business Context"><group><field name="business_criticality"/><field name="user_scope"/><field name="estimated_users"/><field name="last_review_date"/><field name="next_review_date"/></group></page>
+                <page string="Network &amp; Identity"><group><field name="base_url"/><field name="network_exposure"/><field name="outbound_internet_access"/><field name="inbound_api_enabled"/><field name="webhook_enabled"/><field name="authentication_type"/><field name="sso_enabled"/><field name="mfa_enabled"/><field name="rbac_enabled"/><field name="privileged_access"/><field name="human_approval_required"/></group></page>
+                <page string="AI Capabilities"><group><field name="model_provider"/><field name="model_names"/><field name="agent_count"/><field name="multi_agent_enabled"/><field name="autonomous_actions_enabled"/><field name="system_prompt_managed"/><field name="prompt_guardrails_enabled"/><field name="filesystem_access"/><field name="code_execution_enabled"/><field name="browser_access_enabled"/><field name="email_access_enabled"/><field name="external_integrations"/></group></page>
+                <page string="Data"><group><field name="data_classification"/><field name="processes_personal_data"/><field name="processes_credentials"/><field name="data_retention_enabled"/><field name="retention_days" invisible="not data_retention_enabled"/><field name="conversation_memory_enabled"/><field name="rag_enabled"/><field name="rag_data_sources" invisible="not rag_enabled"/></group></page>
+                <page string="MCP Servers"><field name="mcp_connection_ids" context="{'default_ai_host_id': id}"><list editable="bottom"><field name="sequence" widget="handle"/><field name="mcp_server_id"/><field name="enabled"/><field name="connection_type"/><field name="authentication_type"/><field name="identity_type"/><field name="trust_level"/><field name="allow_read"/><field name="allow_write"/><field name="allow_delete"/><field name="allow_execute"/><field name="allow_export"/><field name="human_approval_required"/><field name="mcp_risk_level" widget="badge"/></list></field></page>
+                <page string="Security Operations"><group><field name="audit_logging_enabled"/><field name="security_monitoring_enabled"/><field name="incident_response_defined"/></group></page>
+                <page string="Risk"><group><field name="risk_score"/><field name="risk_level" widget="badge"/></group><field name="attack_surface_summary"/></page>
+                <page string="Existing Inventory"><field name="llm_model_ids"><list><field name="name"/><field name="active"/></list></field><field name="mcp_client_capability_ids"><list editable="bottom"><field name="name"/><field name="description"/></list></field><field name="ai_app_ids"><list editable="bottom"><field name="name"/><field name="description"/></list></field><field name="ai_use_case_ids"><list editable="bottom"><field name="name"/><field name="description"/></list></field></page>
+            </notebook></sheet><chatter/></form></field></record>
+    <record id="ai_host_search_view" model="ir.ui.view"><field name="name">ai.host.search</field><field name="model">ai.host</field><field name="arch" type="xml"><search string="AI Hosts"><field name="name"/><field name="asset_identifier"/><field name="product"/><field name="vendor"/><field name="owner_id"/>
+        <filter string="Production" name="production" domain="[('environment','=','production')]"/><filter string="Internet Exposed" name="internet_exposed" domain="[('network_exposure','in',('internet_authenticated','internet_public'))]"/><filter string="Autonomous Actions" name="autonomous" domain="[('autonomous_actions_enabled','=',True)]"/><filter string="Processes Sensitive Data" name="sensitive_data" domain="[('data_classification','in',('confidential','restricted','mixed'))]"/><filter string="High/Critical Risk" name="high_risk" domain="[('risk_level','in',('high','critical'))]"/><filter string="Archived" name="inactive" domain="[('active','=',False)]"/>
+        <group expand="0" string="Group By"><filter string="Environment" name="group_environment" context="{'group_by':'environment'}"/><filter string="Status" name="group_status" context="{'group_by':'status'}"/><filter string="Host Type" name="group_host_type" context="{'group_by':'host_type'}"/><filter string="Owner" name="group_owner" context="{'group_by':'owner_id'}"/><filter string="Risk Level" name="group_risk" context="{'group_by':'risk_level'}"/><filter string="Company" name="group_company" context="{'group_by':'company_id'}" groups="base.group_multi_company"/></group></search></field></record>
+    <record id="ai_host_action" model="ir.actions.act_window"><field name="name">AI Hosts</field><field name="res_model">ai.host</field><field name="view_mode">list,form</field><field name="search_view_id" ref="ai_host_search_view"/><field name="group_ids" eval="[(4, ref('group_ai'))]"/></record>
+    <menuitem id="ai_host_menu" name="AI Hosts" parent="mcp_server_menu_root" action="ai_host_action" sequence="20" groups="grcbit_ai.group_ai"/>
+</data></odoo>

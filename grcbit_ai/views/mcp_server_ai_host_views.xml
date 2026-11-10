@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo><data>
+    <record id="view_mcp_server_form_inherit_ai_hosts" model="ir.ui.view">
+        <field name="name">mcp.server.form.inherit.ai.hosts</field><field name="model">mcp.server</field>
+        <field name="inherit_id" ref="mcp_server_view_form"/><field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside"><page string="AI Hosts" name="ai_hosts"><field name="ai_host_connection_ids" readonly="1"><list><field name="ai_host_id"/><field name="enabled"/><field name="environment"/><field name="authentication_type"/><field name="identity_type"/><field name="trust_level"/><field name="allow_write"/><field name="allow_delete"/><field name="allow_execute"/><field name="allow_export"/></list></field></page></xpath>
+        </field>
+    </record>
+</data></odoo>
