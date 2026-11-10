@@ -1,5 +1,8 @@
 # -*- coding: utf-8 -*-
 from odoo import fields, models
+from odoo.exceptions import UserError
+
+from ..services.mcp_scanner import McpScanner, McpScannerError
 
 
 class McpServer(models.Model):
@@ -8,235 +11,119 @@ class McpServer(models.Model):
     _order = 'name'
     _inherit = ['mail.thread', 'mail.activity.mixin']
 
-    name = fields.Char(
-        string="Name",
-        required=True,
-        index=True,
-        help=(
-            "Friendly name used to identify this MCP Server within the "
-            "organization. Example: Production CRM MCP."
-        ),
-    )
-
-    description = fields.Text(
-        string="Description",
-        help=(
-            "Business or technical description of the MCP Server, including "
-            "its purpose, the application it supports, and any relevant context."
-        ),
-    )
-
-    active = fields.Boolean(
-        string="Active",
-        default=True,
-        help=(
-            "Indicates whether this MCP Server is actively managed and monitored. "
-            "Archived servers remain available for historical reporting."
-        ),
-    )
-
-    # Connection
-    transport = fields.Selection(
-        selection=[
-            ("http", "HTTP"),
-            ("stdio", "STDIO"),
-            ("other", "Other"),
-        ],
-        string="Transport",
-        required=True,
-        default="http",
-        help=(
-            "Transport mechanism used to communicate with the MCP Server. "
-            "HTTP is typically used for remote servers, while STDIO is commonly "
-            "used for MCP Servers running as local processes."
-        ),
-    )
-
-    endpoint_url = fields.Char(
-        string="Endpoint URL",
-        help=(
-            "Network endpoint used to connect to the MCP Server. "
-            "Example: https://mcp.example.com/mcp. "
-            "This field is primarily applicable to remote HTTP-based servers."
-        ),
-    )
-
-    # Business Context
-    owner_id = fields.Many2one(
-        comodel_name="hr.employee",
-        string="Owner",
-        tracking=True,
-        help=(
-            "Person responsible for the MCP Server within the organization. "
-            "The owner may be contacted or assigned remediation activities "
-            "when security findings are identified."
-        ),
-    )
-
-    environment = fields.Selection(
-        selection=[
-            ("development", "Development"),
-            ("test", "Test"),
-            ("staging", "Staging"),
-            ("production", "Production"),
-        ],
-        string="Environment",
-        required=True,
-        default="development",
-        tracking=True,
-        help=(
-            "Environment where the MCP Server operates. Production systems "
-            "generally have a higher business impact and should receive greater "
-            "security scrutiny."
-        ),
-    )
-
-    # Automatically Discovered Information
-    protocol_version = fields.Char(
-        string="MCP Version",
-        readonly=True,
-        help=(
-            "MCP protocol version detected during communication with the server. "
-            "The scanner can use this value to determine which security checks "
-            "and protocol requirements are applicable."
-        ),
-    )
-
-    auth_type = fields.Selection(
-        selection=[
-            ("none", "None"),
-            ("oauth", "OAuth"),
-            ("bearer", "Bearer Token"),
-            ("api_key", "API Key"),
-            ("other", "Other"),
-            ("unknown", "Unknown"),
-        ],
-        string="Authentication Type",
-        default="unknown",
-        readonly=True,
-        help=(
-            "Authentication mechanism detected by the scanner when connecting "
-            "to the MCP Server. Unknown means the scanner has not yet been able "
-            "to determine the authentication mechanism."
-        ),
-    )
-
-    server_status = fields.Selection(
-        selection=[
-            ("unknown", "Unknown"),
-            ("active", "Active"),
-            ("unreachable", "Unreachable"),
-            ("auth_required", "Authentication Required"),
-            ("error", "Error"),
-        ],
-        string="Server Status",
-        readonly=True,
-        default="unknown",
-        help=(
-            "Current connectivity status determined by the scanner. "
-            "Active means the server responded successfully; Unreachable means "
-            "a connection could not be established; Authentication Required means "
-            "the server was reachable but requires credentials."
-        ),
-    )
-
-    tools_count = fields.Integer(
-        string="Tools",
-        readonly=True,
-        help=(
-            "Number of MCP tools discovered during the most recent successful "
-            "scan. Tools represent operations or functions exposed by the server "
-            "to MCP clients and AI agents."
-        ),
-    )
-
-    resources_count = fields.Integer(
-        string="Resources",
-        readonly=True,
-        help=(
-            "Number of MCP resources discovered during the most recent successful "
-            "scan. Resources represent data or contextual information exposed "
-            "by the MCP Server."
-        ),
-    )
-
-    prompts_count = fields.Integer(
-        string="Prompts",
-        readonly=True,
-        help=(
-            "Number of MCP prompts discovered during the most recent successful "
-            "scan. Prompts represent reusable templates or interaction patterns "
-            "published by the MCP Server."
-        ),
-    )
-
-    # Security Posture
-    risk_score = fields.Float(
-        string="Risk Score",
-        readonly=True,
-        default=0.0,
-        help=(
-            "Overall security risk score calculated from the findings identified "
-            "during the most recent successful assessment. A higher score "
-            "represents greater security risk."
-        ),
-    )
-
-    risk_level = fields.Selection(
-        selection=[
-            ("unknown", "Unknown"),
-            ("low", "Low"),
-            ("medium", "Medium"),
-            ("high", "High"),
-            ("critical", "Critical"),
-        ],
-        string="Risk Level",
-        readonly=True,
-        default="unknown",
-        help=(
-            "Overall risk classification derived from the MCP Server security "
-            "assessment. Possible values are Low, Medium, High, and Critical. "
-            "Unknown indicates that a security assessment has not yet produced "
-            "a valid risk classification."
-        ),
-    )
-
-    last_scan_date = fields.Datetime(
-        string="Last Scan",
-        readonly=True,
-        help=(
-            "Date and time when the most recent security scan of this MCP Server "
-            "was executed."
-        ),
-    )
-
-    scan_frequency = fields.Selection(
-        selection=[
-            ("manual", "Manual"),
-            ("daily", "Daily"),
-            ("weekly", "Weekly"),
-            ("monthly", "Monthly"),
-        ],
-        string="Scan Frequency",
-        default="manual",
-        help=(
-            "Defines how frequently this MCP Server should be automatically "
-            "scanned. Manual means scans are only started explicitly by a user."
-        ),
-    )
-
-    next_scan_date = fields.Datetime(
-        string="Next Scan",
-        readonly=True,
-        help=(
-            "Date and time when the next automatic security scan is scheduled "
-            "to run."
-        ),
-    )
-
+    name = fields.Char(string="Name", required=True, index=True,
+                       help="Friendly name used to identify this MCP Server within the organization.")
+    description = fields.Text(string="Description")
+    active = fields.Boolean(string="Active", default=True)
+    transport = fields.Selection([("http", "HTTP"), ("stdio", "STDIO"), ("other", "Other")],
+                                 string="Transport", required=True, default="http")
+    endpoint_url = fields.Char(string="Endpoint URL")
+    owner_id = fields.Many2one("hr.employee", string="Owner", tracking=True)
+    environment = fields.Selection([("development", "Development"), ("test", "Test"),
+                                    ("staging", "Staging"), ("production", "Production")],
+                                   string="Environment", required=True, default="development", tracking=True)
+    protocol_version = fields.Char(string="MCP Version", readonly=True)
+    auth_type = fields.Selection([("none", "None"), ("oauth", "OAuth"), ("bearer", "Bearer Token"),
+                                  ("api_key", "API Key"), ("other", "Other"), ("unknown", "Unknown")],
+                                 string="Authentication Type", default="unknown", readonly=True)
+    server_status = fields.Selection([("unknown", "Unknown"), ("active", "Active"),
+                                      ("unreachable", "Unreachable"), ("auth_required", "Authentication Required"),
+                                      ("error", "Error")], string="Server Status", readonly=True, default="unknown")
+    tools_count = fields.Integer(string="Tools", readonly=True)
+    resources_count = fields.Integer(string="Resources", readonly=True)
+    prompts_count = fields.Integer(string="Prompts", readonly=True)
+    risk_score = fields.Float(string="Risk Score", readonly=True, default=0.0)
+    risk_level = fields.Selection([("unknown", "Unknown"), ("low", "Low"), ("medium", "Medium"),
+                                   ("high", "High"), ("critical", "Critical")],
+                                  string="Risk Level", readonly=True, default="unknown")
+    last_scan_date = fields.Datetime(string="Last Scan", readonly=True)
+    scan_frequency = fields.Selection([("manual", "Manual"), ("daily", "Daily"), ("weekly", "Weekly"),
+                                       ("monthly", "Monthly")], string="Scan Frequency", default="manual")
+    next_scan_date = fields.Datetime(string="Next Scan", readonly=True)
     tool_ids = fields.One2many('mcp.server.tool', 'server_id', string='Tools')
     resource_ids = fields.One2many('mcp.server.resource', 'server_id', string='Resources')
     prompt_ids = fields.One2many('mcp.server.prompt', 'server_id', string='Prompts')
+    scan_history_ids = fields.One2many('mcp.server.scan', 'server_id', string='Scan History')
+
+    def action_scan_mcp_server(self):
+        self.ensure_one()
+        if self.transport != "http":
+            raise UserError("The scanner currently supports HTTP transport only.")
+        if not self.endpoint_url:
+            raise UserError("Set an Endpoint URL before scanning this MCP Server.")
+
+        scan_date = fields.Datetime.now()
+        try:
+            result = McpScanner(self.endpoint_url, allow_private_network=False).scan()
+        except (McpScannerError, Exception) as exc:
+            # Keep a history entry for failed attempts without exposing scanner internals in the UI.
+            self.env["mcp.server.scan"].create({
+                "server_id": self.id, "scan_date": scan_date, "status": "failed",
+                "error_message": str(exc)[:2000],
+            })
+            self.write({"last_scan_date": scan_date, "server_status": "error"})
+            raise UserError(f"MCP scan failed: {exc}") from exc
+
+        tools = result.get("tools", [])
+        resources = result.get("resources", [])
+        prompts = result.get("prompts", [])
+        self._sync_discovered_records(self.env["mcp.server.tool"], tools)
+        self._sync_discovered_records(self.env["mcp.server.resource"], resources)
+        self._sync_discovered_records(self.env["mcp.server.prompt"], prompts)
+
+        status = "auth_required" if result.get("auth_required") else "success"
+        server_status = "auth_required" if result.get("auth_required") else (
+            "active" if result.get("reachable") else "unreachable"
+        )
+        values = {
+            "server_id": self.id,
+            "scan_date": scan_date,
+            "status": status,
+            "protocol_version": result.get("protocol_version"),
+            "auth_type": result.get("auth_type", "unknown"),
+            "tools_count": len(tools),
+            "resources_count": len(resources),
+            "prompts_count": len(prompts),
+            "risk_score": result.get("risk_score", 0.0),
+            "risk_level": result.get("risk_level", "unknown"),
+            "findings_json": fields.Json.dumps(result.get("findings", []), ensure_ascii=False)
+            if hasattr(fields.Json, "dumps") else __import__("json").dumps(result.get("findings", []), ensure_ascii=False),
+        }
+        self.env["mcp.server.scan"].create(values)
+        self.write({
+            "last_scan_date": scan_date,
+            "server_status": server_status,
+            "protocol_version": result.get("protocol_version") or self.protocol_version,
+            "auth_type": result.get("auth_type", "unknown"),
+            "tools_count": len(tools),
+            "resources_count": len(resources),
+            "prompts_count": len(prompts),
+            "risk_score": result.get("risk_score", 0.0),
+            "risk_level": result.get("risk_level", "unknown"),
+        })
+        return {
+            "type": "ir.actions.client",
+            "tag": "display_notification",
+            "params": {
+                "title": "MCP Scan Complete",
+                "message": f"Found {len(tools)} tools, {len(resources)} resources, and {len(prompts)} prompts.",
+                "type": "success" if status == "success" else "warning",
+                " sticky": False,
+            },
+        }
+
+    def _sync_discovered_records(self, model, records):
+        for item in records:
+            name = str(item.get("name") or "")[:255]
+            if not name:
+                continue
+            values = {"name": name, "description": str(item.get("description") or "")}
+            existing = model.search([("server_id", "=", self.id), ("name", "=", name)], limit=1)
+            if existing:
+                existing.write(values)
+            else:
+                values["server_id"] = self.id
+                model.create(values)
 
 
 class McpServerTool(models.Model):
@@ -244,17 +131,10 @@ class McpServerTool(models.Model):
     _description = 'MCP Server Tool'
     _order = 'name'
     _inherit = ['mail.thread', 'mail.activity.mixin']
-
-    name = fields.Char(
-        string='Name',
-        required=True,
-        help='Executable functions that AI applications can invoke to perform actions (e.g., file operations, API calls, database queries)',
-    )
+    name = fields.Char(string='Name', required=True)
     description = fields.Text(string='Description')
     active = fields.Boolean(default=True)
-    server_id = fields.Many2one(
-        'mcp.server', string='MCP Server', required=True, ondelete='cascade'
-    )
+    server_id = fields.Many2one('mcp.server', string='MCP Server', required=True, ondelete='cascade')
 
 
 class McpServerResource(models.Model):
@@ -262,17 +142,10 @@ class McpServerResource(models.Model):
     _description = 'MCP Server Resource'
     _order = 'name'
     _inherit = ['mail.thread', 'mail.activity.mixin']
-
-    name = fields.Char(
-        string='Name',
-        required=True,
-        help='Data sources that provide contextual information to AI applications (e.g., file contents, database records, API responses)',
-    )
+    name = fields.Char(string='Name', required=True)
     description = fields.Text(string='Description')
     active = fields.Boolean(default=True)
-    server_id = fields.Many2one(
-        'mcp.server', string='MCP Server', required=True, ondelete='cascade'
-    )
+    server_id = fields.Many2one('mcp.server', string='MCP Server', required=True, ondelete='cascade')
 
 
 class McpServerPrompt(models.Model):
@@ -280,14 +153,7 @@ class McpServerPrompt(models.Model):
     _description = 'MCP Server Prompt'
     _order = 'name'
     _inherit = ['mail.thread', 'mail.activity.mixin']
-
-    name = fields.Char(
-        string='Name',
-        required=True,
-        help='Reusable templates that help structure interactions with language models (e.g., system prompts, few-shot examples)',
-    )
+    name = fields.Char(string='Name', required=True)
     description = fields.Text(string='Description')
     active = fields.Boolean(default=True)
-    server_id = fields.Many2one(
-        'mcp.server', string='MCP Server', required=True, ondelete='cascade'
-    )
+    server_id = fields.Many2one('mcp.server', string='MCP Server', required=True, ondelete='cascade')

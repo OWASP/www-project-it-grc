@@ -16,11 +16,61 @@
             </field>
         </record>
 
+        <record id="mcp_server_scan_view_list" model="ir.ui.view">
+            <field name="name">mcp.server.scan.list</field>
+            <field name="model">mcp.server.scan</field>
+            <field name="arch" type="xml">
+                <list string="Scan History" create="0" edit="0" delete="0">
+                    <field name="scan_date"/>
+                    <field name="status"/>
+                    <field name="protocol_version"/>
+                    <field name="auth_type"/>
+                    <field name="tools_count"/>
+                    <field name="resources_count"/>
+                    <field name="prompts_count"/>
+                    <field name="risk_score"/>
+                    <field name="risk_level"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="mcp_server_scan_view_form" model="ir.ui.view">
+            <field name="name">mcp.server.scan.form</field>
+            <field name="model">mcp.server.scan</field>
+            <field name="arch" type="xml">
+                <form string="MCP Server Scan" create="0" edit="0">
+                    <sheet>
+                        <group>
+                            <field name="server_id"/>
+                            <field name="scan_date"/>
+                            <field name="status"/>
+                        </group>
+                        <group>
+                            <field name="protocol_version"/>
+                            <field name="auth_type"/>
+                            <field name="tools_count"/>
+                            <field name="resources_count"/>
+                            <field name="prompts_count"/>
+                            <field name="risk_score"/>
+                            <field name="risk_level"/>
+                        </group>
+                        <field name="findings_json"/>
+                        <field name="error_message" invisible="not error_message"/>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
         <record id="mcp_server_view_form" model="ir.ui.view">
             <field name="name">mcp.server.form</field>
             <field name="model">mcp.server</field>
             <field name="arch" type="xml">
                 <form string="MCP Server">
+                    <header>
+                        <button name="action_scan_mcp_server" type="object" string="Scan MCP Server"
+                                class="oe_highlight" icon="fa-search"
+                                invisible="transport != 'http' or not endpoint_url"/>
+                    </header>
                     <sheet>
                         <group>
                             <group string="Server">
@@ -63,29 +113,45 @@
                                     <field name="prompts_count"/>
                                 </group>
                             </page>
-                            <page string="Tools">
-                                <field name="tool_ids">
-                                    <list editable="bottom">
-                                        <field name="name"/>
-                                        <field name="description"/>
+                            <page string="Scan History">
+                                <field name="scan_history_ids" readonly="1" context="{'default_server_id': id}">
+                                    <list create="0" edit="0" delete="0">
+                                        <field name="scan_date"/>
+                                        <field name="status"/>
+                                        <field name="protocol_version"/>
+                                        <field name="tools_count"/>
+                                        <field name="resources_count"/>
+                                        <field name="prompts_count"/>
+                                        <field name="risk_score"/>
+                                        <field name="risk_level"/>
                                     </list>
+                                    <form create="0" edit="0">
+                                        <sheet>
+                                            <group>
+                                                <field name="scan_date"/>
+                                                <field name="status"/>
+                                                <field name="protocol_version"/>
+                                                <field name="auth_type"/>
+                                                <field name="tools_count"/>
+                                                <field name="resources_count"/>
+                                                <field name="prompts_count"/>
+                                                <field name="risk_score"/>
+                                                <field name="risk_level"/>
+                                            </group>
+                                            <field name="findings_json"/>
+                                            <field name="error_message" invisible="not error_message"/>
+                                        </sheet>
+                                    </form>
                                 </field>
+                            </page>
+                            <page string="Tools">
+                                <field name="tool_ids"><list editable="bottom"><field name="name"/><field name="description"/></list></field>
                             </page>
                             <page string="Resources">
-                                <field name="resource_ids">
-                                    <list editable="bottom">
-                                        <field name="name"/>
-                                        <field name="description"/>
-                                    </list>
-                                </field>
+                                <field name="resource_ids"><list editable="bottom"><field name="name"/><field name="description"/></list></field>
                             </page>
                             <page string="Prompts">
-                                <field name="prompt_ids">
-                                    <list editable="bottom">
-                                        <field name="name"/>
-                                        <field name="description"/>
-                                    </list>
-                                </field>
+                                <field name="prompt_ids"><list editable="bottom"><field name="name"/><field name="description"/></list></field>
                             </page>
                         </notebook>
                     </sheet>
@@ -100,7 +166,6 @@
             <field name="view_mode">list,form</field>
             <field name="group_ids" eval="[(4, ref('group_ai'))]"/>
         </record>
-
         <menuitem id="mcp_server_menu_root" name="IA" sequence="90"
                   parent="grcbit_base.menu_root" groups="grcbit_ai.group_ai"/>
         <menuitem id="mcp_server_menu" name="MCP Server" parent="mcp_server_menu_root"
