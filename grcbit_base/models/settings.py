@@ -13,8 +13,8 @@ class ItComponents(models.Model):
     _name ='it.components'
     _inherit = ["mail.thread", "mail.activity.mixin"]
 
-    name = fields.Char(string="Name", tracking=True)
-    description = fields.Text(string="Description", tracking=True)
+    name = fields.Char(string="Name", tracking=True, translate=True)
+    description = fields.Text(string="Description", tracking=True, translate=True)
     it_inventory_count = fields.Integer(string="IT Inventory Count")
     active = fields.Boolean(default=True)
 
@@ -44,9 +44,9 @@ class TCPPorts(models.Model):
     _name = 'tcp.ports'
     _inherit = ["mail.thread", "mail.activity.mixin"]
 
-    name = fields.Char(string="Name", tracking=True)
+    name = fields.Char(string="Name", tracking=True, translate=True)
     #it_inventory_ids = fields.Many2many('it.inventory', 'it_inventory_tcp_ports_rel', 'tcp_ports_id', 'it_inventory_id', string="It system")
-    description = fields.Text(string="Description", tracking=True)
+    description = fields.Text(string="Description", tracking=True, translate=True)
     it_inventory_count = fields.Integer(string="IT Inventory Count")
     active = fields.Boolean(default=True)
 
