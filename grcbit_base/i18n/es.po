@@ -811,13 +811,6 @@ msgid "Numerical value for the recovery time objective duration."
 msgstr "Valor numérico de la duración del objetivo de tiempo de recuperación."
 
 #. module: grcbit_base
-#. odoo-javascript
-#: code:addons/grcbit_base/static/src/js/many2many.js:0
-#: code:addons/grcbit_base/static/src/js/many2many_open.js:0
-msgid "Open: "
-msgstr "Abierto: "
-
-#. module: grcbit_base
 #: model:ir.model.fields,help:grcbit_base.field_third_party__description
 #: model:ir.model.fields,help:grcbit_base.field_third_party__name
 msgid ""

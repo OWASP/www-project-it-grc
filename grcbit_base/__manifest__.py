@@ -26,8 +26,7 @@
     ],
     'assets':{
         'web.assets_backend':[
-            'grcbit_base/static/src/js/user_menu_items.js',
-            'grcbit_base/static/src/js/many2many_tags.js',
+            'grcbit_base/static/src/js/relational_fields.js',
         ]
     },
     'installable': True,
