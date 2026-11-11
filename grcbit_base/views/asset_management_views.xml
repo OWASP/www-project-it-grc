@@ -110,6 +110,12 @@
                         <field name="tcp_ports_id" options="{'no_quick_create': True, 'no_create_edit': True, 'no_create': True}"/>
                         <field name="tcp_port_description"/>
                       </list>
+                      <form>
+                        <group>
+                          <field name="tcp_ports_id" options="{'no_create': True}"/>
+                          <field name="tcp_port_description"/>
+                        </group>
+                      </form>
                     </field>
                   </form>
                 </field>
@@ -125,6 +131,50 @@
             </notebook>
             <chatter/>
           </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="it_inventory_component_form" model="ir.ui.view">
+      <field name="name">IT System Component</field>
+      <field name="model">it.inventory.it.component</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="it_component_id"/>
+              <field name="ip"/>
+              <field name="url" widget="url"/>
+              <field name="is_cloud" widget="boolean_toggle"/>
+              <field name="description"/>
+              <field name="responsible" widget="many2one_avatar_user"/>
+            </group>
+            <field name="tcp_inventory_ids">
+              <list editable="bottom">
+                <field name="tcp_ports_id" options="{'no_create': True}"/>
+                <field name="tcp_port_description"/>
+              </list>
+              <form>
+                <group>
+                  <field name="tcp_ports_id" options="{'no_create': True}"/>
+                  <field name="tcp_port_description"/>
+                </group>
+              </form>
+            </field>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="it_inventory_tcp_port_form" model="ir.ui.view">
+      <field name="name">IT Component TCP Port</field>
+      <field name="model">it_inventory.tcp_ports.grc</field>
+      <field name="arch" type="xml">
+        <form>
+          <group>
+            <field name="tcp_ports_id" options="{'no_create': True}"/>
+            <field name="tcp_port_description"/>
+          </group>
         </form>
       </field>
     </record>
