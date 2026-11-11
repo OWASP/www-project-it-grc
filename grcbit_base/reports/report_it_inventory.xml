@@ -32,7 +32,7 @@
               <div class="row" style="font-size:12px;">
                 <div class="row" style="font-size:12px;">
                   <div class="col-6" style="text-align:center;"><strong>IT Components:</strong></div>
-                  <div class="col-6" style="text-align:center;"><strong>TCP Ports:</strong></div>
+                  <div class="col-6" style="text-align:center;"><strong>Unassigned TCP Ports:</strong></div>
 	        </div>
                 <div class="row" style="font-size:12px;">
                   <div class="col-6" style="border: 1px solid;text-align:left">
@@ -44,11 +44,21 @@
 			  <li> Cloud Hosted: <t t-esc="it.is_cloud"/> </li>
 			  <li> Description: <t t-esc="it.description"/> </li>
 			  <li> Responsible: <t t-esc="it.responsible.name"/> </li>
+                          <li> TCP Ports:
+                            <ul>
+                              <t t-foreach="it.tcp_inventory_ids" t-as="tcp">
+                                <li><t t-esc="tcp.tcp_ports_id.name"/> -
+                                  <t t-esc="tcp.business_justification"/> -
+                                  <t t-esc="tcp.is_open"/>
+                                </li>
+                              </t>
+                            </ul>
+                          </li>
 		      </ul>
                     </t>
                   </div>
                   <div class="col-6" style="border: 1px solid;text-align:left">
-                    <t t-foreach="o.tcp_inventory_ids" t-as="tcp">		
+                    <t t-foreach="o.tcp_inventory_ids.filtered(lambda port: not port.it_inventory_component_id)" t-as="tcp">
 		      <ul>
 		        <li> TCP Port: <t t-esc="tcp.tcp_ports_id.name"/> </li>
 		        <li> Business Justification: <t t-esc="tcp.business_justification"/> </li>

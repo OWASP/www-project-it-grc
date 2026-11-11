@@ -1009,7 +1009,6 @@ msgid "System Name"
 msgstr "Nombre Sistema"
 
 #. module: grcbit_base
-#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__tcp_inventory_ids
 #: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_tcp_ports_grc__tcp_ports_id
 msgid "TCP Port"
 msgstr "Puerto TCP"
@@ -1022,6 +1021,7 @@ msgstr "El nombre del puerto TCP ya existe."
 #. module: grcbit_base
 #: model:ir.actions.act_window,name:grcbit_base.tcp_ports_action
 #: model:ir.ui.menu,name:grcbit_base.menu_tcp_ports
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_it_component__tcp_inventory_ids
 #: model_terms:ir.ui.view,arch_db:grcbit_base.it_inventory_form
 msgid "TCP Ports"
 msgstr "Puertos TCP"
@@ -1199,3 +1199,28 @@ msgstr "Puertos TCP"
 #: model:ir.model,name:grcbit_base.model_third_party
 msgid "third.party"
 msgstr "Tercero"
+
+#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__tcp_inventory_ids
+msgid "Unassigned TCP Ports"
+msgstr "Puertos TCP sin asignar"
+
+#. module: grcbit_base
+#. odoo-python
+msgid "The selected IT component does not exist."
+msgstr "El componente de TI seleccionado no existe."
+
+#. module: grcbit_base
+#. odoo-python
+msgid "The component must belong to the same IT system as the unassigned port."
+msgstr "El componente debe pertenecer al mismo sistema de TI que el puerto sin asignar."
+
+#. module: grcbit_base
+#. odoo-python
+msgid "A TCP port must belong to an IT component or an IT system."
+msgstr "Un puerto TCP debe pertenecer a un componente o a un sistema de TI."
+
+#. module: grcbit_base
+#. odoo-python
+msgid "A TCP port cannot belong to both an IT system and an IT component."
+msgstr "Un puerto TCP no puede pertenecer a la vez a un sistema y a un componente de TI."

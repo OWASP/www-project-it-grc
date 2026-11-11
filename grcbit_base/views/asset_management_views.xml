@@ -71,7 +71,6 @@
         <list>
           <field name="name"/><field name="environment"/>
           <field name="it_component_ids" widget="many2many_tags_open" options="{'color_field':'color'}"/>
-          <field name="tcp_inventory_ids" widget="many2many_tags_open" options="{'color_field':'color'}"/>
           <field name="description" optional="hide"/><field name="users_qty" optional="hide"/>
           <field name="attachment" widget="many2many_binary" optional="hide"/>
         </list>
@@ -96,25 +95,32 @@
             <notebook>
               <page name="it_component" string="IT Component">
                 <field name="it_component_ids">
-                  <list editable="bottom">
+                  <list editable="bottom" open_form_view="1">
                     <field name="it_component_id" options="{'no_quick_create': True, 'no_create_edit': True, 'no_create': True}"/>
                     <field name="ip"/><field name="url" widget="url"/><field name="is_cloud" widget="boolean_toggle"/>
                     <field name="description" string="Description"/><field name="responsible" widget="many2one_avatar_user"/>
                   </list>
-                  <form><group>
-                    <field name="it_component_id"/><field name="ip"/><field name="url" widget="url"/>
-                    <field name="is_cloud" widget="boolean_toggle"/><field name="description"/><field name="responsible" widget="many2one_avatar_user"/>
-                  </group></form>
+                  <form>
+                    <group>
+                      <field name="it_component_id"/><field name="ip"/><field name="url" widget="url"/>
+                      <field name="is_cloud" widget="boolean_toggle"/><field name="description"/><field name="responsible" widget="many2one_avatar_user"/>
+                    </group>
+                    <field name="tcp_inventory_ids">
+                      <list editable="bottom">
+                        <field name="tcp_ports_id" options="{'no_quick_create': True, 'no_create_edit': True, 'no_create': True}"/>
+                        <field name="business_justification" string="Business Justification"/>
+                        <field name="is_open" string="Internet Exposed" widget="boolean_toggle"/>
+                      </list>
+                    </field>
+                  </form>
                 </field>
-              </page>
-              <page name="tcp_ports" string="TCP Ports">
-                <field name="tcp_inventory_ids">
-                  <list editable="bottom">
-                    <field name="tcp_ports_id" options="{'no_quick_create': True, 'no_create_edit': True, 'no_create': True}"/>
+                <field name="tcp_inventory_ids" string="Unassigned TCP Ports" domain="[('it_inventory_component_id', '=', False)]">
+                  <list editable="bottom" create="false">
+                    <field name="tcp_ports_id" readonly="1"/>
                     <field name="business_justification" string="Business Justification"/>
                     <field name="is_open" string="Internet Exposed" widget="boolean_toggle"/>
+                    <field name="it_inventory_component_id" domain="[('it_inventory_id', '=', parent.id)]" options="{'no_create': True}"/>
                   </list>
-                  <form><group><field name="tcp_ports_id"/><field name="business_justification"/><field name="is_open" widget="boolean_toggle"/></group></form>
                 </field>
               </page>
             </notebook>

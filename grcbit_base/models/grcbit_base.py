@@ -4,6 +4,7 @@ import logging
 import random as r
 
 from odoo import api, fields, models, _
+from odoo.exceptions import ValidationError
 
 _logger = logging.getLogger(__name__)
 
@@ -57,7 +58,7 @@ class ItInventory(models.Model):
     attachment = fields.Many2many('ir.attachment', string=_("Attachment"), tracking=True)
     data_inventory_count = fields.Integer(string=_("Data Asset Count"))
     active = fields.Boolean(default=True)
-    tcp_inventory_ids = fields.One2many('it_inventory.tcp_ports.grc', 'it_inventory_id', string="TCP Port", auto_join=True)
+    tcp_inventory_ids = fields.One2many('it_inventory.tcp_ports.grc', 'it_inventory_id', string="Unassigned TCP Ports")
     it_component_ids = fields.One2many('it.inventory.it.component','it_inventory_id',string='IT Component', auto_join=True)
 
     _name_uniq = models.Constraint(
@@ -265,6 +266,7 @@ class ItInventoryItComponent(models.Model):
     _rec_name = 'it_component_id'
     it_inventory_id = fields.Many2one('it.inventory', string='IT Asset', tracking=True)
     it_component_id = fields.Many2one('it.components', string='IT Component', tracking=True)
+    tcp_inventory_ids = fields.One2many('it_inventory.tcp_ports.grc', 'it_inventory_component_id', string="TCP Ports")
     ip = fields.Char(string=_('IP'), tracking=True)
     url = fields.Char(string=_('URL'), tracking=True)
     is_cloud = fields.Boolean(string=_('Cloud Hosted?'), required=True, tracking=True)
@@ -321,7 +323,10 @@ class TCPPorts(models.Model):
         res = super().web_read_group(domain, groupby, aggregates, limit=limit, offset=offset, order=order, **kwargs)
         for i in self.env['tcp.ports'].search([]):
             data_assets = self.env['it_inventory.tcp_ports.grc'].search([('tcp_ports_id', 'in', [i.id] )])
-            self.env['tcp.ports'].sudo().search([('id','=',i.id)]).sudo().write({'it_inventory_count':len(data_assets)})
+            systems = data_assets.mapped('it_inventory_component_id.it_inventory_id') | data_assets.filtered(
+                lambda port: not port.it_inventory_component_id
+            ).mapped('it_inventory_id')
+            self.env['tcp.ports'].sudo().search([('id','=',i.id)]).sudo().write({'it_inventory_count':len(systems)})
         return res
 
 class TCPJustification(models.Model):
@@ -329,9 +334,33 @@ class TCPJustification(models.Model):
     _rec_name = 'tcp_ports_id'
     tcp_ports_id = fields.Many2one('tcp.ports', string="TCP Port")
     it_inventory_id = fields.Many2one('it.inventory', string="IT System")
+    it_inventory_component_id = fields.Many2one(
+        'it.inventory.it.component', string="IT Component", ondelete='restrict',
+    )
     business_justification = fields.Text(string="Bussiness justification")
     is_open = fields.Boolean(string="Is open", default=True)
     color = fields.Integer(string="Color", default=lambda x: x.default_color())
+
+    def write(self, vals):
+        if vals.get('it_inventory_component_id'):
+            component = self.env['it.inventory.it.component'].browse(vals['it_inventory_component_id']).exists()
+            if not component:
+                raise ValidationError(_("The selected IT component does not exist."))
+            system_id = vals.get('it_inventory_id')
+            for port in self:
+                legacy_system_id = port.it_inventory_id.id or system_id
+                if legacy_system_id and legacy_system_id != component.it_inventory_id.id:
+                    raise ValidationError(_("The component must belong to the same IT system as the unassigned port."))
+            vals = dict(vals, it_inventory_id=False)
+        return super().write(vals)
+
+    @api.constrains('it_inventory_id', 'it_inventory_component_id')
+    def _check_inventory_link(self):
+        for port in self:
+            if not port.it_inventory_id and not port.it_inventory_component_id:
+                raise ValidationError(_("A TCP port must belong to an IT component or an IT system."))
+            if port.it_inventory_id and port.it_inventory_component_id:
+                raise ValidationError(_("A TCP port cannot belong to both an IT system and an IT component."))
 
     def default_color(self):
         x = r.randrange(11)
