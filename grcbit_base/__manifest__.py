@@ -6,16 +6,14 @@
     'author':"grc4ciso",
     'website': "https://grc4ciso.com/",
     'category': 'grc4ciso',
-    'version': '19.0.1.0.2',
+    'version': '19.0.1.0.3',
     'depends': [
         'base',
         'hr',
-        'board',
         'mail',
         #'grcbit_compliance',
     ],
 
-    # always loaded
     'data': [
         'security/res_groups.xml',
         'security/ir.model.access.csv',
@@ -23,7 +21,6 @@
         'data/it.components.csv',
         'data/tcp.ports.csv',
         'views/asset_management_views.xml',
-        'views/dashboard_view.xml',
         'views/menuitems.xml',
         'views/settings_views.xml',
         #'reports/report_data_asset.xml',
