@@ -15,8 +15,8 @@ class DataClassification(models.Model):
     _description = 'Data Classification'
     
 
-    name = fields.Char(string=_('Data Classification'), required=True, help="Categorizing data based on its sensitivity, importance, and predefined criteria.", tracking=True)
-    description = fields.Text(string=_('Description'), required=True, help="Categorizing data based on its sensitivity, importance, and predefined criteria.", tracking=True)
+    name = fields.Char(string=_('Data Classification'), required=True, help="Categorizing data based on its sensitivity, importance, and predefined criteria.", tracking=True, translate=True)
+    description = fields.Text(string=_('Description'), required=True, help="Categorizing data based on its sensitivity, importance, and predefined criteria.", tracking=True, translate=True)
     data_inventory_count = fields.Integer(string=_("Data Asset Count"))
     active = fields.Boolean(default=True)
     _name_uniq = models.Constraint(

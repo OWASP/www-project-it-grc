@@ -970,6 +970,11 @@ msgid "Staging"
 msgstr "Staging"
 
 #. module: grcbit_base
+#: model:it.environment,name:grcbit_base.it_environment_testing
+msgid "Testing"
+msgstr "Pruebas"
+
+#. module: grcbit_base
 #: model:ir.actions.act_window,name:grcbit_base.it_environment_action
 #: model:ir.ui.menu,name:grcbit_base.menu_it_environment
 msgid "IT Environments"
@@ -1069,8 +1074,7 @@ msgstr "Tercero"
 #. module: grcbit_base
 #: model:ir.model.fields,help:grcbit_base.field_data_inventory__rpo_unit
 msgid "Time unit for the recovery point objective duration."
-msgstr ""
-"Unidad de tiempo de la duración del objetivo de punto de recuperación."
+msgstr "Unidad de tiempo de la duración del objetivo de punto de recuperación."
 
 #. module: grcbit_base
 #: model:ir.model.fields,help:grcbit_base.field_data_inventory_business_process__rto_unit
@@ -1213,7 +1217,9 @@ msgstr "El componente de TI seleccionado no existe."
 #. module: grcbit_base
 #. odoo-python
 msgid "The component must belong to the same IT system as the unassigned port."
-msgstr "El componente debe pertenecer al mismo sistema de TI que el puerto sin asignar."
+msgstr ""
+"El componente debe pertenecer al mismo sistema de TI que el puerto sin "
+"asignar."
 
 #. module: grcbit_base
 #. odoo-python
@@ -1223,4 +1229,3453 @@ msgstr "Un puerto TCP debe pertenecer a un componente o a un sistema de TI."
 #. module: grcbit_base
 #. odoo-python
 msgid "A TCP port cannot belong to both an IT system and an IT component."
-msgstr "Un puerto TCP no puede pertenecer a la vez a un sistema y a un componente de TI."
+msgstr ""
+"Un puerto TCP no puede pertenecer a la vez a un sistema y a un componente de "
+"TI."
+
+#. module: grcbit_base
+#: model:data.classification,name:grcbit_base.data_classification_public
+msgid "Public"
+msgstr "Público"
+
+#. module: grcbit_base
+#: model:data.classification,description:grcbit_base.data_classification_public
+msgid ""
+"Information approved for public disclosure. Unauthorized disclosure is "
+"expected to cause little or no confidentiality harm. Examples include "
+"published marketing materials, public websites, press releases, product "
+"information, and other content intentionally released outside the "
+"organization. Integrity and availability requirements may still apply."
+msgstr ""
+"Información aprobada para su divulgación pública. La divulgación no "
+"autorizada causaría poco o ningún daño a la confidencialidad. Algunos "
+"ejemplos son materiales de marketing publicados, sitios web públicos, "
+"comunicados de prensa, información de productos y otros contenidos "
+"publicados intencionalmente fuera de la organización. Aun así, pueden "
+"aplicarse requisitos de integridad y disponibilidad."
+
+#. module: grcbit_base
+#: model:data.classification,name:grcbit_base.data_classification_internal
+msgid "Internal"
+msgstr "Interno"
+
+#. module: grcbit_base
+#: model:data.classification,description:grcbit_base.data_classification_internal
+msgid ""
+"Information intended primarily for authorized internal business use and not "
+"for general public distribution. Unauthorized disclosure could cause limited "
+"operational, reputational, or business impact. Examples include internal "
+"procedures, routine internal communications, organizational charts, and non-"
+"sensitive project documentation. Access should be limited to personnel and "
+"third parties with a legitimate business need."
+msgstr ""
+"Información destinada principalmente al uso interno autorizado y no a su "
+"distribución general al público. Su divulgación no autorizada podría causar "
+"un impacto operativo, reputacional o empresarial limitado. Algunos ejemplos "
+"son procedimientos internos, comunicaciones internas habituales, "
+"organigramas y documentación de proyectos no sensibles. El acceso debe "
+"limitarse al personal y a terceros con una necesidad comercial legítima."
+
+#. module: grcbit_base
+#: model:data.classification,name:grcbit_base.data_classification_confidential
+msgid "Confidential"
+msgstr "Confidencial"
+
+#. module: grcbit_base
+#: model:data.classification,description:grcbit_base.data_classification_confidential
+msgid ""
+"Sensitive business or personal information requiring controlled access and "
+"protection against unauthorized disclosure, alteration, or loss. "
+"Unauthorized exposure could cause significant financial, legal, regulatory, "
+"privacy, contractual, or reputational harm. Examples may include customer or "
+"employee personal data, contracts, non-public financial information, "
+"security documentation, intellectual property, and business-sensitive "
+"records."
+msgstr ""
+"Información empresarial o personal sensible que requiere acceso controlado y "
+"protección frente a divulgación, alteración o pérdida no autorizadas. Su "
+"exposición no autorizada podría causar daños financieros, legales, "
+"regulatorios, de privacidad, contractuales o reputacionales significativos. "
+"Algunos ejemplos son datos personales de clientes o empleados, contratos, "
+"información financiera no pública, documentación de seguridad, propiedad "
+"intelectual y registros sensibles para el negocio."
+
+#. module: grcbit_base
+#: model:data.classification,name:grcbit_base.data_classification_restricted
+msgid "Restricted"
+msgstr "Restringido"
+
+#. module: grcbit_base
+#: model:data.classification,description:grcbit_base.data_classification_restricted
+msgid ""
+"Highly sensitive information requiring the organization's strongest "
+"protection and strict need-to-know access. Unauthorized disclosure, "
+"modification, loss, or misuse could cause severe business, security, legal, "
+"regulatory, privacy, or safety impact. Examples may include authentication "
+"secrets, private cryptographic keys, privileged credentials, highly "
+"sensitive personal or regulated data, critical security configurations, "
+"merger or acquisition information, and other data specifically designated as "
+"restricted."
+msgstr ""
+"Información altamente sensible que requiere las medidas de protección más "
+"estrictas de la organización y un acceso limitado estrictamente a quienes lo "
+"necesitan. Su divulgación, modificación, pérdida o uso indebidos podrían "
+"causar un impacto empresarial, de seguridad, legal, regulatorio, de "
+"privacidad o de seguridad física grave. Algunos ejemplos son secretos de "
+"autenticación, claves criptográficas privadas, credenciales privilegiadas, "
+"datos personales altamente sensibles o regulados, configuraciones críticas "
+"de seguridad e información sobre fusiones o adquisiciones."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_1_3e76d333
+msgid "Windows Server 2003"
+msgstr "Windows Server 2003"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_1_3e76d333
+msgid ""
+"Legacy Microsoft server OS with Active Directory; end of support and high "
+"migration priority."
+msgstr ""
+"Sistema operativo de servidor heredado de Microsoft con Active Directory; "
+"sin soporte y con alta prioridad de migración."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_2_0af2af5e
+msgid "Windows Server 2008"
+msgstr "Windows Server 2008"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_2_0af2af5e
+msgid ""
+"Microsoft server OS that introduced Server Core and Hyper-V; end of support."
+msgstr ""
+"Sistema operativo de servidor de Microsoft que introdujo Server Core e Hyper-"
+"V; sin soporte."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_3_b1e71c5f
+msgid "Windows Server 2012"
+msgstr "Windows Server 2012"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_3_b1e71c5f
+msgid ""
+"Microsoft server OS with Storage Spaces and Hyper-V improvements; legacy "
+"release."
+msgstr ""
+"Sistema operativo de servidor de Microsoft con mejoras en Storage Spaces e "
+"Hyper-V; versión heredada."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_4_012fc8bc
+msgid "Windows Server 2016"
+msgstr "Windows Server 2016"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_4_012fc8bc
+msgid ""
+"Microsoft server OS with Windows Containers, Nano Server, and security "
+"improvements."
+msgstr ""
+"Sistema operativo de servidor de Microsoft con Windows Containers, Nano "
+"Server y mejoras de seguridad."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_5_9f1e29ff
+msgid "Windows Server 2019"
+msgstr "Windows Server 2019"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_5_9f1e29ff
+msgid ""
+"Microsoft server OS focused on hybrid cloud, containers, and security "
+"integration."
+msgstr ""
+"Sistema operativo de servidor de Microsoft centrado en la nube híbrida, los "
+"contenedores y la integración de seguridad."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_6_f26a8d98
+msgid "Windows Server 2022"
+msgstr "Windows Server 2022"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_6_f26a8d98
+msgid ""
+"Microsoft LTSC server OS with secured-core capabilities, TLS 1.3, and hybrid "
+"integration."
+msgstr ""
+"Sistema operativo de servidor LTSC de Microsoft con funciones de núcleo "
+"protegido, TLS 1.3 e integración híbrida."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_7_8e3d3969
+msgid "Ubuntu 16.04 LTS (Xenial Xerus)"
+msgstr "Ubuntu 16.04 LTS (Xenial Xerus)"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_7_8e3d3969
+msgid ""
+"Canonical Ubuntu LTS release; legacy and normally requires extended "
+"maintenance or migration."
+msgstr ""
+"Versión LTS de Ubuntu de Canonical; heredada y normalmente requiere "
+"mantenimiento extendido o migración."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_8_fc90cab8
+msgid "Ubuntu 18.04 LTS (Bionic Beaver)"
+msgstr "Ubuntu 18.04 LTS (Bionic Beaver)"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_8_fc90cab8
+msgid ""
+"Canonical Ubuntu LTS release with GNOME 3.28 and broad cloud/container "
+"support."
+msgstr ""
+"Versión LTS de Ubuntu de Canonical con GNOME 3.28 y amplia compatibilidad "
+"con la nube y contenedores."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_9_6acbfa3f
+msgid "Ubuntu 20.04 LTS (Focal Fossa)"
+msgstr "Ubuntu 20.04 LTS (Focal Fossa)"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_9_6acbfa3f
+msgid ""
+"Canonical Ubuntu LTS release with Linux kernel 5.4 and enterprise cloud "
+"support."
+msgstr ""
+"Versión LTS de Ubuntu de Canonical con el kernel Linux 5.4 y soporte "
+"empresarial en la nube."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_10_5bf34135
+msgid "Ubuntu 21.04 (Hirsute Hippo)"
+msgstr "Ubuntu 21.04 (Hirsute Hippo)"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_10_5bf34135
+#: model:it.components,description:__export__.it_components_11_725c8024
+msgid ""
+"Short-lived Ubuntu release; end of life and unsuitable for supported "
+"production use."
+msgstr ""
+"Versión de Ubuntu de corta duración; llegó al fin de su vida útil y no es "
+"adecuada para uso en producción con soporte."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_11_725c8024
+msgid "Ubuntu 21.10 (Impish Indri)"
+msgstr "Ubuntu 21.10 (Impish Indri)"
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_12_40a1f14f
+msgid "CentOS 6"
+msgstr "CentOS 6"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_12_40a1f14f
+msgid ""
+"Legacy community enterprise Linux distribution based on RHEL 6; end of life."
+msgstr ""
+"Distribución comunitaria heredada de Linux empresarial basada en RHEL 6; "
+"llegó al fin de su vida útil."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_13_956d1183
+msgid "CentOS 7"
+msgstr "CentOS 7"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_13_956d1183
+msgid "Community enterprise Linux distribution based on RHEL 7; end of life."
+msgstr ""
+"Distribución comunitaria de Linux empresarial basada en RHEL 7; llegó al fin "
+"de su vida útil."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_14_c75f9fe1
+msgid "CentOS Linux 8"
+msgstr "CentOS Linux 8"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_14_c75f9fe1
+msgid ""
+"Final traditional CentOS Linux major release before the transition to CentOS "
+"Stream; end of life."
+msgstr ""
+"Última versión principal tradicional de CentOS Linux antes de la transición "
+"a CentOS Stream; llegó al fin de su vida útil."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_15_07e76219
+msgid "Red Hat Enterprise Linux 6 (RHEL 6)"
+msgstr "Red Hat Enterprise Linux 6 (RHEL 6)"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_15_07e76219
+msgid ""
+"Legacy Red Hat enterprise Linux release with extended lifecycle "
+"considerations."
+msgstr ""
+"Versión heredada de Red Hat Enterprise Linux que requiere considerar el "
+"ciclo de vida extendido."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_16_ce20e33d
+msgid "Red Hat Enterprise Linux 7 (RHEL 7)"
+msgstr "Red Hat Enterprise Linux 7 (RHEL 7)"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_16_ce20e33d
+msgid ""
+"Red Hat enterprise Linux release featuring systemd, XFS, containers, and "
+"SELinux improvements."
+msgstr ""
+"Versión de Red Hat Enterprise Linux con systemd, XFS, contenedores y mejoras "
+"de SELinux."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_17_5d5e3955
+msgid "Red Hat Enterprise Linux 8 (RHEL 8)"
+msgstr "Red Hat Enterprise Linux 8 (RHEL 8)"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_17_5d5e3955
+msgid ""
+"Red Hat enterprise Linux release with Application Streams, DNF, and "
+"container tooling."
+msgstr ""
+"Versión de Red Hat Enterprise Linux con Application Streams, DNF y "
+"herramientas para contenedores."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_18_ead8bad9
+msgid "Oracle Solaris 10"
+msgstr "Oracle Solaris 10"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_18_ead8bad9
+msgid ""
+"Oracle UNIX operating system with Zones, ZFS, DTrace, and enterprise "
+"virtualization features."
+msgstr ""
+"Sistema operativo UNIX de Oracle con Zones, ZFS, DTrace y funciones de "
+"virtualización empresarial."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_19_9e71a825
+msgid "Oracle Solaris 11"
+msgstr "Oracle Solaris 11"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_19_9e71a825
+msgid ""
+"Oracle UNIX operating system with IPS packaging, ZFS, Zones, and security "
+"enhancements."
+msgstr ""
+"Sistema operativo UNIX de Oracle con paquetes IPS, ZFS, Zones y mejoras de "
+"seguridad."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_20_29bd37c9
+msgid "PostgreSQL 9.x Series"
+msgstr "Serie PostgreSQL 9.x"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_20_29bd37c9
+msgid ""
+"Legacy PostgreSQL database family; individual minor versions have different "
+"lifecycle status."
+msgstr ""
+"Familia heredada de bases de datos PostgreSQL; las distintas versiones "
+"menores tienen estados de ciclo de vida diferentes."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_21_3bb2c336
+msgid "PostgreSQL 10"
+msgstr "PostgreSQL 10"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_21_3bb2c336
+msgid ""
+"PostgreSQL release with logical replication and declarative table "
+"partitioning; end of support."
+msgstr ""
+"Versión de PostgreSQL con replicación lógica y particionado declarativo de "
+"tablas; sin soporte."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_22_b13939f9
+msgid "PostgreSQL 11"
+msgstr "PostgreSQL 11"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_22_b13939f9
+msgid ""
+"PostgreSQL release with improved partitioning, parallelism, and indexing; "
+"end of support."
+msgstr ""
+"Versión de PostgreSQL con mejoras de particionado, paralelismo e indexación; "
+"sin soporte."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_23_1ee53a94
+msgid "PostgreSQL 12"
+msgstr "PostgreSQL 12"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_23_1ee53a94
+msgid ""
+"PostgreSQL release with query, indexing, partitioning, and WAL improvements."
+msgstr ""
+"Versión de PostgreSQL con mejoras en consultas, indexación, particionado y "
+"WAL."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_24_2d1c57c8
+msgid "PostgreSQL 13"
+msgstr "PostgreSQL 13"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_24_2d1c57c8
+msgid ""
+"PostgreSQL release with indexing, vacuuming, partitioning, and replication "
+"improvements."
+msgstr ""
+"Versión de PostgreSQL con mejoras en indexación, limpieza, particionado y "
+"replicación."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_25_f7e3c541
+msgid "PostgreSQL 14"
+msgstr "PostgreSQL 14"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_25_f7e3c541
+msgid ""
+"PostgreSQL release with performance, connection scaling, replication, and "
+"observability improvements."
+msgstr ""
+"Versión de PostgreSQL con mejoras de rendimiento, escalamiento de "
+"conexiones, replicación y observabilidad."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_26_5a597bf3
+msgid "MySQL 5.x Series"
+msgstr "Serie MySQL 5.x"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_26_5a597bf3
+msgid ""
+"Legacy MySQL database family; version-specific support status must be "
+"reviewed."
+msgstr ""
+"Familia heredada de bases de datos MySQL; debe revisarse el estado de "
+"soporte de cada versión."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_27_b58f4704
+msgid "MySQL 8.0"
+msgstr "MySQL 8.0"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_27_b58f4704
+msgid ""
+"MySQL release with transactional data dictionary, roles, window functions, "
+"and security enhancements."
+msgstr ""
+"Versión de MySQL con diccionario de datos transaccional, roles, funciones de "
+"ventana y mejoras de seguridad."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_28_e4ebc234
+msgid "MySQL 8.0.23"
+msgstr "MySQL 8.0.23"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_28_e4ebc234
+msgid ""
+"Specific MySQL 8.0 maintenance release retained for asset inventory "
+"compatibility."
+msgstr ""
+"Versión específica de mantenimiento de MySQL 8.0 conservada por "
+"compatibilidad con el inventario de activos."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_29_7458a703
+msgid "MariaDB 5.x Series"
+msgstr "Serie MariaDB 5.x"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_29_7458a703
+msgid "Legacy MariaDB database family compatible with older MySQL workloads."
+msgstr ""
+"Familia heredada de bases de datos MariaDB compatible con cargas de trabajo "
+"antiguas de MySQL."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_30_f26cb02b
+msgid "MariaDB 10.0"
+msgstr "MariaDB 10.0"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_30_f26cb02b
+msgid ""
+"MariaDB release with Galera Cluster and replication enhancements; legacy "
+"release."
+msgstr ""
+"Versión de MariaDB con mejoras de Galera Cluster y replicación; versión "
+"heredada."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_31_9ea540d3
+msgid "MariaDB 10.1"
+msgstr "MariaDB 10.1"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_31_9ea540d3
+msgid ""
+"MariaDB release with security, encryption, and multi-source replication "
+"improvements."
+msgstr ""
+"Versión de MariaDB con mejoras de seguridad, cifrado y replicación "
+"multiorigen."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_32_b5709edb
+msgid "MariaDB 10.2"
+msgstr "MariaDB 10.2"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_32_b5709edb
+msgid ""
+"MariaDB release with window functions, JSON-related functionality, and "
+"performance improvements."
+msgstr ""
+"Versión de MariaDB con funciones de ventana, funcionalidades relacionadas "
+"con JSON y mejoras de rendimiento."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_33_d9835ddd
+msgid "MariaDB 10.3"
+msgstr "MariaDB 10.3"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_33_d9835ddd
+msgid ""
+"MariaDB release with system-versioned tables, sequences, and Oracle "
+"compatibility features."
+msgstr ""
+"Versión de MariaDB con tablas versionadas por el sistema, secuencias y "
+"funciones de compatibilidad con Oracle."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_34_521f8885
+msgid "MariaDB 10.4"
+msgstr "MariaDB 10.4"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_34_521f8885
+msgid ""
+"MariaDB release with account management, Galera, and storage engine "
+"improvements."
+msgstr ""
+"Versión de MariaDB con mejoras en la gestión de cuentas, Galera y el motor "
+"de almacenamiento."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_35_6a8e6957
+msgid "MariaDB 10.5"
+msgstr "MariaDB 10.5"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_35_6a8e6957
+msgid ""
+"MariaDB release with performance, replication, and storage engine "
+"improvements."
+msgstr ""
+"Versión de MariaDB con mejoras de rendimiento, replicación y motor de "
+"almacenamiento."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_36_db4e5fdd
+msgid "SQL Server 2005"
+msgstr "SQL Server 2005"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_36_db4e5fdd
+msgid "Legacy Microsoft relational database release; end of support."
+msgstr ""
+"Versión heredada de la base de datos relacional de Microsoft; sin soporte."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_37_fc192d4c
+msgid "SQL Server 2008"
+msgstr "SQL Server 2008"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_37_fc192d4c
+msgid ""
+"Microsoft database release with spatial data and compression; end of support."
+msgstr ""
+"Versión de la base de datos de Microsoft con datos espaciales y compresión; "
+"sin soporte."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_38_0ede4e1c
+msgid "SQL Server 2008 R2"
+msgstr "SQL Server 2008 R2"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_38_0ede4e1c
+msgid ""
+"Microsoft database release with BI and scalability enhancements; end of "
+"support."
+msgstr ""
+"Versión de la base de datos de Microsoft con mejoras de inteligencia de "
+"negocios y escalabilidad; sin soporte."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_39_1ddfa2b1
+msgid "SQL Server 2012"
+msgstr "SQL Server 2012"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_39_1ddfa2b1
+msgid ""
+"Microsoft database release introducing Always On availability groups; legacy "
+"release."
+msgstr ""
+"Versión de la base de datos de Microsoft que introdujo grupos de "
+"disponibilidad Always On; versión heredada."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_40_06293a6d
+msgid "SQL Server 2014"
+msgstr "SQL Server 2014"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_40_06293a6d
+msgid "Microsoft database release with In-Memory OLTP and cloud integration."
+msgstr ""
+"Versión de la base de datos de Microsoft con OLTP en memoria e integración "
+"con la nube."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_41_2bec676a
+msgid "SQL Server 2016"
+msgstr "SQL Server 2016"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_41_2bec676a
+msgid ""
+"Microsoft database release with Always Encrypted, JSON, Query Store, and "
+"PolyBase."
+msgstr ""
+"Versión de la base de datos de Microsoft con Always Encrypted, JSON, Query "
+"Store y PolyBase."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_42_e01a8856
+msgid "SQL Server 2017"
+msgstr "SQL Server 2017"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_42_e01a8856
+msgid "Microsoft database release supporting Linux and container deployment."
+msgstr ""
+"Versión de la base de datos de Microsoft compatible con Linux y despliegues "
+"en contenedores."
+
+#. module: grcbit_base
+#: model:it.components,name:__export__.it_components_43_84086cec
+msgid "SQL Server 2019"
+msgstr "SQL Server 2019"
+
+#. module: grcbit_base
+#: model:it.components,description:__export__.it_components_43_84086cec
+msgid ""
+"Microsoft database release with intelligent query processing, Linux support, "
+"and data virtualization."
+msgstr ""
+"Versión de la base de datos de Microsoft con procesamiento inteligente de "
+"consultas, soporte para Linux y virtualización de datos."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.windows_server_2025
+msgid "Windows Server 2025"
+msgstr "Windows Server 2025"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.windows_server_2025
+msgid ""
+"Current Microsoft LTSC server OS with hybrid cloud, virtualization, "
+"container, identity, and security enhancements."
+msgstr ""
+"Sistema operativo de servidor LTSC actual de Microsoft con mejoras de nube "
+"híbrida, virtualización, contenedores, identidad y seguridad."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.ubuntu_2204_lts
+msgid "Ubuntu 22.04 LTS (Jammy Jellyfish)"
+msgstr "Ubuntu 22.04 LTS (Jammy Jellyfish)"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.ubuntu_2204_lts
+msgid ""
+"Canonical Ubuntu LTS release widely used for cloud, container, database, and "
+"application workloads."
+msgstr ""
+"Versión LTS de Ubuntu de Canonical ampliamente utilizada para cargas de "
+"trabajo en la nube, contenedores, bases de datos y aplicaciones."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.ubuntu_2404_lts
+msgid "Ubuntu 24.04 LTS (Noble Numbat)"
+msgstr "Ubuntu 24.04 LTS (Noble Numbat)"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.ubuntu_2404_lts
+msgid ""
+"Canonical Ubuntu LTS release for modern cloud, container, AI, and enterprise "
+"workloads."
+msgstr ""
+"Versión LTS de Ubuntu de Canonical para cargas de trabajo modernas de nube, "
+"contenedores, inteligencia artificial y empresas."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.debian_11
+msgid "Debian 11 (Bullseye)"
+msgstr "Debian 11 (Bullseye)"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.debian_11
+msgid ""
+"Stable Debian GNU/Linux release used for servers and container base images."
+msgstr ""
+"Versión estable de Debian GNU/Linux utilizada en servidores e imágenes base "
+"de contenedores."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.debian_12
+msgid "Debian 12 (Bookworm)"
+msgstr "Debian 12 (Bookworm)"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.debian_12
+msgid ""
+"Stable Debian GNU/Linux release with updated kernel, packages, and security "
+"capabilities."
+msgstr ""
+"Versión estable de Debian GNU/Linux con kernel, paquetes y funciones de "
+"seguridad actualizados."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.rhel_9
+msgid "Red Hat Enterprise Linux 9 (RHEL 9)"
+msgstr "Red Hat Enterprise Linux 9 (RHEL 9)"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.rhel_9
+msgid ""
+"Red Hat enterprise Linux release for hybrid cloud, containers, automation, "
+"and security-focused workloads."
+msgstr ""
+"Versión de Red Hat Enterprise Linux para nube híbrida, contenedores, "
+"automatización y cargas de trabajo centradas en la seguridad."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.rocky_linux_8
+msgid "Rocky Linux 8"
+msgstr "Rocky Linux 8"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.rocky_linux_8
+#: model:it.components,description:grcbit_base.alma_linux_8
+msgid ""
+"Community enterprise Linux distribution compatible with the RHEL 8 ecosystem."
+msgstr ""
+"Distribución comunitaria de Linux empresarial compatible con el ecosistema "
+"RHEL 8."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.rocky_linux_9
+msgid "Rocky Linux 9"
+msgstr "Rocky Linux 9"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.rocky_linux_9
+#: model:it.components,description:grcbit_base.alma_linux_9
+msgid ""
+"Community enterprise Linux distribution compatible with the RHEL 9 ecosystem."
+msgstr ""
+"Distribución comunitaria de Linux empresarial compatible con el ecosistema "
+"RHEL 9."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.alma_linux_8
+msgid "AlmaLinux 8"
+msgstr "AlmaLinux 8"
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.alma_linux_9
+msgid "AlmaLinux 9"
+msgstr "AlmaLinux 9"
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.oracle_linux_8
+msgid "Oracle Linux 8"
+msgstr "Oracle Linux 8"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.oracle_linux_8
+msgid ""
+"Enterprise Linux distribution compatible with RHEL 8 and Oracle workloads."
+msgstr ""
+"Distribución de Linux empresarial compatible con RHEL 8 y cargas de trabajo "
+"de Oracle."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.oracle_linux_9
+msgid "Oracle Linux 9"
+msgstr "Oracle Linux 9"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.oracle_linux_9
+msgid ""
+"Enterprise Linux distribution compatible with RHEL 9 and Oracle workloads."
+msgstr ""
+"Distribución de Linux empresarial compatible con RHEL 9 y cargas de trabajo "
+"de Oracle."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.sles_15
+msgid "SUSE Linux Enterprise Server 15"
+msgstr "SUSE Linux Enterprise Server 15"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.sles_15
+msgid ""
+"Enterprise Linux platform for SAP, cloud, container, and business-critical "
+"workloads."
+msgstr ""
+"Plataforma Linux empresarial para SAP y cargas de trabajo de nube, "
+"contenedores y aplicaciones críticas para el negocio."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.amazon_linux_2
+msgid "Amazon Linux 2"
+msgstr "Amazon Linux 2"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.amazon_linux_2
+msgid "AWS-optimized Linux distribution commonly used on Amazon EC2."
+msgstr ""
+"Distribución Linux optimizada para AWS y utilizada habitualmente en Amazon "
+"EC2."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.amazon_linux_2023
+msgid "Amazon Linux 2023"
+msgstr "Amazon Linux 2023"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.amazon_linux_2023
+msgid ""
+"AWS Linux distribution with a predictable release cadence and cloud-focused "
+"security defaults."
+msgstr ""
+"Distribución Linux de AWS con un calendario de versiones predecible y "
+"configuración de seguridad predeterminada orientada a la nube."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.macos_server_asset
+msgid "Apple macOS"
+msgstr "Apple macOS"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.macos_server_asset
+msgid ""
+"Apple desktop operating system that may host developer tools, local agents, "
+"and endpoint workloads."
+msgstr ""
+"Sistema operativo de escritorio de Apple que puede alojar herramientas de "
+"desarrollo, agentes locales y cargas de trabajo en dispositivos finales."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.postgresql_15
+msgid "PostgreSQL 15"
+msgstr "PostgreSQL 15"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.postgresql_15
+msgid ""
+"PostgreSQL release with performance, replication, SQL, backup, and "
+"observability improvements."
+msgstr ""
+"Versión de PostgreSQL con mejoras de rendimiento, replicación, SQL, copias "
+"de seguridad y observabilidad."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.postgresql_16
+msgid "PostgreSQL 16"
+msgstr "PostgreSQL 16"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.postgresql_16
+msgid ""
+"PostgreSQL release with query parallelism, logical replication, monitoring, "
+"and performance improvements."
+msgstr ""
+"Versión de PostgreSQL con mejoras de paralelismo de consultas, replicación "
+"lógica, supervisión y rendimiento."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.postgresql_17
+msgid "PostgreSQL 17"
+msgstr "PostgreSQL 17"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.postgresql_17
+msgid ""
+"PostgreSQL release with vacuum, I/O, replication, JSON, and query "
+"performance improvements."
+msgstr ""
+"Versión de PostgreSQL con mejoras de limpieza, E/S, replicación, JSON y "
+"rendimiento de consultas."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.postgresql_18
+msgid "PostgreSQL 18"
+msgstr "PostgreSQL 18"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.postgresql_18
+msgid ""
+"PostgreSQL major release for modern transactional, analytical, and "
+"extensible database workloads."
+msgstr ""
+"Versión principal de PostgreSQL para cargas de trabajo modernas de bases de "
+"datos transaccionales, analíticas y extensibles."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.mysql_84_lts
+msgid "MySQL 8.4 LTS"
+msgstr "MySQL 8.4 LTS"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.mysql_84_lts
+msgid ""
+"MySQL long-term support release intended for stable enterprise database "
+"deployments."
+msgstr ""
+"Versión de MySQL con soporte a largo plazo para implementaciones "
+"empresariales estables de bases de datos."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.mysql_9_innovation
+msgid "MySQL 9.x Innovation Series"
+msgstr "Serie de innovación MySQL 9.x"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.mysql_9_innovation
+msgid ""
+"MySQL innovation release family for newer database functionality with a "
+"faster release cadence."
+msgstr ""
+"Familia de versiones de innovación de MySQL con nuevas funciones de base de "
+"datos y un ritmo de publicación más rápido."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.mariadb_106
+msgid "MariaDB 10.6 LTS"
+msgstr "MariaDB 10.6 LTS"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.mariadb_106
+msgid "MariaDB long-term support database release for transactional workloads."
+msgstr ""
+"Versión de la base de datos MariaDB con soporte a largo plazo para cargas de "
+"trabajo transaccionales."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.mariadb_1011
+msgid "MariaDB 10.11 LTS"
+msgstr "MariaDB 10.11 LTS"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.mariadb_1011
+msgid ""
+"MariaDB long-term support release with optimizer, replication, and security "
+"improvements."
+msgstr ""
+"Versión de MariaDB con soporte a largo plazo y mejoras en el optimizador, la "
+"replicación y la seguridad."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.mariadb_114
+msgid "MariaDB 11.4 LTS"
+msgstr "MariaDB 11.4 LTS"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.mariadb_114
+msgid ""
+"MariaDB long-term support release for modern relational database workloads."
+msgstr ""
+"Versión de MariaDB con soporte a largo plazo para cargas de trabajo modernas "
+"de bases de datos relacionales."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.sql_server_2022
+msgid "SQL Server 2022"
+msgstr "SQL Server 2022"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.sql_server_2022
+msgid ""
+"Microsoft relational database with Azure integration, availability, "
+"security, and query performance capabilities."
+msgstr ""
+"Base de datos relacional de Microsoft con integración con Azure y funciones "
+"de disponibilidad, seguridad y rendimiento de consultas."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.sql_server_2025
+msgid "SQL Server 2025"
+msgstr "SQL Server 2025"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.sql_server_2025
+msgid ""
+"Microsoft relational database release for Windows, Linux, containers, "
+"analytics, and AI-connected workloads."
+msgstr ""
+"Versión de la base de datos relacional de Microsoft para Windows, Linux, "
+"contenedores, analítica y cargas de trabajo conectadas con inteligencia "
+"artificial."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.oracle_database_11g
+msgid "Oracle Database 11g"
+msgstr "Oracle Database 11g"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.oracle_database_11g
+msgid ""
+"Legacy Oracle enterprise relational database release; support and upgrade "
+"status should be reviewed."
+msgstr ""
+"Versión heredada de la base de datos relacional empresarial de Oracle; deben "
+"revisarse el soporte y la actualización."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.oracle_database_12c
+msgid "Oracle Database 12c"
+msgstr "Oracle Database 12c"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.oracle_database_12c
+msgid ""
+"Oracle multitenant relational database release introducing container and "
+"pluggable databases."
+msgstr ""
+"Versión multitenencia de la base de datos relacional de Oracle que introdujo "
+"bases de datos contenedoras y conectables."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.oracle_database_19c
+msgid "Oracle Database 19c"
+msgstr "Oracle Database 19c"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.oracle_database_19c
+msgid ""
+"Long-term Oracle Database release widely used for enterprise transactional "
+"workloads."
+msgstr ""
+"Versión de Oracle Database con soporte a largo plazo, ampliamente utilizada "
+"para cargas de trabajo transaccionales empresariales."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.oracle_database_21c
+msgid "Oracle Database 21c"
+msgstr "Oracle Database 21c"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.oracle_database_21c
+msgid ""
+"Oracle innovation database release with multimodel and developer "
+"capabilities."
+msgstr ""
+"Versión de innovación de la base de datos de Oracle con funciones "
+"multimodelo y para desarrolladores."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.oracle_database_23ai
+msgid "Oracle Database 23ai"
+msgstr "Oracle Database 23ai"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.oracle_database_23ai
+msgid ""
+"Oracle database release with converged data, vector search, and AI-oriented "
+"database capabilities."
+msgstr ""
+"Versión de la base de datos de Oracle con datos convergentes, búsqueda "
+"vectorial y funciones orientadas a inteligencia artificial."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.mongodb_44
+msgid "MongoDB 4.4"
+msgstr "MongoDB 4.4"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.mongodb_44
+msgid ""
+"MongoDB document database release; lifecycle and patch status should be "
+"validated."
+msgstr ""
+"Versión de la base de datos documental MongoDB; deben validarse el ciclo de "
+"vida y el estado de los parches."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.mongodb_50
+msgid "MongoDB 5.0"
+msgstr "MongoDB 5.0"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.mongodb_50
+msgid ""
+"MongoDB document database release with time series and distributed data "
+"improvements."
+msgstr ""
+"Versión de la base de datos documental MongoDB con mejoras en series "
+"temporales y datos distribuidos."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.mongodb_60
+msgid "MongoDB 6.0"
+msgstr "MongoDB 6.0"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.mongodb_60
+msgid ""
+"MongoDB document database release with query, encryption, and operational "
+"improvements."
+msgstr ""
+"Versión de la base de datos documental MongoDB con mejoras en consultas, "
+"cifrado y operaciones."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.mongodb_70
+msgid "MongoDB 7.0"
+msgstr "MongoDB 7.0"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.mongodb_70
+msgid ""
+"MongoDB document database release with performance, query, and security "
+"improvements."
+msgstr ""
+"Versión de la base de datos documental MongoDB con mejoras de rendimiento, "
+"consultas y seguridad."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.mongodb_80
+msgid "MongoDB 8.0"
+msgstr "MongoDB 8.0"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.mongodb_80
+msgid ""
+"MongoDB document database release focused on performance, scale, and "
+"security."
+msgstr ""
+"Versión de la base de datos documental MongoDB centrada en rendimiento, "
+"escala y seguridad."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.redis_6
+msgid "Redis 6"
+msgstr "Redis 6"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.redis_6
+msgid ""
+"In-memory data platform with ACLs, TLS support, caching, messaging, and "
+"session storage."
+msgstr ""
+"Plataforma de datos en memoria con listas de control de acceso, soporte TLS, "
+"caché, mensajería y almacenamiento de sesiones."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.redis_7
+msgid "Redis 7"
+msgstr "Redis 7"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.redis_7
+msgid ""
+"In-memory data platform with functions, ACL, replication, observability, and "
+"performance enhancements."
+msgstr ""
+"Plataforma de datos en memoria con funciones, listas de control de acceso y "
+"mejoras de replicación, observabilidad y rendimiento."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.cassandra_3
+msgid "Apache Cassandra 3.x"
+msgstr "Apache Cassandra 3.x"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.cassandra_3
+msgid ""
+"Distributed wide-column database family for highly available workloads; "
+"version lifecycle should be reviewed."
+msgstr ""
+"Familia de bases de datos distribuidas de columnas anchas para cargas de "
+"trabajo de alta disponibilidad; debe revisarse el ciclo de vida de la "
+"versión."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.cassandra_4
+msgid "Apache Cassandra 4.x"
+msgstr "Apache Cassandra 4.x"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.cassandra_4
+msgid ""
+"Distributed wide-column database family with reliability, streaming, audit, "
+"and performance improvements."
+msgstr ""
+"Familia de bases de datos distribuidas de columnas anchas con mejoras de "
+"confiabilidad, transmisión, auditoría y rendimiento."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.cassandra_5
+msgid "Apache Cassandra 5.x"
+msgstr "Apache Cassandra 5.x"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.cassandra_5
+msgid ""
+"Distributed database release for scalable transactional and vector-search "
+"workloads."
+msgstr ""
+"Versión de base de datos distribuida para cargas de trabajo transaccionales "
+"escalables y búsqueda vectorial."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.elasticsearch_7
+msgid "Elasticsearch 7.x"
+msgstr "Elasticsearch 7.x"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.elasticsearch_7
+msgid ""
+"Distributed search and analytics engine family; version and support status "
+"should be tracked."
+msgstr ""
+"Familia de motores distribuidos de búsqueda y analítica; deben supervisarse "
+"la versión y el estado del soporte."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.elasticsearch_8
+msgid "Elasticsearch 8.x"
+msgstr "Elasticsearch 8.x"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.elasticsearch_8
+msgid ""
+"Distributed search and analytics engine with security enabled by default in "
+"standard deployments."
+msgstr ""
+"Motor distribuido de búsqueda y analítica con seguridad habilitada de forma "
+"predeterminada en implementaciones estándar."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.opensearch_2
+msgid "OpenSearch 2.x"
+msgstr "OpenSearch 2.x"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.opensearch_2
+msgid ""
+"Open-source search and analytics suite derived from Elasticsearch and used "
+"for logs, observability, and search."
+msgstr ""
+"Conjunto de herramientas de búsqueda y analítica de código abierto derivado "
+"de Elasticsearch, utilizado para registros, observabilidad y búsqueda."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.apache_httpd_24
+msgid "Apache HTTP Server 2.4"
+msgstr "Apache HTTP Server 2.4"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.apache_httpd_24
+msgid "Widely used open-source HTTP server and reverse proxy."
+msgstr "Servidor HTTP y proxy inverso de código abierto ampliamente utilizado."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.nginx_1
+msgid "NGINX 1.x"
+msgstr "NGINX 1.x"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.nginx_1
+msgid ""
+"High-performance HTTP server, reverse proxy, load balancer, and ingress "
+"component."
+msgstr ""
+"Servidor HTTP de alto rendimiento, proxy inverso, balanceador de carga y "
+"componente de ingreso."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.iis_10
+msgid "Microsoft IIS 10"
+msgstr "Microsoft IIS 10"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.iis_10
+msgid ""
+"Microsoft web server platform included with supported Windows Server "
+"releases."
+msgstr ""
+"Plataforma de servidor web de Microsoft incluida en las versiones "
+"compatibles de Windows Server."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.tomcat_9
+msgid "Apache Tomcat 9"
+msgstr "Apache Tomcat 9"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.tomcat_9
+msgid ""
+"Java servlet container supporting Jakarta EE-era web applications using the "
+"Java EE namespace."
+msgstr ""
+"Contenedor de servlets Java compatible con aplicaciones web de la época de "
+"Jakarta EE que utilizan el espacio de nombres Java EE."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.tomcat_10
+msgid "Apache Tomcat 10"
+msgstr "Apache Tomcat 10"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.tomcat_10
+msgid ""
+"Java servlet container using the Jakarta namespace for modern Java web "
+"applications."
+msgstr ""
+"Contenedor de servlets Java que utiliza el espacio de nombres Jakarta para "
+"aplicaciones web modernas de Java."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.tomcat_11
+msgid "Apache Tomcat 11"
+msgstr "Apache Tomcat 11"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.tomcat_11
+msgid ""
+"Modern Java servlet container for current Jakarta EE web application "
+"specifications."
+msgstr ""
+"Contenedor moderno de servlets Java para las especificaciones actuales de "
+"aplicaciones web Jakarta EE."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.jboss_eap_7
+msgid "Red Hat JBoss EAP 7"
+msgstr "Red Hat JBoss EAP 7"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.jboss_eap_7
+msgid "Enterprise Java application platform for Jakarta EE workloads."
+msgstr ""
+"Plataforma empresarial de aplicaciones Java para cargas de trabajo Jakarta "
+"EE."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.jboss_eap_8
+msgid "Red Hat JBoss EAP 8"
+msgstr "Red Hat JBoss EAP 8"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.jboss_eap_8
+msgid "Enterprise Jakarta EE application platform for modern Java workloads."
+msgstr ""
+"Plataforma empresarial Jakarta EE para cargas de trabajo modernas de Java."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.weblogic_12c
+msgid "Oracle WebLogic Server 12c"
+msgstr "Oracle WebLogic Server 12c"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.weblogic_12c
+msgid ""
+"Enterprise Java application server commonly used for Oracle middleware "
+"workloads."
+msgstr ""
+"Servidor empresarial de aplicaciones Java de uso común para cargas de "
+"trabajo de middleware de Oracle."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.weblogic_14c
+msgid "Oracle WebLogic Server 14c"
+msgstr "Oracle WebLogic Server 14c"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.weblogic_14c
+msgid ""
+"Enterprise Java application server supporting modern Java and Jakarta "
+"workloads."
+msgstr ""
+"Servidor empresarial de aplicaciones Java compatible con cargas de trabajo "
+"modernas de Java y Jakarta."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.websphere_9
+msgid "IBM WebSphere Application Server 9"
+msgstr "IBM WebSphere Application Server 9"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.websphere_9
+msgid ""
+"Enterprise Java application server for business-critical middleware "
+"workloads."
+msgstr ""
+"Servidor empresarial de aplicaciones Java para cargas de trabajo de "
+"middleware críticas para el negocio."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.haproxy_2
+msgid "HAProxy 2.x"
+msgstr "HAProxy 2.x"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.haproxy_2
+msgid "Open-source TCP/HTTP load balancer and reverse proxy."
+msgstr "Balanceador de carga TCP/HTTP y proxy inverso de código abierto."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.traefik_3
+msgid "Traefik Proxy 3.x"
+msgstr "Traefik Proxy 3.x"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.traefik_3
+msgid ""
+"Cloud-native reverse proxy and ingress controller with dynamic service "
+"discovery."
+msgstr ""
+"Proxy inverso nativo de la nube y controlador de ingreso con descubrimiento "
+"dinámico de servicios."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.docker_engine_20
+msgid "Docker Engine 20.x"
+msgstr "Docker Engine 20.x"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.docker_engine_20
+msgid ""
+"Container runtime and management engine; version-specific lifecycle and "
+"daemon exposure should be reviewed."
+msgstr ""
+"Motor de ejecución y gestión de contenedores; deben revisarse el ciclo de "
+"vida de la versión y la exposición del daemon."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.docker_engine_24
+msgid "Docker Engine 24.x"
+msgstr "Docker Engine 24.x"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.docker_engine_24
+msgid ""
+"Container runtime and management engine for building and operating "
+"containers."
+msgstr ""
+"Motor de ejecución y gestión de contenedores para crear y operar "
+"contenedores."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.docker_engine_27
+msgid "Docker Engine 27.x"
+msgstr "Docker Engine 27.x"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.docker_engine_27
+msgid "Container runtime and management engine for modern container workloads."
+msgstr ""
+"Motor de ejecución y gestión de contenedores para cargas de trabajo modernas "
+"de contenedores."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.containerd_1
+msgid "containerd 1.x"
+msgstr "containerd 1.x"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.containerd_1
+msgid ""
+"Industry-standard container runtime used by Kubernetes and other container "
+"platforms."
+msgstr ""
+"Entorno de ejecución de contenedores estándar de la industria utilizado por "
+"Kubernetes y otras plataformas de contenedores."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.podman_4
+msgid "Podman 4.x"
+msgstr "Podman 4.x"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.podman_4
+msgid ""
+"Daemonless container engine supporting rootless containers and OCI workloads."
+msgstr ""
+"Motor de contenedores sin daemon compatible con contenedores sin privilegios "
+"de root y cargas de trabajo OCI."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.podman_5
+msgid "Podman 5.x"
+msgstr "Podman 5.x"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.podman_5
+msgid ""
+"Daemonless OCI container engine for rootless and enterprise container "
+"workloads."
+msgstr ""
+"Motor de contenedores OCI sin daemon para cargas de trabajo empresariales y "
+"contenedores sin privilegios de root."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.kubernetes_134
+msgid "Kubernetes 1.34"
+msgstr "Kubernetes 1.34"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.kubernetes_134
+msgid ""
+"Kubernetes container orchestration release; verify lifecycle and patch level."
+msgstr ""
+"Versión de orquestación de contenedores de Kubernetes; verifica el ciclo de "
+"vida y el nivel de parches."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.kubernetes_135
+msgid "Kubernetes 1.35"
+msgstr "Kubernetes 1.35"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.kubernetes_135
+#: model:it.components,description:grcbit_base.kubernetes_136
+msgid ""
+"Supported Kubernetes release branch for container orchestration workloads."
+msgstr ""
+"Rama de Kubernetes con soporte para cargas de trabajo de orquestación de "
+"contenedores."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.kubernetes_136
+msgid "Kubernetes 1.36"
+msgstr "Kubernetes 1.36"
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.kubernetes_137
+msgid "Kubernetes 1.37"
+msgstr "Kubernetes 1.37"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.kubernetes_137
+msgid ""
+"Current Kubernetes release branch for container orchestration workloads."
+msgstr ""
+"Rama actual de Kubernetes para cargas de trabajo de orquestación de "
+"contenedores."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.openshift_4
+msgid "Red Hat OpenShift 4"
+msgstr "Red Hat OpenShift 4"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.openshift_4
+msgid ""
+"Enterprise Kubernetes application platform with integrated operators, "
+"security, and lifecycle management."
+msgstr ""
+"Plataforma empresarial de aplicaciones Kubernetes con operadores, seguridad "
+"y gestión del ciclo de vida integrados."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.rancher_2
+msgid "SUSE Rancher 2.x"
+msgstr "SUSE Rancher 2.x"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.rancher_2
+msgid "Multi-cluster Kubernetes management platform."
+msgstr "Plataforma de gestión de múltiples clústeres de Kubernetes."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.helm_3
+msgid "Helm 3"
+msgstr "Helm 3"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.helm_3
+msgid ""
+"Kubernetes package manager used to deploy and manage application charts."
+msgstr ""
+"Gestor de paquetes de Kubernetes utilizado para desplegar y administrar "
+"charts de aplicaciones."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.vmware_esxi_7
+msgid "VMware ESXi 7"
+msgstr "VMware ESXi 7"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.vmware_esxi_7
+msgid ""
+"Bare-metal hypervisor for virtual machine infrastructure; lifecycle and "
+"patching require review."
+msgstr ""
+"Hipervisor sobre hardware físico para infraestructura de máquinas virtuales; "
+"deben revisarse el ciclo de vida y los parches."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.vmware_esxi_8
+msgid "VMware ESXi 8"
+msgstr "VMware ESXi 8"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.vmware_esxi_8
+msgid "Bare-metal hypervisor for enterprise virtual machine infrastructure."
+msgstr ""
+"Hipervisor sobre hardware físico para infraestructura empresarial de "
+"máquinas virtuales."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.vmware_vcenter_7
+msgid "VMware vCenter Server 7"
+msgstr "VMware vCenter Server 7"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.vmware_vcenter_7
+msgid "Centralized VMware virtualization management platform."
+msgstr "Plataforma centralizada de gestión de virtualización de VMware."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.vmware_vcenter_8
+msgid "VMware vCenter Server 8"
+msgstr "VMware vCenter Server 8"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.vmware_vcenter_8
+msgid "Centralized management platform for VMware vSphere 8 environments."
+msgstr "Plataforma de gestión centralizada para entornos VMware vSphere 8."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.hyper_v_2022
+msgid "Microsoft Hyper-V on Windows Server 2022"
+msgstr "Microsoft Hyper-V en Windows Server 2022"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.hyper_v_2022
+msgid "Microsoft virtualization role for Windows and Linux virtual machines."
+msgstr ""
+"Rol de virtualización de Microsoft para máquinas virtuales Windows y Linux."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.proxmox_ve_8
+msgid "Proxmox VE 8"
+msgstr "Proxmox VE 8"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.proxmox_ve_8
+msgid ""
+"Open-source virtualization platform integrating KVM virtual machines and LXC "
+"containers."
+msgstr ""
+"Plataforma de virtualización de código abierto que integra máquinas "
+"virtuales KVM y contenedores LXC."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.java_8
+msgid "Java SE 8"
+msgstr "Java SE 8"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.java_8
+msgid ""
+"Long-lived Java runtime platform; vendor distribution and update level must "
+"be tracked."
+msgstr ""
+"Plataforma de ejecución Java de larga trayectoria; deben supervisarse la "
+"distribución del proveedor y el nivel de actualización."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.java_11
+msgid "Java SE 11 LTS"
+msgstr "Java SE 11 LTS"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.java_11
+msgid "Long-term support Java runtime for enterprise applications."
+msgstr ""
+"Entorno de ejecución Java con soporte a largo plazo para aplicaciones "
+"empresariales."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.java_17
+msgid "Java SE 17 LTS"
+msgstr "Java SE 17 LTS"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.java_17
+msgid "Long-term support Java runtime for modern enterprise applications."
+msgstr ""
+"Entorno de ejecución Java con soporte a largo plazo para aplicaciones "
+"empresariales modernas."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.java_21
+msgid "Java SE 21 LTS"
+msgstr "Java SE 21 LTS"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.java_21
+msgid ""
+"Long-term support Java runtime with modern language, runtime, and "
+"performance features."
+msgstr ""
+"Entorno de ejecución Java con soporte a largo plazo y funciones modernas de "
+"lenguaje, ejecución y rendimiento."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.dotnet_framework_48
+msgid ".NET Framework 4.8"
+msgstr ".NET Framework 4.8"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.dotnet_framework_48
+msgid ""
+"Microsoft Windows application framework for legacy and supported enterprise "
+"applications."
+msgstr ""
+"Marco de aplicaciones de Microsoft Windows para aplicaciones empresariales "
+"heredadas y con soporte."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.dotnet_6
+msgid ".NET 6"
+msgstr ".NET 6"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.dotnet_6
+msgid "Cross-platform .NET LTS release; lifecycle status should be validated."
+msgstr ""
+"Versión LTS multiplataforma de .NET; debe validarse el estado del ciclo de "
+"vida."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.dotnet_8
+msgid ".NET 8 LTS"
+msgstr ".NET 8 LTS"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.dotnet_8
+msgid ""
+"Cross-platform long-term support .NET release for web, cloud, desktop, and "
+"service workloads."
+msgstr ""
+"Versión multiplataforma de .NET con soporte a largo plazo para cargas de "
+"trabajo web, nube, escritorio y servicios."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.nodejs_18
+msgid "Node.js 18"
+msgstr "Node.js 18"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.nodejs_18
+msgid ""
+"Server-side JavaScript runtime release; lifecycle and patch status should be "
+"validated."
+msgstr ""
+"Versión del entorno de ejecución JavaScript del lado del servidor; deben "
+"validarse el ciclo de vida y los parches."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.nodejs_20
+msgid "Node.js 20 LTS"
+msgstr "Node.js 20 LTS"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.nodejs_20
+msgid ""
+"Long-term support Node.js runtime for web services and application tooling."
+msgstr ""
+"Entorno de ejecución Node.js con soporte a largo plazo para servicios web y "
+"herramientas de aplicaciones."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.nodejs_22
+msgid "Node.js 22 LTS"
+msgstr "Node.js 22 LTS"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.nodejs_22
+msgid ""
+"Long-term support Node.js runtime for modern server-side JavaScript "
+"workloads."
+msgstr ""
+"Entorno de ejecución Node.js con soporte a largo plazo para cargas de "
+"trabajo modernas de JavaScript del lado del servidor."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.python_39
+msgid "Python 3.9"
+msgstr "Python 3.9"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.python_39
+msgid ""
+"Python runtime commonly used for automation and applications; lifecycle "
+"status should be monitored."
+msgstr ""
+"Entorno de ejecución Python utilizado habitualmente para automatización y "
+"aplicaciones; debe supervisarse el ciclo de vida."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.python_310
+msgid "Python 3.10"
+msgstr "Python 3.10"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.python_310
+msgid "Python runtime for application, automation, data, and security tooling."
+msgstr ""
+"Entorno de ejecución Python para herramientas de aplicaciones, "
+"automatización, datos y seguridad."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.python_311
+msgid "Python 3.11"
+msgstr "Python 3.11"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.python_311
+msgid "Python runtime with significant performance and language improvements."
+msgstr ""
+"Entorno de ejecución Python con mejoras importantes de rendimiento y del "
+"lenguaje."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.python_312
+msgid "Python 3.12"
+msgstr "Python 3.12"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.python_312
+msgid ""
+"Modern Python runtime for application, automation, data, and AI workloads."
+msgstr ""
+"Entorno de ejecución Python moderno para cargas de trabajo de aplicaciones, "
+"automatización, datos e inteligencia artificial."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.python_313
+msgid "Python 3.13"
+msgstr "Python 3.13"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.python_313
+msgid ""
+"Current-generation Python runtime with language and runtime improvements."
+msgstr ""
+"Entorno de ejecución Python de nueva generación con mejoras del lenguaje y "
+"de ejecución."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.odoo_16
+msgid "Odoo 16"
+msgstr "Odoo 16"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.odoo_16
+msgid ""
+"Odoo enterprise application platform release for ERP, CRM, accounting, and "
+"business workflows."
+msgstr ""
+"Versión de la plataforma empresarial Odoo para ERP, CRM, contabilidad y "
+"flujos de trabajo de negocio."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.odoo_17
+msgid "Odoo 17"
+msgstr "Odoo 17"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.odoo_17
+msgid ""
+"Odoo enterprise application platform release with updated web, accounting, "
+"sales, and operational features."
+msgstr ""
+"Versión de la plataforma empresarial Odoo con funciones actualizadas de web, "
+"contabilidad, ventas y operaciones."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.odoo_18
+msgid "Odoo 18"
+msgstr "Odoo 18"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.odoo_18
+msgid ""
+"Odoo enterprise application platform release for integrated business "
+"applications."
+msgstr ""
+"Versión de la plataforma empresarial Odoo para aplicaciones de negocio "
+"integradas."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.odoo_19
+msgid "Odoo 19"
+msgstr "Odoo 19"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.odoo_19
+msgid ""
+"Odoo enterprise application platform release used for modern ERP and custom "
+"business applications."
+msgstr ""
+"Versión de la plataforma empresarial Odoo utilizada para ERP moderno y "
+"aplicaciones de negocio personalizadas."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.kafka_3
+msgid "Apache Kafka 3.x"
+msgstr "Apache Kafka 3.x"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.kafka_3
+msgid ""
+"Distributed event streaming platform for messaging, integration, and data "
+"pipelines."
+msgstr ""
+"Plataforma distribuida de transmisión de eventos para mensajería, "
+"integración y canalizaciones de datos."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.rabbitmq_3
+msgid "RabbitMQ 3.x"
+msgstr "RabbitMQ 3.x"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.rabbitmq_3
+msgid "Message broker supporting AMQP and enterprise messaging patterns."
+msgstr ""
+"Intermediario de mensajes compatible con AMQP y patrones de mensajería "
+"empresarial."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.activemq_5
+msgid "Apache ActiveMQ 5.x"
+msgstr "Apache ActiveMQ 5.x"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.activemq_5
+msgid "Java message broker supporting JMS and multiple messaging protocols."
+msgstr ""
+"Intermediario de mensajes Java compatible con JMS y múltiples protocolos de "
+"mensajería."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.activemq_artemis_2
+msgid "Apache ActiveMQ Artemis 2.x"
+msgstr "Apache ActiveMQ Artemis 2.x"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.activemq_artemis_2
+msgid "High-performance message broker for JMS and multi-protocol messaging."
+msgstr ""
+"Intermediario de mensajes de alto rendimiento para JMS y mensajería "
+"multiprotocolo."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.consul_1
+msgid "HashiCorp Consul 1.x"
+msgstr "HashiCorp Consul 1.x"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.consul_1
+msgid ""
+"Service discovery, service mesh, configuration, and network automation "
+"platform."
+msgstr ""
+"Plataforma de descubrimiento de servicios, malla de servicios, configuración "
+"y automatización de redes."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.vault_1
+msgid "HashiCorp Vault 1.x"
+msgstr "HashiCorp Vault 1.x"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.vault_1
+msgid ""
+"Secrets management, encryption, identity, and credential brokering platform."
+msgstr ""
+"Plataforma de gestión de secretos, cifrado, identidad e intermediación de "
+"credenciales."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.jenkins_2
+msgid "Jenkins 2.x"
+msgstr "Jenkins 2.x"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.jenkins_2
+msgid "Automation server for CI/CD pipelines and software delivery."
+msgstr ""
+"Servidor de automatización para canalizaciones de CI/CD y entrega de "
+"software."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.gitlab_17
+msgid "GitLab 17"
+msgstr "GitLab 17"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.gitlab_17
+msgid ""
+"DevSecOps platform for source control, CI/CD, packages, and security "
+"workflows."
+msgstr ""
+"Plataforma DevSecOps para control de código fuente, CI/CD, paquetes y flujos "
+"de trabajo de seguridad."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.github_enterprise_server_3
+msgid "GitHub Enterprise Server 3.x"
+msgstr "GitHub Enterprise Server 3.x"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.github_enterprise_server_3
+msgid ""
+"Self-hosted GitHub platform for source control, collaboration, and Actions."
+msgstr ""
+"Plataforma GitHub autoalojada para control de código fuente, colaboración y "
+"Actions."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.ansible_core_2
+msgid "Ansible Core 2.x"
+msgstr "Ansible Core 2.x"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.ansible_core_2
+msgid ""
+"Automation engine for configuration management, orchestration, and "
+"provisioning."
+msgstr ""
+"Motor de automatización para gestión de configuración, orquestación y "
+"aprovisionamiento."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.terraform_1
+msgid "HashiCorp Terraform 1.x"
+msgstr "HashiCorp Terraform 1.x"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.terraform_1
+msgid ""
+"Infrastructure-as-code tool for provisioning cloud and infrastructure "
+"resources."
+msgstr ""
+"Herramienta de infraestructura como código para aprovisionar recursos de "
+"nube e infraestructura."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.prometheus_2
+msgid "Prometheus 2.x"
+msgstr "Prometheus 2.x"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.prometheus_2
+msgid "Metrics collection, time-series monitoring, and alerting platform."
+msgstr ""
+"Plataforma de recopilación de métricas, supervisión de series temporales y "
+"alertas."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.grafana_10
+msgid "Grafana 10"
+msgstr "Grafana 10"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.grafana_10
+msgid "Observability visualization and dashboard platform."
+msgstr "Plataforma de visualización de observabilidad y tableros."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.grafana_11
+msgid "Grafana 11"
+msgstr "Grafana 11"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.grafana_11
+msgid ""
+"Observability visualization and dashboard platform for metrics, logs, and "
+"traces."
+msgstr ""
+"Plataforma de visualización de observabilidad y tableros para métricas, "
+"registros y trazas."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.splunk_enterprise_9
+msgid "Splunk Enterprise 9.x"
+msgstr "Splunk Enterprise 9.x"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.splunk_enterprise_9
+msgid ""
+"Data analytics and SIEM platform for machine data, monitoring, and security "
+"operations."
+msgstr ""
+"Plataforma de analítica de datos y SIEM para datos de máquinas, supervisión "
+"y operaciones de seguridad."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.zabbix_6
+msgid "Zabbix 6 LTS"
+msgstr "Zabbix 6 LTS"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.zabbix_6
+#: model:it.components,description:grcbit_base.zabbix_7
+msgid ""
+"Infrastructure and application monitoring platform with long-term support."
+msgstr ""
+"Plataforma de supervisión de infraestructura y aplicaciones con soporte a "
+"largo plazo."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.zabbix_7
+msgid "Zabbix 7 LTS"
+msgstr "Zabbix 7 LTS"
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.keycloak_24
+msgid "Keycloak 24"
+msgstr "Keycloak 24"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.keycloak_24
+msgid ""
+"Open-source identity and access management platform supporting OAuth, OpenID "
+"Connect, and SAML."
+msgstr ""
+"Plataforma de gestión de identidad y acceso de código abierto compatible con "
+"OAuth, OpenID Connect y SAML."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.keycloak_26
+msgid "Keycloak 26"
+msgstr "Keycloak 26"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.keycloak_26
+msgid ""
+"Open-source identity and access management platform for modern applications "
+"and APIs."
+msgstr ""
+"Plataforma de gestión de identidad y acceso de código abierto para "
+"aplicaciones y API modernas."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.entra_id
+msgid "Microsoft Entra ID"
+msgstr "Microsoft Entra ID"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.entra_id
+msgid ""
+"Cloud identity and access management service for users, applications, "
+"devices, and workloads."
+msgstr ""
+"Servicio de gestión de identidad y acceso en la nube para usuarios, "
+"aplicaciones, dispositivos y cargas de trabajo."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.active_directory_ds
+msgid "Microsoft Active Directory Domain Services"
+msgstr "Microsoft Active Directory Domain Services"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.active_directory_ds
+msgid ""
+"Directory, Kerberos authentication, Group Policy, and domain services for "
+"Windows environments."
+msgstr ""
+"Servicios de directorio, autenticación Kerberos, directivas de grupo y "
+"dominios para entornos Windows."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.azure_openai
+msgid "Azure OpenAI Service"
+msgstr "Azure OpenAI Service"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.azure_openai
+msgid ""
+"Microsoft Azure service providing enterprise access to OpenAI models with "
+"Azure identity, networking, and governance integration."
+msgstr ""
+"Servicio de Microsoft Azure que proporciona acceso empresarial a modelos "
+"OpenAI con integración de identidad, redes y gobernanza de Azure."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.openai_api
+msgid "OpenAI API"
+msgstr "OpenAI API"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.openai_api
+msgid ""
+"Cloud API for language, multimodal, embedding, and agentic AI capabilities."
+msgstr ""
+"API en la nube para capacidades de lenguaje, multimodales, embeddings y "
+"agentes de inteligencia artificial."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.anthropic_api
+msgid "Anthropic API"
+msgstr "Anthropic API"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.anthropic_api
+msgid ""
+"Cloud API for Claude language models and agentic application capabilities."
+msgstr ""
+"API en la nube para modelos de lenguaje Claude y capacidades de aplicaciones "
+"basadas en agentes."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.ollama
+msgid "Ollama"
+msgstr "Ollama"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.ollama
+msgid ""
+"Local model runtime and API for operating supported open-weight language "
+"models."
+msgstr ""
+"Entorno de ejecución de modelos locales y API para operar modelos de "
+"lenguaje compatibles con pesos abiertos."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.vllm
+msgid "vLLM"
+msgstr "vLLM"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.vllm
+msgid "High-throughput inference and serving engine for large language models."
+msgstr ""
+"Motor de inferencia y servicio de alto rendimiento para modelos de lenguaje "
+"grandes."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.qdrant
+msgid "Qdrant"
+msgstr "Qdrant"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.qdrant
+msgid ""
+"Vector database and similarity search engine used in AI and RAG applications."
+msgstr ""
+"Base de datos vectorial y motor de búsqueda por similitud utilizados en "
+"aplicaciones de inteligencia artificial y RAG."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.weaviate
+msgid "Weaviate"
+msgstr "Weaviate"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.weaviate
+msgid ""
+"Vector database used for semantic search, AI applications, and retrieval-"
+"augmented generation."
+msgstr ""
+"Base de datos vectorial utilizada para búsqueda semántica, aplicaciones de "
+"inteligencia artificial y generación aumentada por recuperación."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.milvus
+msgid "Milvus"
+msgstr "Milvus"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.milvus
+msgid "Distributed vector database for similarity search and AI workloads."
+msgstr ""
+"Base de datos vectorial distribuida para búsqueda por similitud y cargas de "
+"trabajo de inteligencia artificial."
+
+#. module: grcbit_base
+#: model:it.components,name:grcbit_base.minio
+msgid "MinIO"
+msgstr "MinIO"
+
+#. module: grcbit_base
+#: model:it.components,description:grcbit_base.minio
+msgid ""
+"S3-compatible object storage platform for private cloud, data, backup, and "
+"AI workloads."
+msgstr ""
+"Plataforma de almacenamiento de objetos compatible con S3 para cargas de "
+"trabajo de nube privada, datos, copias de seguridad e inteligencia "
+"artificial."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_1
+msgid "1 TCPMUX"
+msgstr "1 TCPMUX"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_1
+msgid "TCP Port Service Multiplexer; legacy service discovery."
+msgstr ""
+"Multiplexor de servicios de puertos TCP; descubrimiento de servicios "
+"heredado."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_7
+msgid "7 Echo"
+msgstr "7 Echo"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_7
+msgid "Echo protocol; legacy diagnostic service."
+msgstr "Protocolo Echo; servicio de diagnóstico heredado."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_9
+msgid "9 Discard"
+msgstr "9 Discard"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_9
+msgid "Discard protocol; legacy testing service."
+msgstr "Protocolo Discard; servicio de pruebas heredado."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_13
+msgid "13 Daytime"
+msgstr "13 Daytime"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_13
+msgid "Daytime protocol; legacy date and time service."
+msgstr "Protocolo Daytime; servicio heredado de fecha y hora."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_20
+msgid "20 FTP Data"
+msgstr "20 Datos FTP"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_20
+msgid "FTP data channel used with active-mode file transfers."
+msgstr ""
+"Canal de datos FTP utilizado para transferencias de archivos en modo activo."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:__export__.tcp_ports_1_e22872ec
+msgid "21 FTP"
+msgstr "21 FTP"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:__export__.tcp_ports_1_e22872ec
+msgid "File Transfer Protocol control channel for file transfer."
+msgstr ""
+"Canal de control del Protocolo de transferencia de archivos para la "
+"transferencia de archivos."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:__export__.tcp_ports_2_02c94fb0
+msgid "22 SSH"
+msgstr "22 SSH"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:__export__.tcp_ports_2_02c94fb0
+msgid "Secure Shell for encrypted remote administration and file transfer."
+msgstr ""
+"Secure Shell para administración remota y transferencia de archivos cifradas."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:__export__.tcp_ports_3_b08cda0b
+msgid "23 Telnet"
+msgstr "23 Telnet"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:__export__.tcp_ports_3_b08cda0b
+msgid "Unencrypted remote terminal access; obsolete and insecure."
+msgstr "Acceso remoto a terminal sin cifrar; obsoleto e inseguro."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:__export__.tcp_ports_4_3fd5a9af
+msgid "25 SMTP"
+msgstr "25 SMTP"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:__export__.tcp_ports_4_3fd5a9af
+msgid "Simple Mail Transfer Protocol for server-to-server email delivery."
+msgstr ""
+"Protocolo simple de transferencia de correo para entrega de correo entre "
+"servidores."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_37
+msgid "37 Time"
+msgstr "37 Time"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_37
+msgid "Time protocol; legacy network time service."
+msgstr "Protocolo Time; servicio de hora de red heredado."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_43
+msgid "43 WHOIS"
+msgstr "43 WHOIS"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_43
+msgid "WHOIS directory lookup service."
+msgstr "Servicio de consulta del directorio WHOIS."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_49
+msgid "49 TACACS"
+msgstr "49 TACACS"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_49
+msgid "Terminal Access Controller Access-Control System authentication."
+msgstr ""
+"Autenticación mediante el sistema de control de acceso de controladores de "
+"terminales."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:__export__.tcp_ports_5_38bfc54a
+msgid "53 DNS"
+msgstr "53 DNS"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:__export__.tcp_ports_5_38bfc54a
+msgid "Domain Name System over TCP for large responses and zone transfers."
+msgstr ""
+"Sistema de nombres de dominio sobre TCP para respuestas grandes y "
+"transferencias de zona."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_70
+msgid "70 Gopher"
+msgstr "70 Gopher"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_70
+msgid "Gopher information retrieval protocol; legacy service."
+msgstr "Protocolo Gopher para recuperación de información; servicio heredado."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_79
+msgid "79 Finger"
+msgstr "79 Finger"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_79
+msgid "Finger user information protocol; legacy and information-revealing."
+msgstr ""
+"Protocolo Finger de información de usuarios; heredado y susceptible de "
+"revelar información."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:__export__.tcp_ports_6_46dd97df
+msgid "80 HTTP"
+msgstr "80 HTTP"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:__export__.tcp_ports_6_46dd97df
+msgid "Hypertext Transfer Protocol for unencrypted web traffic."
+msgstr "Protocolo de transferencia de hipertexto para tráfico web sin cifrar."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_88
+msgid "88 Kerberos"
+msgstr "88 Kerberos"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_88
+msgid "Kerberos network authentication service."
+msgstr "Servicio Kerberos de autenticación de red."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_102
+msgid "102 ISO-TSAP"
+msgstr "102 ISO-TSAP"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_102
+msgid "ISO Transport Service Access Point."
+msgstr "Punto de acceso al servicio de transporte ISO."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_109
+msgid "109 POP2"
+msgstr "109 POP2"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_109
+msgid "Post Office Protocol version 2; legacy email retrieval."
+msgstr ""
+"Protocolo de oficina de correos versión 2; servicio heredado de recuperación "
+"de correo."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:__export__.tcp_ports_7_5973c45c
+msgid "110 POP3"
+msgstr "110 POP3"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:__export__.tcp_ports_7_5973c45c
+msgid "Post Office Protocol version 3 for unencrypted email retrieval."
+msgstr ""
+"Protocolo de oficina de correos versión 3 para recuperación de correo sin "
+"cifrar."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_111
+msgid "111 rpcbind"
+msgstr "111 rpcbind"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_111
+msgid "RPC port mapper used by ONC RPC services such as NFS."
+msgstr "Asignador de puertos RPC utilizado por servicios ONC RPC como NFS."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_113
+msgid "113 Ident"
+msgstr "113 Ident"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_113
+msgid "Identification protocol; legacy user identification service."
+msgstr ""
+"Protocolo de identificación; servicio heredado de identificación de usuarios."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_119
+msgid "119 NNTP"
+msgstr "119 NNTP"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_119
+msgid "Network News Transfer Protocol."
+msgstr "Protocolo de transferencia de noticias en red."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_135
+msgid "135 MS RPC"
+msgstr "135 MS RPC"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_135
+msgid "Microsoft RPC Endpoint Mapper."
+msgstr "Asignador de puntos de conexión RPC de Microsoft."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_137
+msgid "137 NetBIOS Name"
+msgstr "137 Nombre NetBIOS"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_137
+msgid "NetBIOS name service; normally UDP but may appear in TCP inventories."
+msgstr ""
+"Servicio de nombres NetBIOS; normalmente utiliza UDP, pero puede aparecer en "
+"inventarios TCP."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_139
+msgid "139 NetBIOS Session"
+msgstr "139 Sesión NetBIOS"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_139
+msgid "NetBIOS session service for legacy Windows file and printer sharing."
+msgstr ""
+"Servicio de sesión NetBIOS para compartir archivos e impresoras en Windows "
+"heredado."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:__export__.tcp_ports_8_8f797a43
+msgid "143 IMAP4"
+msgstr "143 IMAP4"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:__export__.tcp_ports_8_8f797a43
+msgid "Internet Message Access Protocol for unencrypted email access."
+msgstr ""
+"Protocolo de acceso a mensajes de Internet para recuperación de correo sin "
+"cifrar."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_179
+msgid "179 BGP"
+msgstr "179 BGP"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_179
+msgid "Border Gateway Protocol for inter-domain routing."
+msgstr ""
+"Protocolo de puerta de enlace fronteriza para enrutamiento entre dominios."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_194
+msgid "194 IRC"
+msgstr "194 IRC"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_194
+msgid "Internet Relay Chat."
+msgstr "Chat de retransmisión por Internet."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_199
+msgid "199 SMUX"
+msgstr "199 SMUX"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_199
+msgid "SNMP Unix Multiplexer."
+msgstr "Multiplexor Unix de SNMP."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_389
+msgid "389 LDAP"
+msgstr "389 LDAP"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_389
+msgid "Lightweight Directory Access Protocol without TLS."
+msgstr "Protocolo ligero de acceso a directorios sin TLS."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_427
+msgid "427 SLP"
+msgstr "427 SLP"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_427
+msgid "Service Location Protocol."
+msgstr "Protocolo de localización de servicios."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:__export__.tcp_ports_9_9f21f2c3
+msgid "443 HTTPS"
+msgstr "443 HTTPS"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:__export__.tcp_ports_9_9f21f2c3
+msgid "HTTP over TLS for encrypted web traffic."
+msgstr "HTTP sobre TLS para tráfico web cifrado."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_445
+msgid "445 SMB"
+msgstr "445 SMB"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_445
+msgid "Microsoft SMB/CIFS file and printer sharing over TCP."
+msgstr "Uso compartido de archivos e impresoras Microsoft SMB/CIFS sobre TCP."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_464
+msgid "464 Kerberos Password"
+msgstr "464 Contraseña Kerberos"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_464
+msgid "Kerberos password change and administration service."
+msgstr "Servicio Kerberos de cambio y administración de contraseñas."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_465
+msgid "465 SMTPS"
+msgstr "465 SMTPS"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_465
+msgid "Message submission over implicit TLS; commonly used by mail clients."
+msgstr ""
+"Envío de mensajes mediante TLS implícito; utilizado habitualmente por "
+"clientes de correo."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_500
+msgid "500 ISAKMP"
+msgstr "500 ISAKMP"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_500
+msgid ""
+"Internet Security Association and Key Management Protocol; normally UDP."
+msgstr ""
+"Protocolo de asociación de seguridad de Internet y gestión de claves; "
+"normalmente utiliza UDP."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_512
+msgid "512 rexec"
+msgstr "512 rexec"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_512
+msgid "Remote execution service; legacy and unencrypted."
+msgstr "Servicio de ejecución remota; heredado y sin cifrar."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_513
+msgid "513 rlogin"
+msgstr "513 rlogin"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_513
+msgid "Remote login service; legacy and unencrypted."
+msgstr "Servicio de inicio de sesión remoto; heredado y sin cifrar."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_514
+msgid "514 rsh"
+msgstr "514 rsh"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_514
+msgid "Remote shell service; legacy and unencrypted."
+msgstr "Servicio de shell remoto; heredado y sin cifrar."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_515
+msgid "515 LPD"
+msgstr "515 LPD"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_515
+msgid "Line Printer Daemon printing service."
+msgstr "Servicio de impresión Line Printer Daemon."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_524
+msgid "524 NCP"
+msgstr "524 NCP"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_524
+msgid "NetWare Core Protocol."
+msgstr "Protocolo principal de NetWare."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_548
+msgid "548 AFP"
+msgstr "548 AFP"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_548
+msgid "Apple Filing Protocol."
+msgstr "Protocolo de archivos de Apple."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_554
+msgid "554 RTSP"
+msgstr "554 RTSP"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_554
+msgid "Real Time Streaming Protocol."
+msgstr "Protocolo de transmisión en tiempo real."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_587
+msgid "587 SMTP Submission"
+msgstr "587 Envío SMTP"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_587
+msgid "Authenticated email message submission."
+msgstr "Envío autenticado de mensajes de correo."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_593
+msgid "593 HTTP RPC"
+msgstr "593 HTTP RPC"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_593
+msgid "RPC over HTTP endpoint mapper."
+msgstr "Asignador de puntos de conexión RPC sobre HTTP."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_631
+msgid "631 IPP"
+msgstr "631 IPP"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_631
+msgid "Internet Printing Protocol."
+msgstr "Protocolo de impresión de Internet."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_636
+msgid "636 LDAPS"
+msgstr "636 LDAPS"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_636
+msgid "LDAP over TLS for encrypted directory access."
+msgstr "LDAP sobre TLS para acceso cifrado a directorios."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_873
+msgid "873 rsync"
+msgstr "873 rsync"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_873
+msgid "rsync file synchronization daemon."
+msgstr "Daemon rsync de sincronización de archivos."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_902
+msgid "902 VMware Auth"
+msgstr "902 Autenticación VMware"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_902
+msgid "VMware authentication and remote console related service."
+msgstr "Servicio de VMware relacionado con autenticación y consola remota."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_989
+msgid "989 FTPS Data"
+msgstr "989 Datos FTPS"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_989
+msgid "FTP data channel over implicit TLS."
+msgstr "Canal de datos FTP sobre TLS implícito."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_990
+msgid "990 FTPS"
+msgstr "990 FTPS"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_990
+msgid "FTP control channel over implicit TLS."
+msgstr "Canal de control FTP sobre TLS implícito."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_993
+msgid "993 IMAPS"
+msgstr "993 IMAPS"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_993
+msgid "IMAP over TLS for encrypted email access."
+msgstr "IMAP sobre TLS para acceso cifrado al correo."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_995
+msgid "995 POP3S"
+msgstr "995 POP3S"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_995
+msgid "POP3 over TLS for encrypted email retrieval."
+msgstr "POP3 sobre TLS para recuperación cifrada del correo."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_1080
+msgid "1080 SOCKS"
+msgstr "1080 SOCKS"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_1080
+msgid "SOCKS proxy service."
+msgstr "Servicio de proxy SOCKS."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_1194
+msgid "1194 OpenVPN"
+msgstr "1194 OpenVPN"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_1194
+msgid "Common OpenVPN service port; deployments may use TCP or UDP."
+msgstr ""
+"Puerto de servicio habitual de OpenVPN; las implementaciones pueden utilizar "
+"TCP o UDP."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_1433
+msgid "1433 Microsoft SQL Server"
+msgstr "1433 Microsoft SQL Server"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_1433
+msgid "Microsoft SQL Server database engine."
+msgstr "Motor de base de datos Microsoft SQL Server."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_1521
+msgid "1521 Oracle Database"
+msgstr "1521 Oracle Database"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_1521
+msgid "Oracle Net Listener for Oracle Database."
+msgstr "Oracle Net Listener para Oracle Database."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_1723
+msgid "1723 PPTP"
+msgstr "1723 PPTP"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_1723
+msgid "Point-to-Point Tunneling Protocol; legacy VPN service."
+msgstr "Protocolo de túnel punto a punto; VPN heredada."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_1883
+msgid "1883 MQTT"
+msgstr "1883 MQTT"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_1883
+msgid "MQTT messaging without TLS."
+msgstr "Mensajería MQTT sin TLS."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_2049
+msgid "2049 NFS"
+msgstr "2049 NFS"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_2049
+msgid "Network File System service."
+msgstr "Servicio Network File System."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_2375
+msgid "2375 Docker API"
+msgstr "2375 Docker API"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_2375
+msgid "Docker Engine API without TLS; exposure is highly sensitive."
+msgstr "API de Docker Engine sin TLS; su exposición es especialmente sensible."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_2376
+msgid "2376 Docker API TLS"
+msgstr "2376 Docker API TLS"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_2376
+msgid "Docker Engine API protected with TLS."
+msgstr "API de Docker Engine protegida con TLS."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_2379
+msgid "2379 etcd Client"
+msgstr "2379 Cliente etcd"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_2379
+msgid "etcd client communication endpoint."
+msgstr "Punto de conexión de comunicación de clientes etcd."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_2380
+msgid "2380 etcd Peer"
+msgstr "2380 Nodo etcd"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_2380
+msgid "etcd peer-to-peer communication endpoint."
+msgstr "Punto de conexión de comunicación entre nodos etcd."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_2483
+msgid "2483 Oracle DB Unencrypted"
+msgstr "2483 Base de datos Oracle sin cifrar"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_2483
+msgid "Oracle database listener without TLS."
+msgstr "Listener de base de datos Oracle sin TLS."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_2484
+msgid "2484 Oracle DB TLS"
+msgstr "2484 Oracle DB TLS"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_2484
+msgid "Oracle database listener over TLS."
+msgstr "Listener de base de datos Oracle sobre TLS."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_3000
+msgid "3000 Development Web"
+msgstr "3000 Web de desarrollo"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_3000
+msgid "Common alternative web and development application port."
+msgstr "Puerto alternativo habitual para aplicaciones web y desarrollo."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_3128
+msgid "3128 HTTP Proxy"
+msgstr "3128 HTTP Proxy"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_3128
+msgid "Common HTTP proxy port, including Squid deployments."
+msgstr "Puerto habitual de proxy HTTP, incluidas implementaciones de Squid."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_3268
+msgid "3268 LDAP Global Catalog"
+msgstr "3268 Catálogo global LDAP"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_3268
+msgid "Microsoft Active Directory Global Catalog."
+msgstr "Catálogo global de Microsoft Active Directory."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_3269
+msgid "3269 LDAPS Global Catalog"
+msgstr "3269 Catálogo global LDAPS"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_3269
+msgid "Microsoft Active Directory Global Catalog over TLS."
+msgstr "Catálogo global de Microsoft Active Directory sobre TLS."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:__export__.tcp_ports_12_4cc7dc26
+msgid "3306 MySQL"
+msgstr "3306 MySQL"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:__export__.tcp_ports_12_4cc7dc26
+msgid "MySQL or MariaDB relational database service."
+msgstr "Servicio de base de datos relacional MySQL o MariaDB."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:__export__.tcp_ports_13_7d56b896
+msgid "3389 RDP"
+msgstr "3389 RDP"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:__export__.tcp_ports_13_7d56b896
+msgid "Microsoft Remote Desktop Protocol."
+msgstr "Protocolo de escritorio remoto de Microsoft."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_3690
+msgid "3690 Subversion"
+msgstr "3690 Subversion"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_3690
+msgid "Apache Subversion version-control service."
+msgstr "Servicio de control de versiones Apache Subversion."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_4369
+msgid "4369 EPMD"
+msgstr "4369 EPMD"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_4369
+msgid "Erlang Port Mapper Daemon."
+msgstr "Daemon asignador de puertos Erlang."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_5000
+msgid "5000 Alternative HTTP"
+msgstr "5000 HTTP alternativo"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_5000
+msgid "Common application, API, registry, and development service port."
+msgstr ""
+"Puerto habitual de aplicaciones, API, registros y servicios de desarrollo."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_5432
+msgid "5432 PostgreSQL"
+msgstr "5432 PostgreSQL"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_5432
+msgid "PostgreSQL relational database service."
+msgstr "Servicio de base de datos relacional PostgreSQL."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_5601
+msgid "5601 Kibana"
+msgstr "5601 Kibana"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_5601
+msgid "Kibana web interface for Elastic Stack."
+msgstr "Interfaz web de Kibana para Elastic Stack."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_5671
+msgid "5671 AMQPS"
+msgstr "5671 AMQPS"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_5671
+msgid "AMQP messaging over TLS."
+msgstr "Mensajería AMQP sobre TLS."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_5672
+msgid "5672 AMQP"
+msgstr "5672 AMQP"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_5672
+msgid "Advanced Message Queuing Protocol without TLS."
+msgstr "Protocolo avanzado de cola de mensajes sin TLS."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:__export__.tcp_ports_14_7f820850
+msgid "5900 VNC"
+msgstr "5900 VNC"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:__export__.tcp_ports_14_7f820850
+msgid "Virtual Network Computing remote desktop service."
+msgstr "Servicio de escritorio remoto Virtual Network Computing."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_5985
+msgid "5985 WinRM HTTP"
+msgstr "5985 WinRM HTTP"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_5985
+msgid "Windows Remote Management over HTTP."
+msgstr "Administración remota de Windows sobre HTTP."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_5986
+msgid "5986 WinRM HTTPS"
+msgstr "5986 WinRM HTTPS"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_5986
+msgid "Windows Remote Management over HTTPS."
+msgstr "Administración remota de Windows sobre HTTPS."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:__export__.tcp_ports_15_da14efd4
+msgid "6379 Redis"
+msgstr "6379 Redis"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:__export__.tcp_ports_15_da14efd4
+msgid "Redis in-memory data store and cache."
+msgstr "Almacén de datos y caché en memoria Redis."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_6443
+msgid "6443 Kubernetes API"
+msgstr "6443 Kubernetes API"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_6443
+msgid "Common Kubernetes API server HTTPS endpoint."
+msgstr "Punto de conexión HTTPS habitual del servidor de la API de Kubernetes."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_7001
+msgid "7001 WebLogic"
+msgstr "7001 WebLogic"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_7001
+msgid "Common Oracle WebLogic Server administration/application port."
+msgstr ""
+"Puerto habitual de administración o aplicaciones de Oracle WebLogic Server."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_7002
+msgid "7002 WebLogic TLS"
+msgstr "7002 WebLogic TLS"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_7002
+msgid "Common Oracle WebLogic Server TLS port."
+msgstr "Puerto TLS habitual de Oracle WebLogic Server."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_8000
+msgid "8000 Alternative HTTP"
+msgstr "8000 HTTP alternativo"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_8000
+msgid "Common alternative HTTP application and development port."
+msgstr "Puerto alternativo HTTP habitual para aplicaciones y desarrollo."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_8080
+msgid "8080 HTTP Alternate"
+msgstr "8080 HTTP alternativo"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_8080
+msgid "Common alternate HTTP proxy, application, and management port."
+msgstr ""
+"Puerto HTTP alternativo habitual para proxy, aplicaciones y administración."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_8081
+msgid "8081 HTTP Alternate"
+msgstr "8081 HTTP alternativo"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_8081
+msgid "Common alternate web application, repository, and management port."
+msgstr ""
+"Puerto web alternativo habitual para aplicaciones, repositorios y "
+"administración."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_8443
+msgid "8443 HTTPS Alternate"
+msgstr "8443 HTTPS alternativo"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_8443
+msgid "Common alternate HTTPS application and administration port."
+msgstr "Puerto HTTPS alternativo habitual para aplicaciones y administración."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_8500
+msgid "8500 Consul HTTP"
+msgstr "8500 Consul HTTP"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_8500
+msgid "HashiCorp Consul HTTP API and web interface."
+msgstr "API HTTP e interfaz web de HashiCorp Consul."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_8834
+msgid "8834 Nessus"
+msgstr "8834 Nessus"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_8834
+msgid "Tenable Nessus web interface."
+msgstr "Interfaz web de Tenable Nessus."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_8883
+msgid "8883 MQTTS"
+msgstr "8883 MQTTS"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_8883
+msgid "MQTT messaging over TLS."
+msgstr "Mensajería MQTT sobre TLS."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_9000
+msgid "9000 Application Service"
+msgstr "9000 Servicio de aplicación"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_9000
+msgid "Common application, management, and object-storage console port."
+msgstr ""
+"Puerto habitual de aplicaciones, administración y consola de almacenamiento "
+"de objetos."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_9042
+msgid "9042 Cassandra CQL"
+msgstr "9042 Cassandra CQL"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_9042
+msgid "Apache Cassandra native CQL client service."
+msgstr "Servicio nativo de clientes CQL de Apache Cassandra."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_9090
+msgid "9090 Application Metrics"
+msgstr "9090 Métricas de aplicación"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_9090
+msgid "Common application, metrics, and management web port."
+msgstr "Puerto web habitual para aplicaciones, métricas y administración."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_9092
+msgid "9092 Kafka"
+msgstr "9092 Kafka"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_9092
+msgid "Apache Kafka broker listener."
+msgstr "Listener del intermediario Apache Kafka."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_9200
+msgid "9200 Elasticsearch HTTP"
+msgstr "9200 Elasticsearch HTTP"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_9200
+msgid "Elasticsearch REST API endpoint."
+msgstr "Punto de conexión de la API REST de Elasticsearch."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_9300
+msgid "9300 Elasticsearch Transport"
+msgstr "9300 Transporte Elasticsearch"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_9300
+msgid "Elasticsearch internal transport service."
+msgstr "Servicio de transporte interno de Elasticsearch."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_9418
+msgid "9418 Git"
+msgstr "9418 Git"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_9418
+msgid "Git native protocol service."
+msgstr "Servicio del protocolo nativo de Git."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_11211
+msgid "11211 Memcached"
+msgstr "11211 Memcached"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_11211
+msgid "Memcached distributed memory caching service."
+msgstr "Servicio de caché distribuida en memoria Memcached."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_15672
+msgid "15672 RabbitMQ Management"
+msgstr "15672 RabbitMQ Management"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_15672
+msgid "RabbitMQ management web interface."
+msgstr "Interfaz web de administración de RabbitMQ."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_27017
+msgid "27017 MongoDB"
+msgstr "27017 MongoDB"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_27017
+msgid "MongoDB database service."
+msgstr "Servicio de base de datos MongoDB."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_27018
+msgid "27018 MongoDB Shard"
+msgstr "27018 Fragmento MongoDB"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_27018
+msgid "Common MongoDB shard server service port."
+msgstr "Puerto habitual del servicio de servidor de fragmentos de MongoDB."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_27019
+msgid "27019 MongoDB Config"
+msgstr "27019 Configuración MongoDB"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_27019
+msgid "Common MongoDB configuration server service port."
+msgstr "Puerto habitual del servicio de servidor de configuración de MongoDB."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_28017
+msgid "28017 MongoDB Legacy HTTP"
+msgstr "28017 HTTP heredado de MongoDB"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_28017
+msgid "Legacy MongoDB HTTP status interface."
+msgstr "Interfaz HTTP heredada de estado de MongoDB."
+
+#. module: grcbit_base
+#: model:tcp.ports,name:grcbit_base.tcp_ports_50000
+msgid "50000 SAP"
+msgstr "50000 SAP"
+
+#. module: grcbit_base
+#: model:tcp.ports,description:grcbit_base.tcp_ports_50000
+msgid ""
+"Common SAP application and administration service port; verify instance-"
+"specific use."
+msgstr ""
+"Puerto habitual de aplicaciones y administración de SAP; verifica el uso "
+"específico de la instancia."
