@@ -333,6 +333,9 @@ class TCPJustification(models.Model):
     _name = 'it_inventory.tcp_ports.grc'
     _rec_name = 'tcp_ports_id'
     tcp_ports_id = fields.Many2one('tcp.ports', string="TCP Port")
+    tcp_port_description = fields.Text(
+        related='tcp_ports_id.description', string="Description",
+    )
     it_inventory_id = fields.Many2one('it.inventory', string="IT System")
     it_inventory_component_id = fields.Many2one(
         'it.inventory.it.component', string="IT Component", ondelete='restrict',

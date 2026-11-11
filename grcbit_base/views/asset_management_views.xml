@@ -108,8 +108,7 @@
                     <field name="tcp_inventory_ids">
                       <list editable="bottom">
                         <field name="tcp_ports_id" options="{'no_quick_create': True, 'no_create_edit': True, 'no_create': True}"/>
-                        <field name="business_justification" string="Business Justification"/>
-                        <field name="is_open" string="Internet Exposed" widget="boolean_toggle"/>
+                        <field name="tcp_port_description"/>
                       </list>
                     </field>
                   </form>

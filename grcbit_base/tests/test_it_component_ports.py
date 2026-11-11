@@ -25,7 +25,10 @@ class TestItComponentPorts(TransactionCase):
             'it_inventory_id': cls.other_system.id,
             'it_component_id': component_type.id,
         })
-        cls.tcp_port = cls.env['tcp.ports'].create({'name': 'Port test'})
+        cls.tcp_port = cls.env['tcp.ports'].create({
+            'name': 'Port test',
+            'description': 'Port test description',
+        })
 
     def test_multiple_ports_belong_to_component(self):
         other_port = self.env['tcp.ports'].create({'name': 'Other port test'})
@@ -35,6 +38,13 @@ class TestItComponentPorts(TransactionCase):
         ])
         self.assertEqual(self.component.tcp_inventory_ids, ports)
         self.assertFalse(self.system.tcp_inventory_ids)
+
+    def test_assigned_port_exposes_catalog_description(self):
+        port = self.env['it_inventory.tcp_ports.grc'].create({
+            'it_inventory_component_id': self.component.id,
+            'tcp_ports_id': self.tcp_port.id,
+        })
+        self.assertEqual(port.tcp_port_description, 'Port test description')
 
     def test_legacy_port_is_assigned_without_losing_details(self):
         port = self.env['it_inventory.tcp_ports.grc'].create({
