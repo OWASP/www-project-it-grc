@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 {
     'name': "GRCBIT RISK MANAGEMENT",
-    'summary': "grc4ciso: GRC + XDR + ZT + GPT",
-    'description': "grc4ciso integrates GRC, XDR, Zero Trust and GPT cybersecurity capabilities into a unified Software-as-a-Service (SaaS) platform",
+    'summary': "grc4ciso",
+    'description': "grc4ciso",
     'author':"grc4ciso",
     'website': "https://grc4ciso.com/",
     'category': 'grc4ciso',
