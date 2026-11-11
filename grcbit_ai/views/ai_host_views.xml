@@ -24,6 +24,7 @@
                 <form string="AI Host">
                     <header><field name="status" widget="statusbar" statusbar_visible="draft,active,restricted,suspended,retired"/></header>
                     <sheet>
+                        <div class="o_grcbit_ai_full_width"/>
                         <div class="oe_button_box" name="button_box">
                             <button class="oe_stat_button" type="object" name="action_open_mcp_connections" icon="fa-plug">
                                 <field name="mcp_server_count" widget="statinfo" string="MCP Servers"/>
@@ -55,7 +56,8 @@
                                 <field name="ai_use_case_ids"><list editable="bottom"><field name="name"/><field name="description"/></list></field>
                             </page>
                         </notebook>
-                    </sheet><chatter/>
+                        <chatter/>
+                    </sheet>
                 </form>
             </field>
         </record>

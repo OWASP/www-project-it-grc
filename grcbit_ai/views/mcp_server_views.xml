@@ -72,6 +72,7 @@
                                 invisible="transport != 'http' or not endpoint_url"/>
                     </header>
                     <sheet>
+                        <div class="o_grcbit_ai_full_width"/>
                         <group>
                             <group string="Server">
                                 <field name="name"/>
@@ -154,8 +155,8 @@
                                 <field name="prompt_ids"><list editable="bottom"><field name="name"/><field name="description"/></list></field>
                             </page>
                         </notebook>
+                        <chatter/>
                     </sheet>
-                    <chatter/>
                 </form>
             </field>
         </record>

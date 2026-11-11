@@ -22,6 +22,11 @@
         'views/llm_model_views.xml',
         'views/ai_host_views.xml',
     ],
+    'assets': {
+        'web.assets_backend': [
+            'grcbit_ai/static/src/css/form_width.css',
+        ],
+    },
     'installable': True,
     'application': True,
 }
