@@ -87,24 +87,6 @@ class DataInventory(models.Model):
     data_inventory_third_party_ids = fields.One2many('data.inventory.third.party', 'data_inventory_id', string='Supplier', auto_join=True, tracking=True)
     data_inventory_security_requirement_ids = fields.One2many('data.inventory.security.requirement','data_inventory_id', string='Security Requirement', auto_join=True, tracking=True)
     data_inventory_it_inventory_ids = fields.One2many('data.inventory.it.inventory','data_inventory_id', string='IT Inventory', auto_join=True, tracking=True)
-    retention_period = fields.Selection([
-        ('na','N/A (Not applicable)'),
-        ('1y','1 year'),
-        ('2y','2 years'),
-        ('3y','3 years'),
-        ('4y','4 years'),
-        ('5y','5 years'),
-        ('6y','6 years'),
-        ('7y','7 years'),
-        ('8y','8 years'),
-        ('9y','9 years'),
-        ('10y','10 years'),
-        ('11y','11 years'),
-        ('12y','12 years'),
-        ('13y','13 years'),
-        ('14y','14 years'),
-        ('15y','15 years'),
-        ], required=True, help="Amount of time an organization keeps certain types of data before deleting or archiving it.")
     rpo_value = fields.Float(string=_('RPO Value'), help="Numerical value for the recovery point objective duration.")
     rpo_unit = fields.Selection([
         ('minutes', 'Minutes'),

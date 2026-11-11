@@ -9,4 +9,7 @@
   <record id="it_environment_staging" model="it.environment">
     <field name="name">Staging</field>
   </record>
+  <record id="it_environment_testing" model="it.environment">
+    <field name="name">Testing</field>
+  </record>
 </odoo>

@@ -69,7 +69,7 @@
       <field name="model">it.inventory</field>
       <field name="arch" type="xml">
         <list>
-          <field name="name"/><field name="environment"/>
+          <field name="name"/><field name="environment" options="{'no_quick_create': True, 'no_create_edit': True, 'no_create': True}"/>
           <field name="it_component_ids" widget="many2many_tags_open" options="{'color_field':'color'}"/>
           <field name="description" optional="hide"/><field name="users_qty" optional="hide"/>
           <field name="attachment" widget="many2many_binary" optional="hide"/>
@@ -90,7 +90,9 @@
         <form>
           <sheet>
             <group>
-              <field name="name"/><field name="description"/><field name="environment"/><field name="users_qty"/>
+              <field name="name"/><field name="description"/>
+              <field name="environment" options="{'no_quick_create': True, 'no_create_edit': True, 'no_create': True}"/>
+              <field name="users_qty"/>
             </group>
             <notebook>
               <page name="it_component" string="IT Component">
@@ -192,7 +194,7 @@
       <field name="arch" type="xml">
         <list>
           <field name="name"/><field name="description"/><field name="data_classification_id" widget="badge"/>
-          <field name="owner" widget="many2one_avatar_user"/><field name="retention_period" optional="hide" widget="badge"/>
+          <field name="owner" widget="many2one_avatar_user"/>
           <field name="attachment" widget="many2many_binary" optional="hide"/>
         </list>
       </field>
@@ -201,7 +203,7 @@
       <field name="name">Data Assets</field>
       <field name="model">data.inventory</field>
       <field name="arch" type="xml">
-        <search><field name="name"/><field name="description"/><field name="data_classification_id"/><field name="retention_period"/></search>
+        <search><field name="name"/><field name="description"/><field name="data_classification_id"/></search>
       </field>
     </record>
     <record id="data_inventory_form" model="ir.ui.view">
@@ -214,7 +216,7 @@
               <group>
                 <field name="name"/><field name="description"/>
                 <field name="data_classification_id" options="{'no_quick_create': True, 'no_create_edit': True, 'no_create': True}"/>
-                <field name="owner" widget="many2one_avatar_user"/><field name="retention_period"/>
+                <field name="owner" widget="many2one_avatar_user"/>
               </group>
               <group string="Recovery Point Objective"><field name="rpo_value"/><field name="rpo_unit"/><field name="rpo_total_hours" readonly="1"/></group>
             </group>

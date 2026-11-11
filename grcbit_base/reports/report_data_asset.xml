@@ -32,8 +32,6 @@
                   <div class="col-3" style="border: 1px solid;text-align:center"><t t-esc="o.owner.display_name"/></div>
                 </div>
                 <div class="row" style="font-size:12px;">
-                  <div class="col-3" style="color:white; background-color:black;"><strong>Retention Period:</strong></div>
-                  <div class="col-3" style="border: 1px solid;text-align:center"><t t-esc="o.retention_period"/></div>
                   <div class="col-3" style="color:white; background-color:black;"><strong>Security Requirement:</strong></div>
                   <div class="col-3" style="border: 1px solid;text-align:center"><t t-esc="o.security_requirement"/></div>
                 </div>
