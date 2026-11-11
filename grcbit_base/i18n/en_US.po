@@ -216,12 +216,6 @@ msgid "Data Asset Count"
 msgstr ""
 
 #. module: grcbit_base
-#: model:ir.actions.report,name:grcbit_base.print_data_asset
-#: model_terms:ir.ui.view,arch_db:grcbit_base.data_asset_print_template
-msgid "Data Asset Report"
-msgstr ""
-
-#. module: grcbit_base
 #: model:ir.actions.act_window,name:grcbit_base.data_classification_action
 #: model:ir.actions.act_window,name:grcbit_base.data_classification_dash
 #: model:ir.model,name:grcbit_base.model_data_classification
