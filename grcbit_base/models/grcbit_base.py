@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 
-from odoo import models, fields, api, _
 import logging
-from datetime import date
-from statistics import mode
 import random as r
 
+from odoo import api, fields, models, _
+
 _logger = logging.getLogger(__name__)
+
 
 class DataClassification(models.Model):
     _name = 'data.classification'
@@ -31,6 +31,19 @@ class DataClassification(models.Model):
             self.env['data.classification'].sudo().search([('id','=',i.id)]).sudo().write({'data_inventory_count':len(data_assets)})
         return res
 
+class ItEnvironment(models.Model):
+    _name = 'it.environment'
+    _description = 'IT Environment'
+    _order = 'name'
+
+    name = fields.Char(string="Name", required=True, translate=True)
+    active = fields.Boolean(default=True)
+    _unique_name = models.Constraint(
+        'UNIQUE (name)',
+        _("The IT environment name already exists."),
+    )
+
+
 class ItInventory(models.Model):
     _name = 'it.inventory'
     _inherit = ["mail.thread", "mail.activity.mixin"]
@@ -38,19 +51,11 @@ class ItInventory(models.Model):
 
     name = fields.Char(string=_('System Name'), required=True, tracking=True)
     description = fields.Text(string=_('Description'), required=True, tracking=True)
-    #ip = fields.Char(string=_('IP'), required=True, tracking=True)
-    #url = fields.Char(string=_('URL'), tracking=True)
-    environment = fields.Selection([
-        ('prod', 'Production'), 
-        ('dev', 'Development'), 
-        ('stg','Staging')
-        ], string=_('Enviroment'), required=True, tracking=True)
-    #is_cloud = fields.Boolean(string=_('Cloud Hosted?'), required=True, tracking=True)
+    environment = fields.Many2one('it.environment', string=_('Enviroment'), required=True,
+                                  ondelete='restrict', tracking=True)
     users_qty = fields.Integer(string=_('User Quantity'), tracking=True)
-    #rto = fields.Float(string=_('RTO'), help="Recovery Time Objective", tracking=True)
     attachment = fields.Many2many('ir.attachment', string=_("Attachment"), tracking=True)
     data_inventory_count = fields.Integer(string=_("Data Asset Count"))
-    #xdr_agent = fields.Char(string="XDR Agent ID", tracking=True)
     active = fields.Boolean(default=True)
     tcp_inventory_ids = fields.One2many('it_inventory.tcp_ports.grc', 'it_inventory_id', string="TCP Port", auto_join=True)
     it_component_ids = fields.One2many('it.inventory.it.component','it_inventory_id',string='IT Component', auto_join=True)
@@ -83,17 +88,6 @@ class DataInventory(models.Model):
     data_inventory_it_inventory_ids = fields.One2many('data.inventory.it.inventory','data_inventory_id', string='IT Inventory', auto_join=True, tracking=True)
     retention_period = fields.Selection([
         ('na','N/A (Not applicable)'),
-        #('1m','1 month'),
-        #('2m','2 months'),
-        #('3m','3 months'),
-        #('4m','4 months'),
-        #('5m','5 months'),
-        #('6m','6 months'),
-        #('7m','7 months'),
-        #('8m','8 months'),
-        #('9m','9 months'),
-        #('10m','10 months'),
-        #('11m','11 months'),
         ('1y','1 year'),
         ('2y','2 years'),
         ('3y','3 years'),
@@ -118,9 +112,6 @@ class DataInventory(models.Model):
         ('weeks', 'Weeks'),
         ], string=_('RPO Unit'), default='hours', help="Time unit for the recovery point objective duration.")
     rpo_total_hours = fields.Float(string=_('RPO Total Hours'), compute='_compute_rpo_total_hours', store=True, help="Recovery point objective expressed in total hours.")
-    #attachment = fields.Many2many('ir.attachment', string=_("Attachment"), required=True)
-    #    ], required=True, help="Amount of time an organization keeps certain types of data before deleting or archiving it.", tracking=True)
-    #rpo = fields.Float(string=_('RPO'), help="Recovery Time Objective", tracking=True)
     attachment = fields.Many2many('ir.attachment', string=_("Attachment"), required=True, tracking=True)
     active = fields.Boolean(default=True)
     _name_uniq = models.Constraint(
@@ -209,7 +200,6 @@ class DataInventoryBusinessProcess(models.Model):
     data_inventory_id = fields.Many2one('data.inventory', string='Data Inventory')
     business_process_id = fields.Many2one('business.process', string='Business Process')
     description = fields.Text(string='Description')
-    #rto = fields.Float(string=_('RTO'), help="Recovery Time Objective", tracking=True)
     rto_value = fields.Float(string=_('RTO Value'), help="Numerical value for the recovery time objective duration.")
     rto_unit = fields.Selection([
         ('minutes', 'Minutes'),
@@ -247,7 +237,6 @@ class DataInventoryItInventory(models.Model):
     data_inventory_id = fields.Many2one('data.inventory', string='Data Inventory')
     it_inventory_id = fields.Many2one('it.inventory', string='IT Inventory')
     description = fields.Text(string='Description')
-    #rto = fields.Float(string=_('RTO'), help="Recovery Time Objective", tracking=True)
     rto_value = fields.Float(string=_('RTO Value'), help="Numerical value for the recovery time objective duration.")
     rto_unit = fields.Selection([
         ('minutes', 'Minutes'),
@@ -281,10 +270,78 @@ class ItInventoryItComponent(models.Model):
     is_cloud = fields.Boolean(string=_('Cloud Hosted?'), required=True, tracking=True)
     description = fields.Text(string='Description', tracking=True)
     responsible = fields.Many2one('hr.employee', string="Responsible", tracking=True)
-    #xdr_agent = fields.Char(string=_('XDR Agent'), tracking=True)
     color = fields.Integer(string="Color", default=lambda x: x.default_color())
 
     def default_color(self):
         x = r.randrange(11)
         if x <= 11 or x > 0:
             return x
+
+
+class ItComponents(models.Model):
+    _name ='it.components'
+    _inherit = ["mail.thread", "mail.activity.mixin"]
+
+    name = fields.Char(string="Name", tracking=True, translate=True)
+    description = fields.Text(string="Description", tracking=True, translate=True)
+    it_inventory_count = fields.Integer(string="IT Inventory Count")
+    active = fields.Boolean(default=True)
+
+    _unique_name = models.Constraint(
+        'UNIQUE (name)',
+        'IT Component name already exist.!',
+    )
+
+    
+    @api.model
+    def web_read_group(self, domain, groupby, aggregates=(), limit=None, offset=0, order=None, **kwargs):
+        res = super().web_read_group(domain, groupby, aggregates, limit=limit, offset=offset, order=order, **kwargs)
+        for i in self.env['it.components'].search([]):
+            data_assets = self.env['it.inventory.it.component'].search([('it_component_id', 'in', [i.id] )])
+            self.env['it.components'].sudo().search([('id','=',i.id)]).sudo().write({'it_inventory_count':len(data_assets)})
+        return res
+
+class TCPPorts(models.Model):
+    _name = 'tcp.ports'
+    _inherit = ["mail.thread", "mail.activity.mixin"]
+
+    name = fields.Char(string="Name", tracking=True, translate=True)
+    description = fields.Text(string="Description", tracking=True, translate=True)
+    it_inventory_count = fields.Integer(string="IT Inventory Count")
+    active = fields.Boolean(default=True)
+
+    _unique_name = models.Constraint(
+        'UNIQUE (name)',
+        'TCP Port name already exist.!',
+    )
+
+    
+    @api.model
+    def web_read_group(self, domain, groupby, aggregates=(), limit=None, offset=0, order=None, **kwargs):
+        res = super().web_read_group(domain, groupby, aggregates, limit=limit, offset=offset, order=order, **kwargs)
+        for i in self.env['tcp.ports'].search([]):
+            data_assets = self.env['it_inventory.tcp_ports.grc'].search([('tcp_ports_id', 'in', [i.id] )])
+            self.env['tcp.ports'].sudo().search([('id','=',i.id)]).sudo().write({'it_inventory_count':len(data_assets)})
+        return res
+
+class TCPJustification(models.Model):
+    _name = 'it_inventory.tcp_ports.grc'
+    _rec_name = 'tcp_ports_id'
+    tcp_ports_id = fields.Many2one('tcp.ports', string="TCP Port")
+    it_inventory_id = fields.Many2one('it.inventory', string="IT System")
+    business_justification = fields.Text(string="Bussiness justification")
+    is_open = fields.Boolean(string="Is open", default=True)
+    color = fields.Integer(string="Color", default=lambda x: x.default_color())
+
+    def default_color(self):
+        x = r.randrange(11)
+        if x <= 11 or x > 0:
+            return x
+
+
+class ResPartnerInh(models.Model):
+    _inherit = 'res.partner'
+
+    signup_expiration = fields.Datetime(groups="base.group_erp_manager,grcbit_base.group_grc_admin")
+    signup_token = fields.Char(groups="base.group_erp_manager,grcbit_base.group_grc_admin")
+    signup_type = fields.Char(groups="base.group_erp_manager,grcbit_base.group_grc_admin")

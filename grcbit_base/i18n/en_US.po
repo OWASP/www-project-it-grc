@@ -247,7 +247,7 @@ msgid "Description"
 msgstr ""
 
 #. module: grcbit_base
-#: model:ir.model.fields.selection,name:grcbit_base.selection__it_inventory__environment__dev
+#: model:it.environment,name:grcbit_base.it_environment_development
 msgid "Development"
 msgstr ""
 
@@ -392,7 +392,7 @@ msgid "OS Version"
 msgstr ""
 
 #. module: grcbit_base
-#: model:ir.model.fields.selection,name:grcbit_base.selection__it_inventory__environment__prod
+#: model:it.environment,name:grcbit_base.it_environment_production
 msgid "Production"
 msgstr ""
 
@@ -418,7 +418,7 @@ msgid "Settings"
 msgstr ""
 
 #. module: grcbit_base
-#: model:ir.model.fields.selection,name:grcbit_base.selection__it_inventory__environment__stg
+#: model:it.environment,name:grcbit_base.it_environment_staging
 msgid "Staging"
 msgstr ""
 

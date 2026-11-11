@@ -6,12 +6,11 @@
     'author':"grc4ciso",
     'website': "https://grc4ciso.com/",
     'category': 'grc4ciso',
-    'version': '19.0.1.0.3',
+    'version': '19.0.1.0.4',
     'depends': [
         'base',
         'hr',
         'mail',
-        #'grcbit_compliance',
     ],
 
     'data': [
@@ -20,18 +19,15 @@
         'data/data.classification.csv',
         'data/it.components.csv',
         'data/tcp.ports.csv',
+        'data/it_environment_data.xml',
         'views/asset_management_views.xml',
         'views/menuitems.xml',
         'views/settings_views.xml',
-        #'reports/report_data_asset.xml',
-        #'reports/report_it_inventory.xml',
     ],
     'assets':{
         'web.assets_backend':[
             'grcbit_base/static/src/js/user_menu_items.js',
-            #'grcbit_base/static/src/js/dashboard.js',
             'grcbit_base/static/src/js/many2many_tags.js',
-            #'grcbit_base/static/src/xml/dashboard.xml',
         ]
     },
     'installable': True,

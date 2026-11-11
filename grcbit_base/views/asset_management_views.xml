@@ -69,7 +69,7 @@
       <field name="model">it.inventory</field>
       <field name="arch" type="xml">
         <list>
-          <field name="name"/><field name="environment" widget="badge"/>
+          <field name="name"/><field name="environment"/>
           <field name="it_component_ids" widget="many2many_tags_open" options="{'color_field':'color'}"/>
           <field name="tcp_inventory_ids" widget="many2many_tags_open" options="{'color_field':'color'}"/>
           <field name="description" optional="hide"/><field name="users_qty" optional="hide"/>

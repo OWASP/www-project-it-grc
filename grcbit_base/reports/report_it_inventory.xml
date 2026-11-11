@@ -26,15 +26,7 @@
                 <div class="col-3" style="border: 1px solid;text-align:center;"><t t-esc="o.users_qty"/></div>
                 <div class="col-3" style="color:black; background-color:grey;"><strong>Environment:</strong></div>
                 <div class="col-3" style="border: 1px solid;text-align:center;">
-                  <t t-if="o.environment == 'dev'">
-                    <span width="12px">Develop</span>
-                  </t>
-                  <t t-if="o.environment == 'prod'">
-                    <span width="12px">Production</span>
-                  </t>
-                  <t t-if="o.environment == 'stg'">
-                    <span width="12px">Staging</span>
-                  </t>
+                  <t t-esc="o.environment.display_name"/>
                 </div>
               </div>
               <div class="row" style="font-size:12px;">

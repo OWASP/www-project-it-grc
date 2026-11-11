@@ -121,6 +121,8 @@ Guideline: Use this section to support risk prioritization and recovery planning
 This is a high-level catalog of the organization’s critical platforms. It is not intended to be a CMDB (Configuration Management Database), but rather a registry of system platforms that support critical processes or store, transmit, or process critical data.
 Some attributes captured here include: system name, description, IT components, IP addresses, URLs, ports, and responsible parties.
 
+IT environments are managed in **Asset Management > IT Environments**. Production, Development, and Staging are provided initially; users with asset-management permissions can add, rename, or archive environments. Existing environments remain assigned to IT systems when upgrading the module.
+
 <img width="959" alt="image" src="https://github.com/user-attachments/assets/a0b85ffc-6bb2-48d7-b265-c9c711c59bb3">
 
 ### **Business Process**

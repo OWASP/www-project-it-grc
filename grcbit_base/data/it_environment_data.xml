@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+  <record id="it_environment_production" model="it.environment">
+    <field name="name">Production</field>
+  </record>
+  <record id="it_environment_development" model="it.environment">
+    <field name="name">Development</field>
+  </record>
+  <record id="it_environment_staging" model="it.environment">
+    <field name="name">Staging</field>
+  </record>
+</odoo>
