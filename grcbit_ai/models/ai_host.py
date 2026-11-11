@@ -32,8 +32,8 @@ class AiHost(models.Model):
         ("staging", "Staging"), ("production", "Production")], required=True, default="development", tracking=True)
     status = fields.Selection([("draft", "Draft"), ("active", "Active"), ("restricted", "Restricted"),
         ("suspended", "Suspended"), ("retired", "Retired")], required=True, default="draft", tracking=True)
-    owner_id = fields.Many2one("res.users", string="Business Owner", tracking=True)
-    technical_owner_id = fields.Many2one("res.users", tracking=True)
+    owner_id = fields.Many2one("hr.employee", string="Business Owner", tracking=True)
+    technical_owner_id = fields.Many2one("hr.employee", tracking=True)
     company_id = fields.Many2one("res.company", required=True, default=lambda self: self.env.company, index=True)
     business_criticality = fields.Selection([("low", "Low"), ("medium", "Medium"), ("high", "High"),
         ("critical", "Critical")], required=True, default="medium", tracking=True)

@@ -50,7 +50,7 @@ class AiHostMcpConnection(models.Model):
     secrets_manager_used = fields.Boolean(default=False)
     logging_enabled = fields.Boolean(default=False, tracking=True)
     last_review_date = fields.Date()
-    approved_by_id = fields.Many2one("res.users", string="Approved By", tracking=True)
+    approved_by_id = fields.Many2one("hr.employee", string="Approved By", tracking=True)
     approval_date = fields.Date()
     notes = fields.Text()
     mcp_risk_score = fields.Float(related="mcp_server_id.risk_score", store=True, readonly=True)
@@ -71,5 +71,3 @@ class AiHostMcpConnection(models.Model):
         for record in self:
             if record.authentication_type == "none" and record.identity_type not in ("anonymous", "unknown"):
                 raise ValidationError(_("A connection without authentication should use Anonymous or Unknown as its execution identity."))
-
-
