@@ -6,7 +6,7 @@
     'author':"grc4ciso",
     'website': "https://grc4ciso.com/",
     'category': 'grc4ciso',
-    'version': '19.0.1.0.1',
+    'version': '19.0.1.0.2',
     'depends': [
         'base',
         'hr',
@@ -19,6 +19,7 @@
     'data': [
         'security/res_groups.xml',
         'security/ir.model.access.csv',
+        'data/data.classification.csv',
         'data/it.components.csv',
         'data/tcp.ports.csv',
         'views/asset_management_views.xml',
