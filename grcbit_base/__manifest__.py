@@ -31,6 +31,7 @@
         ],
         'web.assets_unit_tests': [
             'grcbit_base/static/tests/selection.test.js',
+            'grcbit_base/static/tests/selection_field.test.js',
         ]
     },
     'installable': True,

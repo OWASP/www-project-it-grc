@@ -1,3 +1,7 @@
 .o-autocomplete--dropdown-item.o_grcbit_selected_record > .dropdown-item {
     font-weight: bolder;
 }
+
+.o_field_selection_menu .o_select_menu_item.selected {
+    font-weight: 700 !important;
+}
