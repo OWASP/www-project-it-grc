@@ -39,6 +39,10 @@
             <field name="model">mcp.server.scan</field>
             <field name="arch" type="xml">
                 <form string="MCP Server Scan" create="0" edit="0">
+                    <header>
+                        <button name="action_manage_findings" type="object" string="Manage Remediation"
+                                class="oe_highlight" icon="fa-wrench"/>
+                    </header>
                     <sheet>
                         <group>
                             <field name="server_id"/>
@@ -55,6 +59,19 @@
                             <field name="risk_level"/>
                         </group>
                         <field name="findings_json"/>
+                        <group string="Findings by Rule">
+                            <field name="finding_ids" readonly="1">
+                                <list create="0" edit="0" delete="0">
+                                    <field name="code"/>
+                                    <field name="title"/>
+                                    <field name="severity"/>
+                                    <field name="category"/>
+                                    <field name="target"/>
+                                    <field name="object_name"/>
+                                    <field name="remediation_status"/>
+                                </list>
+                            </field>
+                        </group>
                         <field name="error_message" invisible="not error_message"/>
                     </sheet>
                 </form>
@@ -127,6 +144,10 @@
                                         <field name="risk_level"/>
                                     </list>
                                     <form create="0" edit="0">
+                                        <header>
+                                            <button name="action_manage_findings" type="object" string="Manage Remediation"
+                                                    class="oe_highlight" icon="fa-wrench"/>
+                                        </header>
                                         <sheet>
                                             <group>
                                                 <field name="scan_date"/>
@@ -140,6 +161,19 @@
                                                 <field name="risk_level"/>
                                             </group>
                                             <field name="findings_json"/>
+                                            <group string="Findings by Rule">
+                                                <field name="finding_ids" readonly="1">
+                                                    <list create="0" edit="0" delete="0">
+                                                        <field name="code"/>
+                                                        <field name="title"/>
+                                                        <field name="severity"/>
+                                                        <field name="category"/>
+                                                        <field name="target"/>
+                                                        <field name="object_name"/>
+                                                        <field name="remediation_status"/>
+                                                    </list>
+                                                </field>
+                                            </group>
                                             <field name="error_message" invisible="not error_message"/>
                                         </sheet>
                                     </form>
@@ -155,6 +189,61 @@
                                 <field name="prompt_ids"><list editable="bottom"><field name="name"/><field name="description"/></list></field>
                             </page>
                         </notebook>
+                        <chatter/>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="mcp_server_finding_view_list" model="ir.ui.view">
+            <field name="name">mcp.server.finding.list</field>
+            <field name="model">mcp.server.finding</field>
+            <field name="arch" type="xml">
+                <list create="0" delete="0">
+                    <field name="scan_date"/>
+                    <field name="server_id"/>
+                    <field name="code"/>
+                    <field name="title"/>
+                    <field name="severity"/>
+                    <field name="category"/>
+                    <field name="target"/>
+                    <field name="object_name"/>
+                    <field name="remediation_status"/>
+                    <field name="remediation_owner_id"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="mcp_server_finding_view_form" model="ir.ui.view">
+            <field name="name">mcp.server.finding.form</field>
+            <field name="model">mcp.server.finding</field>
+            <field name="arch" type="xml">
+                <form create="0" delete="0">
+                    <sheet>
+                        <group>
+                            <group string="Finding">
+                                <field name="server_id"/>
+                                <field name="scan_id"/>
+                                <field name="scan_date"/>
+                                <field name="rule_id"/>
+                                <field name="code"/>
+                                <field name="title"/>
+                                <field name="severity"/>
+                                <field name="category"/>
+                                <field name="target"/>
+                                <field name="object_name"/>
+                            </group>
+                            <group string="Remediation">
+                                <field name="remediation_status"/>
+                                <field name="remediation_owner_id"/>
+                                <field name="remediation_notes"/>
+                            </group>
+                        </group>
+                        <field name="matched_patterns"/>
+                        <field name="evidence"/>
+                        <field name="recommendation"/>
+                        <field name="risk_weight"/>
+                        <field name="tags"/>
                         <chatter/>
                     </sheet>
                 </form>

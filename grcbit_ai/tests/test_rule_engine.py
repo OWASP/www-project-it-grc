@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import json
 import unittest
 
 from odoo.exceptions import ValidationError
@@ -75,3 +76,44 @@ class TestMcpSecurityRuleModel(TransactionCase):
                 "severity": "low", "target": "tool", "match_type": "regex", "patterns": "[",
                 "evidence_template": "Evidence", "recommendation": "Review",
             })
+
+
+class TestMcpServerFindingModel(TransactionCase):
+    def setUp(self):
+        super().setUp()
+        self.server = self.env["mcp.server"].create({"name": "Finding Test Server"})
+
+    def test_findings_are_mapped_and_remediated_per_scan(self):
+        findings = [{
+            "rule_id": False, "code": "TEST-001", "title": "Test finding",
+            "severity": "high", "category": "configuration", "target": "tool",
+            "object_name": "example_tool", "matched_patterns": ["password", "token"],
+            "evidence": "Sensitive input fields", "recommendation": "Review tool inputs.",
+            "risk_weight": 10, "tags": "secrets",
+        }]
+        scan_model = self.env["mcp.server.scan"]
+        first_scan = scan_model.create({
+            "server_id": self.server.id, "findings_json": json.dumps(findings),
+        })
+        second_scan = scan_model.create({
+            "server_id": self.server.id, "findings_json": json.dumps(findings),
+        })
+
+        first_finding = first_scan.finding_ids
+        second_finding = second_scan.finding_ids
+        self.assertEqual(len(first_finding), 1)
+        self.assertEqual(first_finding.server_id, self.server)
+        self.assertEqual(first_finding.scan_date, first_scan.scan_date)
+        self.assertEqual(first_finding.code, "TEST-001")
+        self.assertEqual(first_finding.object_name, "example_tool")
+        self.assertEqual(first_finding.matched_patterns, '["password", "token"]')
+        first_finding.write({"remediation_status": "resolved", "remediation_notes": "Updated tool schema."})
+        self.assertEqual(first_finding.remediation_status, "resolved")
+        self.assertEqual(second_finding.remediation_status, "open")
+
+    def test_invalid_findings_json_is_rejected(self):
+        with self.assertRaises(ValidationError):
+            with self.cr.savepoint():
+                self.env["mcp.server.scan"].create({
+                    "server_id": self.server.id, "findings_json": '{"not": "a list"}',
+                })
