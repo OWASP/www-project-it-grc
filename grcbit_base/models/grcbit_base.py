@@ -216,7 +216,7 @@ class ItInventoryItComponent(models.Model):
     tcp_inventory_ids = fields.One2many('it_inventory.tcp_ports.grc', 'it_inventory_component_id', string="TCP Ports")
     ip = fields.Char(string=_('IP'), tracking=True)
     url = fields.Char(string=_('URL'), tracking=True)
-    is_cloud = fields.Boolean(string=_('Cloud Hosted?'), required=True, tracking=True)
+    is_cloud = fields.Boolean(string=_('Cloud Hosted?'), required=True, default=False, tracking=True)
     description = fields.Text(string='Description', tracking=True)
     responsible = fields.Many2one('hr.employee', string="Responsible", tracking=True)
     color = fields.Integer(string="Color", default=lambda x: x.default_color())

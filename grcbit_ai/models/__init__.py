@@ -5,3 +5,4 @@ from . import mcp_scan
 from . import ai_host
 from . import ai_host_mcp_connection
 from . import mcp_server_ai_host
+from . import it_inventory

@@ -1,0 +1,15 @@
+# Translation of Odoo Server.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es_MX\n"
+
+#. module: grcbit_ai
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.it_inventory_form_inherit_ai
+msgid "MCP Servers"
+msgstr "Servidores MCP"
+
+#. module: grcbit_ai
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.it_inventory_form_inherit_ai
+msgid "AI Hosts"
+msgstr "Hosts de IA"

@@ -1121,6 +1121,7 @@ msgstr "Proveedores"
 
 #. module: grcbit_base
 #: model:ir.ui.menu,name:grcbit_base.menu_third_party
+#: model_terms:ir.ui.view,arch_db:grcbit_base.data_inventory_form
 msgid "Vendor"
 msgstr "Proveedor"
 

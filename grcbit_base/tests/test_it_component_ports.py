@@ -1,7 +1,9 @@
 from unittest.mock import patch
 
+from lxml import etree
+
 from odoo.exceptions import ValidationError
-from odoo.tests import TransactionCase
+from odoo.tests import Form, TransactionCase
 
 
 class TestItComponentPorts(TransactionCase):
@@ -48,6 +50,41 @@ class TestItComponentPorts(TransactionCase):
         })
         self.assertEqual(port.tcp_port_description, 'Port test description')
 
+    def test_edit_component_port_from_component_form(self):
+        port = self.env['it_inventory.tcp_ports.grc'].create({
+            'it_inventory_component_id': self.component.id,
+            'tcp_ports_id': self.tcp_port.id,
+        })
+        with Form(self.component, view='grcbit_base.it_inventory_component_form') as component:
+            with component.tcp_inventory_ids.edit(0) as port_form:
+                port_form.business_justification = 'Remote administration'
+                port_form.is_open = False
+        self.assertEqual(port.business_justification, 'Remote administration')
+        self.assertFalse(port.is_open)
+
+    def test_component_port_views_expose_editable_details(self):
+        arch = etree.fromstring(self.env.ref('grcbit_base.it_inventory_form').arch_db)
+        lists = arch.xpath("//field[@name='it_component_ids']/form/field[@name='tcp_inventory_ids']/list")
+        self.assertEqual(len(lists), 1)
+        self.assertEqual(lists[0].get('editable'), 'bottom')
+        for field in ('tcp_ports_id', 'business_justification', 'is_open'):
+            self.assertEqual(len(lists[0].xpath("./field[@name='%s' and not(@readonly)]" % field)), 1)
+        unassigned = arch.xpath("//page[@name='it_component']/field[@name='tcp_inventory_ids']")[0]
+        self.assertEqual(unassigned.get('invisible'), 'not tcp_inventory_ids')
+        self.assertFalse(unassigned.xpath("./list/field[@name='tcp_ports_id' and @readonly]"))
+        for view_id in ('it_inventory_component_form', 'it_inventory_tcp_port_form'):
+            component_arch = etree.fromstring(self.env.ref('grcbit_base.' + view_id).arch_db)
+            for field in ('business_justification', 'is_open'):
+                self.assertTrue(component_arch.xpath("//field[@name='%s' and not(@readonly)]" % field))
+
+    def test_data_inventory_vendor_labels(self):
+        arch = etree.fromstring(self.env.ref('grcbit_base.data_inventory_form').arch_db)
+        page = arch.xpath("//page[@name='third_party']")[0]
+        self.assertEqual(page.get('string'), 'Vendor')
+        fields = page.xpath(".//field[@name='third_party_id']")
+        self.assertEqual(len(fields), 2)
+        self.assertTrue(all(field.get('string') == 'Vendor' for field in fields))
+
     def test_legacy_port_is_assigned_without_losing_details(self):
         port = self.env['it_inventory.tcp_ports.grc'].create({
             'it_inventory_id': self.system.id,
@@ -61,6 +98,24 @@ class TestItComponentPorts(TransactionCase):
         self.assertNotIn(port, self.system.tcp_inventory_ids)
         self.assertEqual(port.business_justification, 'Legacy justification')
         self.assertFalse(port.is_open)
+
+    def test_edit_and_assign_legacy_port(self):
+        other_port = self.env['tcp.ports'].create({'name': 'Updated legacy port'})
+        port = self.env['it_inventory.tcp_ports.grc'].create({
+            'it_inventory_id': self.system.id,
+            'tcp_ports_id': self.tcp_port.id,
+        })
+        port.write({
+            'tcp_ports_id': other_port.id,
+            'business_justification': 'Updated justification',
+            'is_open': False,
+            'it_inventory_component_id': self.component.id,
+        })
+        self.assertEqual(port.tcp_ports_id, other_port)
+        self.assertEqual(port.it_inventory_component_id, self.component)
+        self.assertEqual(port.business_justification, 'Updated justification')
+        self.assertFalse(port.is_open)
+        self.assertFalse(port.it_inventory_id)
 
     def test_legacy_port_cannot_be_assigned_to_another_system(self):
         port = self.env['it_inventory.tcp_ports.grc'].create({
