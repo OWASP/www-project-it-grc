@@ -304,16 +304,6 @@ msgid "Created on"
 msgstr "Creado El"
 
 #. module: grcbit_base
-#. odoo-python
-#: code:addons/grcbit_base/models/asset_management.py:0
-#: model:ir.model.fields,field_description:grcbit_base.field_business_process__data_inventory_count
-#: model:ir.model.fields,field_description:grcbit_base.field_data_classification__data_inventory_count
-#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__data_inventory_count
-#: model:ir.model.fields,field_description:grcbit_base.field_third_party__data_inventory_count
-msgid "Data Asset Count"
-msgstr "Contador Activo Dato"
-
-#. module: grcbit_base
 #: model:ir.actions.act_window,name:grcbit_base.data_inventory_action
 msgid "Data Assets"
 msgstr "Activos de datos"
@@ -552,12 +542,6 @@ msgstr "Componente TI"
 #: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_it_inventory__it_inventory_id
 msgid "IT Inventory"
 msgstr "Inventario TI"
-
-#. module: grcbit_base
-#: model:ir.model.fields,field_description:grcbit_base.field_it_components__it_inventory_count
-#: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__it_inventory_count
-msgid "IT Inventory Count"
-msgstr "Cantidad de sistemas de TI"
 
 #. module: grcbit_base
 #: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_tcp_ports_grc__it_inventory_id

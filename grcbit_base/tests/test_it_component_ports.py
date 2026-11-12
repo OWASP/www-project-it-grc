@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 from odoo.exceptions import ValidationError
 from odoo.tests import TransactionCase
 
@@ -77,11 +79,32 @@ class TestItComponentPorts(TransactionCase):
         with self.assertRaises(ValidationError), self.cr.savepoint():
             port.write({'it_inventory_component_id': False})
 
-    def test_inventory_count_counts_distinct_systems(self):
+    def test_grouping_ports_does_not_modify_catalog(self):
         self.env['it_inventory.tcp_ports.grc'].create([
             {'it_inventory_component_id': self.component.id, 'tcp_ports_id': self.tcp_port.id},
             {'it_inventory_id': self.system.id, 'tcp_ports_id': self.tcp_port.id},
             {'it_inventory_component_id': self.other_component.id, 'tcp_ports_id': self.tcp_port.id},
         ])
-        self.env['tcp.ports'].web_read_group([], ['name'])
-        self.assertEqual(self.tcp_port.it_inventory_count, 2)
+        with patch.object(type(self.tcp_port), 'write', side_effect=AssertionError('Grouping modified ports')):
+            result = self.env['tcp.ports'].web_read_group([('id', '=', self.tcp_port.id)], ['name'])
+        self.assertTrue(result['groups'])
+
+    def test_grouping_asset_catalogs_does_not_modify_records(self):
+        records = [
+            (self.env['data.classification'].create({
+                'name': 'Grouping classification', 'description': 'Description',
+            }), 'name'),
+            (self.system, 'name'),
+            (self.env['third.party'].create({
+                'name': 'Grouping vendor', 'description': 'Description',
+            }), 'name'),
+            (self.env['business.process'].create({
+                'process_name': 'Grouping process',
+            }), 'process_name'),
+            (self.component.it_component_id, 'name'),
+        ]
+        for record, groupby in records:
+            with self.subTest(model=record._name):
+                with patch.object(type(record), 'write', side_effect=AssertionError('Grouping modified records')):
+                    result = record.web_read_group([('id', '=', record.id)], [groupby])
+                self.assertTrue(result['groups'])

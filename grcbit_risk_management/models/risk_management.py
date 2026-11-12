@@ -168,9 +168,6 @@ class RiskFactor(models.Model):
     residual_risk  = fields.Char(string=_('Residual Risk'), tracking=True)
     attachment = fields.Many2many('ir.attachment', string=_("Attachment"))
     active = fields.Boolean(default=True)
-    inherent_factor_low = fields.Integer(string=_("Inherent Count"))
-    inherent_factor_medium = fields.Integer(string=_("Inherent Count"))
-    inherent_factor_high = fields.Integer(string=_("Inherent Count"))
     residual_risk_count = fields.Integer(string=_("Residual count"))
     risk_factor_company_risk_ids = fields.One2many('risk.factor.company.risk','risk_factor_id', auto_join=True, string='Company Risk')
 
@@ -214,39 +211,11 @@ class RiskFactor(models.Model):
     def web_read_group(self, domain, groupby, aggregates=(), limit=None, offset=0, order=None, **kwargs):
         res = super().web_read_group(domain, groupby, aggregates, limit=limit, offset=offset, order=order, **kwargs)
         
-        low_inh = 0
-        medium_inh = 0
-        high_inh = 0
         valdos = []
-        user_lang = self.env.user.lang
-        if user_lang == 'en_US':
-            txt_l = 'Low'
-            txt_m = 'Medium'
-            txt_h = 'High'
-        else:
-            txt_l = 'Bajo'
-            txt_m = 'Medio'
-            txt_h = 'Alto'
         for i in self.env['risk.factor'].search([]):
-            if i.inherent_risk:
-                if i.inherent_risk == txt_l:
-                    low_inh += 1
-                if i.inherent_risk == txt_m:
-                    medium_inh += 1
-                if i.inherent_risk == txt_h:
-                    high_inh += 1
-
-                # val.append(i.inherent_risk)
             if i.residual_risk:
                 valdos.append(i.residual_risk)
-            # data_assets = self.env['inherent.risk.level'].search([('risk_level_name', '=', i.inherent_risk)])
-            _logger.info('grcbitdebug222:' + str(medium_inh))
-
             self.env['risk.factor'].sudo().search([('id','=',i.id)]).sudo().write({
-                'inherent_factor_low': low_inh,
-                'inherent_factor_medium': medium_inh,
-                'inherent_factor_high': high_inh,
-                # 'inherent_factor_count':(len(dict_c)),
                 'residual_risk_count':(len(valdos))
             })
         return res

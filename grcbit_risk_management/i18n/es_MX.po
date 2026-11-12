@@ -1236,15 +1236,6 @@ msgstr ""
 #. module: grcbit_risk_management
 #. odoo-python
 #: code:addons/grcbit_risk_management/models/risk_management.py:0
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__inherent_factor_high
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__inherent_factor_low
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__inherent_factor_medium
-msgid "Inherent Count"
-msgstr "Contador inherente"
-
-#. module: grcbit_risk_management
-#. odoo-python
-#: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.actions.act_window,name:grcbit_risk_management.risk_factor_dash
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__inherent_risk_level_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__inherent_risk

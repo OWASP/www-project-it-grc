@@ -17,20 +17,11 @@ class DataClassification(models.Model):
 
     name = fields.Char(string=_('Data Classification'), required=True, help="Categorizing data based on its sensitivity, importance, and predefined criteria.", tracking=True, translate=True)
     description = fields.Text(string=_('Description'), required=True, help="Categorizing data based on its sensitivity, importance, and predefined criteria.", tracking=True, translate=True)
-    data_inventory_count = fields.Integer(string=_("Data Asset Count"))
     active = fields.Boolean(default=True)
     _name_uniq = models.Constraint(
         'UNIQUE (name)',
         _("The data classification name already exists."),
     )
-
-    @api.model
-    def web_read_group(self, domain, groupby, aggregates=(), limit=None, offset=0, order=None, **kwargs):
-        res = super().web_read_group(domain, groupby, aggregates, limit=limit, offset=offset, order=order, **kwargs)
-        for i in self.env['data.classification'].search([]):
-            data_assets = self.env['data.inventory'].search([('data_classification_id', 'in', [i.id] )])
-            self.env['data.classification'].sudo().search([('id','=',i.id)]).sudo().write({'data_inventory_count':len(data_assets)})
-        return res
 
 class ItEnvironment(models.Model):
     _name = 'it.environment'
@@ -56,7 +47,6 @@ class ItInventory(models.Model):
                                   ondelete='restrict', tracking=True)
     users_qty = fields.Integer(string=_('User Quantity'), tracking=True)
     attachment = fields.Many2many('ir.attachment', string=_("Attachment"), tracking=True)
-    data_inventory_count = fields.Integer(string=_("Data Asset Count"))
     active = fields.Boolean(default=True)
     tcp_inventory_ids = fields.One2many('it_inventory.tcp_ports.grc', 'it_inventory_id', string="Unassigned TCP Ports")
     it_component_ids = fields.One2many('it.inventory.it.component','it_inventory_id',string='IT Component', auto_join=True)
@@ -66,14 +56,6 @@ class ItInventory(models.Model):
         _("The IT system name already exists."),
     )
 
-    @api.model
-    def web_read_group(self, domain, groupby, aggregates=(), limit=None, offset=0, order=None, **kwargs):
-        res = super().web_read_group(domain, groupby, aggregates, limit=limit, offset=offset, order=order, **kwargs)
-        for i in self.env['it.inventory'].search([]):
-            data_assets = self.env['data.inventory.it.inventory'].search([('it_inventory_id', 'in', [i.id] )])
-            self.env['it.inventory'].sudo().search([('id','=',i.id)]).sudo().write({'data_inventory_count':len(data_assets)})
-        return res
-    
 class DataInventory(models.Model):
     _name = 'data.inventory'
     _inherit = ["mail.thread", "mail.activity.mixin"]
@@ -137,21 +119,11 @@ class ThirdParty(models.Model):
     website = fields.Char(string="Website", tracking=True)
     point_of_contact = fields.Char(string="Point of Contact", tracking=True)
     attachment = fields.Many2many('ir.attachment', string=_("Attachment"), tracking=True)
-    data_inventory_count = fields.Integer(string=_("Data Asset Count"))
     active = fields.Boolean(default=True)
     _name_uniq = models.Constraint(
         'UNIQUE (name)',
         _("The third party name already exists."),
     )
-
-    @api.model
-    def web_read_group(self, domain, groupby, aggregates=(), limit=None, offset=0, order=None, **kwargs):
-        res = super().web_read_group(domain, groupby, aggregates, limit=limit, offset=offset, order=order, **kwargs)
-        for i in self.env['third.party'].search([]):
-            _logger.info('grcbitdebug:' + str(i))
-            data_assets = self.env['data.inventory.third.party'].search([('third_party_id', 'in', [i.id] )])
-            self.env['third.party'].sudo().search([('id','=',i.id)]).sudo().write({'data_inventory_count':len(data_assets)})
-        return res
 
 class BusinessProcess(models.Model):
     _name = 'business.process'
@@ -161,17 +133,8 @@ class BusinessProcess(models.Model):
     process_name = fields.Char(string="Process Name", required=True, tracking=True)
     process_owner = fields.Many2one('hr.employee', string="Process Owner", tracking=True)
     description = fields.Text(string="Description", tracking=True)
-    data_inventory_count = fields.Integer(string=_("Data Asset Count"))
     active = fields.Boolean(default=True)
 
-    @api.model
-    def web_read_group(self, domain, groupby, aggregates=(), limit=None, offset=0, order=None, **kwargs):
-        res = super().web_read_group(domain, groupby, aggregates, limit=limit, offset=offset, order=order, **kwargs)
-        for i in self.env['business.process'].search([]):
-            data_assets = self.env['data.inventory.business.process'].search([('business_process_id', 'in', [i.id] )])
-            self.env['business.process'].sudo().search([('id','=',i.id)]).sudo().write({'data_inventory_count':len(data_assets)})
-        return res
-        
 class DataInventorySecurityRequirement(models.Model):
     _name = 'data.inventory.security.requirement'
     _rec_name = 'security_requirement'
@@ -270,7 +233,6 @@ class ItComponents(models.Model):
 
     name = fields.Char(string="Name", tracking=True, translate=True)
     description = fields.Text(string="Description", tracking=True, translate=True)
-    it_inventory_count = fields.Integer(string="IT Inventory Count")
     active = fields.Boolean(default=True)
 
     _unique_name = models.Constraint(
@@ -278,40 +240,18 @@ class ItComponents(models.Model):
         'IT Component name already exist.!',
     )
 
-    
-    @api.model
-    def web_read_group(self, domain, groupby, aggregates=(), limit=None, offset=0, order=None, **kwargs):
-        res = super().web_read_group(domain, groupby, aggregates, limit=limit, offset=offset, order=order, **kwargs)
-        for i in self.env['it.components'].search([]):
-            data_assets = self.env['it.inventory.it.component'].search([('it_component_id', 'in', [i.id] )])
-            self.env['it.components'].sudo().search([('id','=',i.id)]).sudo().write({'it_inventory_count':len(data_assets)})
-        return res
-
 class TCPPorts(models.Model):
     _name = 'tcp.ports'
     _inherit = ["mail.thread", "mail.activity.mixin"]
 
     name = fields.Char(string="Name", tracking=True, translate=True)
     description = fields.Text(string="Description", tracking=True, translate=True)
-    it_inventory_count = fields.Integer(string="IT Inventory Count")
     active = fields.Boolean(default=True)
 
     _unique_name = models.Constraint(
         'UNIQUE (name)',
         'TCP Port name already exist.!',
     )
-
-    
-    @api.model
-    def web_read_group(self, domain, groupby, aggregates=(), limit=None, offset=0, order=None, **kwargs):
-        res = super().web_read_group(domain, groupby, aggregates, limit=limit, offset=offset, order=order, **kwargs)
-        for i in self.env['tcp.ports'].search([]):
-            data_assets = self.env['it_inventory.tcp_ports.grc'].search([('tcp_ports_id', 'in', [i.id] )])
-            systems = data_assets.mapped('it_inventory_component_id.it_inventory_id') | data_assets.filtered(
-                lambda port: not port.it_inventory_component_id
-            ).mapped('it_inventory_id')
-            self.env['tcp.ports'].sudo().search([('id','=',i.id)]).sudo().write({'it_inventory_count':len(systems)})
-        return res
 
 class TCPJustification(models.Model):
     _name = 'it_inventory.tcp_ports.grc'
