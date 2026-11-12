@@ -139,6 +139,8 @@ Vendors play a vital role in your organization’s operations, but they also int
 
 To safeguard your organization, it is crucial to identify suppliers with access to critical data or systems. This enables you to perform a comprehensive vendor or supplier risk assessment as part of your overall risk management process. Effective supplier risk management helps mitigate potential threats, ensures regulatory compliance, and strengthens your organization’s data protection posture.
 
+Vendor records can include a website and point of contact. When the CVSS module is installed, the **Risk Factors** button opens the vendor's linked risk factors and preselects the vendor when creating a new one.
+
 <img width="1347" height="327" alt="image" src="https://github.com/user-attachments/assets/a2b16344-8784-4e4b-a5ac-d1de43c9ba74" />
 
 
