@@ -27,6 +27,10 @@
     'assets':{
         'web.assets_backend':[
             'grcbit_base/static/src/js/relational_fields.js',
+            'grcbit_base/static/src/css/selection.css',
+        ],
+        'web.assets_unit_tests': [
+            'grcbit_base/static/tests/selection.test.js',
         ]
     },
     'installable': True,
