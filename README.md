@@ -121,7 +121,9 @@ Guideline: Use this section to support risk prioritization and recovery planning
 This is a high-level catalog of the organization’s critical platforms. It is not intended to be a CMDB (Configuration Management Database), but rather a registry of system platforms that support critical processes or store, transmit, or process critical data.
 Some attributes captured here include: system name, description, IT components, IP addresses, URLs, ports, and responsible parties.
 
-In the **IT Component** tab, open a component using the form button to manage its TCP ports, business justifications, and internet exposure. After upgrading, ports previously linked directly to a system appear under **Unassigned TCP Ports** in the same tab; select the appropriate component for each port.
+In the **IT Component** tab, open a component using the form button to add or edit its TCP ports, business justifications, and internet exposure. Ports previously linked directly to a system appear under **Unassigned TCP Ports** when present; select the appropriate component for each port.
+
+When the AI module is installed, users with AI access can link existing MCP servers and AI hosts to an IT system through the **MCP Servers** and **AI Hosts** tabs. Removing a link does not delete the server or host.
 
 IT environments are managed in **Asset Management > IT Environments**. Production, Development, and Staging are provided initially; users with asset-management permissions can add, rename, or archive environments. Existing environments remain assigned to IT systems when upgrading the module.
 

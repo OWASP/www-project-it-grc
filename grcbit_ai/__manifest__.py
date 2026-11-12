@@ -15,12 +15,13 @@
         'security/ai_host_security.xml',
         'security/ir.model.access.csv',
         'data/mcp_security_rule_data.xml',
-        'views/mcp_security_rule_views.xml',
         'views/mcp_server_views.xml',
+        'views/mcp_security_rule_views.xml',
         'views/mcp_server_ai_host_views.xml',
         'views/ai_host_mcp_connection_views.xml',
         'views/llm_model_views.xml',
         'views/ai_host_views.xml',
+        'views/it_inventory_views.xml',
     ],
     'assets': {
         'web.assets_backend': [

@@ -107,23 +107,29 @@
                       <field name="it_component_id"/><field name="ip"/><field name="url" widget="url"/>
                       <field name="is_cloud" widget="boolean_toggle"/><field name="description"/><field name="responsible" widget="many2one_avatar_user"/>
                     </group>
-                    <field name="tcp_inventory_ids">
+                    <field name="tcp_inventory_ids" string="TCP Ports">
                       <list editable="bottom">
                         <field name="tcp_ports_id" options="{'no_quick_create': True, 'no_create_edit': True, 'no_create': True}"/>
-                        <field name="tcp_port_description"/>
+                        <field name="tcp_port_description" readonly="1"/>
+                        <field name="business_justification" string="Business Justification"/>
+                        <field name="is_open" string="Internet Exposed" widget="boolean_toggle"/>
                       </list>
                       <form>
                         <group>
                           <field name="tcp_ports_id" options="{'no_create': True}"/>
-                          <field name="tcp_port_description"/>
+                          <field name="tcp_port_description" readonly="1"/>
+                          <field name="business_justification" string="Business Justification"/>
+                          <field name="is_open" string="Internet Exposed" widget="boolean_toggle"/>
                         </group>
                       </form>
                     </field>
                   </form>
                 </field>
-                <field name="tcp_inventory_ids" string="Unassigned TCP Ports" domain="[('it_inventory_component_id', '=', False)]">
+                <separator string="Unassigned TCP Ports" invisible="not tcp_inventory_ids"/>
+                <field name="tcp_inventory_ids" string="Unassigned TCP Ports" nolabel="1"
+                       invisible="not tcp_inventory_ids" domain="[('it_inventory_component_id', '=', False)]">
                   <list editable="bottom" create="false">
-                    <field name="tcp_ports_id" readonly="1"/>
+                    <field name="tcp_ports_id" options="{'no_create': True}"/>
                     <field name="business_justification" string="Business Justification"/>
                     <field name="is_open" string="Internet Exposed" widget="boolean_toggle"/>
                     <field name="it_inventory_component_id" domain="[('it_inventory_id', '=', parent.id)]" options="{'no_create': True}"/>
@@ -151,15 +157,19 @@
               <field name="description"/>
               <field name="responsible" widget="many2one_avatar_user"/>
             </group>
-            <field name="tcp_inventory_ids">
+            <field name="tcp_inventory_ids" string="TCP Ports">
               <list editable="bottom">
                 <field name="tcp_ports_id" options="{'no_create': True}"/>
-                <field name="tcp_port_description"/>
+                <field name="tcp_port_description" readonly="1"/>
+                <field name="business_justification" string="Business Justification"/>
+                <field name="is_open" string="Internet Exposed" widget="boolean_toggle"/>
               </list>
               <form>
                 <group>
                   <field name="tcp_ports_id" options="{'no_create': True}"/>
-                  <field name="tcp_port_description"/>
+                  <field name="tcp_port_description" readonly="1"/>
+                  <field name="business_justification" string="Business Justification"/>
+                  <field name="is_open" string="Internet Exposed" widget="boolean_toggle"/>
                 </group>
               </form>
             </field>
@@ -175,7 +185,9 @@
         <form>
           <group>
             <field name="tcp_ports_id" options="{'no_create': True}"/>
-            <field name="tcp_port_description"/>
+            <field name="tcp_port_description" readonly="1"/>
+            <field name="business_justification" string="Business Justification"/>
+            <field name="is_open" string="Internet Exposed" widget="boolean_toggle"/>
           </group>
         </form>
       </field>
@@ -233,10 +245,10 @@
                   <form><group><field name="it_inventory_id"/><field name="rto_value"/><field name="rto_unit"/><field name="rto_total_hours"/><field name="description"/></group></form>
                 </field>
               </page>
-              <page name="third_party" string="Supplier">
-                <field name="data_inventory_third_party_ids">
-                  <list editable="bottom"><field name="third_party_id"/><field name="description"/></list>
-                  <form><group><field name="third_party_id"/><field name="description"/></group></form>
+              <page name="third_party" string="Vendor">
+                <field name="data_inventory_third_party_ids" string="Vendor">
+                  <list editable="bottom"><field name="third_party_id" string="Vendor"/><field name="description"/></list>
+                  <form><group><field name="third_party_id" string="Vendor"/><field name="description"/></group></form>
                 </field>
               </page>
               <page name="security_requirement" string="Security Requirement">

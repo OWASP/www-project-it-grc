@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="it_inventory_form_inherit_ai" model="ir.ui.view">
+        <field name="name">it.inventory.form.inherit.ai</field>
+        <field name="model">it.inventory</field>
+        <field name="inherit_id" ref="grcbit_base.it_inventory_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="mcp_servers" string="MCP Servers" groups="grcbit_ai.group_ai">
+                    <field name="mcp_server_ids" options="{'create': False}">
+                        <list>
+                            <field name="name"/>
+                            <field name="environment"/>
+                            <field name="transport"/>
+                            <field name="server_status"/>
+                            <field name="risk_level" widget="badge"/>
+                        </list>
+                    </field>
+                </page>
+                <page name="ai_hosts" string="AI Hosts" groups="grcbit_ai.group_ai">
+                    <field name="ai_host_ids" options="{'create': False}">
+                        <list>
+                            <field name="name"/>
+                            <field name="product"/>
+                            <field name="vendor"/>
+                            <field name="environment"/>
+                            <field name="status"/>
+                            <field name="risk_level" widget="badge"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
