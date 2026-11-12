@@ -209,13 +209,6 @@ msgid "Data Asset"
 msgstr ""
 
 #. module: grcbit_base
-#: model:ir.model.fields,field_description:grcbit_base.field_data_classification__data_inventory_count
-#: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__data_inventory_count
-#: model:ir.model.fields,field_description:grcbit_base.field_third_party__data_inventory_count
-msgid "Data Asset Count"
-msgstr ""
-
-#. module: grcbit_base
 #: model:ir.actions.act_window,name:grcbit_base.data_classification_action
 #: model:ir.actions.act_window,name:grcbit_base.data_classification_dash
 #: model:ir.model,name:grcbit_base.model_data_classification
