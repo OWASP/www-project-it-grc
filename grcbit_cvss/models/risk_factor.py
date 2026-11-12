@@ -19,3 +19,17 @@ class RiskFactorInh(models.Model):
     third_party_id = fields.Many2one('third.party', string='Third Party')
     score = fields.Float(string="Score", digits=(1,1))
     vector = fields.Char(string="Vector")
+
+
+class ThirdParty(models.Model):
+    _inherit = 'third.party'
+
+    def action_open_risk_factors(self):
+        self.ensure_one()
+        action = self.env['ir.actions.actions']._for_xml_id('grcbit_risk_management.risk_factor_action')
+        action['domain'] = [('third_party_id', '=', self.id)]
+        action['context'] = {
+            'default_third_party_id': self.id,
+            'default_risk_assessment_type': 'vendor',
+        }
+        return action

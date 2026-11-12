@@ -134,6 +134,8 @@ class ThirdParty(models.Model):
 
     name = fields.Char(string=_('Third Party Vendor'), required=True, help="Organizations that do not directly interact with customers or business data consumers.", tracking=True)
     description = fields.Text(string=_('Description'), required=True, help="Organizations that do not directly interact with customers or business data consumers.", tracking=True)
+    website = fields.Char(string="Website", tracking=True)
+    point_of_contact = fields.Char(string="Point of Contact", tracking=True)
     attachment = fields.Many2many('ir.attachment', string=_("Attachment"), tracking=True)
     data_inventory_count = fields.Integer(string=_("Data Asset Count"))
     active = fields.Boolean(default=True)

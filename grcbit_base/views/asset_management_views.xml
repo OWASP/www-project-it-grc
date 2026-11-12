@@ -25,7 +25,7 @@
       <field name="name">Vendors</field>
       <field name="model">third.party</field>
       <field name="arch" type="xml">
-        <form><sheet><group><field name="name"/><field name="description"/></group><chatter/></sheet></form>
+        <form><sheet><group><field name="name"/><field name="description"/><field name="website" widget="url"/><field name="point_of_contact"/></group><chatter/></sheet></form>
       </field>
     </record>
 

@@ -1,6 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
   <data>
+    <record id="third_party_risk_factor_form" model="ir.ui.view">
+      <field name="name">third.party.risk.factor.form</field>
+      <field name="model">third.party</field>
+      <field name="inherit_id" ref="grcbit_base.third_party_form"/>
+      <field name="arch" type="xml">
+        <xpath expr="//sheet/group" position="before">
+          <div class="oe_button_box" name="button_box">
+            <button type="object" name="action_open_risk_factors" class="oe_stat_button" icon="fa-exclamation-triangle" string="Risk Factors"
+                    groups="grcbit_base.group_grc_admin,grcbit_base.group_grc_consultant,grcbit_base.group_asset_management,grcbit_base.group_risk_management,grcbit_base.group_isms,grcbit_base.group_control,grcbit_base.group_compliance,grcbit_base.group_guest"/>
+          </div>
+        </xpath>
+      </field>
+    </record>
     <record id="cvss_calculator_risk_factor_inherit_form" model="ir.ui.view">
       <field name="name">cvss_calculator.risk_factor.inherit.form</field>
       <field name="model">risk.factor</field>
