@@ -93,13 +93,14 @@
                         <group>
                             <group string="Server">
                                 <field name="name"/>
-                                <field name="active"/>
+                                <field name="active" invisible="1"/>
                                 <field name="description" placeholder="Describe this MCP server..."/>
                             </group>
                             <group string="Connection and Ownership">
                                 <field name="transport"/>
                                 <field name="endpoint_url"/>
                                 <field name="owner_id"/>
+                                <field name="third_party_id" options="{'no_create': True}"/>
                                 <field name="environment"/>
                             </group>
                         </group>

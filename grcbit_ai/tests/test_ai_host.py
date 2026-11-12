@@ -3,7 +3,7 @@ from psycopg2 import IntegrityError
 
 from odoo.exceptions import ValidationError
 from odoo.tests import tagged
-from odoo.tests.common import TransactionCase
+from odoo.tests.common import TransactionCase, new_test_user
 
 
 @tagged("post_install", "-at_install")
@@ -20,6 +20,27 @@ class TestAiHostInventory(TransactionCase):
 
     def _create_mcp_server(self):
         return self.env["mcp.server"].create({"name": "Test MCP Server"})
+
+    def test_server_vendor_and_archive(self):
+        vendor = self.env["third.party"].create({
+            "name": "MCP Vendor", "description": "MCP service provider",
+        })
+        server = self.env["mcp.server"].create({
+            "name": "Vendor MCP Server", "third_party_id": vendor.id,
+        })
+        self.assertEqual(server.third_party_id, vendor)
+        server.action_archive()
+        self.assertFalse(server.active)
+        self.assertNotIn(server, self.env["mcp.server"].search([("id", "=", server.id)]))
+        server.action_unarchive()
+        self.assertTrue(server.active)
+        self.assertEqual(server.third_party_id, vendor)
+
+    def test_ai_user_can_read_but_not_create_vendors(self):
+        user = new_test_user(self.env, login="mcp_ai_vendor_user", groups="base.group_user,grcbit_ai.group_ai")
+        vendors = self.env["third.party"].with_user(user)
+        self.assertTrue(vendors.has_access("read"))
+        self.assertFalse(vendors.has_access("create"))
 
     def test_create_ai_host(self):
         self.assertEqual(self.host.environment, "production")

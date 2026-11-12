@@ -7,7 +7,7 @@
     'website': 'https://grc4ciso.com/',
     'category': 'grc4ciso',
     'version': '19.0.1.0.1',
-    'depends': ['base', 'mail', 'hr'],
+    'depends': ['base', 'mail', 'hr', 'grcbit_base'],
     'external_dependencies': {'python': ['requests']},
     'data': [
         'security/res_groups.xml',

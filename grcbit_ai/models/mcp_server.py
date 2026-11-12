@@ -21,6 +21,7 @@ class McpServer(models.Model):
                                  string="Transport", required=True, default="http")
     endpoint_url = fields.Char(string="Endpoint URL")
     owner_id = fields.Many2one("hr.employee", string="Owner", tracking=True)
+    third_party_id = fields.Many2one("third.party", string="Vendor", tracking=True)
     environment = fields.Selection([("development", "Development"), ("test", "Test"),
                                     ("staging", "Staging"), ("production", "Production")],
                                    string="Environment", required=True, default="development", tracking=True)

@@ -1,5 +1,6 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_mcp_server_group_ai,mcp.server group ai,model_mcp_server,grcbit_ai.group_ai,1,1,1,1
+access_third_party_group_ai,third.party group ai,grcbit_base.model_third_party,grcbit_ai.group_ai,1,0,0,0
 access_mcp_server_tool_group_ai,mcp.server.tool group ai,model_mcp_server_tool,grcbit_ai.group_ai,1,1,1,1
 access_mcp_server_resource_group_ai,mcp.server.resource group ai,model_mcp_server_resource,grcbit_ai.group_ai,1,1,1,1
 access_mcp_server_prompt_group_ai,mcp.server.prompt group ai,model_mcp_server_prompt,grcbit_ai.group_ai,1,1,1,1
