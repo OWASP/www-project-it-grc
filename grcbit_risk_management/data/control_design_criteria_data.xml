@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+    <record model="control.design.criteria" id="control_design_criteria_1">
+      <field name="level">1</field>
+      <field name="name">Ineffective</field>
+      <field name="description">El control no existe, no está documentado o falla consistentemente en mitigar el riesgo.</field>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="control.design.criteria" id="control_design_criteria_2">
+      <field name="level">2</field>
+      <field name="name">Weak</field>
+      <field name="description">El control existe pero su diseño es deficiente o su ejecución es inconsistente/manual.</field>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="control.design.criteria" id="control_design_criteria_3">
+      <field name="level">3</field>
+      <field name="name">Adequate</field>
+      <field name="description">El control está bien diseñado y se aplica generalmente, pero presenta algunas brechas o depende de personas clave.</field>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="control.design.criteria" id="control_design_criteria_4">
+      <field name="level">4</field>
+      <field name="name">Strong</field>
+      <field name="description">El control está documentado, bien diseñado, es consistentemente efectivo y cuenta con evidencia auditable.</field>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="control.design.criteria" id="control_design_criteria_5">
+      <field name="level">5</field>
+      <field name="name">Optimal</field>
+      <field name="description">El control está automatizado, integrado en el proceso, monitoreado continuamente y optimizado (cero fricción).</field>
+      <field name="active" eval="True"/>
+    </record>
+  </data>
+</odoo>

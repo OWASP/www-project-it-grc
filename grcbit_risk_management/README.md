@@ -22,3 +22,10 @@ residual risk configurations and historical reports after upgrading.
 
 The consolidation of the former addons targets new installations. Their existing
 databases and dependent external modules are not migrated automatically.
+
+Control design and effectiveness criteria each use the five shared ratings from
+Ineffective (1) through Optimal (5). Residual risk is seeded for every pair of
+inherent-risk and effectiveness levels. If multiple implemented or approved
+controls affect a risk, the most common effectiveness rating is used; ties use
+the lower rating to avoid understating residual risk. Updating a control's
+status, rating, or linked risks recalculates the affected residual risk.

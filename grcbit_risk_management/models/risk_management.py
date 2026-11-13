@@ -2,8 +2,8 @@
 
 from odoo import models, fields, api, _
 import logging
+from collections import Counter
 from datetime import date
-from statistics import mode
 
 _logger = logging.getLogger(__name__)
 
@@ -174,6 +174,14 @@ class RiskFactor(models.Model):
                 part for part in (record.risk_id, record.name) if part
             )
 
+    def write(self, vals):
+        result = super().write(vals)
+        if {'impact_level_id', 'probability_level_id'} & vals.keys():
+            self._compute_inherent_risk()
+            self.flush_recordset(['inherent_risk'])
+            self._recompute_residual_risk()
+        return result
+
     @api.depends('probability_level_id', 'impact_level_id')
     def _compute_inherent_risk(self):
         combinations = self.env['inherent.risk.level'].with_context(active_test=True).search([
@@ -190,23 +198,47 @@ class RiskFactor(models.Model):
     @api.onchange('probability_level_id', 'impact_level_id')
     def _onchange_risk_levels(self):
         for risk in self:
-            risk.residual_risk = risk.set_residual_risk()
+            risk.residual_risk = risk._get_residual_risk()
 
-    def set_residual_risk(self):
+    def _get_residual_risk(self):
+        self.ensure_one()
+        if not self.id:
+            return False
+
+        combination = self.env['inherent.risk.level'].search([
+            ('probability_level_id', '=', self.probability_level_id.id),
+            ('impact_level_id', '=', self.impact_level_id.id),
+        ], limit=1)
+        if not combination:
+            return False
+        inherent_level = combination.risk_level_id
+
+        controls = self.env['control.design'].search([
+            ('risk_factor_id', 'in', self.ids),
+            ('state', 'in', ('implemented', 'approved')),
+            ('control_evaluation_criteria_id', '!=', False),
+        ])
+        controls = controls.filtered('control_evaluation_criteria_id')
+        if not controls:
+            return False
+
+        counts = Counter(control.control_evaluation_criteria_id.level for control in controls)
+        most_common = max(counts.values())
+        # On ties, use the lower effectiveness rating to avoid understating risk.
+        selected_level = min(level for level, count in counts.items() if count == most_common)
+        evaluation = controls.filtered(
+            lambda control: control.control_evaluation_criteria_id.level == selected_level
+        ).mapped('control_evaluation_criteria_id')[:1]
+        residual = self.env['residual.risk.level'].search([
+            ('inherent_risk_level_id', '=', inherent_level.id),
+            ('control_evaluation_criteria_id', '=', evaluation.id),
+            ('active', '=', True),
+        ], limit=1)
+        return residual.residual_risk_level_name or False
+
+    def _recompute_residual_risk(self):
         for risk in self:
-            if risk.ids:
-                design = self.env['control.design'].search([('risk_factor_id','in',risk.ids[0])],limit=1)
-                risk_level_id = self.env['risk.level'].search([('name','=', risk.inherent_risk)])
-                residual_level = self.env['residual.risk.level'].search([
-                    ('control_evaluation_criteria_id','=', design.control_evaluation_criteria_id.id),
-                    ('inherent_risk_level_id','=',risk_level_id.id)
-                ])
-                if residual_level:
-                    return residual_level[0].residual_risk_level_name
-                else:
-                    return ''
-            else:
-                return ''
+            risk.residual_risk = risk._get_residual_risk()
 
     @api.model
     def web_read_group(self, domain, groupby, aggregates=(), limit=None, offset=0, order=None, **kwargs):

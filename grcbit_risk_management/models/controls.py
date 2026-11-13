@@ -2,11 +2,8 @@
 
 from odoo import models, fields, api, _
 from odoo.exceptions import ValidationError, UserError
-import logging
 from datetime import date
-from statistics import mode
 
-_logger = logging.getLogger(__name__)
 
 class ControlType(models.Model):
     _name = 'control.type'
@@ -49,19 +46,25 @@ class ControlDesignCriteria(models.Model):
     _name = 'control.design.criteria'
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _description = 'Design Criteria'
+    _order = 'level, id'
 
+    level = fields.Integer(string='Level', required=True, default=1)
     name = fields.Char(string='Name', required=True, help="Measure that maintains and/or modifies risk. Controls include, but are not limited to, any process, policy, device, practice or other conditions.")
     description = fields.Text(string='Description', required=True, help="Measure that maintains and/or modifies risk. Controls include, but are not limited to, any process, policy, device, practice or other conditions.")
     active = fields.Boolean(default=True)
+    _level_uniq = models.Constraint('UNIQUE (level)', 'The design criterion level already exists.')
 
 class ControlEvaluationCriteria(models.Model):
     _name = 'control.evaluation.criteria'
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _description = 'Implementation Criteria'
+    _order = 'level, id'
 
+    level = fields.Integer(string='Level', required=True, default=1)
     name = fields.Char(string='Name', required=True, help="Measure that maintains and/or modifies risk. Controls include, but are not limited to, any process, policy, device, practice or other conditions.")
     description = fields.Text(string='Description', required=True, help="Measure that maintains and/or modifies risk. Controls include, but are not limited to, any process, policy, device, practice or other conditions.")
     active = fields.Boolean(default=True)
+    _level_uniq = models.Constraint('UNIQUE (level)', 'The effectiveness criterion level already exists.')
 
 class ControlLine(models.Model):
     _name = 'control.line'
@@ -217,7 +220,9 @@ class ControlDesing(models.Model):
     def create(self, vals_list):
         for vals in vals_list:
             vals['control_id'] = self.env['ir.sequence'].next_by_code('control.id.sequence')
-        return super().create(vals_list)
+        controls = super().create(vals_list)
+        controls.mapped('risk_factor_id')._recompute_residual_risk()
+        return controls
 
     @api.depends('control_id','name')
     def _compute_display_name(self):
@@ -230,7 +235,6 @@ class ControlDesing(models.Model):
         self.implementation_date = ''
         self.approve_date = ''
         self._status_control(self.id)
-        self.sudo()._residual_risk(self.id, self.control_evaluation_criteria_id)
 
     def action_design(self):
         self.state = 'designed'
@@ -252,49 +256,23 @@ class ControlDesing(models.Model):
                 self.state = 'approved'
                 self.approve_date = date.today()
                 self._status_control(self.id)
-                self.sudo().set_residual_risk()
 
     def action_rejected(self):
         self.state = 'designed'
         self.rejected_date = date.today()
 
-    def set_residual_risk(self):
-        for rec in self:
-            for risk in rec.risk_factor_id:
-                risk_level_id = self.env['risk.level'].search([('name','=', risk.inherent_risk)])
-                residual_level = self.env['residual.risk.level'].search([
-                    ('control_evaluation_criteria_id','=', rec.control_evaluation_criteria_id.id),
-                    ('inherent_risk_level_id','=',risk_level_id.id)
-                ])
-                if residual_level:
-                    risk.residual_risk = residual_level[0].residual_risk_level_name
+    def write(self, vals):
+        risk_factors = self.mapped('risk_factor_id')
+        result = super().write(vals)
+        if {'active', 'state', 'control_evaluation_criteria_id', 'risk_factor_id'} & vals.keys():
+            (risk_factors | self.mapped('risk_factor_id'))._recompute_residual_risk()
+        return result
 
-
-
-    def _residual_risk(self, control_id, control_eval):
-        risk_factor_ids    = self.env['control.design'].search([('id','=',control_id)]).risk_factor_id
-        num_criteria = len( self.env['control.evaluation.criteria'].search([])  )
-
-        for i in risk_factor_ids:
-            control_eval_ids = self.env['control.design'].search([('risk_factor_id','in',i.id), '|', ('state','=','implemented'), ('state','=','approved') ]).control_evaluation_criteria_id
-            if control_eval_ids:
-                m=[]
-                for c in control_eval_ids:
-                    m.append(c.id)
-
-                if int(len(m)) > int(num_criteria):
-                    control_eval_mode = mode(m)
-                    _logger.info('grcbit_160423_ctrl: ' + str(control_eval_mode) )
-                else:
-                    control_eval_mode = control_eval.id
-                    _logger.info('grcbit_160423_mode: ' + str(control_eval_mode) )
-
-                for r in self.env['risk.factor'].search([('id','=',i.id)]):
-                    ir = self.env['risk.level'].search([('name','=',r.inherent_risk)]).id
-                    residual_risk = self.env['residual.risk.level'].search([('control_evaluation_criteria_id','=',control_eval_mode), ('inherent_risk_level_id','=',ir)]).residual_risk_level_name
-                    r.write({'residual_risk':residual_risk})
-            else:
-                self.env['risk.factor'].search([('id','=',i.id)]).write({'residual_risk':''})
+    def unlink(self):
+        risk_factors = self.mapped('risk_factor_id')
+        result = super().unlink()
+        risk_factors._recompute_residual_risk()
+        return result
 
     def _status_control(self, statement):
         if 'statement.applicability' not in self.env:
