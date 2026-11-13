@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <function model="impact.category" name="_seed_catalog_category">
+    <value>impact_category_financial</value>
+    <value>Financial Impact</value>
+    <value>Direct monetary losses resulting from a risk event, including stolen funds, regulatory fines, breach remediation costs, forensic investigations, and lost revenue during system downtime.</value>
+  </function>
+  <function model="impact.category" name="_seed_catalog_category">
+    <value>impact_category_operational</value>
+    <value>Operational Impact</value>
+    <value>The degree of disruption to core business processes, measured by system downtime, loss of productivity, inability to serve clients, and the time required to restore operations to an acceptable level.</value>
+  </function>
+  <function model="impact.category" name="_seed_catalog_category">
+    <value>impact_category_reputational</value>
+    <value>Reputational Impact</value>
+    <value>Damage to the organization's brand equity, public image, and market positioning, often resulting in the loss of customer trust, negative media coverage, and diminished shareholder value.</value>
+  </function>
+  <function model="impact.category" name="_seed_catalog_category">
+    <value>impact_category_legal_regulatory</value>
+    <value>Legal &amp; Regulatory Impact</value>
+    <value>The consequences of violating laws or contracts, leading to regulatory sanctions, loss of operating licenses, class-action lawsuits, or mandatory audits.</value>
+  </function>
+  <function model="impact.category" name="_seed_catalog_category">
+    <value>impact_category_data_confidentiality</value>
+    <value>Data &amp; Confidentiality Impact</value>
+    <value>The severity of data compromise, evaluated by the volume and sensitivity of the data exposed, altered, or destroyed, and the resulting loss of intellectual property or competitive advantage.</value>
+  </function>
+  <function model="impact.category" name="_seed_catalog_category">
+    <value>impact_category_health_safety_environment</value>
+    <value>Health, Safety, &amp; Environmental (HSE) Impact</value>
+    <value>The potential for physical harm to individuals (such as patient safety in healthcare systems) or physical damage to infrastructure/environment resulting from cyber-physical attacks on IoT, OT, or critical operational systems.</value>
+  </function>
+</odoo>

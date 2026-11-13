@@ -1,20 +1,38 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
-  <data>
-    <record model="risk.classification" id="operational_risk_classification">
-      <field name="name">Operational</field>
-      <field name="description">Operational risk is the risk of loss as a result of ineffective or failed internal processes, people, systems, or external events which can disrupt the flow of business operations.</field>
-      <field name="active">1</field>
-    </record>
-    <record model="risk.classification" id="technology_risk_classification">
-      <field name="name">Technology</field>
-      <field name="description">Technology risk is any potential for technology failures to disrupt your business such as information security incidents or service outages.</field>
-      <field name="active">1</field>
-    </record>
-    <record model="risk.classification" id="financial_risk_classification">
-      <field name="name">Financial</field>
-      <field name="description">Financial risk refers to the likelihood of losing money on a business or investment decision. Risks associated with finances can result in capital losses for individuals and businesses. There are several financial risks, such as credit, liquidity, and operational risks.</field>
-      <field name="active">1</field>
-    </record>
-  </data>
+  <function model="risk.classification" name="_seed_catalog_category">
+    <value>risk_classification_cybersecurity_threat</value>
+    <value>Cybersecurity &amp; Threat Risk</value>
+    <value>The potential for external or internal malicious actors to exploit vulnerabilities, resulting in unauthorized access, data exfiltration, ransomware, or denial of service.</value>
+  </function>
+  <function model="risk.classification" name="_seed_catalog_category">
+    <value>risk_classification_operational_resilience</value>
+    <value>Operational &amp; Resilience Risk</value>
+    <value>Risks arising from failed internal IT processes, human error, system outages, or inadequate business continuity and disaster recovery (BCDR) planning that disrupt daily business operations.</value>
+  </function>
+  <function model="risk.classification" name="_seed_catalog_category">
+    <value>risk_classification_compliance_regulatory</value>
+    <value>Compliance &amp; Regulatory Risk</value>
+    <value>The exposure to legal penalties, financial forfeiture, and material loss resulting from failure to act in accordance with industry laws, regulations, and standards (e.g., ISO 27001, HIPAA, GDPR, PCI-DSS).</value>
+  </function>
+  <function model="risk.classification" name="_seed_catalog_category">
+    <value>risk_classification_third_party_supply_chain</value>
+    <value>Third-Party &amp; Supply Chain Risk</value>
+    <value>Vulnerabilities introduced by external vendors, suppliers, contractors, or open-source software dependencies, including breaches originating in a vendor's environment or failure to meet SLAs.</value>
+  </function>
+  <function model="risk.classification" name="_seed_catalog_category">
+    <value>risk_classification_strategic_governance</value>
+    <value>Strategic &amp; Governance Risk</value>
+    <value>The risk that IT and cybersecurity initiatives fail to align with overarching business objectives, or that a lack of executive oversight, policies, and metrics leads to poor risk culture and misallocated resources.</value>
+  </function>
+  <function model="risk.classification" name="_seed_catalog_category">
+    <value>risk_classification_architecture_technology</value>
+    <value>Architecture &amp; Technology Risk</value>
+    <value>Risks associated with technical debt, legacy systems, poor software architecture, or the rapid adoption of emerging technologies (like AI or shadow IT) without proper security integration or segregation of duties (SoD).</value>
+  </function>
+  <function model="risk.classification" name="_seed_catalog_category">
+    <value>risk_classification_data_privacy</value>
+    <value>Data Lifecycle &amp; Privacy Risk</value>
+    <value>The potential for mishandling, unauthorized sharing, or improper disposal of sensitive information (PII, PHI, IP), violating privacy principles or internal data governance frameworks.</value>
+  </function>
 </odoo>

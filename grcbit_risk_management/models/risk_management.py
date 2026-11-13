@@ -7,19 +7,44 @@ from datetime import date
 
 _logger = logging.getLogger(__name__)
 
+
+def _seed_catalog_category(model, xmlid, name, description):
+    existing_xmlid = model.env.ref('grcbit_risk_management.' + xmlid, raise_if_not_found=False)
+    existing_alias = model.env.ref('grcbit_risk_management.' + xmlid + '_name', raise_if_not_found=False)
+    if existing_xmlid or existing_alias:
+        return
+    category = model.with_context(lang='en_US', active_test=False).search([('name', '=', name)], limit=1)
+    if category:
+        if category.description != description:
+            xmlid += '_name'
+    else:
+        category = model.with_context(lang='en_US').create({'name': name, 'description': description})
+    model.env['ir.model.data'].create({
+        'module': 'grcbit_risk_management',
+        'name': xmlid,
+        'model': model._name,
+        'res_id': category.id,
+        'noupdate': True,
+    })
+
+
 class ImpactLevel(models.Model):
     _name = 'impact.level'
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _description = 'Impact Level'
     _order = 'value, id'
 
-    name = fields.Char(string=_('Impact Level'), required=True, help="Classification system that categorizes the potential impact of a security breach on the confidentiality, integrity, or availability of information.")
-    description = fields.Text(string=_('Description'), required=True, help="Classification system that categorizes the potential impact of a security breach on the confidentiality, integrity, or availability of information.")
+    name = fields.Char(string=_('Impact Level'), required=True, translate=True, help="Classification system that categorizes the potential impact of a security breach on the confidentiality, integrity, or availability of information.")
+    description = fields.Text(string=_('Description'), required=True, translate=True, help="Classification system that categorizes the potential impact of a security breach on the confidentiality, integrity, or availability of information.")
     value = fields.Integer(string=_('Value'), required=True, help="Classification system that categorizes the potential impact of a security breach on the confidentiality, integrity, or availability of information.")
     active = fields.Boolean(default=True)
     _name_uniq = models.Constraint(
         'UNIQUE (name)',
         _("The impact level name already exists."),
+    )
+    _source_name_uniq = models.UniqueIndex(
+        "((name->>'en_US'))",
+        "The impact level name already exists.",
     )
     _level_uniq = models.Constraint(
         'UNIQUE (value)',
@@ -31,13 +56,21 @@ class ImpactCategory(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _description = 'Impact Category'
 
-    name = fields.Char(string=_('Impact Category'), required=True, help="Defines a specific type of business consequence that may result from the disruption or unavailability")
-    description = fields.Text(string=_('Description'), required=True, help="Defines a specific type of business consequence that may result from the disruption or unavailability")
+    name = fields.Char(string=_('Impact Category'), required=True, translate=True, help="Defines a specific type of business consequence that may result from the disruption or unavailability")
+    description = fields.Text(string=_('Description'), required=True, translate=True, help="Defines a specific type of business consequence that may result from the disruption or unavailability")
     active = fields.Boolean(default=True)
     _name_uniq = models.Constraint(
         'UNIQUE (name)',
         _("The impact category name already exists."),
     )
+    _source_name_uniq = models.UniqueIndex(
+        "((name->>'en_US'))",
+        "The impact category name already exists.",
+    )
+
+    @api.model
+    def _seed_catalog_category(self, xmlid, name, description):
+        _seed_catalog_category(self, xmlid, name, description)
 
 class ProbabilityLevel(models.Model):
     _name = 'probability.level'
@@ -45,13 +78,17 @@ class ProbabilityLevel(models.Model):
     _description = 'Probability Level'
     _order = 'value, id'
 
-    name = fields.Char(string=_('Probability Level'), required=True, help="Likelihood that a threat will be able to exploit a vulnerability in a given period of time.")
-    description = fields.Text(string=_('Description'), required=True, help="Likelihood that a threat will be able to exploit a vulnerability in a given period of time.")
+    name = fields.Char(string=_('Probability Level'), required=True, translate=True, help="Likelihood that a threat will be able to exploit a vulnerability in a given period of time.")
+    description = fields.Text(string=_('Description'), required=True, translate=True, help="Likelihood that a threat will be able to exploit a vulnerability in a given period of time.")
     value = fields.Integer(string=_('Value'), required=True, help="Likelihood that a threat will be able to exploit a vulnerability in a given period of time.")
     active = fields.Boolean(default=True)
     _name_uniq = models.Constraint(
         'UNIQUE (name)',
         _("The probability level name already exists."),
+    )
+    _source_name_uniq = models.UniqueIndex(
+        "((name->>'en_US'))",
+        "The probability level name already exists.",
     )
     _level_uniq = models.Constraint(
         'UNIQUE (value)',
@@ -64,8 +101,8 @@ class RiskLevel(models.Model):
     _description = 'Risk Level'
     _order = 'value, id'
 
-    name = fields.Char(string=_('Risk Level'), required=True, help="Measure of how much risk someone is willing to take on in order to achieve a certain reward.")
-    description = fields.Text(string=_('Description'), required=True, help="Measure of how much risk someone is willing to take on in order to achieve a certain reward.")
+    name = fields.Char(string=_('Risk Level'), required=True, translate=True, help="Measure of how much risk someone is willing to take on in order to achieve a certain reward.")
+    description = fields.Text(string=_('Description'), required=True, translate=True, help="Measure of how much risk someone is willing to take on in order to achieve a certain reward.")
     value = fields.Integer(string=_('Value'), required=True, help="Measure of how much risk someone is willing to take on in order to achieve a certain reward.")
     min_score = fields.Integer(string=_('Minimum Score'))
     max_score = fields.Integer(string=_('Maximum Score'))
@@ -73,6 +110,10 @@ class RiskLevel(models.Model):
     _name_uniq = models.Constraint(
         'UNIQUE (name)',
         _("The risk level name already exists."),
+    )
+    _source_name_uniq = models.UniqueIndex(
+        "((name->>'en_US'))",
+        "The risk level name already exists.",
     )
     _level_uniq = models.Constraint(
         'UNIQUE (value)',
@@ -91,7 +132,7 @@ class InherentRiskLevel(models.Model):
     risk_level_name      = fields.Char(related='risk_level_id.name', string=_('Risk Level'), required=True)
     risk_level_value = fields.Integer(related='risk_level_id.value')
     score = fields.Integer(compute='_compute_score')
-    description = fields.Text(string=_('Description'), required=True)
+    description = fields.Text(string=_('Description'), required=True, translate=True)
     color = fields.Integer(string=_('Color'))
     active = fields.Boolean(default=True)
 
@@ -105,14 +146,22 @@ class RiskClassification(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _description = 'Risk Classification'
 
-    name = fields.Char(string=_('Risk Classification'), required=True, help="Way to classify risks based on different activities an organization or business may perform.")
-    description = fields.Text(string=_('Description'), required=True, help="Way to classify risks based on different activities an organization or business may perform.")
+    name = fields.Char(string=_('Risk Classification'), required=True, translate=True, help="Way to classify risks based on different activities an organization or business may perform.")
+    description = fields.Text(string=_('Description'), required=True, translate=True, help="Way to classify risks based on different activities an organization or business may perform.")
     active = fields.Boolean(default=True)
     company_risk_count = fields.Integer(string=_("Company Risk Count"))
     _name_uniq = models.Constraint(
         'UNIQUE (name)',
         _("The risk classification name already exists."),
     )
+    _source_name_uniq = models.UniqueIndex(
+        "((name->>'en_US'))",
+        "The risk classification name already exists.",
+    )
+
+    @api.model
+    def _seed_catalog_category(self, xmlid, name, description):
+        _seed_catalog_category(self, xmlid, name, description)
 
     @api.model
     def web_read_group(self, domain, groupby, aggregates=(), limit=None, offset=0, order=None, **kwargs):
@@ -145,6 +194,8 @@ class RiskFactor(models.Model):
     quantification = fields.Float(string=_('Quantification'), tracking=True, required=True, help="Process that measures and evaluates the potential impact of a risk on a business, often in terms of dollars.")
     inherent_risk = fields.Char(string=_('Inherent Risk'), compute='_compute_inherent_risk', store=True, tracking=True)
     residual_risk  = fields.Char(string=_('Residual Risk'), tracking=True)
+    inherent_risk_display = fields.Char(string=_('Inherent Risk'), compute='_compute_risk_values')
+    residual_risk_display = fields.Char(string=_('Residual Risk'), compute='_compute_risk_values')
     inherent_risk_value = fields.Integer(compute='_compute_risk_values')
     residual_risk_value = fields.Integer(compute='_compute_risk_values')
     attachment = fields.Many2many('ir.attachment', string=_("Attachment"))
@@ -153,13 +204,18 @@ class RiskFactor(models.Model):
     risk_factor_company_risk_ids = fields.One2many('risk.factor.company.risk','risk_factor_id', string='Company Risk')
 
     @api.depends('inherent_risk', 'residual_risk')
+    @api.depends_context('lang')
     def _compute_risk_values(self):
         names = set(self.mapped('inherent_risk') + self.mapped('residual_risk')) - {False, ''}
-        levels = self.env['risk.level'].with_context(active_test=False).search([('name', 'in', list(names))])
-        values = {level.name: level.value for level in levels}
+        levels = self.env['risk.level'].with_context(active_test=False, lang='en_US').search([('name', 'in', list(names))])
+        values = {level.name: level for level in levels}
         for risk in self:
-            risk.inherent_risk_value = values.get(risk.inherent_risk, 0)
-            risk.residual_risk_value = values.get(risk.residual_risk, 0)
+            inherent = values.get(risk.inherent_risk)
+            residual = values.get(risk.residual_risk)
+            risk.inherent_risk_value = inherent.value if inherent else 0
+            risk.residual_risk_value = residual.value if residual else 0
+            risk.inherent_risk_display = inherent.with_context(lang=self.env.lang).name if inherent else risk.inherent_risk
+            risk.residual_risk_display = residual.with_context(lang=self.env.lang).name if residual else risk.residual_risk
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -189,7 +245,7 @@ class RiskFactor(models.Model):
             ('impact_level_id', 'in', self.mapped('impact_level_id').ids),
         ])
         levels = {
-            (row.probability_level_id.id, row.impact_level_id.id): row.risk_level_name
+            (row.probability_level_id.id, row.impact_level_id.id): row.risk_level_id.with_context(lang='en_US').name
             for row in combinations
         }
         for risk in self:
@@ -234,7 +290,7 @@ class RiskFactor(models.Model):
             ('control_evaluation_criteria_id', '=', evaluation.id),
             ('active', '=', True),
         ], limit=1)
-        return residual.residual_risk_level_name or False
+        return residual.residual_risk_level_id.with_context(lang='en_US').name or False
 
     def _recompute_residual_risk(self):
         for risk in self:

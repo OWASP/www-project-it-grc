@@ -29,3 +29,16 @@ inherent-risk and effectiveness levels. If multiple implemented or approved
 controls affect a risk, the most common effectiveness rating is used; ties use
 the lower rating to avoid understating residual risk. Updating a control's
 status, rating, or linked risks recalculates the affected residual risk.
+
+The risk and impact categories include the IT/cybersecurity defaults. Names and
+descriptions of the seeded risk catalogues are available in English and Spanish.
+Activate Spanish in Odoo and select it in user preferences. Stored risk labels
+remain in English for calculations and integrations; badges and reports display
+the corresponding translated risk level.
+
+On upgrade, a category already present with the same English name is reused,
+including archived records; custom descriptions are preserved. Its default
+name can be translated without replacing a custom description. Default
+categories are not overwritten on later upgrades.
+When adding future catalogue data, mark user-facing fields as translatable and
+provide Spanish translations for each seeded value, including descriptions.

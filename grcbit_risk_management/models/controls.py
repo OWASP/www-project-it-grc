@@ -49,8 +49,8 @@ class ControlDesignCriteria(models.Model):
     _order = 'level, id'
 
     level = fields.Integer(string='Level', required=True, default=1)
-    name = fields.Char(string='Name', required=True, help="Measure that maintains and/or modifies risk. Controls include, but are not limited to, any process, policy, device, practice or other conditions.")
-    description = fields.Text(string='Description', required=True, help="Measure that maintains and/or modifies risk. Controls include, but are not limited to, any process, policy, device, practice or other conditions.")
+    name = fields.Char(string='Name', required=True, translate=True, help="Measure that maintains and/or modifies risk. Controls include, but are not limited to, any process, policy, device, practice or other conditions.")
+    description = fields.Text(string='Description', required=True, translate=True, help="Measure that maintains and/or modifies risk. Controls include, but are not limited to, any process, policy, device, practice or other conditions.")
     active = fields.Boolean(default=True)
     _level_uniq = models.Constraint('UNIQUE (level)', 'The design criterion level already exists.')
 
@@ -61,8 +61,8 @@ class ControlEvaluationCriteria(models.Model):
     _order = 'level, id'
 
     level = fields.Integer(string='Level', required=True, default=1)
-    name = fields.Char(string='Name', required=True, help="Measure that maintains and/or modifies risk. Controls include, but are not limited to, any process, policy, device, practice or other conditions.")
-    description = fields.Text(string='Description', required=True, help="Measure that maintains and/or modifies risk. Controls include, but are not limited to, any process, policy, device, practice or other conditions.")
+    name = fields.Char(string='Name', required=True, translate=True, help="Measure that maintains and/or modifies risk. Controls include, but are not limited to, any process, policy, device, practice or other conditions.")
+    description = fields.Text(string='Description', required=True, translate=True, help="Measure that maintains and/or modifies risk. Controls include, but are not limited to, any process, policy, device, practice or other conditions.")
     active = fields.Boolean(default=True)
     _level_uniq = models.Constraint('UNIQUE (level)', 'The effectiveness criterion level already exists.')
 

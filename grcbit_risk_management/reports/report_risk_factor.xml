@@ -59,9 +59,9 @@
                 </div>
                 <div class="row">
                   <div class="col-2" style="font-weight:bold;border: 1px solid;"><strong>Inherent Risk:</strong></div>
-                  <div class="col-4" style="border: 1px solid;text-align:center"><t t-esc="o.inherent_risk"/></div>
+                  <div class="col-4" style="border: 1px solid;text-align:center"><t t-esc="o.inherent_risk_display"/></div>
                   <div class="col-2" style="font-weight:bold;border: 1px solid;"><strong>Residual Risk:</strong></div>
-                  <div class="col-4" style="border: 1px solid;text-align:center"><t t-esc="o.residual_risk"/></div>
+                  <div class="col-4" style="border: 1px solid;text-align:center"><t t-esc="o.residual_risk_display"/></div>
                 </div>
               </div>        
             </div>
