@@ -140,20 +140,6 @@
       <field name="view_mode">graph</field>
       <field name="view_id" ref="risk_factor_graph_residual"/>
     </record>
-    <record model="ir.ui.view" id="risk_factor_dashboard">
-      <field name="name">risk_factor_dashboard_graph</field>
-      <field name="model">board.board</field>
-      <field name="inherit_id" ref="grcbit_base.main_dashboard"/>
-      <field name="arch" type="xml">
-        <xpath expr="//board/column[1]" position="inside">
-          <action string="Inherent Risk" name="%(risk_factor_dash)d"/>
-        </xpath>
-        <xpath expr="//board/column[2]" position="inside">
-          <action string="Residual Risk" name="%(risk_factor_dash_residual)d"/>
-        </xpath>
-      </field>
-    </record>
-
     <!--  PROBABILITY LEVEL  -->
     <record id="probability_level_action" model="ir.actions.act_window">
 	    <field name="name">Probability Level</field>

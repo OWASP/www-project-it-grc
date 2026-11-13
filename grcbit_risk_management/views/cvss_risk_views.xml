@@ -20,7 +20,7 @@
       <field name="inherit_id" ref="grcbit_risk_management.risk_factor_form" />
       <field name="arch" type="xml">
         <xpath expr="//header[@name='risk_factor_header']" position="inside">
-		<button type="action" name="%(grcbit_cvss.cvss_calculator_action)d" class="btn btn-primary" string="CVSS Calculator" invisible="risk_assessment_type in ('process', 'vendor')" />
+		<button type="action" name="%(grcbit_risk_management.cvss_calculator_action)d" class="btn btn-primary" string="CVSS Calculator" invisible="risk_assessment_type in ('process', 'vendor')" />
         </xpath>
         <xpath expr="//field[@name='active']" position="after">
           <field name="risk_assessment_type"/>
@@ -39,7 +39,7 @@
     <record id="cve_list_cvss_calculator_button" model="ir.ui.view">
       <field name="name">cve.list.cvss.calculator.button</field>
       <field name="model">risk.factor</field>
-      <field name="inherit_id" ref="grcbit_vulnerability_management.cve_formview_inh"/>
+      <field name="inherit_id" ref="grcbit_risk_management.cve_formview_inh"/>
       <field name="arch" type="xml">
         <xpath expr="//field[@name='common_vulnerability_exposure_ids']/list/field[@name='cve_id']" position="before">
           <button type="action" name="%(cvss_calculator_action)d" class="btn-primary" string="CVSS Calculator"/>

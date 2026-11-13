@@ -914,3 +914,148 @@ msgstr ""
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_level__value
 msgid "Value"
 msgstr ""
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.cvss_report_risk_factor_custom
+msgid "<strong>CVSS Score:</strong>"
+msgstr ""
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.cvss_report_risk_factor_custom
+msgid "<strong>CVSS Vector:</strong>"
+msgstr ""
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__attack_vector__adjacent
+msgid "Adjacent (A)"
+msgstr ""
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__attack_complexity
+msgid "Attack Complexity (AC)"
+msgstr ""
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__attack_vector
+msgid "Attack Vector (AV)"
+msgstr ""
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__availability
+msgid "Availability (A)"
+msgstr ""
+
+#. module: grcbit_risk_management
+#: model:ir.actions.act_window,name:grcbit_risk_management.cvss_calculator_action
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.cvss_calculator_risk_factor_inherit_form
+msgid "CVSS Calculator"
+msgstr ""
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__scope__changed
+msgid "Changed (C)"
+msgstr ""
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__confidentiality
+msgid "Confidentiality (C)"
+msgstr ""
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.cvss_calculator_form
+msgid "DISCARD"
+msgstr ""
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__attack_complexity__high
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__availability__high
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__confidentiality__high
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__integrity__high
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__privileges_required__high
+msgid "High (H)"
+msgstr ""
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__integrity
+msgid "Integrity (I)"
+msgstr ""
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__attack_vector__local
+msgid "Local (L)"
+msgstr ""
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__attack_complexity__low
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__availability__low
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__confidentiality__low
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__integrity__low
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__privileges_required__low
+msgid "Low (L)"
+msgstr ""
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__attack_vector__network
+msgid "Network (N)"
+msgstr ""
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__availability__none
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__confidentiality__none
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__integrity__none
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__privileges_required__none
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__user_interaction__none
+msgid "None (N)"
+msgstr ""
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__attack_vector__physical
+msgid "Physical (P)"
+msgstr ""
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__privileges_required
+msgid "Privileges Required (PR)"
+msgstr ""
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__user_interaction__required
+msgid "Required (R)"
+msgstr ""
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.cvss_calculator_form
+msgid "SAVE"
+msgstr ""
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__scope
+msgid "Scope (S)"
+msgstr ""
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__score
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__score
+msgid "Score"
+msgstr ""
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__scope__unchanged
+msgid "Unchanged (U)"
+msgstr ""
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__user_interaction
+msgid "User Interaction (UI)"
+msgstr ""
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__vector
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__vector
+msgid "Vector"
+msgstr ""
+
+#. module: grcbit_risk_management
+#: model:ir.model,name:grcbit_risk_management.model_cvss_calculator
+msgid "cvss.calculator"
+msgstr ""
