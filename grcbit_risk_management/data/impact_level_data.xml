@@ -1,23 +1,35 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
   <data>
-    <record model="impact.level" id="low_impact_level">
-      <field name="name">Low</field>
-      <field name="description">The impact on the confidentiality, availability and integrity of the information is low.</field>
+    <record model="impact.level" id="impact_level_1">
+      <field name="name">Insignificant</field>
+      <field name="description">Insignificant</field>
       <field name="value">1</field>
-      <field name="active">1</field>
+      <field name="active" eval="True"/>
     </record>
-    <record model="impact.level" id="medium_impact_level">
-      <field name="name">Medium</field>
-      <field name="description">The impact on the confidentiality, availability and integrity of the information is medium.</field>
+    <record model="impact.level" id="impact_level_2">
+      <field name="name">Minor</field>
+      <field name="description">Minor</field>
       <field name="value">2</field>
-      <field name="active">1</field>
+      <field name="active" eval="True"/>
     </record>
-    <record model="impact.level" id="high_impact_level">
-      <field name="name">High</field>
-      <field name="description">The impact on the confidentiality, availability and integrity of the information is high.</field>
+    <record model="impact.level" id="impact_level_3">
+      <field name="name">Moderate</field>
+      <field name="description">Moderate</field>
       <field name="value">3</field>
-      <field name="active">1</field>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="impact.level" id="impact_level_4">
+      <field name="name">Major</field>
+      <field name="description">Major</field>
+      <field name="value">4</field>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="impact.level" id="impact_level_5">
+      <field name="name">Catastrophic</field>
+      <field name="description">Catastrophic</field>
+      <field name="value">5</field>
+      <field name="active" eval="True"/>
     </record>
   </data>
 </odoo>

@@ -20,8 +20,8 @@
           <field name="consequence" optional="hide"/>
           <field name="impact_level_id" optional="hide" />
           <field name="probability_level_id" optional="hide"/>
-	  <field name="inherent_risk" readonly="1" force_save="1" widget="badge" decoration-danger="inherent_risk in ('High','Alto')" decoration-warning="inherent_risk in ('Medium','Medio')" decoration-success="inherent_risk in ('Low','Bajo')"/>
-          <field name="residual_risk" readonly="1" force_save="1" widget="badge" decoration-danger="residual_risk in ('High','Alto')" decoration-warning="residual_risk in ('Medium','Medio')" decoration-success="residual_risk in ('Low','Bajo')"/>
+	  <field name="inherent_risk_value" column_invisible="1"/><field name="inherent_risk" readonly="1" force_save="1" widget="badge" decoration-success="inherent_risk_value == 1" decoration-primary="inherent_risk_value == 2" decoration-info="inherent_risk_value == 3" decoration-warning="inherent_risk_value == 4" decoration-danger="inherent_risk_value == 5"/>
+          <field name="residual_risk_value" column_invisible="1"/><field name="residual_risk" readonly="1" force_save="1" widget="badge" decoration-success="residual_risk_value == 1" decoration-primary="residual_risk_value == 2" decoration-info="residual_risk_value == 3" decoration-warning="residual_risk_value == 4" decoration-danger="residual_risk_value == 5"/>
           <field name="responsible" optional="hide" widget="many2one_avatar_user"/>
           <field name="quantification" optional="hide"/>
           <field name="attachment" widget="many2many_binary" optional="hide" />
@@ -79,8 +79,8 @@
                 <field name="impact_level_id" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}"/>
                 <field name="probability_level_id" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}"/>
                 <field name="quantification" optional="hide"/>
-                <field name="inherent_risk" readonly="1" force_save="1" widget="badge" decoration-danger="inherent_risk in ('High','Alto')" decoration-warning="inherent_risk in ('Medium','Medio')" decoration-success="inherent_risk in ('Low','Bajo')"/>
-                <field name="residual_risk" readonly="1" force_save="1" widget="badge" decoration-danger="residual_risk in ('High','Alto')" decoration-warning="residual_risk in ('Medium','Medio')" decoration-success="residual_risk in ('Low','Bajo')"/>
+                <field name="inherent_risk_value" invisible="1"/><field name="inherent_risk" readonly="1" force_save="1" widget="badge" decoration-success="inherent_risk_value == 1" decoration-primary="inherent_risk_value == 2" decoration-info="inherent_risk_value == 3" decoration-warning="inherent_risk_value == 4" decoration-danger="inherent_risk_value == 5"/>
+                <field name="residual_risk_value" invisible="1"/><field name="residual_risk" readonly="1" force_save="1" widget="badge" decoration-success="residual_risk_value == 1" decoration-primary="residual_risk_value == 2" decoration-info="residual_risk_value == 3" decoration-warning="residual_risk_value == 4" decoration-danger="residual_risk_value == 5"/>
               </group>
             </group>
 	    <notebook>
@@ -152,8 +152,8 @@
       <field name="arch" type="xml">
         <list>
           <field name="active" column_invisible="1"/>
-          <field name="name" widget="badge" decoration-danger="name in ('High','Alto')" decoration-warning="name in ('Medium','Medio')" decoration-success="name in ('Low','Bajo')"/>
-          <field name="value" widget="badge" decoration-danger="name in ('High','Alto')" decoration-warning="name in ('Medium','Medio')" decoration-success="name in ('Low','Bajo')"/>
+          <field name="name" widget="badge" decoration-success="value == 1" decoration-primary="value == 2" decoration-info="value == 3" decoration-warning="value == 4" decoration-danger="value == 5"/>
+          <field name="value" widget="badge" decoration-success="value == 1" decoration-primary="value == 2" decoration-info="value == 3" decoration-warning="value == 4" decoration-danger="value == 5"/>
           <field name="description"/>
         </list>
       </field>
@@ -225,8 +225,8 @@
       <field name="arch" type="xml">
         <list>
           <field name="active" column_invisible="1"/>
-          <field name="name" widget="badge" decoration-danger="name in ('High','Alto')" decoration-warning="name in ('Medium','Medio')" decoration-success="name in ('Low','Bajo')"/>
-          <field name="value" widget="badge" decoration-danger="name in ('High','Alto')" decoration-warning="name in ('Medium','Medio')" decoration-success="name in ('Low','Bajo')"/>
+          <field name="name" widget="badge" decoration-success="value == 1" decoration-primary="value == 2" decoration-info="value == 3" decoration-warning="value == 4" decoration-danger="value == 5"/>
+          <field name="value" widget="badge" decoration-success="value == 1" decoration-primary="value == 2" decoration-info="value == 3" decoration-warning="value == 4" decoration-danger="value == 5"/>
           <field name="description"/>
         </list>
       </field>
@@ -369,9 +369,9 @@
       <field name="arch" type="xml">
         <list>
           <field name="active" column_invisible="1"/>
-          <field name="name"  widget="badge" decoration-danger="name in ('High','Alto')" decoration-warning="name in ('Medium','Medio')" decoration-success="name in ('Low','Bajo')"/>
-          <field name="value" widget="badge" decoration-danger="name in ('High','Alto')" decoration-warning="name in ('Medium','Medio')" decoration-success="name in ('Low','Bajo')"/>
-          <field name="description"/>
+          <field name="name"  widget="badge" decoration-success="value == 1" decoration-primary="value == 2" decoration-info="value == 3" decoration-warning="value == 4" decoration-danger="value == 5"/>
+          <field name="value" widget="badge" decoration-success="value == 1" decoration-primary="value == 2" decoration-info="value == 3" decoration-warning="value == 4" decoration-danger="value == 5"/>
+          <field name="min_score"/><field name="max_score"/><field name="description"/>
         </list>
       </field>
     </record>
@@ -385,7 +385,7 @@
                 <field name="active" invisible="1"/>
                 <field name="name"  />
                 <field name="value" />
-                <field name="description"/>
+                <field name="min_score"/><field name="max_score"/><field name="description"/>
             </group>
             <chatter/>
           </sheet>
@@ -526,7 +526,7 @@
           <field name="active" column_invisible="1"/>
           <field name="impact_level_id"/>
           <field name="probability_level_id"/>
-          <field name="risk_level_name" widget="badge" decoration-danger="risk_level_name in ('High','Alto')" decoration-warning="risk_level_name in ('Medium','Medio')" decoration-success="risk_level_name in ('Low','Bajo')"/>
+          <field name="risk_level_value" column_invisible="1"/><field name="score"/><field name="risk_level_name" widget="badge" decoration-success="risk_level_value == 1" decoration-primary="risk_level_value == 2" decoration-info="risk_level_value == 3" decoration-warning="risk_level_value == 4" decoration-danger="risk_level_value == 5"/>
         </list>
       </field>
     </record>
@@ -600,7 +600,7 @@
           <field name="active" column_invisible="1"/>
           <field name="inherent_risk_level_id"/>
           <field name="control_evaluation_criteria_id"/>
-          <field name="residual_risk_level_name" widget="badge" decoration-danger="residual_risk_level_name in ('High','Alto')" decoration-warning="residual_risk_level_name in ('Medium','Medio')" decoration-success="residual_risk_level_name in ('Low','Bajo')"/>
+          <field name="residual_risk_level_value" column_invisible="1"/><field name="residual_risk_level_name" widget="badge" decoration-success="residual_risk_level_value == 1" decoration-primary="residual_risk_level_value == 2" decoration-info="residual_risk_level_value == 3" decoration-warning="residual_risk_level_value == 4" decoration-danger="residual_risk_level_value == 5"/>
         </list>
       </field>
     </record>
@@ -847,26 +847,5 @@
       </field>
     </record>
 
-    <record id="risk_matrix_setting_view_form" model="ir.ui.view">
-      <field name="name">risk.matrix.setting.form</field>
-      <field name="model">risk.matrix.setting</field>
-      <field name="arch" type="xml">
-        <form string="Risk Matrix Level">
-          <group>
-            <field name="risk_matrix_level" widget="radio" nolabel="1"/>
-          </group>
-          <footer>
-            <button name="action_apply" type="object" string="Save" class="btn-primary"/>
-            <button special="cancel" string="Discard"/>
-          </footer>
-        </form>
-      </field>
-    </record>
-    <record id="risk_matrix_setting_action" model="ir.actions.act_window">
-      <field name="name">Risk Matrix Level</field>
-      <field name="res_model">risk.matrix.setting</field>
-      <field name="view_mode">form</field>
-      <field name="target">new</field>
-    </record>
   </data>
 </odoo>

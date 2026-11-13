@@ -9,7 +9,7 @@ _logger = logging.getLogger(__name__)
 
 class ImpactLevel(models.Model):
     _name = 'impact.level'
-    _inherit = ['mail.thread', 'mail.activity.mixin', 'risk.matrix.level.mixin']
+    _inherit = ['mail.thread', 'mail.activity.mixin']
     _description = 'Impact Level'
     _order = 'value, id'
 
@@ -26,16 +26,6 @@ class ImpactLevel(models.Model):
         _("The impact level value already exists."),
     )
 
-    @api.model
-    def _default_level_values(self):
-        return [
-            (1, 'Low', 'Limited impact on the business.', 3),
-            (2, 'Medium', 'Moderate impact on the business.', 3),
-            (3, 'High', 'Serious impact on the business.', 3),
-            (4, 'Very High', 'Severe impact on the business.', 5),
-            (5, 'Critical', 'Critical impact that can stop business operations.', 5),
-        ]
-
 class ImpactCategory(models.Model):
     _name = 'impact.category'
     _inherit = ["mail.thread", "mail.activity.mixin"]
@@ -51,7 +41,7 @@ class ImpactCategory(models.Model):
 
 class ProbabilityLevel(models.Model):
     _name = 'probability.level'
-    _inherit = ['mail.thread', 'mail.activity.mixin', 'risk.matrix.level.mixin']
+    _inherit = ['mail.thread', 'mail.activity.mixin']
     _description = 'Probability Level'
     _order = 'value, id'
 
@@ -68,25 +58,17 @@ class ProbabilityLevel(models.Model):
         _("The probability level value already exists."),
     )
 
-    @api.model
-    def _default_level_values(self):
-        return [
-            (1, 'Low', 'Unlikely to occur.', 3),
-            (2, 'Medium', 'Possible within the period under review.', 3),
-            (3, 'High', 'Likely to occur.', 3),
-            (4, 'Very High', 'Expected to occur.', 5),
-            (5, 'Critical', 'Almost certain to occur.', 5),
-        ]
-
 class RiskLevel(models.Model):
     _name = 'risk.level'
-    _inherit = ['mail.thread', 'mail.activity.mixin', 'risk.matrix.level.mixin']
+    _inherit = ['mail.thread', 'mail.activity.mixin']
     _description = 'Risk Level'
     _order = 'value, id'
 
     name = fields.Char(string=_('Risk Level'), required=True, help="Measure of how much risk someone is willing to take on in order to achieve a certain reward.")
     description = fields.Text(string=_('Description'), required=True, help="Measure of how much risk someone is willing to take on in order to achieve a certain reward.")
     value = fields.Integer(string=_('Value'), required=True, help="Measure of how much risk someone is willing to take on in order to achieve a certain reward.")
+    min_score = fields.Integer(string=_('Minimum Score'))
+    max_score = fields.Integer(string=_('Maximum Score'))
     active = fields.Boolean(default=True)
     _name_uniq = models.Constraint(
         'UNIQUE (name)',
@@ -96,16 +78,6 @@ class RiskLevel(models.Model):
         'UNIQUE (value)',
         _("The risk level value already exists."),
     )
-
-    @api.model
-    def _default_level_values(self):
-        return [
-            (1, 'Low', 'Low risk.', 3),
-            (2, 'Medium', 'Medium risk.', 3),
-            (3, 'High', 'High risk.', 3),
-            (4, 'Very High', 'Very high risk.', 5),
-            (5, 'Critical', 'Critical risk.', 5),
-        ]
 
 class InherentRiskLevel(models.Model):
     _name = 'inherent.risk.level'
@@ -117,9 +89,16 @@ class InherentRiskLevel(models.Model):
     probability_level_id = fields.Many2one('probability.level', string=_('Probability Level'), required=True, help="Likelihood that a threat will be able to exploit a vulnerability in a given period of time.")
     risk_level_id        = fields.Many2one('risk.level', string=_('Risk Level'), required=True, help="Measure of how much risk someone is willing to take on in order to achieve a certain reward.")
     risk_level_name      = fields.Char(related='risk_level_id.name', string=_('Risk Level'), required=True)
+    risk_level_value = fields.Integer(related='risk_level_id.value')
+    score = fields.Integer(compute='_compute_score')
     description = fields.Text(string=_('Description'), required=True)
     color = fields.Integer(string=_('Color'))
     active = fields.Boolean(default=True)
+
+    @api.depends('impact_level_id.value', 'probability_level_id.value')
+    def _compute_score(self):
+        for record in self:
+            record.score = record.impact_level_id.value * record.probability_level_id.value
 
 class RiskClassification(models.Model):
     _name = 'risk.classification'
@@ -164,12 +143,23 @@ class RiskFactor(models.Model):
     probability_level_id = fields.Many2one('probability.level', string=_('Probability Level'), required=True, tracking=True, help="Likelihood that a threat will be able to exploit a vulnerability in a given period of time.")
     responsible = fields.Many2one('hr.employee', string=_('Risk Owner'), required=True, tracking=True)
     quantification = fields.Float(string=_('Quantification'), tracking=True, required=True, help="Process that measures and evaluates the potential impact of a risk on a business, often in terms of dollars.")
-    inherent_risk  = fields.Char(string=_('Inherent Risk'), tracking=True)
+    inherent_risk = fields.Char(string=_('Inherent Risk'), compute='_compute_inherent_risk', store=True, tracking=True)
     residual_risk  = fields.Char(string=_('Residual Risk'), tracking=True)
+    inherent_risk_value = fields.Integer(compute='_compute_risk_values')
+    residual_risk_value = fields.Integer(compute='_compute_risk_values')
     attachment = fields.Many2many('ir.attachment', string=_("Attachment"))
     active = fields.Boolean(default=True)
     residual_risk_count = fields.Integer(string=_("Residual count"))
     risk_factor_company_risk_ids = fields.One2many('risk.factor.company.risk','risk_factor_id', auto_join=True, string='Company Risk')
+
+    @api.depends('inherent_risk', 'residual_risk')
+    def _compute_risk_values(self):
+        names = set(self.mapped('inherent_risk') + self.mapped('residual_risk')) - {False, ''}
+        levels = self.env['risk.level'].with_context(active_test=False).search([('name', 'in', list(names))])
+        values = {level.name: level.value for level in levels}
+        for risk in self:
+            risk.inherent_risk_value = values.get(risk.inherent_risk, 0)
+            risk.residual_risk_value = values.get(risk.residual_risk, 0)
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -184,12 +174,23 @@ class RiskFactor(models.Model):
                 part for part in (record.risk_id, record.name) if part
             )
 
-    @api.onchange('probability_level_id','impact_level_id')
+    @api.depends('probability_level_id', 'impact_level_id')
     def _compute_inherent_risk(self):
-        self.sudo().write({
-            'inherent_risk': self.env['inherent.risk.level'].search([('probability_level_id','=',self.probability_level_id.id), ('impact_level_id','=',self.impact_level_id.id)]).risk_level_name,
-            'residual_risk': self.set_residual_risk(),
-        })
+        combinations = self.env['inherent.risk.level'].with_context(active_test=True).search([
+            ('probability_level_id', 'in', self.mapped('probability_level_id').ids),
+            ('impact_level_id', 'in', self.mapped('impact_level_id').ids),
+        ])
+        levels = {
+            (row.probability_level_id.id, row.impact_level_id.id): row.risk_level_name
+            for row in combinations
+        }
+        for risk in self:
+            risk.inherent_risk = levels.get((risk.probability_level_id.id, risk.impact_level_id.id), False)
+
+    @api.onchange('probability_level_id', 'impact_level_id')
+    def _onchange_risk_levels(self):
+        for risk in self:
+            risk.residual_risk = risk.set_residual_risk()
 
     def set_residual_risk(self):
         for risk in self:
@@ -236,6 +237,7 @@ class ResidualRiskLevel(models.Model):
     control_evaluation_criteria_id = fields.Many2one('control.evaluation.criteria', string=_('Control Implementation Criteria'), required=True)
     residual_risk_level_id = fields.Many2one('risk.level', string=_('Residual Risk'), required=True, help="Amount of risk that remains after actions have been taken to reduce or eliminate it.")
     residual_risk_level_name = fields.Char(related='residual_risk_level_id.name', string=_('Residual Risk'), required=True)
+    residual_risk_level_value = fields.Integer(related='residual_risk_level_id.value')
     active = fields.Boolean(default=True)
 
 class CompanyObjective(models.Model):
