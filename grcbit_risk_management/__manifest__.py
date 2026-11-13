@@ -6,19 +6,23 @@
     'author':"grc4ciso",
     'website': "https://grc4ciso.com/",
     'category': 'grc4ciso',
-    'version': '19.0.1.0.3',
+    'version': '19.0.2.0.0',
     'depends': [
         'base',
         'hr',
         'grcbit_base',
         #'grcbit_iso27001',
     ],
+    'external_dependencies': {'python': ['cvss', 'json2table', 'requests']},
 
     # always loaded
     'data': [
         #security
         'security/res_groups.xml',
         'security/ir.model.access.csv',
+        'security/threat/ir.model.access.csv',
+        'security/vulnerability/ir.model.access.csv',
+        'security/cvss/ir.model.access.csv',
         'data/risk_matrix_levels.xml',
 
         #data
@@ -40,6 +44,15 @@
 
         #reports
         'reports/report_risk_factor.xml',
+        'views/threat_views.xml',
+        'views/threat_risk_views.xml',
+        'views/threat_menuitems.xml',
+        'views/vulnerability_views.xml',
+        'views/vulnerability_risk_views.xml',
+        'views/vulnerability_templates.xml',
+        'wizard/cvss_calculator_view.xml',
+        'views/cvss_risk_views.xml',
+        'reports/report_cvss.xml',
     ],
     'assets': {
         'web.assets_common': [

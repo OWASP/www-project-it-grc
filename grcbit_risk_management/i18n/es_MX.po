@@ -19,12 +19,8 @@ msgstr ""
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_cybersecurity_concept__description
 #: model:ir.model.fields,help:grcbit_risk_management.field_cybersecurity_concept__name
-msgid ""
-" Cybersecurity concepts is an attribute to view controls from the "
-"perspective of the association of controls to cybersecurity concepts."
-msgstr ""
-"Los conceptos de ciberseguridad permiten ver los controles según su "
-"asociación con esos conceptos."
+msgid " Cybersecurity concepts is an attribute to view controls from the perspective of the association of controls to cybersecurity concepts."
+msgstr "Los conceptos de ciberseguridad permiten ver los controles según su asociación con esos conceptos."
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__control_line__control_periodicity__1m
@@ -159,12 +155,8 @@ msgstr "Acción Necesaria"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design__activity_control_ids
-msgid ""
-"Actions established through policies and procedures that help ensure that "
-"management objectives are achieved."
-msgstr ""
-"Acciones definidas mediante políticas y procedimientos para asegurar que se "
-"cumplan los objetivos de la dirección."
+msgid "Actions established through policies and procedures that help ensure that management objectives are achieved."
+msgstr "Acciones definidas mediante políticas y procedimientos para asegurar que se cumplan los objetivos de la dirección."
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__active
@@ -308,12 +300,8 @@ msgstr "Icono tipo actividad"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_residual_risk_level__residual_risk_level_id
-msgid ""
-"Amount of risk that remains after actions have been taken to reduce or "
-"eliminate it."
-msgstr ""
-"Riesgo que permanece después de aplicar acciones para reducirlo o "
-"eliminarlo."
+msgid "Amount of risk that remains after actions have been taken to reduce or eliminate it."
+msgstr "Riesgo que permanece después de aplicar acciones para reducirlo o eliminarlo."
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__approve_date
@@ -374,13 +362,8 @@ msgstr "Número de adjuntos"
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design__control_type_id
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_type__name
-msgid ""
-"Attribute to view controls from the perspective of when and how the control "
-"modifies the risk with regard to the occurrence of an information security "
-"event."
-msgstr ""
-"Atributo para ver los controles según cuándo y cómo modifican el riesgo ante"
-" un evento de seguridad de la información."
+msgid "Attribute to view controls from the perspective of when and how the control modifies the risk with regard to the occurrence of an information security event."
+msgstr "Atributo para ver los controles según cuándo y cómo modifican el riesgo ante un evento de seguridad de la información."
 
 #. module: grcbit_risk_management
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.grcbit_risk_management_data_inventory_form_inherit_impact_category
@@ -418,23 +401,14 @@ msgstr "CONFIRMAR"
 #: model:ir.model.fields,help:grcbit_risk_management.field_impact_level__value
 #: model:ir.model.fields,help:grcbit_risk_management.field_inherent_risk_level__impact_level_id
 #: model:ir.model.fields,help:grcbit_risk_management.field_risk_factor__impact_level_id
-msgid ""
-"Classification system that categorizes the potential impact of a security "
-"breach on the confidentiality, integrity, or availability of information."
-msgstr ""
-"Sistema de clasificación del impacto potencial de un incidente de seguridad "
-"sobre la confidencialidad, la integridad o la disponibilidad de la "
-"información."
+msgid "Classification system that categorizes the potential impact of a security breach on the confidentiality, integrity, or availability of information."
+msgstr "Sistema de clasificación del impacto potencial de un incidente de seguridad sobre la confidencialidad, la integridad o la disponibilidad de la información."
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design__risk_factor_id
 #: model:ir.model.fields,help:grcbit_risk_management.field_risk_factor__name
-msgid ""
-"Collective name for circumstances affecting the likelihood or impact of a "
-"security risk."
-msgstr ""
-"Nombre colectivo de las circunstancias que afectan la probabilidad o el "
-"impacto de un riesgo de seguridad."
+msgid "Collective name for circumstances affecting the likelihood or impact of a security risk."
+msgstr "Nombre colectivo de las circunstancias que afectan la probabilidad o el impacto de un riesgo de seguridad."
 
 #. module: grcbit_risk_management
 #. odoo-python
@@ -575,13 +549,8 @@ msgstr "Tipo de control"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_type__description
-msgid ""
-"Control type is an attribute to view controls from the perspective of when "
-"and how the control modifies the risk with regard to the occurrence of an "
-"information security event."
-msgstr ""
-"El tipo de control permite ver los controles según cuándo y cómo modifican "
-"el riesgo ante un evento de seguridad de la información."
+msgid "Control type is an attribute to view controls from the perspective of when and how the control modifies the risk with regard to the occurrence of an information security event."
+msgstr "El tipo de control permite ver los controles según cuándo y cómo modifican el riesgo ante un evento de seguridad de la información."
 
 #. module: grcbit_risk_management
 #: model_terms:ir.actions.act_window,help:grcbit_risk_management.action_company_product_service
@@ -654,12 +623,8 @@ msgstr "Concepto de ciberseguridad"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design__cybersecurity_concept_id
-msgid ""
-"Cybersecurity concepts is an attribute to view controls from the perspective"
-" of the association of controls to cybersecurity concepts."
-msgstr ""
-"Los conceptos de ciberseguridad permiten ver los controles según su "
-"asociación con esos conceptos."
+msgid "Cybersecurity concepts is an attribute to view controls from the perspective of the association of controls to cybersecurity concepts."
+msgstr "Los conceptos de ciberseguridad permiten ver los controles según su asociación con esos conceptos."
 
 #. module: grcbit_risk_management
 #. odoo-python
@@ -694,12 +659,8 @@ msgstr "Días"
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_impact_category__description
 #: model:ir.model.fields,help:grcbit_risk_management.field_impact_category__name
-msgid ""
-"Defines a specific type of business consequence that may result from the "
-"disruption or unavailability"
-msgstr ""
-"Define un tipo de consecuencia de negocio que puede resultar de la "
-"interrupción o la indisponibilidad."
+msgid "Defines a specific type of business consequence that may result from the disruption or unavailability"
+msgstr "Define un tipo de consecuencia de negocio que puede resultar de la interrupción o la indisponibilidad."
 
 #. module: grcbit_risk_management
 #. odoo-python
@@ -843,14 +804,8 @@ msgstr "Duración de la interrupción."
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_risk_factor__consequence
-msgid ""
-"Effect (change or non-change), usually associated with an event or condition"
-" or with the system and usually allowed, facilitated, caused, prevented, "
-"changed, or contributed to by the event, condition, or system."
-msgstr ""
-"Efecto (cambio o ausencia de cambio), normalmente asociado a un evento, una "
-"condición o el sistema, y que ese evento, condición o sistema permite, "
-"facilita, causa, previene, cambia o al que contribuye."
+msgid "Effect (change or non-change), usually associated with an event or condition or with the system and usually allowed, facilitated, caused, prevented, changed, or contributed to by the event, condition, or system."
+msgstr "Efecto (cambio o ausencia de cambio), normalmente asociado a un evento, una condición o el sistema, y que ese evento, condición o sistema permite, facilita, causa, previene, cambia o al que contribuye."
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__control_evaluation_criteria_id
@@ -1226,12 +1181,8 @@ msgstr "Comentario de implementación"
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design__security_property_id
 #: model:ir.model.fields,help:grcbit_risk_management.field_security_property__description
 #: model:ir.model.fields,help:grcbit_risk_management.field_security_property__name
-msgid ""
-"Information security properties is an attribute to view controls from the "
-"perspective of which characteristic of information the control safeguards."
-msgstr ""
-"Las propiedades de seguridad de la información permiten ver qué "
-"característica de la información protege el control."
+msgid "Information security properties is an attribute to view controls from the perspective of which characteristic of information the control safeguards."
+msgstr "Las propiedades de seguridad de la información permiten ver qué característica de la información protege el control."
 
 #. module: grcbit_risk_management
 #. odoo-python
@@ -1346,12 +1297,8 @@ msgstr "Última actualización el"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_residual_risk_level__inherent_risk_level_id
-msgid ""
-"Level of risk an entity faces before taking actions to change its likelihood"
-" or impact."
-msgstr ""
-"Nivel de riesgo que enfrenta una entidad antes de tomar acciones para "
-"cambiar su probabilidad o su impacto."
+msgid "Level of risk an entity faces before taking actions to change its likelihood or impact."
+msgstr "Nivel de riesgo que enfrenta una entidad antes de tomar acciones para cambiar su probabilidad o su impacto."
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_inherent_risk_level__probability_level_id
@@ -1359,12 +1306,8 @@ msgstr ""
 #: model:ir.model.fields,help:grcbit_risk_management.field_probability_level__name
 #: model:ir.model.fields,help:grcbit_risk_management.field_probability_level__value
 #: model:ir.model.fields,help:grcbit_risk_management.field_risk_factor__probability_level_id
-msgid ""
-"Likelihood that a threat will be able to exploit a vulnerability in a given "
-"period of time."
-msgstr ""
-"Probabilidad de que una amenaza explote una vulnerabilidad en un periodo "
-"determinado."
+msgid "Likelihood that a threat will be able to exploit a vulnerability in a given period of time."
+msgstr "Probabilidad de que una amenaza explote una vulnerabilidad en un periodo determinado."
 
 #. module: grcbit_risk_management
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_factor_print_template
@@ -1378,25 +1321,16 @@ msgstr "Logotipo"
 #: model:ir.model.fields,help:grcbit_risk_management.field_risk_level__description
 #: model:ir.model.fields,help:grcbit_risk_management.field_risk_level__name
 #: model:ir.model.fields,help:grcbit_risk_management.field_risk_level__value
-msgid ""
-"Measure of how much risk someone is willing to take on in order to achieve a"
-" certain reward."
-msgstr ""
-"Medida del riesgo que alguien está dispuesto a asumir para obtener un "
-"resultado."
+msgid "Measure of how much risk someone is willing to take on in order to achieve a certain reward."
+msgstr "Medida del riesgo que alguien está dispuesto a asumir para obtener un resultado."
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design_criteria__description
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design_criteria__name
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_evaluation_criteria__description
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_evaluation_criteria__name
-msgid ""
-"Measure that maintains and/or modifies risk. Controls include, but are not "
-"limited to, any process, policy, device, practice or other conditions."
-msgstr ""
-"Medida que mantiene o modifica el riesgo. Los controles incluyen, entre "
-"otros, cualquier proceso, política, dispositivo, práctica u otras "
-"condiciones."
+msgid "Measure that maintains and/or modifies risk. Controls include, but are not limited to, any process, policy, device, practice or other conditions."
+msgstr "Medida que mantiene o modifica el riesgo. Los controles incluyen, entre otros, cualquier proceso, política, dispositivo, práctica u otras condiciones."
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__message_has_error
@@ -1697,13 +1631,8 @@ msgstr "Capacidad Operacional"
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design__operational_capability_id
 #: model:ir.model.fields,help:grcbit_risk_management.field_operational_capability__description
 #: model:ir.model.fields,help:grcbit_risk_management.field_operational_capability__name
-msgid ""
-"Operational capabilities is an attribute to view controls from the "
-"practitioner's perspective of information security operational aspects and "
-"capabilities."
-msgstr ""
-"Las capacidades operativas permiten ver los controles desde la operación y "
-"las capacidades de seguridad de la información."
+msgid "Operational capabilities is an attribute to view controls from the practitioner's perspective of information security operational aspects and capabilities."
+msgstr "Las capacidades operativas permiten ver los controles desde la operación y las capacidades de seguridad de la información."
 
 #. module: grcbit_risk_management
 #: model:ir.actions.act_window,name:grcbit_risk_management.organizational_profile_action
@@ -1745,11 +1674,8 @@ msgstr "Nivel Probabilidad"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_risk_factor__quantification
-msgid ""
-"Process that measures and evaluates the potential impact of a risk on a "
-"business, often in terms of dollars."
-msgstr ""
-"Proceso que mide y evalúa el impacto potencial de un riesgo en el negocio."
+msgid "Process that measures and evaluates the potential impact of a risk on a business, often in terms of dollars."
+msgstr "Proceso que mide y evalúa el impacto potencial de un riesgo en el negocio."
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__company_product_service__type_product_service__product
@@ -1986,14 +1912,8 @@ msgstr "Propiedad Seguridad"
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design__security_domain_id
 #: model:ir.model.fields,help:grcbit_risk_management.field_security_domain__description
 #: model:ir.model.fields,help:grcbit_risk_management.field_security_domain__name
-msgid ""
-"Security domains is an attribute to view controls from the perspective of "
-"four information security domains: Governance and Ecosystem, Asset "
-"Management, Threat and Vulnerability Management, and Protective Processes."
-msgstr ""
-"Los dominios de seguridad permiten ver los controles desde cuatro dominios: "
-"gobierno y ecosistema, gestión de activos, gestión de amenazas y "
-"vulnerabilidades, y procesos de protección."
+msgid "Security domains is an attribute to view controls from the perspective of four information security domains: Governance and Ecosystem, Asset Management, Threat and Vulnerability Management, and Protective Processes."
+msgstr "Los dominios de seguridad permiten ver los controles desde cuatro dominios: gobierno y ecosistema, gestión de activos, gestión de amenazas y vulnerabilidades, y procesos de protección."
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__company_product_service__type_product_service__service
@@ -2189,12 +2109,8 @@ msgstr "Valor"
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_risk_classification__description
 #: model:ir.model.fields,help:grcbit_risk_management.field_risk_classification__name
-msgid ""
-"Way to classify risks based on different activities an organization or "
-"business may perform."
-msgstr ""
-"Forma de clasificar los riesgos según las actividades que realiza la "
-"organización."
+msgid "Way to classify risks based on different activities an organization or business may perform."
+msgstr "Forma de clasificar los riesgos según las actividades que realiza la organización."
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__website_message_ids
@@ -2260,11 +2176,8 @@ msgstr "¿Qué es el control?"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design__description
-msgid ""
-"What the control is. Why the control should be implemented. How the control "
-"should be implemented."
-msgstr ""
-"Qué es el control, por qué debe implementarse y cómo debe implementarse."
+msgid "What the control is. Why the control should be implemented. How the control should be implemented."
+msgstr "Qué es el control, por qué debe implementarse y cómo debe implementarse."
 
 #. module: grcbit_risk_management
 #: model:ir.model,name:grcbit_risk_management.model_activity_control
@@ -2302,3 +2215,524 @@ msgstr "Guardar"
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_matrix_setting_view_form
 msgid "Discard"
 msgstr "Descartar"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.cvss_report_risk_factor_custom
+msgid "<strong>CVSS Score:</strong>"
+msgstr "<strong>Score CVSS:</strong>"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.cvss_report_risk_factor_custom
+msgid "<strong>CVSS Vector:</strong>"
+msgstr "<strong>Vector CVSS:</strong>"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__attack_vector__adjacent
+msgid "Adjacent (A)"
+msgstr "Adyacente (A)"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__attack_complexity
+msgid "Attack Complexity (AC)"
+msgstr "Complejidad Ataque (AC)"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__attack_vector
+msgid "Attack Vector (AV)"
+msgstr "Vector Ataque (AV)"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__availability
+msgid "Availability (A)"
+msgstr "Disponibilidad (A)"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__business_process_id
+msgid "Business Process"
+msgstr "Proceso de negocio"
+
+#. module: grcbit_risk_management
+#: model:ir.actions.act_window,name:grcbit_risk_management.cvss_calculator_action
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.cve_list_cvss_calculator_button
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.cvss_calculator_risk_factor_inherit_form
+msgid "CVSS Calculator"
+msgstr "Calculadora CVSS"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__scope__changed
+msgid "Changed (C)"
+msgstr "Cambiado (C)"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__confidentiality
+msgid "Confidentiality (C)"
+msgstr "Confidencial (C)"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.cvss_calculator_form
+msgid "DISCARD"
+msgstr "DESCARTAR"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__attack_complexity__high
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__availability__high
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__confidentiality__high
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__integrity__high
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__privileges_required__high
+msgid "High (H)"
+msgstr "Alto (H)"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor__risk_assessment_type__it
+msgid "IT"
+msgstr "TI"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__integrity
+msgid "Integrity (I)"
+msgstr "Integridad (I)"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__attack_vector__local
+msgid "Local (L)"
+msgstr "Local (L)"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__attack_complexity__low
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__availability__low
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__confidentiality__low
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__integrity__low
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__privileges_required__low
+msgid "Low (L)"
+msgstr "Bajo (L)"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__attack_vector__network
+msgid "Network (N)"
+msgstr "Red (N)"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__availability__none
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__confidentiality__none
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__integrity__none
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__privileges_required__none
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__user_interaction__none
+msgid "None (N)"
+msgstr "Ninguno (N)"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__attack_vector__physical
+msgid "Physical (P)"
+msgstr "Físico (P)"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__privileges_required
+msgid "Privileges Required (PR)"
+msgstr "Privilegio Requerido (PR)"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor__risk_assessment_type__process
+msgid "Process"
+msgstr "Procesar"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__user_interaction__required
+msgid "Required (R)"
+msgstr "Requerido (R)"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__risk_assessment_type
+msgid "Risk Assessment Type"
+msgstr "Tipo de evaluación de riesgo"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.cvss_calculator_form
+msgid "SAVE"
+msgstr "GUARDAR"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__scope
+msgid "Scope (S)"
+msgstr "Alcance (S)"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__score
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__score
+msgid "Score"
+msgstr "Score CVSS"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__third_party_id
+msgid "Third Party"
+msgstr "Tercero"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__scope__unchanged
+msgid "Unchanged (U)"
+msgstr "Sin alterar (U)"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__user_interaction
+msgid "User Interaction (UI)"
+msgstr "Interacción Usuario (UI)"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__vector
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__vector
+msgid "Vector"
+msgstr "Vector CVSS"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor__risk_assessment_type__vendor
+msgid "Vendor"
+msgstr "Proveedor"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__cve_id
+msgid "Vulnerability"
+msgstr "Vulnerabilidad"
+
+#. module: grcbit_risk_management
+#: model:ir.model,name:grcbit_risk_management.model_cvss_calculator
+msgid "cvss.calculator"
+msgstr "Calculadora CVSS"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor__threat_source_type__adversarial
+msgid "Adversarial"
+msgstr "Adversarial"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__adversial_theat_ids
+msgid "Adversarial Threat Events"
+msgstr "Eventos de amenaza adversarial"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_taxonomy_threat_resource__characteristics
+msgid "Characteristics"
+msgstr "Características"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__adversary_cap_ids
+msgid "Characteristics Adversary Capability"
+msgstr "Características de capacidad del adversario"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__adversary_intent_ids
+msgid "Characteristics Adversary Intent"
+msgstr "Características de intención del adversario"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__adversary_target_ids
+msgid "Characteristics Adversary Targeting"
+msgstr "Características de objetivo del adversario"
+
+#. module: grcbit_risk_management
+#: model:ir.actions.act_window,name:grcbit_risk_management.adversarial_threat_events_action
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_adversarial_threat_events
+msgid "NIST Adversarial Threat Event"
+msgstr "Evento de amenaza adversarial NIST"
+
+#. module: grcbit_risk_management
+#: model:ir.actions.act_window,name:grcbit_risk_management.characteristics_adversary_capability_action
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_characteristics_adversary_capability
+msgid "NIST Characteristic Adversary Capability"
+msgstr "Característica NIST de capacidad del adversario"
+
+#. module: grcbit_risk_management
+#: model:ir.actions.act_window,name:grcbit_risk_management.characteristics_adversary_intent_action
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_characteristics_adversary_intent
+msgid "NIST Characteristic Adversary Intent"
+msgstr "Característica NIST de intención del adversario"
+
+#. module: grcbit_risk_management
+#: model:ir.actions.act_window,name:grcbit_risk_management.characteristics_adversary_targeting_action
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_characteristics_adversary_targeting
+msgid "NIST Characteristic Adversary Targeting"
+msgstr "Característica NIST de objetivo del adversario"
+
+#. module: grcbit_risk_management
+#: model:ir.actions.act_window,name:grcbit_risk_management.non_adversarial_threat_events_action
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_non_adversarial_threat_events
+msgid "NIST Non-Adversarial Threat Event"
+msgstr "Evento de amenaza no adversarial NIST"
+
+#. module: grcbit_risk_management
+#: model:ir.actions.act_window,name:grcbit_risk_management.range_effect_non_adversarial_action
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_range_effect_non_adversarial
+msgid "NIST Range Effect Non-Adversarial"
+msgstr "Rango de efecto no adversarial NIST"
+
+#. module: grcbit_risk_management
+#: model:ir.actions.act_window,name:grcbit_risk_management.relevance_threat_events_action
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_relevance_threat_events
+msgid "NIST Relevance Threat Event"
+msgstr "Relevancia del evento de amenaza NIST"
+
+#. module: grcbit_risk_management
+#: model:ir.actions.act_window,name:grcbit_risk_management.taxonomy_threat_resource_action
+#: model:ir.model,name:grcbit_risk_management.model_taxonomy_threat_resource
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_taxonomy_threat_resource
+msgid "NIST Taxonomy Threat Source"
+msgstr "Taxonomía NIST de fuente de amenaza"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.threas_risk_factor_formview_inh
+msgid "NIST Threat Scenario"
+msgstr "Escenario de amenaza NIST"
+
+#. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_threat
+msgid "NIST Threats"
+msgstr "Amenazas NIST"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__non_adversarial_ids
+msgid "Non Adversarial Threat Events"
+msgstr "Eventos de amenaza no adversarial"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor__threat_source_type__non_adversarial
+msgid "Non-Adversarial"
+msgstr "No adversarial"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_characteristics_adversary_capability__qualitative_value
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_characteristics_adversary_intent__qualitative_value
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_characteristics_adversary_targeting__qualitative_value
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_range_effect_non_adversarial__qualitative_value
+msgid "Qualitative Value"
+msgstr "Valor cualitativo"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__range_effect_ids
+msgid "Range Effect non Adversarial"
+msgstr "Rango de efecto no adversarial"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__relevenace_event_ids
+msgid "Relevance Threat Events"
+msgstr "Relevancia de eventos de amenaza"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_characteristics_adversary_capability__semiquantitative_values
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_characteristics_adversary_intent__semiquantitative_values
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_characteristics_adversary_targeting__semiquantitative_values
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_range_effect_non_adversarial__semiquantitative_values
+msgid "Semi-Quantitative Values"
+msgstr "Valores semicuantitativos"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__taxonomy_threat_ids
+msgid "Taxonomy Threat Sources"
+msgstr "Taxonomía de fuentes de amenaza"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_adversarial_threat_events__threat_event
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_non_adversarial_threat_events__threat_event
+msgid "Thread Event"
+msgstr "Evento de amenaza"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__threat_source_type
+msgid "Threat Source Type"
+msgstr "Tipo de fuente de amenaza"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,help:grcbit_risk_management.field_risk_factor__taxonomy_threat_ids
+msgid "Threat sources that can be considered by organizations in identifying assumptions for risk assessments"
+msgstr "Fuentes de amenaza que la organización puede considerar al definir supuestos de la evaluación de riesgos."
+
+#. module: grcbit_risk_management
+#: model:ir.model,name:grcbit_risk_management.model_adversarial_threat_events
+msgid "adversarial.threat.events"
+msgstr "Eventos de amenaza adversarial"
+
+#. module: grcbit_risk_management
+#: model:ir.model,name:grcbit_risk_management.model_characteristics_adversary_capability
+msgid "characteristics.adversary.capability"
+msgstr "Capacidad del adversario"
+
+#. module: grcbit_risk_management
+#: model:ir.model,name:grcbit_risk_management.model_characteristics_adversary_intent
+msgid "characteristics.adversary.intent"
+msgstr "Intención del adversario"
+
+#. module: grcbit_risk_management
+#: model:ir.model,name:grcbit_risk_management.model_characteristics_adversary_targeting
+msgid "characteristics.adversary.targeting"
+msgstr "Objetivo del adversario"
+
+#. module: grcbit_risk_management
+#: model:ir.model,name:grcbit_risk_management.model_non_adversarial_threat_events
+msgid "non.adversarial.threat.events"
+msgstr "Eventos de amenaza no adversarial"
+
+#. module: grcbit_risk_management
+#: model:ir.model,name:grcbit_risk_management.model_range_effect_non_adversarial
+msgid "range.effect.non.adversarial"
+msgstr "Rango de efecto no adversarial"
+
+#. module: grcbit_risk_management
+#: model:ir.model,name:grcbit_risk_management.model_relevance_threat_events
+msgid "relevance.threat.events"
+msgstr "Relevancia de eventos de amenaza"
+
+#. module: grcbit_risk_management
+#: model:ir.actions.act_window,name:grcbit_risk_management.cve_action
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_common_vulnerability_exposure__cveId
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor_vulnerability_management__cve_id
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_cve
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.cve_formview_inh
+msgid "CVE"
+msgstr "CVE"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_vulnerability_search_wizard__cve_id
+msgid "CVE ID"
+msgstr "ID de CVE"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_vulnerability_search_wizard__search_type
+msgid "CVE Search"
+msgstr "Búsqueda de CVE"
+
+#. module: grcbit_risk_management
+#: model:ir.model,name:grcbit_risk_management.model_vulnerability_search_wizard
+msgid "CVE Search Wizard"
+msgstr "Asistente de búsqueda de CVE"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor_vulnerability_management__cvss_score_3
+msgid "CVSS-3 Score"
+msgstr "Puntaje CVSS-3"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor_vulnerability_management__cvss_string_3
+msgid "CVSS-3 Vector"
+msgstr "Vector CVSS-3"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor_vulnerability_management__vulnerability_status__closed
+msgid "Closed"
+msgstr "Cerrado"
+
+#. module: grcbit_risk_management
+#: model:ir.model,name:grcbit_risk_management.model_common_vulnerability_exposure
+msgid "Common Vulnerability Exposure"
+msgstr "Exposición de vulnerabilidad común"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor_vulnerability_management__vulnerability_status__confirmed
+msgid "Confirmed"
+msgstr "Confirmado"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor_vulnerability_management__detection_date
+msgid "Detection Date"
+msgstr "Fecha de detección"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor_vulnerability_management__detection_source
+msgid "Detection Source"
+msgstr "Fuente de detección"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_common_vulnerability_exposure__date_download
+msgid "Download Date"
+msgstr "Fecha de descarga"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__vulnerability_search_wizard__search_type__cve_id
+msgid "Get CVE ID"
+msgstr "Obtener ID de CVE"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__vulnerability_search_wizard__search_type__it_inventory_it_component
+msgid "Get CVE by IT Component"
+msgstr "Obtener CVE por componente de TI"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__vulnerability_search_wizard__search_type__vendor_product
+msgid "Get CVE per vendor and a specific product"
+msgstr "Obtener CVE por proveedor y producto"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_vulnerability_search_wizard__it_inventory_it_component_id
+msgid "IT Component"
+msgstr "Componente de TI"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor_vulnerability_management__detection_source__internal_audit
+msgid "Internal Audit"
+msgstr "Auditoría interna"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor_vulnerability_management__vulnerability_status__in_progress
+msgid "Mitigation in Progress"
+msgstr "Mitigación en curso"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor_vulnerability_management__vulnerability_status__new
+msgid "New/Identified"
+msgstr "Nuevo/Identificado"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor_vulnerability_management__vulnerability_status__patch_available
+msgid "Patch Available"
+msgstr "Parche disponible"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor_vulnerability_management__detection_source__pentest
+msgid "Pentest"
+msgstr "Pentest"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor_vulnerability_management__vulnerability_status__remediated
+msgid "Remediated"
+msgstr "Remediado"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor_vulnerability_management__vulnerability_status__reopened
+msgid "Reopened"
+msgstr "Reabierto"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor_vulnerability_management__vulnerability_status__risk_assessed
+msgid "Risk Assessed"
+msgstr "Riesgo evaluado"
+
+#. module: grcbit_risk_management
+#: model:ir.model,name:grcbit_risk_management.model_risk_factor_vulnerability_management
+msgid "Risk Factor Vulnerability Management"
+msgstr "Gestión de vulnerabilidades del factor de riesgo"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor_vulnerability_management__detection_source__scanning
+msgid "Scanning"
+msgstr "Escaneo"
+
+#. module: grcbit_risk_management
+#: model:ir.model.constraint,message:grcbit_risk_management.constraint_common_vulnerability_exposure_unique_cveId
+msgid "The CVE already exists."
+msgstr "El CVE ya existe."
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor_vulnerability_management__vulnerability_status__under_review
+msgid "Under Review"
+msgstr "En revisión"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor_vulnerability_management__detection_source__user_report
+msgid "User Report"
+msgstr "Reporte de usuario"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor_vulnerability_management__vulnerability_name
+msgid "Vulnerability Name"
+msgstr "Nombre de la vulnerabilidad"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor_vulnerability_management__vulnerability_status
+msgid "Vulnerability Status"
+msgstr "Estado de la vulnerabilidad"
