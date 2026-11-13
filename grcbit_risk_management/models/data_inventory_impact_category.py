@@ -10,7 +10,6 @@ class DataInventory(models.Model):
         "data.inventory.impact.category",
         "data_inventory_id",
         string=_("Impact"),
-        auto_join=True,
         tracking=True,
     )
 

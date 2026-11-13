@@ -9,8 +9,10 @@ class AiHostMcpConnection(models.Model):
     _inherit = ["mail.thread"]
     _order = "ai_host_id, sequence, mcp_server_id"
     _rec_name = "name"
-    _sql_constraints = [("ai_host_mcp_server_unique", "unique(ai_host_id, mcp_server_id)",
-                         "This MCP Server is already connected to this AI Host.")]
+    _host_server_unique = models.Constraint(
+        "UNIQUE(ai_host_id, mcp_server_id)",
+        "This MCP Server is already connected to this AI Host.",
+    )
 
     name = fields.Char(compute="_compute_name", store=True, index=True)
     sequence = fields.Integer(default=10)

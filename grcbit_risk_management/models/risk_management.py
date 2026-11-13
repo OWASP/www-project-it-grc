@@ -150,7 +150,7 @@ class RiskFactor(models.Model):
     attachment = fields.Many2many('ir.attachment', string=_("Attachment"))
     active = fields.Boolean(default=True)
     residual_risk_count = fields.Integer(string=_("Residual count"))
-    risk_factor_company_risk_ids = fields.One2many('risk.factor.company.risk','risk_factor_id', auto_join=True, string='Company Risk')
+    risk_factor_company_risk_ids = fields.One2many('risk.factor.company.risk','risk_factor_id', string='Company Risk')
 
     @api.depends('inherent_risk', 'residual_risk')
     def _compute_risk_values(self):

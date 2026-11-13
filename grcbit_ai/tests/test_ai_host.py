@@ -127,6 +127,11 @@ class TestAiHostInventory(TransactionCase):
         with self.assertRaises(IntegrityError), self.cr.savepoint():
             self.connection_model.create(values)
 
+    def test_duplicate_security_rule_code_is_rejected(self):
+        rule = self.env.ref("grcbit_ai.rule_anonymous_access")
+        with self.assertRaises(IntegrityError), self.cr.savepoint():
+            rule.copy({"code": rule.code})
+
     def test_no_auth_identity_consistency(self):
         with self.assertRaises(ValidationError):
             self.connection_model.create({"ai_host_id": self.host.id, "mcp_server_id": self._create_mcp_server().id,

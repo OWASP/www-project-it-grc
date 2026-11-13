@@ -327,6 +327,15 @@ Activity Scheduling: Schedule activities such as risk assessments, set due dates
 
 10. It is recommended to configure a reverse proxy with SSL certificates and implement a firewall for secure installation.
 
+### Upgrading GRCBIT AI
+
+Version `19.0.1.1.0` enforces uniqueness for AI hosts (name, environment and
+company), host–MCP server connections, and MCP security rule codes. Before the
+upgrade, back up the database and resolve any duplicate records and their
+references. If duplicates exist, the upgrade stops and reports their record IDs;
+it does not delete or merge records. Archived records also count toward the
+uniqueness constraints, so archiving a duplicate alone is not sufficient.
+
 ## **Import data**
 
 To import data to your database, you can use "Favorites" --> "Import records" option.  

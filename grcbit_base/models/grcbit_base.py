@@ -49,7 +49,7 @@ class ItInventory(models.Model):
     attachment = fields.Many2many('ir.attachment', string=_("Attachment"), tracking=True)
     active = fields.Boolean(default=True)
     tcp_inventory_ids = fields.One2many('it_inventory.tcp_ports.grc', 'it_inventory_id', string="Unassigned TCP Ports")
-    it_component_ids = fields.One2many('it.inventory.it.component','it_inventory_id',string='IT Component', auto_join=True)
+    it_component_ids = fields.One2many('it.inventory.it.component','it_inventory_id',string='IT Component')
 
     _name_uniq = models.Constraint(
         'UNIQUE (name)',
@@ -65,10 +65,10 @@ class DataInventory(models.Model):
     owner = fields.Many2one('hr.employee', string="Data Asset Owner", tracking=True)
     description = fields.Text(string=_('Description'), required=True, tracking=True)
     data_classification_id = fields.Many2one('data.classification', help="Categorizing data based on its sensitivity, importance, and predefined criteria.", string=_('Data Classification'), required=True, tracking=True)
-    data_inventory_business_process_ids = fields.One2many('data.inventory.business.process', 'data_inventory_id', string='Business Process', auto_join=True, tracking=True)
-    data_inventory_third_party_ids = fields.One2many('data.inventory.third.party', 'data_inventory_id', string='Supplier', auto_join=True, tracking=True)
-    data_inventory_security_requirement_ids = fields.One2many('data.inventory.security.requirement','data_inventory_id', string='Security Requirement', auto_join=True, tracking=True)
-    data_inventory_it_inventory_ids = fields.One2many('data.inventory.it.inventory','data_inventory_id', string='IT Inventory', auto_join=True, tracking=True)
+    data_inventory_business_process_ids = fields.One2many('data.inventory.business.process', 'data_inventory_id', string='Business Process', tracking=True)
+    data_inventory_third_party_ids = fields.One2many('data.inventory.third.party', 'data_inventory_id', string='Supplier', tracking=True)
+    data_inventory_security_requirement_ids = fields.One2many('data.inventory.security.requirement','data_inventory_id', string='Security Requirement', tracking=True)
+    data_inventory_it_inventory_ids = fields.One2many('data.inventory.it.inventory','data_inventory_id', string='IT Inventory', tracking=True)
     rpo_value = fields.Float(string=_('RPO Value'), help="Numerical value for the recovery point objective duration.")
     rpo_unit = fields.Selection([
         ('minutes', 'Minutes'),
@@ -112,7 +112,7 @@ class DataInventory(models.Model):
 class ThirdParty(models.Model):
     _name = 'third.party'
     _inherit = ["mail.thread", "mail.activity.mixin"]
-    _decription = 'Third-Party'
+    _description = 'Third-Party'
 
     name = fields.Char(string=_('Third Party Vendor'), required=True, help="Organizations that do not directly interact with customers or business data consumers.", tracking=True)
     description = fields.Text(string=_('Description'), required=True, help="Organizations that do not directly interact with customers or business data consumers.", tracking=True)
@@ -211,14 +211,14 @@ class DataInventoryItInventory(models.Model):
 class ItInventoryItComponent(models.Model):
     _name = 'it.inventory.it.component'
     _rec_name = 'it_component_id'
-    it_inventory_id = fields.Many2one('it.inventory', string='IT Asset', tracking=True)
-    it_component_id = fields.Many2one('it.components', string='IT Component', tracking=True)
+    it_inventory_id = fields.Many2one('it.inventory', string='IT Asset')
+    it_component_id = fields.Many2one('it.components', string='IT Component')
     tcp_inventory_ids = fields.One2many('it_inventory.tcp_ports.grc', 'it_inventory_component_id', string="TCP Ports")
-    ip = fields.Char(string=_('IP'), tracking=True)
-    url = fields.Char(string=_('URL'), tracking=True)
-    is_cloud = fields.Boolean(string=_('Cloud Hosted?'), required=True, default=False, tracking=True)
-    description = fields.Text(string='Description', tracking=True)
-    responsible = fields.Many2one('hr.employee', string="Responsible", tracking=True)
+    ip = fields.Char(string=_('IP'))
+    url = fields.Char(string=_('URL'))
+    is_cloud = fields.Boolean(string=_('Cloud Hosted?'), required=True, default=False)
+    description = fields.Text(string='Description')
+    responsible = fields.Many2one('hr.employee', string="Responsible")
     color = fields.Integer(string="Color", default=lambda x: x.default_color())
 
     def default_color(self):

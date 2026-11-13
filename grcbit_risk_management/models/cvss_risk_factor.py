@@ -28,7 +28,7 @@ class RiskFactorInh(models.Model):
     non_adversarial_ids = fields.Many2one('non.adversarial.threat.events', string="Non Adversarial Threat Events")
     relevenace_event_ids = fields.Many2one('relevance.threat.events', string="Relevance Threat Events")
     threat_source_type = fields.Selection([('adversarial','Adversarial'),('non_adversarial','Non-Adversarial')])
-    common_vulnerability_exposure_ids = fields.One2many('risk.factor.vulnerability.management', 'risk_factor_id', string='Risk Factor', auto_join=True)
+    common_vulnerability_exposure_ids = fields.One2many('risk.factor.vulnerability.management', 'risk_factor_id', string='Risk Factor')
 
 
 class ThirdParty(models.Model):

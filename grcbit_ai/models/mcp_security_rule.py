@@ -11,9 +11,10 @@ class McpSecurityRule(models.Model):
     _order = "sequence, code, id"
     _rec_name = "title"
 
-    _sql_constraints = [
-        ("mcp_security_rule_code_unique", "unique(code)", "The MCP security rule code must be unique."),
-    ]
+    _code_unique = models.Constraint(
+        "UNIQUE(code)",
+        "The MCP security rule code must be unique.",
+    )
 
     active = fields.Boolean(default=True, help="Inactive rules are retained but are not evaluated.")
     sequence = fields.Integer(default=10)

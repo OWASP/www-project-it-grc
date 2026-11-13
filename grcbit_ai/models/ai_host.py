@@ -10,8 +10,10 @@ class AiHost(models.Model):
     _order = "risk_score desc, name"
     _rec_name = "name"
     _check_company_auto = True
-    _sql_constraints = [("ai_host_name_environment_unique", "unique(name, environment, company_id)",
-                         "An AI Host with the same name and environment already exists in this company.")]
+    _name_environment_unique = models.Constraint(
+        "UNIQUE(name, environment, company_id)",
+        "An AI Host with the same name and environment already exists in this company.",
+    )
 
     name = fields.Char(required=True, index=True, tracking=True)
     description = fields.Text()

@@ -136,7 +136,7 @@ class ActivityControl(models.Model):
     name = fields.Char(string="Activity")
     description = fields.Html(string="Description")
     control_design_id = fields.Many2one('control.design', string="Control")
-    responsible_id = fields.Many2one('hr.employee', string='Responsible', required=True, tracking=True)
+    responsible_id = fields.Many2one('hr.employee', string='Responsible', required=True)
     policy = fields.Char(string="Policy")
     policy_upload = fields.Binary(string="Policy Document", attachment=True)
     #iso_control_id = fields.Many2many('iso.control', string='ISO Control', help="Related ISO 27001 controls")
