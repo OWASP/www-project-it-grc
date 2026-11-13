@@ -1190,6 +1190,7 @@ msgstr "Las propiedades de seguridad de la información permiten ver qué caract
 #: model:ir.actions.act_window,name:grcbit_risk_management.risk_factor_dash
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__inherent_risk_level_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__inherent_risk
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__inherent_risk_display
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_factor_dashboard
 msgid "Inherent Risk"
 msgstr "Riesgo inherente"
@@ -1737,6 +1738,7 @@ msgstr "Fecha Rechazo"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__residual_risk_level_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__residual_risk_level_name
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__residual_risk
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__residual_risk_display
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_factor_dashboard
 msgid "Residual Risk"
 msgstr "Riesgo Residual"
@@ -2736,3 +2738,445 @@ msgstr "Nombre de la vulnerabilidad"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor_vulnerability_management__vulnerability_status
 msgid "Vulnerability Status"
 msgstr "Estado de la vulnerabilidad"
+
+#. module: grcbit_risk_management
+#: model:impact.level,name:grcbit_risk_management.impact_level_1
+#: model:impact.level,description:grcbit_risk_management.impact_level_1
+msgid "Insignificant"
+msgstr "Insignificante"
+
+#. module: grcbit_risk_management
+#: model:impact.level,name:grcbit_risk_management.impact_level_2
+#: model:impact.level,description:grcbit_risk_management.impact_level_2
+msgid "Minor"
+msgstr "Menor"
+
+#. module: grcbit_risk_management
+#: model:impact.level,name:grcbit_risk_management.impact_level_3
+#: model:impact.level,description:grcbit_risk_management.impact_level_3
+#: model:risk.level,name:grcbit_risk_management.risk_level_3
+#: model:risk.level,description:grcbit_risk_management.risk_level_3
+msgid "Moderate"
+msgstr "Moderado"
+
+#. module: grcbit_risk_management
+#: model:impact.level,name:grcbit_risk_management.impact_level_4
+#: model:impact.level,description:grcbit_risk_management.impact_level_4
+msgid "Major"
+msgstr "Mayor"
+
+#. module: grcbit_risk_management
+#: model:impact.level,name:grcbit_risk_management.impact_level_5
+#: model:impact.level,description:grcbit_risk_management.impact_level_5
+msgid "Catastrophic"
+msgstr "Catastrófico"
+
+#. module: grcbit_risk_management
+#: model:probability.level,name:grcbit_risk_management.probability_level_1
+#: model:probability.level,description:grcbit_risk_management.probability_level_1
+msgid "Rare"
+msgstr "Rara"
+
+#. module: grcbit_risk_management
+#: model:probability.level,name:grcbit_risk_management.probability_level_2
+#: model:probability.level,description:grcbit_risk_management.probability_level_2
+msgid "Unlikely"
+msgstr "Poco probable"
+
+#. module: grcbit_risk_management
+#: model:probability.level,name:grcbit_risk_management.probability_level_3
+#: model:probability.level,description:grcbit_risk_management.probability_level_3
+msgid "Possible"
+msgstr "Posible"
+
+#. module: grcbit_risk_management
+#: model:probability.level,name:grcbit_risk_management.probability_level_4
+#: model:probability.level,description:grcbit_risk_management.probability_level_4
+msgid "Likely"
+msgstr "Probable"
+
+#. module: grcbit_risk_management
+#: model:probability.level,name:grcbit_risk_management.probability_level_5
+#: model:probability.level,description:grcbit_risk_management.probability_level_5
+msgid "Almost Certain"
+msgstr "Casi segura"
+
+#. module: grcbit_risk_management
+#: model:risk.level,name:grcbit_risk_management.risk_level_1
+#: model:risk.level,description:grcbit_risk_management.risk_level_1
+msgid "Low"
+msgstr "Bajo"
+
+#. module: grcbit_risk_management
+#: model:risk.level,name:grcbit_risk_management.risk_level_2
+#: model:risk.level,description:grcbit_risk_management.risk_level_2
+msgid "Medium"
+msgstr "Medio"
+
+#. module: grcbit_risk_management
+#: model:risk.level,name:grcbit_risk_management.risk_level_4
+#: model:risk.level,description:grcbit_risk_management.risk_level_4
+msgid "High"
+msgstr "Alto"
+
+#. module: grcbit_risk_management
+#: model:risk.level,name:grcbit_risk_management.risk_level_5
+#: model:risk.level,description:grcbit_risk_management.risk_level_5
+msgid "Critical"
+msgstr "Crítico"
+
+#. module: grcbit_risk_management
+#: model:inherent.risk.level,description:grcbit_risk_management.inherent_risk_level_1_1
+#: model:inherent.risk.level,description:grcbit_risk_management.inherent_risk_level_1_2
+#: model:inherent.risk.level,description:grcbit_risk_management.inherent_risk_level_1_3
+#: model:inherent.risk.level,description:grcbit_risk_management.inherent_risk_level_1_4
+#: model:inherent.risk.level,description:grcbit_risk_management.inherent_risk_level_2_1
+#: model:inherent.risk.level,description:grcbit_risk_management.inherent_risk_level_2_2
+#: model:inherent.risk.level,description:grcbit_risk_management.inherent_risk_level_3_1
+#: model:inherent.risk.level,description:grcbit_risk_management.inherent_risk_level_4_1
+msgid "Low Risk"
+msgstr "Riesgo bajo"
+
+#. module: grcbit_risk_management
+#: model:inherent.risk.level,description:grcbit_risk_management.inherent_risk_level_1_5
+#: model:inherent.risk.level,description:grcbit_risk_management.inherent_risk_level_2_3
+#: model:inherent.risk.level,description:grcbit_risk_management.inherent_risk_level_2_4
+#: model:inherent.risk.level,description:grcbit_risk_management.inherent_risk_level_3_2
+#: model:inherent.risk.level,description:grcbit_risk_management.inherent_risk_level_3_3
+#: model:inherent.risk.level,description:grcbit_risk_management.inherent_risk_level_4_2
+#: model:inherent.risk.level,description:grcbit_risk_management.inherent_risk_level_5_1
+msgid "Medium Risk"
+msgstr "Riesgo medio"
+
+#. module: grcbit_risk_management
+#: model:inherent.risk.level,description:grcbit_risk_management.inherent_risk_level_2_5
+#: model:inherent.risk.level,description:grcbit_risk_management.inherent_risk_level_3_4
+#: model:inherent.risk.level,description:grcbit_risk_management.inherent_risk_level_4_3
+#: model:inherent.risk.level,description:grcbit_risk_management.inherent_risk_level_5_2
+msgid "Moderate Risk"
+msgstr "Riesgo moderado"
+
+#. module: grcbit_risk_management
+#: model:inherent.risk.level,description:grcbit_risk_management.inherent_risk_level_3_5
+#: model:inherent.risk.level,description:grcbit_risk_management.inherent_risk_level_4_4
+#: model:inherent.risk.level,description:grcbit_risk_management.inherent_risk_level_5_3
+msgid "High Risk"
+msgstr "Riesgo alto"
+
+#. module: grcbit_risk_management
+#: model:inherent.risk.level,description:grcbit_risk_management.inherent_risk_level_4_5
+#: model:inherent.risk.level,description:grcbit_risk_management.inherent_risk_level_5_4
+#: model:inherent.risk.level,description:grcbit_risk_management.inherent_risk_level_5_5
+msgid "Critical Risk"
+msgstr "Riesgo crítico"
+
+#. module: grcbit_risk_management
+#: model:control.design.criteria,name:grcbit_risk_management.control_design_criteria_1
+#: model:control.evaluation.criteria,name:grcbit_risk_management.control_evaluation_criteria_1
+msgid "Ineffective"
+msgstr "Ineficaz"
+
+#. module: grcbit_risk_management
+#: model:control.design.criteria,description:grcbit_risk_management.control_design_criteria_1
+#: model:control.evaluation.criteria,description:grcbit_risk_management.control_evaluation_criteria_1
+msgid ""
+"The control does not exist, is not documented, or consistently fails to "
+"mitigate the risk."
+msgstr ""
+"El control no existe, no está documentado o falla consistentemente en "
+"mitigar el riesgo."
+
+#. module: grcbit_risk_management
+#: model:control.design.criteria,name:grcbit_risk_management.control_design_criteria_2
+#: model:control.evaluation.criteria,name:grcbit_risk_management.control_evaluation_criteria_2
+msgid "Weak"
+msgstr "Débil"
+
+#. module: grcbit_risk_management
+#: model:control.design.criteria,description:grcbit_risk_management.control_design_criteria_2
+#: model:control.evaluation.criteria,description:grcbit_risk_management.control_evaluation_criteria_2
+msgid ""
+"The control exists, but its design is deficient or its execution is "
+"inconsistent or manual."
+msgstr ""
+"El control existe pero su diseño es deficiente o su ejecución es "
+"inconsistente/manual."
+
+#. module: grcbit_risk_management
+#: model:control.design.criteria,name:grcbit_risk_management.control_design_criteria_3
+#: model:control.evaluation.criteria,name:grcbit_risk_management.control_evaluation_criteria_3
+msgid "Adequate"
+msgstr "Adecuado"
+
+#. module: grcbit_risk_management
+#: model:control.design.criteria,description:grcbit_risk_management.control_design_criteria_3
+#: model:control.evaluation.criteria,description:grcbit_risk_management.control_evaluation_criteria_3
+msgid ""
+"The control is well designed and generally applied, but has some gaps or "
+"depends on key individuals."
+msgstr ""
+"El control está bien diseñado y se aplica generalmente, pero presenta "
+"algunas brechas o depende de personas clave."
+
+#. module: grcbit_risk_management
+#: model:control.design.criteria,name:grcbit_risk_management.control_design_criteria_4
+#: model:control.evaluation.criteria,name:grcbit_risk_management.control_evaluation_criteria_4
+msgid "Strong"
+msgstr "Sólido"
+
+#. module: grcbit_risk_management
+#: model:control.design.criteria,description:grcbit_risk_management.control_design_criteria_4
+#: model:control.evaluation.criteria,description:grcbit_risk_management.control_evaluation_criteria_4
+msgid ""
+"The control is documented, well designed, consistently effective, and "
+"supported by auditable evidence."
+msgstr ""
+"El control está documentado, bien diseñado, es consistentemente efectivo y "
+"cuenta con evidencia auditable."
+
+#. module: grcbit_risk_management
+#: model:control.design.criteria,name:grcbit_risk_management.control_design_criteria_5
+#: model:control.evaluation.criteria,name:grcbit_risk_management.control_evaluation_criteria_5
+msgid "Optimal"
+msgstr "Óptimo"
+
+#. module: grcbit_risk_management
+#: model:control.design.criteria,description:grcbit_risk_management.control_design_criteria_5
+#: model:control.evaluation.criteria,description:grcbit_risk_management.control_evaluation_criteria_5
+msgid ""
+"The control is automated, integrated into the process, continuously "
+"monitored, and optimized (zero friction)."
+msgstr ""
+"El control está automatizado, integrado en el proceso, monitoreado "
+"continuamente y optimizado (cero fricción)."
+
+#. module: grcbit_risk_management
+#: model:risk.classification,name:grcbit_risk_management.risk_classification_cybersecurity_threat
+#: model:risk.classification,name:grcbit_risk_management.risk_classification_cybersecurity_threat_name
+msgid "Cybersecurity & Threat Risk"
+msgstr "Riesgo de ciberseguridad y amenazas"
+
+#. module: grcbit_risk_management
+#: model:risk.classification,description:grcbit_risk_management.risk_classification_cybersecurity_threat
+msgid ""
+"The potential for external or internal malicious actors to exploit "
+"vulnerabilities, resulting in unauthorized access, data exfiltration, "
+"ransomware, or denial of service."
+msgstr ""
+"La posibilidad de que agentes maliciosos externos o internos exploten "
+"vulnerabilidades, causando accesos no autorizados, exfiltración de datos, "
+"ransomware o denegación de servicio."
+
+#. module: grcbit_risk_management
+#: model:risk.classification,name:grcbit_risk_management.risk_classification_operational_resilience
+#: model:risk.classification,name:grcbit_risk_management.risk_classification_operational_resilience_name
+msgid "Operational & Resilience Risk"
+msgstr "Riesgo operativo y de resiliencia"
+
+#. module: grcbit_risk_management
+#: model:risk.classification,description:grcbit_risk_management.risk_classification_operational_resilience
+msgid ""
+"Risks arising from failed internal IT processes, human error, system "
+"outages, or inadequate business continuity and disaster recovery (BCDR) "
+"planning that disrupt daily business operations."
+msgstr ""
+"Riesgos derivados de fallos en los procesos internos de TI, errores humanos,"
+" interrupciones de sistemas o una planificación inadecuada de la continuidad"
+" del negocio y la recuperación ante desastres (BCDR), que interrumpen las "
+"operaciones diarias."
+
+#. module: grcbit_risk_management
+#: model:risk.classification,name:grcbit_risk_management.risk_classification_compliance_regulatory
+#: model:risk.classification,name:grcbit_risk_management.risk_classification_compliance_regulatory_name
+msgid "Compliance & Regulatory Risk"
+msgstr "Riesgo de cumplimiento y normativo"
+
+#. module: grcbit_risk_management
+#: model:risk.classification,description:grcbit_risk_management.risk_classification_compliance_regulatory
+msgid ""
+"The exposure to legal penalties, financial forfeiture, and material loss "
+"resulting from failure to act in accordance with industry laws, regulations,"
+" and standards (e.g., ISO 27001, HIPAA, GDPR, PCI-DSS)."
+msgstr ""
+"La exposición a sanciones legales, pérdidas financieras y pérdidas "
+"materiales por incumplir leyes, reglamentos y normas del sector (por "
+"ejemplo, ISO 27001, HIPAA, RGPD y PCI-DSS)."
+
+#. module: grcbit_risk_management
+#: model:risk.classification,name:grcbit_risk_management.risk_classification_third_party_supply_chain
+#: model:risk.classification,name:grcbit_risk_management.risk_classification_third_party_supply_chain_name
+msgid "Third-Party & Supply Chain Risk"
+msgstr "Riesgo de terceros y de la cadena de suministro"
+
+#. module: grcbit_risk_management
+#: model:risk.classification,description:grcbit_risk_management.risk_classification_third_party_supply_chain
+msgid ""
+"Vulnerabilities introduced by external vendors, suppliers, contractors, or "
+"open-source software dependencies, including breaches originating in a "
+"vendor's environment or failure to meet SLAs."
+msgstr ""
+"Vulnerabilidades introducidas por proveedores externos, suministradores, "
+"contratistas o dependencias de software de código abierto, incluidas las "
+"brechas originadas en el entorno de un proveedor o el incumplimiento de los "
+"acuerdos de nivel de servicio (SLA)."
+
+#. module: grcbit_risk_management
+#: model:risk.classification,name:grcbit_risk_management.risk_classification_strategic_governance
+#: model:risk.classification,name:grcbit_risk_management.risk_classification_strategic_governance_name
+msgid "Strategic & Governance Risk"
+msgstr "Riesgo estratégico y de gobernanza"
+
+#. module: grcbit_risk_management
+#: model:risk.classification,description:grcbit_risk_management.risk_classification_strategic_governance
+msgid ""
+"The risk that IT and cybersecurity initiatives fail to align with "
+"overarching business objectives, or that a lack of executive oversight, "
+"policies, and metrics leads to poor risk culture and misallocated resources."
+msgstr ""
+"El riesgo de que las iniciativas de TI y ciberseguridad no se alineen con "
+"los objetivos generales del negocio, o de que la falta de supervisión "
+"ejecutiva, políticas e indicadores provoque una cultura de riesgos "
+"deficiente y una asignación inadecuada de recursos."
+
+#. module: grcbit_risk_management
+#: model:risk.classification,name:grcbit_risk_management.risk_classification_architecture_technology
+#: model:risk.classification,name:grcbit_risk_management.risk_classification_architecture_technology_name
+msgid "Architecture & Technology Risk"
+msgstr "Riesgo de arquitectura y tecnología"
+
+#. module: grcbit_risk_management
+#: model:risk.classification,description:grcbit_risk_management.risk_classification_architecture_technology
+msgid ""
+"Risks associated with technical debt, legacy systems, poor software "
+"architecture, or the rapid adoption of emerging technologies (like AI or "
+"shadow IT) without proper security integration or segregation of duties "
+"(SoD)."
+msgstr ""
+"Riesgos asociados a la deuda técnica, sistemas heredados, arquitectura de "
+"software deficiente o adopción rápida de tecnologías emergentes (como la IA "
+"o la TI en la sombra) sin una integración adecuada de la seguridad o "
+"segregación de funciones (SoD)."
+
+#. module: grcbit_risk_management
+#: model:risk.classification,name:grcbit_risk_management.risk_classification_data_privacy
+#: model:risk.classification,name:grcbit_risk_management.risk_classification_data_privacy_name
+msgid "Data Lifecycle & Privacy Risk"
+msgstr "Riesgo del ciclo de vida de los datos y privacidad"
+
+#. module: grcbit_risk_management
+#: model:risk.classification,description:grcbit_risk_management.risk_classification_data_privacy
+msgid ""
+"The potential for mishandling, unauthorized sharing, or improper disposal of"
+" sensitive information (PII, PHI, IP), violating privacy principles or "
+"internal data governance frameworks."
+msgstr ""
+"La posibilidad de gestionar incorrectamente, compartir sin autorización o "
+"eliminar de forma inadecuada información sensible (PII, PHI, propiedad "
+"intelectual), incumpliendo los principios de privacidad o los marcos "
+"internos de gobernanza de datos."
+
+#. module: grcbit_risk_management
+#: model:impact.category,name:grcbit_risk_management.impact_category_financial
+#: model:impact.category,name:grcbit_risk_management.impact_category_financial_name
+msgid "Financial Impact"
+msgstr "Impacto financiero"
+
+#. module: grcbit_risk_management
+#: model:impact.category,description:grcbit_risk_management.impact_category_financial
+msgid ""
+"Direct monetary losses resulting from a risk event, including stolen funds, "
+"regulatory fines, breach remediation costs, forensic investigations, and "
+"lost revenue during system downtime."
+msgstr ""
+"Pérdidas monetarias directas derivadas de un evento de riesgo, incluidos "
+"fondos robados, multas regulatorias, costes de remediación de brechas, "
+"investigaciones forenses e ingresos perdidos durante la interrupción de "
+"sistemas."
+
+#. module: grcbit_risk_management
+#: model:impact.category,name:grcbit_risk_management.impact_category_operational
+#: model:impact.category,name:grcbit_risk_management.impact_category_operational_name
+msgid "Operational Impact"
+msgstr "Impacto operativo"
+
+#. module: grcbit_risk_management
+#: model:impact.category,description:grcbit_risk_management.impact_category_operational
+msgid ""
+"The degree of disruption to core business processes, measured by system "
+"downtime, loss of productivity, inability to serve clients, and the time "
+"required to restore operations to an acceptable level."
+msgstr ""
+"El grado de interrupción de los procesos esenciales del negocio, medido por "
+"el tiempo de inactividad de los sistemas, la pérdida de productividad, la "
+"imposibilidad de atender a clientes y el tiempo necesario para restablecer "
+"las operaciones a un nivel aceptable."
+
+#. module: grcbit_risk_management
+#: model:impact.category,name:grcbit_risk_management.impact_category_reputational
+#: model:impact.category,name:grcbit_risk_management.impact_category_reputational_name
+msgid "Reputational Impact"
+msgstr "Impacto reputacional"
+
+#. module: grcbit_risk_management
+#: model:impact.category,description:grcbit_risk_management.impact_category_reputational
+msgid ""
+"Damage to the organization's brand equity, public image, and market "
+"positioning, often resulting in the loss of customer trust, negative media "
+"coverage, and diminished shareholder value."
+msgstr ""
+"Daño al valor de la marca, la imagen pública y el posicionamiento de mercado"
+" de la organización, que suele causar pérdida de confianza de los clientes, "
+"cobertura mediática negativa y disminución del valor para los accionistas."
+
+#. module: grcbit_risk_management
+#: model:impact.category,name:grcbit_risk_management.impact_category_legal_regulatory
+#: model:impact.category,name:grcbit_risk_management.impact_category_legal_regulatory_name
+msgid "Legal & Regulatory Impact"
+msgstr "Impacto legal y normativo"
+
+#. module: grcbit_risk_management
+#: model:impact.category,description:grcbit_risk_management.impact_category_legal_regulatory
+msgid ""
+"The consequences of violating laws or contracts, leading to regulatory "
+"sanctions, loss of operating licenses, class-action lawsuits, or mandatory "
+"audits."
+msgstr ""
+"Las consecuencias de incumplir leyes o contratos, como sanciones "
+"regulatorias, pérdida de licencias de operación, demandas colectivas o "
+"auditorías obligatorias."
+
+#. module: grcbit_risk_management
+#: model:impact.category,name:grcbit_risk_management.impact_category_data_confidentiality
+#: model:impact.category,name:grcbit_risk_management.impact_category_data_confidentiality_name
+msgid "Data & Confidentiality Impact"
+msgstr "Impacto en los datos y la confidencialidad"
+
+#. module: grcbit_risk_management
+#: model:impact.category,description:grcbit_risk_management.impact_category_data_confidentiality
+msgid ""
+"The severity of data compromise, evaluated by the volume and sensitivity of "
+"the data exposed, altered, or destroyed, and the resulting loss of "
+"intellectual property or competitive advantage."
+msgstr ""
+"La gravedad del compromiso de los datos, evaluada según el volumen y la "
+"sensibilidad de los datos expuestos, alterados o destruidos, y la "
+"consiguiente pérdida de propiedad intelectual o ventaja competitiva."
+
+#. module: grcbit_risk_management
+#: model:impact.category,name:grcbit_risk_management.impact_category_health_safety_environment
+#: model:impact.category,name:grcbit_risk_management.impact_category_health_safety_environment_name
+msgid "Health, Safety, & Environmental (HSE) Impact"
+msgstr "Impacto en la salud, la seguridad y el medio ambiente (HSE)"
+
+#. module: grcbit_risk_management
+#: model:impact.category,description:grcbit_risk_management.impact_category_health_safety_environment
+msgid ""
+"The potential for physical harm to individuals (such as patient safety in "
+"healthcare systems) or physical damage to infrastructure/environment "
+"resulting from cyber-physical attacks on IoT, OT, or critical operational "
+"systems."
+msgstr ""
+"La posibilidad de daños físicos a las personas (como la seguridad de los "
+"pacientes en sistemas sanitarios) o daños físicos a las infraestructuras o "
+"al medio ambiente derivados de ataques ciberfísicos contra IoT, tecnología "
+"operativa (OT) o sistemas operativos críticos."

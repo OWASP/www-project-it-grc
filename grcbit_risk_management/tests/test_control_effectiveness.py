@@ -104,3 +104,14 @@ class TestControlEffectiveness(TransactionCase):
         })
         self.assertEqual(risk.inherent_risk, 'High')
         self.assertEqual(risk.residual_risk, 'Medium')
+        self.env['res.lang']._activate_lang('es_ES')
+        self.env['ir.module.module']._get('grcbit_risk_management')._update_translations(['es_ES'])
+        spanish_risk = risk.with_context(lang='es_ES')
+        controls[2].with_context(lang='es_ES').write({
+            'control_evaluation_criteria_id': evaluations.filtered(lambda item: item.level == 3).id,
+        })
+        self.assertEqual(spanish_risk.inherent_risk, 'High')
+        self.assertEqual(spanish_risk.residual_risk, 'Moderate')
+        self.assertEqual(spanish_risk.inherent_risk_display, 'Alto')
+        self.assertEqual(spanish_risk.residual_risk_display, 'Moderado')
+        self.assertEqual((spanish_risk.inherent_risk_value, spanish_risk.residual_risk_value), (4, 3))

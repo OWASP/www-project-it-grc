@@ -30,7 +30,7 @@
         <xpath expr="//field[@name='it_inventory_id']" position="attributes">
           <attribute name="invisible">risk_assessment_type in ('process', 'vendor')</attribute>
         </xpath>
-        <xpath expr="//field[@name='residual_risk']" position="after">
+        <xpath expr="//field[@name='residual_risk_display']" position="after">
           <field name="score" readonly="1" invisible="risk_assessment_type in ('process', 'vendor')"/>
           <field name="vector" readonly="1" invisible="risk_assessment_type in ('process', 'vendor')"/>
         </xpath>

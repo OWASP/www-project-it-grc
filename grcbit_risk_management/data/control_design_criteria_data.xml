@@ -4,31 +4,31 @@
     <record model="control.design.criteria" id="control_design_criteria_1">
       <field name="level">1</field>
       <field name="name">Ineffective</field>
-      <field name="description">El control no existe, no está documentado o falla consistentemente en mitigar el riesgo.</field>
+      <field name="description">The control does not exist, is not documented, or consistently fails to mitigate the risk.</field>
       <field name="active" eval="True"/>
     </record>
     <record model="control.design.criteria" id="control_design_criteria_2">
       <field name="level">2</field>
       <field name="name">Weak</field>
-      <field name="description">El control existe pero su diseño es deficiente o su ejecución es inconsistente/manual.</field>
+      <field name="description">The control exists, but its design is deficient or its execution is inconsistent or manual.</field>
       <field name="active" eval="True"/>
     </record>
     <record model="control.design.criteria" id="control_design_criteria_3">
       <field name="level">3</field>
       <field name="name">Adequate</field>
-      <field name="description">El control está bien diseñado y se aplica generalmente, pero presenta algunas brechas o depende de personas clave.</field>
+      <field name="description">The control is well designed and generally applied, but has some gaps or depends on key individuals.</field>
       <field name="active" eval="True"/>
     </record>
     <record model="control.design.criteria" id="control_design_criteria_4">
       <field name="level">4</field>
       <field name="name">Strong</field>
-      <field name="description">El control está documentado, bien diseñado, es consistentemente efectivo y cuenta con evidencia auditable.</field>
+      <field name="description">The control is documented, well designed, consistently effective, and supported by auditable evidence.</field>
       <field name="active" eval="True"/>
     </record>
     <record model="control.design.criteria" id="control_design_criteria_5">
       <field name="level">5</field>
       <field name="name">Optimal</field>
-      <field name="description">El control está automatizado, integrado en el proceso, monitoreado continuamente y optimizado (cero fricción).</field>
+      <field name="description">The control is automated, integrated into the process, continuously monitored, and optimized (zero friction).</field>
       <field name="active" eval="True"/>
     </record>
   </data>
