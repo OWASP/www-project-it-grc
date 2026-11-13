@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import json
 
-from odoo import fields, models
+from odoo import _, fields, models
 from odoo.exceptions import UserError
 
 from ..services.mcp_scanner import McpScanner, McpScannerError
@@ -52,9 +52,9 @@ class McpServer(models.Model):
     def action_scan_mcp_server(self):
         self.ensure_one()
         if self.transport != "http":
-            raise UserError("The scanner currently supports HTTP transport only.")
+            raise UserError(_("The scanner currently supports HTTP transport only."))
         if not self.endpoint_url:
-            raise UserError("Set an Endpoint URL before scanning this MCP Server.")
+            raise UserError(_("Set an Endpoint URL before scanning this MCP Server."))
         scan_date = fields.Datetime.now()
         self.write({"server_status": "scanning", "last_scan_date": scan_date})
         try:
@@ -62,14 +62,14 @@ class McpServer(models.Model):
                                                                  order="sequence, code, id")
             security_rules = [rule.to_scanner_dict() for rule in rule_records]
             result = McpScanner(self.endpoint_url.strip(), security_rules=security_rules,
-                                allow_private_network=False).scan()
+                                allow_private_network=False, env=self.env).scan()
         except Exception as exc:
             self.env["mcp.server.scan"].create({"server_id": self.id, "scan_date": scan_date,
                                                 "status": "failed", "error_message": str(exc)[:2000]})
             self.write({"server_status": "error"})
             if isinstance(exc, McpScannerError):
-                raise UserError(f"MCP scan failed: {exc}") from exc
-            raise UserError(f"MCP scan failed: {exc}") from exc
+                raise UserError(_("MCP scan failed: %(error)s", error=str(exc))) from exc
+            raise UserError(_("MCP scan failed: %(error)s", error=str(exc))) from exc
 
         tools, resources, prompts = (result.get("tools", []), result.get("resources", []),
                                      result.get("prompts", []))
@@ -95,11 +95,15 @@ class McpServer(models.Model):
             "risk_score": result.get("risk_score", 0.0), "risk_level": result.get("risk_level", "unknown"),
         })
         if hasattr(self, "message_post"):
-            self.message_post(body=(f"MCP scan completed: {len(tools)} tools, {len(resources)} resources, "
-                                    f"{len(prompts)} prompts; {len(findings)} findings."))
+            self.message_post(body=_(
+                "MCP scan completed: %(tools)s tools, %(resources)s resources, "
+                "%(prompts)s prompts; %(findings)s findings.",
+                tools=len(tools), resources=len(resources), prompts=len(prompts), findings=len(findings),
+            ))
         return {"type": "ir.actions.client", "tag": "display_notification", "params": {
-            "title": "MCP Scan Complete",
-            "message": f"Found {len(tools)} tools, {len(resources)} resources, and {len(prompts)} prompts.",
+            "title": _("MCP Scan Complete"),
+            "message": _("Found %(tools)s tools, %(resources)s resources, and %(prompts)s prompts.",
+                         tools=len(tools), resources=len(resources), prompts=len(prompts)),
             "type": "success" if status == "success" else "warning", "sticky": False,
         }}
 

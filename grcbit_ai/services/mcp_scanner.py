@@ -6,6 +6,8 @@ from urllib.parse import urlparse
 
 import requests
 
+from odoo import _
+
 from .rule_engine import McpRuleEngine
 
 
@@ -24,7 +26,7 @@ class McpScanner:
     MAX_PROMPTS = 1000
 
     def __init__(self, endpoint_url, security_rules=None, access_token=None, timeout=20,
-                 verify_ssl=True, allow_private_network=False):
+                 verify_ssl=True, allow_private_network=False, env=None):
         self.endpoint_url = endpoint_url
         self.security_rules = security_rules or []
         self.rule_engine = McpRuleEngine(self.security_rules)
@@ -32,6 +34,7 @@ class McpScanner:
         self.timeout = timeout
         self.verify_ssl = verify_ssl
         self.allow_private_network = allow_private_network
+        self.env = env
         self.session = requests.Session()
         self.session.trust_env = False
         self.session.headers.update({
@@ -66,13 +69,13 @@ class McpScanner:
         except requests.HTTPError as exc:
             response = exc.response
             if response is None or response.status_code not in (401, 403):
-                raise McpScannerError(f"MCP server returned an HTTP error: {exc}") from exc
+                raise McpScannerError(_("MCP server returned an HTTP error: %(error)s", error=str(exc))) from exc
             result.update(reachable=True, auth_required=True,
                           auth_type=self._detect_auth_type(response))
         except requests.RequestException as exc:
-            raise McpScannerError(f"Could not connect to MCP server: {exc}") from exc
+            raise McpScannerError(_("Could not connect to MCP server: %(error)s", error=str(exc))) from exc
         except (ValueError, TypeError, json.JSONDecodeError) as exc:
-            raise McpScannerError(f"Invalid MCP response: {exc}") from exc
+            raise McpScannerError(_("Invalid MCP response: %(error)s", error=str(exc))) from exc
         context = {key: result.get(key) for key in (
             "reachable", "auth_required", "protocol_version", "auth_type", "tools", "resources", "prompts")}
         context["endpoint_url"] = self.endpoint_url
@@ -114,13 +117,13 @@ class McpScanner:
             page = data.get("result", {}) or {}
             values = page.get(result_key, []) or []
             if not isinstance(values, list):
-                raise McpScannerError("MCP list response contains an invalid inventory.")
+                raise McpScannerError(_("MCP list response contains an invalid inventory."))
             items.extend(values[:max(0, limit - len(items))])
             next_cursor = page.get("nextCursor")
             if not next_cursor:
                 return items, False
             if next_cursor in seen_cursors or next_cursor == cursor:
-                raise McpScannerError("MCP server returned a repeated pagination cursor.")
+                raise McpScannerError(_("MCP server returned a repeated pagination cursor."))
             seen_cursors.add(next_cursor)
             cursor = next_cursor
         return items, bool(cursor)
@@ -140,18 +143,18 @@ class McpScanner:
             try:
                 if int(length) > self.MAX_RESPONSE_SIZE:
                     response.close()
-                    raise McpScannerError("MCP response exceeds the allowed size.")
+                    raise McpScannerError(_("MCP response exceeds the allowed size."))
             except ValueError as exc:
                 response.close()
-                raise McpScannerError("MCP server returned an invalid Content-Length.") from exc
+                raise McpScannerError(_("MCP server returned an invalid Content-Length.")) from exc
         raw = response.raw.read(self.MAX_RESPONSE_SIZE + 1, decode_content=True)
         if len(raw) > self.MAX_RESPONSE_SIZE:
             response.close()
-            raise McpScannerError("MCP response exceeds the allowed size.")
+            raise McpScannerError(_("MCP response exceeds the allowed size."))
         response._content = raw
         if not allow_empty and not raw:
             response.close()
-            raise McpScannerError("MCP server returned an empty response.")
+            raise McpScannerError(_("MCP server returned an empty response."))
         return response
 
     def _decode_response(self, response):
@@ -159,8 +162,7 @@ class McpScanner:
             return self._decode_sse(response.text)
         return response.json()
 
-    @staticmethod
-    def _decode_sse(text):
+    def _decode_sse(self, text):
         data_lines = []
         for line in text.splitlines():
             if line.startswith("data:"):
@@ -169,7 +171,7 @@ class McpScanner:
                 return json.loads("\n".join(data_lines))
         if data_lines:
             return json.loads("\n".join(data_lines))
-        raise McpScannerError("No JSON-RPC data was found in the SSE response.")
+        raise McpScannerError(_("No JSON-RPC data was found in the SSE response."))
 
     @staticmethod
     def _calculate_risk(findings):
@@ -187,22 +189,22 @@ class McpScanner:
     def _validate_target(self):
         parsed = urlparse(self.endpoint_url or "")
         if parsed.scheme not in self.ALLOWED_SCHEMES:
-            raise McpScannerError("Only HTTP and HTTPS MCP endpoints are supported.")
+            raise McpScannerError(_("Only HTTP and HTTPS MCP endpoints are supported."))
         if not parsed.hostname:
-            raise McpScannerError("The MCP endpoint URL does not contain a valid hostname.")
+            raise McpScannerError(_("The MCP endpoint URL does not contain a valid hostname."))
         if parsed.username or parsed.password:
-            raise McpScannerError("Credentials must not be embedded in the endpoint URL.")
+            raise McpScannerError(_("Credentials must not be embedded in the endpoint URL."))
         if self.allow_private_network:
             return
         try:
             addresses = socket.getaddrinfo(parsed.hostname, parsed.port or (443 if parsed.scheme == "https" else 80),
                                            type=socket.SOCK_STREAM)
         except socket.gaierror as exc:
-            raise McpScannerError("The MCP server hostname could not be resolved.") from exc
+            raise McpScannerError(_("The MCP server hostname could not be resolved.")) from exc
         for address in addresses:
             if not ipaddress.ip_address(address[4][0]).is_global:
-                raise McpScannerError("The endpoint resolves to a private or restricted network address. "
-                                      "Private network scanning is disabled for this action.")
+                raise McpScannerError(_("The endpoint resolves to a private or restricted network address. "
+                                        "Private network scanning is disabled for this action."))
 
     @staticmethod
     def _detect_auth_type(response):
@@ -213,9 +215,9 @@ class McpScanner:
             return "other"
         return "unknown"
 
-    @staticmethod
-    def _format_rpc_error(error):
-        return f"MCP JSON-RPC error {error.get('code', 'unknown')}: {error.get('message', 'Unknown MCP error')}"
+    def _format_rpc_error(self, error):
+        return _("MCP JSON-RPC error %(code)s: %(message)s",
+                 code=error.get("code", "unknown"), message=error.get("message", _("Unknown MCP error")))
 
     def _next_request_id(self):
         self.request_id += 1

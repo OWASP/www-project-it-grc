@@ -1,0 +1,55 @@
+from lxml import etree
+from unittest.mock import patch
+
+from odoo.exceptions import UserError
+from odoo.tests import tagged
+from odoo.tests.common import TransactionCase, new_test_user
+
+
+@tagged("post_install", "-at_install")
+class TestSpanishTranslation(TransactionCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.env["res.lang"]._activate_lang("es_ES")
+        cls.env["ir.module.module"]._load_module_terms(["grcbit_ai"], ["es_ES"], overwrite=True)
+        cls.user = new_test_user(
+            cls.env, login="ai_spanish_user", groups="base.group_user,grcbit_ai.group_ai",
+            lang="es_ES",
+        )
+
+    def test_spanish_user_sees_translated_ui_and_rules(self):
+        context = {"lang": self.user.lang}
+        action = self.env.ref("grcbit_ai.mcp_server_action").with_context(**context)
+        self.assertEqual(action.name, "Servidores MCP")
+        host_model = self.env["ai.host"].with_user(self.user).with_context(**context)
+        fields = host_model.fields_get(["host_type", "risk_level"])
+        self.assertEqual(fields["host_type"]["string"], "Tipo de host")
+        self.assertEqual(dict(fields["host_type"]["selection"])["agent_platform"], "Plataforma de agentes de IA")
+        self.assertEqual(dict(fields["risk_level"]["selection"])["critical"], "Crítico")
+        server_model = self.env["mcp.server"].with_user(self.user).with_context(**context)
+        arch = etree.fromstring(server_model.get_view(self.env.ref("grcbit_ai.mcp_server_view_form").id, "form")["arch"])
+        self.assertEqual(arch.xpath("//button[@name='action_scan_mcp_server']/@string"), ["Analizar servidor MCP"])
+        rule = self.env.ref("grcbit_ai.rule_anonymous_access").with_user(self.user).with_context(**context)
+        self.assertEqual(rule.title, "Punto de conexión MCP accesible sin credenciales")
+
+    def test_scanner_error_uses_spanish(self):
+        server = self.env["mcp.server"].create({"name": "Translation test", "transport": "stdio"})
+        with self.assertRaisesRegex(UserError, "El analizador solo admite actualmente el transporte HTTP"):
+            server.with_user(self.user).with_context(lang=self.user.lang).action_scan_mcp_server()
+
+    def test_scanner_details_and_notification_use_spanish(self):
+        server = self.env["mcp.server"].create({
+            "name": "Translation test", "transport": "http", "endpoint_url": "file:///test",
+        }).with_user(self.user).with_context(lang=self.user.lang)
+        with self.assertRaisesRegex(UserError, "Solo se admiten puntos de conexión MCP HTTP y HTTPS"):
+            server.action_scan_mcp_server()
+
+        with patch("odoo.addons.grcbit_ai.models.mcp_server.McpScanner") as scanner:
+            scanner.return_value.scan.return_value = {
+                "reachable": True, "tools": [{"name": "tool"}], "resources": [],
+                "prompts": [], "findings": [],
+            }
+            notification = server.action_scan_mcp_server()
+        self.assertEqual(notification["params"]["title"], "Análisis MCP completado")
+        self.assertEqual(notification["params"]["message"], "Se han encontrado 1 herramientas, 0 recursos y 0 prompts.")
