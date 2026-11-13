@@ -1,23 +1,45 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
   <data>
-    <record model="risk.level" id="low_risk_level">
+    <record model="risk.level" id="risk_level_1">
       <field name="name">Low</field>
-      <field name="description">The impact on the confidentiality, integrity and availability of information is low.</field>
-      <field name="active">1</field>
+      <field name="description">Low</field>
       <field name="value">1</field>
+      <field name="active" eval="True"/>
+      <field name="min_score">1</field>
+      <field name="max_score">4</field>
     </record>
-    <record model="risk.level" id="medium_risk_level">
+    <record model="risk.level" id="risk_level_2">
       <field name="name">Medium</field>
-      <field name="description">The impact on the confidentiality, integrity and availability of information is medium.</field>
-      <field name="active">1</field>
+      <field name="description">Medium</field>
       <field name="value">2</field>
+      <field name="active" eval="True"/>
+      <field name="min_score">5</field>
+      <field name="max_score">9</field>
     </record>
-    <record model="risk.level" id="high_risk_level">
-      <field name="name">High</field>
-      <field name="description">The impact on the confidentiality, integrity and availability of information is high.</field>
-      <field name="active">1</field>
+    <record model="risk.level" id="risk_level_3">
+      <field name="name">Moderate</field>
+      <field name="description">Moderate</field>
       <field name="value">3</field>
+      <field name="active" eval="True"/>
+      <field name="min_score">10</field>
+      <field name="max_score">12</field>
+    </record>
+    <record model="risk.level" id="risk_level_4">
+      <field name="name">High</field>
+      <field name="description">High</field>
+      <field name="value">4</field>
+      <field name="active" eval="True"/>
+      <field name="min_score">15</field>
+      <field name="max_score">16</field>
+    </record>
+    <record model="risk.level" id="risk_level_5">
+      <field name="name">Critical</field>
+      <field name="description">Critical</field>
+      <field name="value">5</field>
+      <field name="active" eval="True"/>
+      <field name="min_score">20</field>
+      <field name="max_score">25</field>
     </record>
   </data>
 </odoo>

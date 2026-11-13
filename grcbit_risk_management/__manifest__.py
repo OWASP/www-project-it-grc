@@ -6,7 +6,7 @@
     'author':"grc4ciso",
     'website': "https://grc4ciso.com/",
     'category': 'grc4ciso',
-    'version': '19.0.2.0.0',
+    'version': '19.0.2.1.0',
     'depends': [
         'base',
         'hr',
@@ -23,14 +23,13 @@
         'security/threat/ir.model.access.csv',
         'security/vulnerability/ir.model.access.csv',
         'security/cvss/ir.model.access.csv',
-        'data/risk_matrix_levels.xml',
 
         #data
-        # 'data/impact_level_data.xml',
-        # 'data/probability_level_data.xml',
+        'data/impact_level_data.xml',
+        'data/probability_level_data.xml',
         # 'data/risk_classification_data.xml',
-        # 'data/risk_level_data.xml',
-        # 'data/inherent_risk_level_data.xml',
+        'data/risk_level_data.xml',
+        'data/inherent_risk_level_data.xml',
         # 'data/control_evaluation_criteria_data.xml',
         # 'data/residual_risk_level_data.xml',
 

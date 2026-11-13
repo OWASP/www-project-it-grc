@@ -8,5 +8,17 @@ Risk management catalog actions open in list view and offer list and form views.
 Many-to-many selectors link existing records without creating records from the selector.
 Attachment uploads and form-only configuration wizards are unaffected.
 
-This consolidation targets new installations. Existing databases and external
-modules depending on the former addons are not migrated automatically.
+The risk framework uses five impact and probability levels and a 5x5 inherent
+risk matrix. Risk scores are impact multiplied by probability; their configured
+categories are Low (1–4), Medium (5–9), Moderate (10–12), High (15–16), and
+Critical (20–25). Scores in the gaps cannot occur with integer levels 1–5.
+Severity badges use numeric levels rather than translated names.
+
+Upgrading to 19.0.2.1.0 replaces the active matrix with these defaults. Existing
+levels with values 1–5 retain their record IDs but are renamed; other levels and
+old combinations are archived. Existing inherent risks are recalculated, while
+stored residual risk labels are mapped by their former risk-level value. Review
+residual risk configurations and historical reports after upgrading.
+
+The consolidation of the former addons targets new installations. Their existing
+databases and dependent external modules are not migrated automatically.

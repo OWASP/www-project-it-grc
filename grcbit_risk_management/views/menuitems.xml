@@ -25,8 +25,6 @@
     <menuitem name="IT Risk Factor" id="menu_risk_factor" parent="menu_risk_assessment" action="risk_factor_action" sequence="18"/>
     <menuitem name="Control" id="menu_control_design" parent="menu_risk_assessment" action="control_design_action" sequence="19" />
 
-    <menuitem name="Configuration" id="menu_risk_configuration" parent="menu_risk_metric" sequence="90" groups="base.group_system"/>
-    <menuitem name="Risk Matrix Level" id="menu_risk_matrix_level" parent="menu_risk_configuration" action="risk_matrix_setting_action" sequence="1" groups="base.group_system"/>
     
   </data>
 </odoo>

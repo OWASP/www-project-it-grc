@@ -1,79 +1,180 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
   <data>
-    <record model="inherent.risk.level" id="high_high_inherent_risk_level">
-      <field name="description">High Risk</field>
-      <field name="active">1</field>
-      <field name="color">1</field>
-      <field name="impact_level_id" ref="high_impact_level"/>
-      <field name="probability_level_id" ref="high_probability_level"/>
-      <field name="risk_level_id" ref="high_risk_level"/>
-    </record>
-    <record model="inherent.risk.level" id="high_medium_inherent_risk_level">
-      <field name="description">High Risk</field>
-      <field name="active">1</field>
-      <field name="color">2</field>
-      <field name="impact_level_id" ref="high_impact_level"/>
-      <field name="probability_level_id" ref="medium_probability_level"/>
-      <field name="risk_level_id" ref="high_risk_level"/>
-    </record>
-    <record model="inherent.risk.level" id="high_low_inherent_risk_level">
-      <field name="description">High Risk</field>
-      <field name="active">1</field>
-      <field name="color">3</field>
-      <field name="impact_level_id" ref="high_impact_level"/>
-      <field name="probability_level_id" ref="low_probability_level"/>
-      <field name="risk_level_id" ref="high_risk_level"/>
-    </record>
-
-    <record model="inherent.risk.level" id="medium_high_inherent_risk_level">
-      <field name="description">Medium Risk</field>
-      <field name="active">1</field>
-      <field name="color">3</field>
-      <field name="impact_level_id" ref="medium_impact_level"/>
-      <field name="probability_level_id" ref="high_probability_level"/>
-      <field name="risk_level_id" ref="medium_risk_level"/>
-    </record>
-    <record model="inherent.risk.level" id="medium_medium_inherent_risk_level">
-      <field name="description">Medium Risk</field>
-      <field name="active">1</field>
-      <field name="color">3</field>
-      <field name="impact_level_id" ref="medium_impact_level"/>
-      <field name="probability_level_id" ref="medium_probability_level"/>
-      <field name="risk_level_id" ref="medium_risk_level"/>
-    </record>
-    <record model="inherent.risk.level" id="medium_low_inherent_risk_level">
-      <field name="description">Medium Risk</field>
-      <field name="active">1</field>
-      <field name="color">3</field>
-      <field name="impact_level_id" ref="medium_impact_level"/>
-      <field name="probability_level_id" ref="low_probability_level"/>
-      <field name="risk_level_id" ref="medium_risk_level"/>
-    </record>
-
-    <record model="inherent.risk.level" id="low_high_inherent_risk_level">
+    <record model="inherent.risk.level" id="inherent_risk_level_1_1">
+      <field name="probability_level_id" ref="probability_level_1"/>
+      <field name="impact_level_id" ref="impact_level_1"/>
+      <field name="risk_level_id" ref="risk_level_1"/>
       <field name="description">Low Risk</field>
-      <field name="active">1</field>
-      <field name="color">3</field>
-      <field name="impact_level_id" ref="low_impact_level"/>
-      <field name="probability_level_id" ref="high_probability_level"/>
-      <field name="risk_level_id" ref="low_risk_level"/>
+      <field name="active" eval="True"/>
     </record>
-    <record model="inherent.risk.level" id="low_medium_inherent_risk_level">
+    <record model="inherent.risk.level" id="inherent_risk_level_1_2">
+      <field name="probability_level_id" ref="probability_level_1"/>
+      <field name="impact_level_id" ref="impact_level_2"/>
+      <field name="risk_level_id" ref="risk_level_1"/>
       <field name="description">Low Risk</field>
-      <field name="active">1</field>
-      <field name="color">3</field>
-      <field name="impact_level_id" ref="low_impact_level"/>
-      <field name="probability_level_id" ref="medium_probability_level"/>
-      <field name="risk_level_id" ref="low_risk_level"/>
+      <field name="active" eval="True"/>
     </record>
-    <record model="inherent.risk.level" id="low_low_inherent_risk_level">
+    <record model="inherent.risk.level" id="inherent_risk_level_1_3">
+      <field name="probability_level_id" ref="probability_level_1"/>
+      <field name="impact_level_id" ref="impact_level_3"/>
+      <field name="risk_level_id" ref="risk_level_1"/>
       <field name="description">Low Risk</field>
-      <field name="active">1</field>
-      <field name="color">3</field>
-      <field name="impact_level_id" ref="low_impact_level"/>
-      <field name="probability_level_id" ref="low_probability_level"/>
-      <field name="risk_level_id" ref="low_risk_level"/>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="inherent.risk.level" id="inherent_risk_level_1_4">
+      <field name="probability_level_id" ref="probability_level_1"/>
+      <field name="impact_level_id" ref="impact_level_4"/>
+      <field name="risk_level_id" ref="risk_level_1"/>
+      <field name="description">Low Risk</field>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="inherent.risk.level" id="inherent_risk_level_1_5">
+      <field name="probability_level_id" ref="probability_level_1"/>
+      <field name="impact_level_id" ref="impact_level_5"/>
+      <field name="risk_level_id" ref="risk_level_2"/>
+      <field name="description">Medium Risk</field>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="inherent.risk.level" id="inherent_risk_level_2_1">
+      <field name="probability_level_id" ref="probability_level_2"/>
+      <field name="impact_level_id" ref="impact_level_1"/>
+      <field name="risk_level_id" ref="risk_level_1"/>
+      <field name="description">Low Risk</field>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="inherent.risk.level" id="inherent_risk_level_2_2">
+      <field name="probability_level_id" ref="probability_level_2"/>
+      <field name="impact_level_id" ref="impact_level_2"/>
+      <field name="risk_level_id" ref="risk_level_1"/>
+      <field name="description">Low Risk</field>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="inherent.risk.level" id="inherent_risk_level_2_3">
+      <field name="probability_level_id" ref="probability_level_2"/>
+      <field name="impact_level_id" ref="impact_level_3"/>
+      <field name="risk_level_id" ref="risk_level_2"/>
+      <field name="description">Medium Risk</field>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="inherent.risk.level" id="inherent_risk_level_2_4">
+      <field name="probability_level_id" ref="probability_level_2"/>
+      <field name="impact_level_id" ref="impact_level_4"/>
+      <field name="risk_level_id" ref="risk_level_2"/>
+      <field name="description">Medium Risk</field>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="inherent.risk.level" id="inherent_risk_level_2_5">
+      <field name="probability_level_id" ref="probability_level_2"/>
+      <field name="impact_level_id" ref="impact_level_5"/>
+      <field name="risk_level_id" ref="risk_level_3"/>
+      <field name="description">Moderate Risk</field>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="inherent.risk.level" id="inherent_risk_level_3_1">
+      <field name="probability_level_id" ref="probability_level_3"/>
+      <field name="impact_level_id" ref="impact_level_1"/>
+      <field name="risk_level_id" ref="risk_level_1"/>
+      <field name="description">Low Risk</field>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="inherent.risk.level" id="inherent_risk_level_3_2">
+      <field name="probability_level_id" ref="probability_level_3"/>
+      <field name="impact_level_id" ref="impact_level_2"/>
+      <field name="risk_level_id" ref="risk_level_2"/>
+      <field name="description">Medium Risk</field>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="inherent.risk.level" id="inherent_risk_level_3_3">
+      <field name="probability_level_id" ref="probability_level_3"/>
+      <field name="impact_level_id" ref="impact_level_3"/>
+      <field name="risk_level_id" ref="risk_level_2"/>
+      <field name="description">Medium Risk</field>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="inherent.risk.level" id="inherent_risk_level_3_4">
+      <field name="probability_level_id" ref="probability_level_3"/>
+      <field name="impact_level_id" ref="impact_level_4"/>
+      <field name="risk_level_id" ref="risk_level_3"/>
+      <field name="description">Moderate Risk</field>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="inherent.risk.level" id="inherent_risk_level_3_5">
+      <field name="probability_level_id" ref="probability_level_3"/>
+      <field name="impact_level_id" ref="impact_level_5"/>
+      <field name="risk_level_id" ref="risk_level_4"/>
+      <field name="description">High Risk</field>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="inherent.risk.level" id="inherent_risk_level_4_1">
+      <field name="probability_level_id" ref="probability_level_4"/>
+      <field name="impact_level_id" ref="impact_level_1"/>
+      <field name="risk_level_id" ref="risk_level_1"/>
+      <field name="description">Low Risk</field>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="inherent.risk.level" id="inherent_risk_level_4_2">
+      <field name="probability_level_id" ref="probability_level_4"/>
+      <field name="impact_level_id" ref="impact_level_2"/>
+      <field name="risk_level_id" ref="risk_level_2"/>
+      <field name="description">Medium Risk</field>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="inherent.risk.level" id="inherent_risk_level_4_3">
+      <field name="probability_level_id" ref="probability_level_4"/>
+      <field name="impact_level_id" ref="impact_level_3"/>
+      <field name="risk_level_id" ref="risk_level_3"/>
+      <field name="description">Moderate Risk</field>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="inherent.risk.level" id="inherent_risk_level_4_4">
+      <field name="probability_level_id" ref="probability_level_4"/>
+      <field name="impact_level_id" ref="impact_level_4"/>
+      <field name="risk_level_id" ref="risk_level_4"/>
+      <field name="description">High Risk</field>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="inherent.risk.level" id="inherent_risk_level_4_5">
+      <field name="probability_level_id" ref="probability_level_4"/>
+      <field name="impact_level_id" ref="impact_level_5"/>
+      <field name="risk_level_id" ref="risk_level_5"/>
+      <field name="description">Critical Risk</field>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="inherent.risk.level" id="inherent_risk_level_5_1">
+      <field name="probability_level_id" ref="probability_level_5"/>
+      <field name="impact_level_id" ref="impact_level_1"/>
+      <field name="risk_level_id" ref="risk_level_2"/>
+      <field name="description">Medium Risk</field>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="inherent.risk.level" id="inherent_risk_level_5_2">
+      <field name="probability_level_id" ref="probability_level_5"/>
+      <field name="impact_level_id" ref="impact_level_2"/>
+      <field name="risk_level_id" ref="risk_level_3"/>
+      <field name="description">Moderate Risk</field>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="inherent.risk.level" id="inherent_risk_level_5_3">
+      <field name="probability_level_id" ref="probability_level_5"/>
+      <field name="impact_level_id" ref="impact_level_3"/>
+      <field name="risk_level_id" ref="risk_level_4"/>
+      <field name="description">High Risk</field>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="inherent.risk.level" id="inherent_risk_level_5_4">
+      <field name="probability_level_id" ref="probability_level_5"/>
+      <field name="impact_level_id" ref="impact_level_4"/>
+      <field name="risk_level_id" ref="risk_level_5"/>
+      <field name="description">Critical Risk</field>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="inherent.risk.level" id="inherent_risk_level_5_5">
+      <field name="probability_level_id" ref="probability_level_5"/>
+      <field name="impact_level_id" ref="impact_level_5"/>
+      <field name="risk_level_id" ref="risk_level_5"/>
+      <field name="description">Critical Risk</field>
+      <field name="active" eval="True"/>
     </record>
   </data>
 </odoo>

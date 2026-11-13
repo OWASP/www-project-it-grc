@@ -1,23 +1,35 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
   <data>
-    <record model="probability.level" id="low_probability_level">
-      <field name="name">Low</field>
-      <field name="description">The probability of occurrence is 1 or several times a year.</field>
-      <field name="active">1</field>
+    <record model="probability.level" id="probability_level_1">
+      <field name="name">Rare</field>
+      <field name="description">Rare</field>
       <field name="value">1</field>
+      <field name="active" eval="True"/>
     </record>
-    <record model="probability.level" id="medium_probability_level">
-      <field name="name">Medium</field>
-      <field name="description">The probability of occurrence is 1 or several times every 6 months.</field>
-      <field name="active">1</field>
+    <record model="probability.level" id="probability_level_2">
+      <field name="name">Unlikely</field>
+      <field name="description">Unlikely</field>
       <field name="value">2</field>
+      <field name="active" eval="True"/>
     </record>
-    <record model="probability.level" id="high_probability_level">
-      <field name="name">High</field>
-      <field name="description">The probability of occurrence is once or several times a month.</field>
-      <field name="active">1</field>
+    <record model="probability.level" id="probability_level_3">
+      <field name="name">Possible</field>
+      <field name="description">Possible</field>
       <field name="value">3</field>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="probability.level" id="probability_level_4">
+      <field name="name">Likely</field>
+      <field name="description">Likely</field>
+      <field name="value">4</field>
+      <field name="active" eval="True"/>
+    </record>
+    <record model="probability.level" id="probability_level_5">
+      <field name="name">Almost Certain</field>
+      <field name="description">Almost Certain</field>
+      <field name="value">5</field>
+      <field name="active" eval="True"/>
     </record>
   </data>
 </odoo>

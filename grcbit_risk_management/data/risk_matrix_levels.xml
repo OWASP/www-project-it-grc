@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<odoo>
-  <data>
-    <function model="impact.level" name="_ensure_default_levels"/>
-    <function model="probability.level" name="_ensure_default_levels"/>
-    <function model="risk.level" name="_ensure_default_levels"/>
-  </data>
-</odoo>

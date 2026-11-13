@@ -172,4 +172,3 @@ access_data_inventory_impact_category_group_guest,access.data.inventory.impact.c
 access_impact_level_group_user,access.impact.level.group.user,model_impact_level,base.group_user,1,0,0,0
 access_probability_level_group_user,access.probability.level.group.user,model_probability_level,base.group_user,1,0,0,0
 access_risk_level_group_user,access.risk.level.group.user,model_risk_level,base.group_user,1,0,0,0
-access_risk_matrix_setting_group_system,access.risk.matrix.setting.group.system,model_risk_matrix_setting,base.group_system,1,1,1,1
