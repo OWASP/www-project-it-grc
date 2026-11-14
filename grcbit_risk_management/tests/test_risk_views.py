@@ -6,6 +6,14 @@ from odoo.tests import TransactionCase
 
 
 class TestRiskViews(TransactionCase):
+    def test_risk_level_styles_are_in_web_client_bundle(self):
+        assets = self.env['ir.asset']
+        paths = assets._get_asset_paths('web.assets_web', assets._get_asset_params())
+        self.assertIn(
+            '/grcbit_risk_management/static/src/css/control_style.css',
+            [path for path, _full_path, _bundle, _modified in paths],
+        )
+
     def test_level_badges_use_green_to_red_palette(self):
         palette = {
             'decoration-success': 1,
