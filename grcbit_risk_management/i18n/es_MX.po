@@ -976,11 +976,6 @@ msgid "IT Inventory"
 msgstr "Inventario TI"
 
 #. module: grcbit_risk_management
-#: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_factor
-msgid "IT Risk Factor"
-msgstr "Factor de riesgo de TI"
-
-#. module: grcbit_risk_management
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_factor_print_template
 msgid "IT System:"
 msgstr "Sistema TI"
@@ -1812,7 +1807,6 @@ msgstr "Consecuencia del riesgo"
 #. module: grcbit_risk_management
 #. odoo-python
 #: code:addons/grcbit_risk_management/models/risk_management.py:0
-#: model:ir.actions.act_window,name:grcbit_risk_management.risk_factor_action
 #: model:ir.model,name:grcbit_risk_management.model_risk_factor
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__risk_factor_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__name
@@ -1858,7 +1852,9 @@ msgid "Risk Owner"
 msgstr "Dueño Riesgo"
 
 #. module: grcbit_risk_management
+#: model:ir.actions.act_window,name:grcbit_risk_management.risk_factor_action
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_assessment
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_factor
 msgid "Risk Register"
 msgstr "Registro de riesgos"
 

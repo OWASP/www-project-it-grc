@@ -1,3 +1,4 @@
+from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 from xml.etree import ElementTree
 
@@ -109,6 +110,46 @@ class TestCatalogTranslations(TransactionCase):
         self.assertEqual(category.with_context(lang='es_MX').name, 'Impacto operativo')
         self.assertNotEqual(category.with_context(lang='es_MX').description,
                             category.with_context(lang='en_US').description)
+
+    def test_risk_register_menu_and_action_names(self):
+        self.env['res.lang']._activate_lang('es_MX')
+        self.env['ir.module.module']._get('grcbit_risk_management')._update_translations(
+            ['es_ES', 'es_MX'], overwrite=True,
+        )
+        for xmlid in ('menu_risk_factor', 'risk_factor_action'):
+            record = self.env.ref('grcbit_risk_management.' + xmlid)
+            for lang, name in (
+                ('en_US', 'Risk Register'),
+                ('es_ES', 'Registro de riesgos'),
+                ('es_MX', 'Registro de riesgos'),
+            ):
+                with self.subTest(record=xmlid, lang=lang):
+                    self.assertEqual(record.with_context(lang=lang).name, name)
+
+    def test_upgrade_replaces_only_old_risk_register_translations(self):
+        self.env['res.lang']._activate_lang('es_MX')
+        menu = self.env.ref('grcbit_risk_management.menu_risk_factor')
+        action = self.env.ref('grcbit_risk_management.risk_factor_action')
+        menu.update_field_translations('name', {
+            'es_ES': 'Factor de riesgo de TI',
+            'es_MX': 'Nombre personalizado',
+        })
+        action.update_field_translations('name', {
+            'es_ES': 'Factor Riesgo',
+            'es_MX': 'Factor Riesgo',
+        })
+        self.env.flush_all()
+        path = Path(__file__).resolve().parents[1] / 'migrations/19.0.2.4.0/post-migration.py'
+        spec = spec_from_file_location('risk_register_post_migration', path)
+        migration = module_from_spec(spec)
+        spec.loader.exec_module(migration)
+        migration.migrate(self.env.cr, '19.0.2.3.0')
+        self.env.invalidate_all()
+
+        self.assertEqual(menu.with_context(lang='es_ES').name, 'Registro de riesgos')
+        self.assertEqual(menu.with_context(lang='es_MX').name, 'Nombre personalizado')
+        for lang in ('es_ES', 'es_MX'):
+            self.assertEqual(action.with_context(lang=lang).name, 'Registro de riesgos')
 
     def test_existing_category_translates_name_without_replacing_custom_description(self):
         xmlid = 'impact_category_financial'
