@@ -336,13 +336,6 @@ msgid "Data Inventory"
 msgstr "Inventario Dato"
 
 #. module: grcbit_base
-#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__rpo_unit__days
-#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory_business_process__rto_unit__days
-#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory_it_inventory__rto_unit__days
-msgid "Days"
-msgstr "Días"
-
-#. module: grcbit_base
 #. odoo-python
 #: code:addons/grcbit_base/models/asset_management.py:0
 #: model:ir.model.fields,field_description:grcbit_base.field_business_process__description
@@ -469,13 +462,6 @@ msgstr "Invitado"
 #: model:ir.model.fields,field_description:grcbit_base.field_third_party__has_message
 msgid "Has Message"
 msgstr "Tiene un mensaje"
-
-#. module: grcbit_base
-#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__rpo_unit__hours
-#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory_business_process__rto_unit__hours
-#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory_it_inventory__rto_unit__hours
-msgid "Hours"
-msgstr "Horas"
 
 #. module: grcbit_base
 #: model:ir.model.fields,field_description:grcbit_base.field_business_process__id
@@ -690,13 +676,6 @@ msgid "Messages"
 msgstr "Mensajes"
 
 #. module: grcbit_base
-#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__rpo_unit__minutes
-#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory_business_process__rto_unit__minutes
-#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory_it_inventory__rto_unit__minutes
-msgid "Minutes"
-msgstr "Minutos"
-
-#. module: grcbit_base
 #: model:ir.model.fields,field_description:grcbit_base.field_business_process__my_activity_date_deadline
 #: model:ir.model.fields,field_description:grcbit_base.field_data_classification__my_activity_date_deadline
 #: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__my_activity_date_deadline
@@ -796,17 +775,6 @@ msgid "Number of messages with delivery error"
 msgstr "Número de mensajes con error de envío"
 
 #. module: grcbit_base
-#: model:ir.model.fields,help:grcbit_base.field_data_inventory__rpo_value
-msgid "Numerical value for the recovery point objective duration."
-msgstr "Valor numérico de la duración del objetivo de punto de recuperación."
-
-#. module: grcbit_base
-#: model:ir.model.fields,help:grcbit_base.field_data_inventory_business_process__rto_value
-#: model:ir.model.fields,help:grcbit_base.field_data_inventory_it_inventory__rto_value
-msgid "Numerical value for the recovery time objective duration."
-msgstr "Valor numérico de la duración del objetivo de tiempo de recuperación."
-
-#. module: grcbit_base
 #: model:ir.model.fields,help:grcbit_base.field_third_party__description
 #: model:ir.model.fields,help:grcbit_base.field_third_party__name
 msgid ""
@@ -830,67 +798,6 @@ msgstr "Propietario del proceso"
 #: model:it.environment,name:grcbit_base.it_environment_production
 msgid "Production"
 msgstr "Producción"
-
-#. module: grcbit_base
-#. odoo-python
-#: code:addons/grcbit_base/models/asset_management.py:0
-#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__rpo_total_hours
-msgid "RPO Total Hours"
-msgstr "RPO en horas totales"
-
-#. module: grcbit_base
-#. odoo-python
-#: code:addons/grcbit_base/models/asset_management.py:0
-#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__rpo_unit
-msgid "RPO Unit"
-msgstr "Unidad de RPO"
-
-#. module: grcbit_base
-#. odoo-python
-#: code:addons/grcbit_base/models/asset_management.py:0
-#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__rpo_value
-msgid "RPO Value"
-msgstr "Valor de RPO"
-
-#. module: grcbit_base
-#. odoo-python
-#: code:addons/grcbit_base/models/asset_management.py:0
-#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_business_process__rto_total_hours
-#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_it_inventory__rto_total_hours
-msgid "RTO Total Hours"
-msgstr "RTO en horas totales"
-
-#. module: grcbit_base
-#. odoo-python
-#: code:addons/grcbit_base/models/asset_management.py:0
-#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_business_process__rto_unit
-#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_it_inventory__rto_unit
-msgid "RTO Unit"
-msgstr "Unidad de RTO"
-
-#. module: grcbit_base
-#. odoo-python
-#: code:addons/grcbit_base/models/asset_management.py:0
-#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_business_process__rto_value
-#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_it_inventory__rto_value
-msgid "RTO Value"
-msgstr "Valor de RTO"
-
-#. module: grcbit_base
-#: model_terms:ir.ui.view,arch_db:grcbit_base.data_inventory_form
-msgid "Recovery Point Objective"
-msgstr "Objetivo de punto de recuperación"
-
-#. module: grcbit_base
-#: model:ir.model.fields,help:grcbit_base.field_data_inventory__rpo_total_hours
-msgid "Recovery point objective expressed in total hours."
-msgstr "Objetivo de punto de recuperación expresado en horas totales."
-
-#. module: grcbit_base
-#: model:ir.model.fields,help:grcbit_base.field_data_inventory_business_process__rto_total_hours
-#: model:ir.model.fields,help:grcbit_base.field_data_inventory_it_inventory__rto_total_hours
-msgid "Recovery time objective expressed in total hours."
-msgstr "Objetivo de tiempo de recuperación expresado en horas totales."
 
 #. module: grcbit_base
 #: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_it_component__responsible
@@ -1067,19 +974,6 @@ msgid "Third-Party"
 msgstr "Tercero"
 
 #. module: grcbit_base
-#: model:ir.model.fields,help:grcbit_base.field_data_inventory__rpo_unit
-msgid "Time unit for the recovery point objective duration."
-msgstr ""
-"Unidad de tiempo de la duración del objetivo de punto de recuperación."
-
-#. module: grcbit_base
-#: model:ir.model.fields,help:grcbit_base.field_data_inventory_business_process__rto_unit
-#: model:ir.model.fields,help:grcbit_base.field_data_inventory_it_inventory__rto_unit
-msgid "Time unit for the recovery time objective duration."
-msgstr ""
-"Unidad de tiempo de la duración del objetivo de tiempo de recuperación."
-
-#. module: grcbit_base
 #: model:ir.model.fields,help:grcbit_base.field_business_process__activity_exception_decoration
 #: model:ir.model.fields,help:grcbit_base.field_data_classification__activity_exception_decoration
 #: model:ir.model.fields,help:grcbit_base.field_data_inventory__activity_exception_decoration
@@ -1142,13 +1036,6 @@ msgstr "Mensajes del sitio web"
 #: model:ir.model.fields,help:grcbit_base.field_third_party__website_message_ids
 msgid "Website communication history"
 msgstr "Historial de comunicación del sitio web"
-
-#. module: grcbit_base
-#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory__rpo_unit__weeks
-#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory_business_process__rto_unit__weeks
-#: model:ir.model.fields.selection,name:grcbit_base.selection__data_inventory_it_inventory__rto_unit__weeks
-msgid "Weeks"
-msgstr "Semanas"
 
 #. module: grcbit_base
 #: model:ir.model,name:grcbit_base.model_business_process

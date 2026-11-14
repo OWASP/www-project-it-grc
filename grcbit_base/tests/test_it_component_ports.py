@@ -85,6 +85,37 @@ class TestItComponentPorts(TransactionCase):
         self.assertEqual(len(fields), 2)
         self.assertTrue(all(field.get('string') == 'Vendor' for field in fields))
 
+    def test_data_asset_relations_without_recovery_objectives(self):
+        attachment = self.env['ir.attachment'].create({
+            'name': 'Asset evidence',
+            'datas': 'dGVzdA==',
+        })
+        asset = self.env['data.inventory'].create({
+            'name': 'Asset with linked records',
+            'description': 'Asset description',
+            'data_classification_id': self.env.ref('grcbit_base.data_classification_public').id,
+            'attachment': [(6, 0, [attachment.id])],
+        })
+        process = self.env['business.process'].create({'process_name': 'Linked process'})
+        process_link = self.env['data.inventory.business.process'].create({
+            'data_inventory_id': asset.id,
+            'business_process_id': process.id,
+            'description': 'Process relationship',
+        })
+        system_link = self.env['data.inventory.it.inventory'].create({
+            'data_inventory_id': asset.id,
+            'it_inventory_id': self.system.id,
+            'description': 'System relationship',
+        })
+        self.assertIn(process_link, asset.data_inventory_business_process_ids)
+        self.assertIn(system_link, asset.data_inventory_it_inventory_ids)
+        self.assertEqual(process_link.description, 'Process relationship')
+        self.assertEqual(system_link.description, 'System relationship')
+        for model in ('data.inventory', 'data.inventory.business.process', 'data.inventory.it.inventory'):
+            self.assertFalse(any(name.startswith(('rto_', 'rpo_')) for name in self.env[model]._fields))
+        arch = etree.fromstring(self.env.ref('grcbit_base.data_inventory_form').arch_db)
+        self.assertFalse(arch.xpath("//field[starts-with(@name, 'rto_') or starts-with(@name, 'rpo_')]"))
+
     def test_legacy_port_is_assigned_without_losing_details(self):
         port = self.env['it_inventory.tcp_ports.grc'].create({
             'it_inventory_id': self.system.id,

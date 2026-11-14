@@ -230,19 +230,18 @@
                 <field name="data_classification_id" options="{'no_quick_create': True, 'no_create_edit': True, 'no_create': True}"/>
                 <field name="owner" widget="many2one_avatar_user"/>
               </group>
-              <group string="Recovery Point Objective"><field name="rpo_value"/><field name="rpo_unit"/><field name="rpo_total_hours" readonly="1"/></group>
             </group>
             <notebook>
               <page name="business_process" string="Business Process">
                 <field name="data_inventory_business_process_ids">
-                  <list editable="bottom"><field name="business_process_id"/><field name="rto_value"/><field name="rto_unit"/><field name="rto_total_hours"/><field name="description"/></list>
-                  <form><group><field name="business_process_id"/><field name="rto_value"/><field name="rto_unit"/><field name="rto_total_hours"/><field name="description"/></group></form>
+                  <list editable="bottom"><field name="business_process_id"/><field name="description"/></list>
+                  <form><group><field name="business_process_id"/><field name="description"/></group></form>
                 </field>
               </page>
               <page name="it_inventory" string="IT Asset">
                 <field name="data_inventory_it_inventory_ids">
-                  <list editable="bottom"><field name="it_inventory_id"/><field name="rto_value"/><field name="rto_unit"/><field name="rto_total_hours"/><field name="description"/></list>
-                  <form><group><field name="it_inventory_id"/><field name="rto_value"/><field name="rto_unit"/><field name="rto_total_hours"/><field name="description"/></group></form>
+                  <list editable="bottom"><field name="it_inventory_id"/><field name="description"/></list>
+                  <form><group><field name="it_inventory_id"/><field name="description"/></group></form>
                 </field>
               </page>
               <page name="third_party" string="Vendor">
