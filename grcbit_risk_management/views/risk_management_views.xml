@@ -20,8 +20,8 @@
           <field name="consequence" optional="hide"/>
           <field name="impact_level_id" optional="hide" />
           <field name="probability_level_id" optional="hide"/>
-	  <field name="inherent_risk_value" column_invisible="1"/><field name="inherent_risk_display" widget="badge" decoration-success="inherent_risk_value == 1" decoration-primary="inherent_risk_value == 2" decoration-info="inherent_risk_value == 3" decoration-warning="inherent_risk_value == 4" decoration-danger="inherent_risk_value == 5"/>
-          <field name="residual_risk_value" column_invisible="1"/><field name="residual_risk_display" widget="badge" decoration-success="residual_risk_value == 1" decoration-primary="residual_risk_value == 2" decoration-info="residual_risk_value == 3" decoration-warning="residual_risk_value == 4" decoration-danger="residual_risk_value == 5"/>
+	  <field name="inherent_risk_value" column_invisible="1"/><field name="inherent_risk_display" widget="badge" class="risk_level_badge" decoration-success="inherent_risk_value == 1" decoration-primary="inherent_risk_value == 2" decoration-info="inherent_risk_value == 3" decoration-warning="inherent_risk_value == 4" decoration-danger="inherent_risk_value == 5"/>
+          <field name="residual_risk_value" column_invisible="1"/><field name="residual_risk_display" widget="badge" class="risk_level_badge" decoration-success="residual_risk_value == 1" decoration-primary="residual_risk_value == 2" decoration-info="residual_risk_value == 3" decoration-warning="residual_risk_value == 4" decoration-danger="residual_risk_value == 5"/>
           <field name="responsible" optional="hide" widget="many2one_avatar_user"/>
           <field name="quantification" optional="hide"/>
           <field name="attachment" widget="many2many_binary" optional="hide" />
@@ -79,8 +79,8 @@
                 <field name="impact_level_id" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}"/>
                 <field name="probability_level_id" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}"/>
                 <field name="quantification" optional="hide"/>
-                <field name="inherent_risk_value" invisible="1"/><field name="inherent_risk_display" widget="badge" decoration-success="inherent_risk_value == 1" decoration-primary="inherent_risk_value == 2" decoration-info="inherent_risk_value == 3" decoration-warning="inherent_risk_value == 4" decoration-danger="inherent_risk_value == 5"/>
-                <field name="residual_risk" invisible="1"/><field name="residual_risk_value" invisible="1"/><field name="residual_risk_display" widget="badge" decoration-success="residual_risk_value == 1" decoration-primary="residual_risk_value == 2" decoration-info="residual_risk_value == 3" decoration-warning="residual_risk_value == 4" decoration-danger="residual_risk_value == 5"/>
+                <field name="inherent_risk_value" invisible="1"/><field name="inherent_risk_display" widget="badge" class="risk_level_badge" decoration-success="inherent_risk_value == 1" decoration-primary="inherent_risk_value == 2" decoration-info="inherent_risk_value == 3" decoration-warning="inherent_risk_value == 4" decoration-danger="inherent_risk_value == 5"/>
+                <field name="residual_risk" invisible="1"/><field name="residual_risk_value" invisible="1"/><field name="residual_risk_display" widget="badge" class="risk_level_badge" decoration-success="residual_risk_value == 1" decoration-primary="residual_risk_value == 2" decoration-info="residual_risk_value == 3" decoration-warning="residual_risk_value == 4" decoration-danger="residual_risk_value == 5"/>
               </group>
             </group>
 	    <notebook>
@@ -112,11 +112,12 @@
       <field name="arch" type="xml">
 	      <kanban class="o_kanban_mobile">
           <field name="name"/>
+          <field name="inherent_risk_value"/>
           <templates>
             <t t-name="card">
               <div t-attf-class="oe_kanban_global_click">
                 <div class="oe_kanban_details">
-                  <div style="background-color:#5DADE2;">
+                  <div t-attf-class="risk_level_color_{{ record.inherent_risk_value.raw_value }}">
                     <strong class="o_kanban_record_title">
                       <field name="name"/>
                     </strong>
@@ -152,8 +153,8 @@
       <field name="arch" type="xml">
         <list>
           <field name="active" column_invisible="1"/>
-          <field name="name" widget="badge" decoration-success="value == 1" decoration-primary="value == 2" decoration-info="value == 3" decoration-warning="value == 4" decoration-danger="value == 5"/>
-          <field name="value" widget="badge" decoration-success="value == 1" decoration-primary="value == 2" decoration-info="value == 3" decoration-warning="value == 4" decoration-danger="value == 5"/>
+          <field name="name" widget="badge" class="risk_level_badge" decoration-success="value == 1" decoration-primary="value == 2" decoration-info="value == 3" decoration-warning="value == 4" decoration-danger="value == 5"/>
+          <field name="value" widget="badge" class="risk_level_badge" decoration-success="value == 1" decoration-primary="value == 2" decoration-info="value == 3" decoration-warning="value == 4" decoration-danger="value == 5"/>
           <field name="description"/>
         </list>
       </field>
@@ -181,12 +182,13 @@
       <field name="arch" type="xml">
 	      <kanban class="o_kanban_mobile">
           <field name="name"/>
+          <field name="value"/>
           <field name="description"/>
           <templates>
             <t t-name="card">
               <div t-attf-class="oe_kanban_global_click">
                 <div class="oe_kanban_details">
-                  <div style="background-color:#5DADE2;">
+                  <div t-attf-class="risk_level_color_{{ record.value.raw_value }}">
                     <strong class="o_kanban_record_title">
                       <field name="name"/>
                     </strong>
@@ -225,8 +227,8 @@
       <field name="arch" type="xml">
         <list>
           <field name="active" column_invisible="1"/>
-          <field name="name" widget="badge" decoration-success="value == 1" decoration-primary="value == 2" decoration-info="value == 3" decoration-warning="value == 4" decoration-danger="value == 5"/>
-          <field name="value" widget="badge" decoration-success="value == 1" decoration-primary="value == 2" decoration-info="value == 3" decoration-warning="value == 4" decoration-danger="value == 5"/>
+          <field name="name" widget="badge" class="risk_level_badge" decoration-success="value == 1" decoration-primary="value == 2" decoration-info="value == 3" decoration-warning="value == 4" decoration-danger="value == 5"/>
+          <field name="value" widget="badge" class="risk_level_badge" decoration-success="value == 1" decoration-primary="value == 2" decoration-info="value == 3" decoration-warning="value == 4" decoration-danger="value == 5"/>
           <field name="description"/>
         </list>
       </field>
@@ -254,12 +256,13 @@
       <field name="arch" type="xml">
 	      <kanban class="o_kanban_mobile">
           <field name="name"/>
+          <field name="value"/>
           <field name="description"/>
           <templates>
             <t t-name="card">
               <div t-attf-class="oe_kanban_global_click">
                 <div class="oe_kanban_details">
-                  <div style="background-color:#5DADE2;">
+                  <div t-attf-class="risk_level_color_{{ record.value.raw_value }}">
                     <strong class="o_kanban_record_title">
                       <field name="name"/>
                     </strong>
@@ -369,8 +372,8 @@
       <field name="arch" type="xml">
         <list>
           <field name="active" column_invisible="1"/>
-          <field name="name"  widget="badge" decoration-success="value == 1" decoration-primary="value == 2" decoration-info="value == 3" decoration-warning="value == 4" decoration-danger="value == 5"/>
-          <field name="value" widget="badge" decoration-success="value == 1" decoration-primary="value == 2" decoration-info="value == 3" decoration-warning="value == 4" decoration-danger="value == 5"/>
+          <field name="name"  widget="badge" class="risk_level_badge" decoration-success="value == 1" decoration-primary="value == 2" decoration-info="value == 3" decoration-warning="value == 4" decoration-danger="value == 5"/>
+          <field name="value" widget="badge" class="risk_level_badge" decoration-success="value == 1" decoration-primary="value == 2" decoration-info="value == 3" decoration-warning="value == 4" decoration-danger="value == 5"/>
           <field name="min_score"/><field name="max_score"/><field name="description"/>
         </list>
       </field>
@@ -398,12 +401,13 @@
       <field name="arch" type="xml">
 	      <kanban class="o_kanban_mobile">
           <field name="name"/>
+          <field name="value"/>
           <field name="description"/>
           <templates>
             <t t-name="card">
               <div t-attf-class="oe_kanban_global_click">
                 <div class="oe_kanban_details">
-                  <div style="background-color:#5DADE2;">
+                  <div t-attf-class="risk_level_color_{{ record.value.raw_value }}">
                     <strong class="o_kanban_record_title">
                       <field name="name"/>
                     </strong>
@@ -526,7 +530,7 @@
           <field name="active" column_invisible="1"/>
           <field name="impact_level_id"/>
           <field name="probability_level_id"/>
-          <field name="risk_level_value" column_invisible="1"/><field name="score"/><field name="risk_level_name" widget="badge" decoration-success="risk_level_value == 1" decoration-primary="risk_level_value == 2" decoration-info="risk_level_value == 3" decoration-warning="risk_level_value == 4" decoration-danger="risk_level_value == 5"/>
+          <field name="risk_level_value" column_invisible="1"/><field name="score"/><field name="risk_level_name" widget="badge" class="risk_level_badge" decoration-success="risk_level_value == 1" decoration-primary="risk_level_value == 2" decoration-info="risk_level_value == 3" decoration-warning="risk_level_value == 4" decoration-danger="risk_level_value == 5"/>
         </list>
       </field>
     </record>
@@ -554,12 +558,13 @@
       <field name="arch" type="xml">
 	      <kanban class="o_kanban_mobile">
           <field name="risk_level_id"/>
+          <field name="risk_level_value"/>
           <field name="description"/>
           <templates>
             <t t-name="card">
               <div t-attf-class="oe_kanban_global_click">
                 <div class="oe_kanban_details">
-                  <div style="background-color:#5DADE2;">
+                  <div t-attf-class="risk_level_color_{{ record.risk_level_value.raw_value }}">
                     <strong class="o_kanban_record_title">
                       <field name="risk_level_id"/>
                     </strong>
@@ -600,7 +605,7 @@
           <field name="active" column_invisible="1"/>
           <field name="inherent_risk_level_id"/>
           <field name="control_evaluation_criteria_id"/>
-          <field name="residual_risk_level_value" column_invisible="1"/><field name="residual_risk_level_name" widget="badge" decoration-success="residual_risk_level_value == 1" decoration-primary="residual_risk_level_value == 2" decoration-info="residual_risk_level_value == 3" decoration-warning="residual_risk_level_value == 4" decoration-danger="residual_risk_level_value == 5"/>
+          <field name="residual_risk_level_value" column_invisible="1"/><field name="residual_risk_level_name" widget="badge" class="risk_level_badge" decoration-success="residual_risk_level_value == 1" decoration-primary="residual_risk_level_value == 2" decoration-info="residual_risk_level_value == 3" decoration-warning="residual_risk_level_value == 4" decoration-danger="residual_risk_level_value == 5"/>
         </list>
       </field>
     </record>
@@ -629,12 +634,13 @@
       <field name="arch" type="xml">
 	      <kanban class="o_kanban_mobile">
           <field name="inherent_risk_level_id"/>
+          <field name="residual_risk_level_value"/>
           <field name="residual_risk_level_id"/>
           <templates>
             <t t-name="card">
               <div t-attf-class="oe_kanban_global_click">
                 <div class="oe_kanban_details">
-                  <div style="background-color:#5DADE2;">
+                  <div t-attf-class="risk_level_color_{{ record.residual_risk_level_value.raw_value }}">
                     <strong class="o_kanban_record_title">
                       <field name="inherent_risk_level_id"/>
                     </strong>
