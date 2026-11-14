@@ -8,7 +8,33 @@
       <field name="arch" type="xml">
         <xpath expr="//sheet/group" position="before">
           <div class="oe_button_box" name="button_box">
-            <button type="object" name="action_open_risk_factors" class="oe_stat_button" icon="fa-exclamation-triangle" string="Risk Factors"
+            <button type="object" name="action_open_risk_factors" class="oe_stat_button" icon="fa-exclamation-triangle" string="Risk Register"
+                    groups="grcbit_base.group_grc_admin,grcbit_base.group_grc_consultant,grcbit_base.group_asset_management,grcbit_base.group_risk_management,grcbit_base.group_isms,grcbit_base.group_control,grcbit_base.group_compliance,grcbit_base.group_guest"/>
+          </div>
+        </xpath>
+      </field>
+    </record>
+    <record id="it_inventory_risk_factor_form" model="ir.ui.view">
+      <field name="name">it.inventory.risk.factor.form</field>
+      <field name="model">it.inventory</field>
+      <field name="inherit_id" ref="grcbit_base.it_inventory_form"/>
+      <field name="arch" type="xml">
+        <xpath expr="//sheet/group" position="before">
+          <div class="oe_button_box" name="button_box">
+            <button type="object" name="action_open_risk_factors" class="oe_stat_button" icon="fa-exclamation-triangle" string="Risk Register"
+                    groups="grcbit_base.group_grc_admin,grcbit_base.group_grc_consultant,grcbit_base.group_asset_management,grcbit_base.group_risk_management,grcbit_base.group_isms,grcbit_base.group_control,grcbit_base.group_compliance,grcbit_base.group_guest"/>
+          </div>
+        </xpath>
+      </field>
+    </record>
+    <record id="business_process_risk_factor_form" model="ir.ui.view">
+      <field name="name">business.process.risk.factor.form</field>
+      <field name="model">business.process</field>
+      <field name="inherit_id" ref="grcbit_base.business_process_formview"/>
+      <field name="arch" type="xml">
+        <xpath expr="//sheet/group" position="before">
+          <div class="oe_button_box" name="button_box">
+            <button type="object" name="action_open_risk_factors" class="oe_stat_button" icon="fa-exclamation-triangle" string="Risk Register"
                     groups="grcbit_base.group_grc_admin,grcbit_base.group_grc_consultant,grcbit_base.group_asset_management,grcbit_base.group_risk_management,grcbit_base.group_isms,grcbit_base.group_control,grcbit_base.group_compliance,grcbit_base.group_guest"/>
           </div>
         </xpath>
