@@ -9,3 +9,58 @@
     color: inherit;
     line-height: 1.1;
 }
+
+.risk_level_badge .badge.text-bg-primary {
+    background-color: #90ee90 !important;
+    border-color: #90ee90 !important;
+    color: #1f2937 !important;
+}
+
+.risk_level_badge .badge.text-bg-success {
+    background-color: #198754 !important;
+    border-color: #198754 !important;
+    color: #fff !important;
+}
+
+.risk_level_badge .badge.text-bg-info {
+    background-color: #ffc107 !important;
+    border-color: #ffc107 !important;
+    color: #212529 !important;
+}
+
+.risk_level_badge .badge.text-bg-warning {
+    background-color: #fd7e14 !important;
+    border-color: #fd7e14 !important;
+    color: #212529 !important;
+}
+
+.risk_level_badge .badge.text-bg-danger {
+    background-color: #dc3545 !important;
+    border-color: #dc3545 !important;
+    color: #fff !important;
+}
+
+.risk_level_color_1 {
+    background-color: #198754;
+    color: #fff;
+}
+
+.risk_level_color_2 {
+    background-color: #90ee90;
+    color: #1f2937;
+}
+
+.risk_level_color_3 {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.risk_level_color_4 {
+    background-color: #fd7e14;
+    color: #212529;
+}
+
+.risk_level_color_5 {
+    background-color: #dc3545;
+    color: #fff;
+}

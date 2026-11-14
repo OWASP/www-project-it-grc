@@ -6,6 +6,44 @@ from odoo.tests import TransactionCase
 
 
 class TestRiskViews(TransactionCase):
+    def test_level_badges_use_green_to_red_palette(self):
+        palette = {
+            'decoration-success': 1,
+            'decoration-primary': 2,
+            'decoration-info': 3,
+            'decoration-warning': 4,
+            'decoration-danger': 5,
+        }
+        for view_id in (
+            'risk_factor_view', 'risk_factor_form', 'probability_level_view',
+            'impact_level_view', 'risk_level_view', 'inherent_risk_level_view',
+            'residual_risk_level_view',
+        ):
+            view = self.env.ref(f'grcbit_risk_management.{view_id}')
+            arch = etree.fromstring(view.arch_db.encode())
+            badges = arch.xpath(".//field[@widget='badge'][@decoration-success]")
+            with self.subTest(view=view_id):
+                self.assertTrue(badges)
+                for badge in badges:
+                    self.assertIn('risk_level_badge', badge.get('class', '').split())
+                    for decoration, level in palette.items():
+                        self.assertRegex(badge.get(decoration, ''), rf'==\s*{level}$')
+
+    def test_level_kanbans_use_value_based_colors(self):
+        for view_id, value_field in (
+            ('risk_factor_kanban', 'inherent_risk_value'),
+            ('probability_level_kanban', 'value'),
+            ('impact_level_kanban', 'value'),
+            ('risk_level_kanban', 'value'),
+            ('inherent_risk_level_kanban', 'risk_level_value'),
+            ('residual_risk_level_kanban', 'residual_risk_level_value'),
+        ):
+            view = self.env.ref(f'grcbit_risk_management.{view_id}')
+            arch = etree.fromstring(view.arch_db.encode())
+            with self.subTest(view=view_id):
+                self.assertTrue(arch.xpath(f".//field[@name='{value_field}']"))
+                self.assertTrue(arch.xpath(".//div[starts-with(@t-attf-class, 'risk_level_color_')]"))
+
     def test_catalog_actions_use_list_and_form(self):
         action_ids = (
             'risk_factor_action', 'risk_factor_dash', 'risk_factor_dash_residual',
