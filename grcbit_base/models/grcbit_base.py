@@ -69,14 +69,6 @@ class DataInventory(models.Model):
     data_inventory_third_party_ids = fields.One2many('data.inventory.third.party', 'data_inventory_id', string='Supplier', tracking=True)
     data_inventory_security_requirement_ids = fields.One2many('data.inventory.security.requirement','data_inventory_id', string='Security Requirement', tracking=True)
     data_inventory_it_inventory_ids = fields.One2many('data.inventory.it.inventory','data_inventory_id', string='IT Inventory', tracking=True)
-    rpo_value = fields.Float(string=_('RPO Value'), help="Numerical value for the recovery point objective duration.")
-    rpo_unit = fields.Selection([
-        ('minutes', 'Minutes'),
-        ('hours', 'Hours'),
-        ('days', 'Days'),
-        ('weeks', 'Weeks'),
-        ], string=_('RPO Unit'), default='hours', help="Time unit for the recovery point objective duration.")
-    rpo_total_hours = fields.Float(string=_('RPO Total Hours'), compute='_compute_rpo_total_hours', store=True, help="Recovery point objective expressed in total hours.")
     attachment = fields.Many2many('ir.attachment', string=_("Attachment"), required=True, tracking=True)
     active = fields.Boolean(default=True)
     _name_uniq = models.Constraint(
@@ -94,20 +86,6 @@ class DataInventory(models.Model):
             'it_system': len(it_system),
             'third_party': len(third_party),
         }
-
-    @api.depends('rpo_value', 'rpo_unit')
-    def _compute_rpo_total_hours(self):
-        """Convert the RPO duration into total hours for easier reporting."""
-        unit_factors = {
-            'minutes': 1.0 / 60.0,
-            'hours': 1.0,
-            'days': 24.0,
-            'weeks': 24.0 * 7.0,
-        }
-        for record in self:
-            value = record.rpo_value or 0.0
-            factor = unit_factors.get(record.rpo_unit, 1.0)
-            record.rpo_total_hours = value * factor
 
 class ThirdParty(models.Model):
     _name = 'third.party'
@@ -148,29 +126,6 @@ class DataInventoryBusinessProcess(models.Model):
     data_inventory_id = fields.Many2one('data.inventory', string='Data Inventory')
     business_process_id = fields.Many2one('business.process', string='Business Process')
     description = fields.Text(string='Description')
-    rto_value = fields.Float(string=_('RTO Value'), help="Numerical value for the recovery time objective duration.")
-    rto_unit = fields.Selection([
-        ('minutes', 'Minutes'),
-        ('hours', 'Hours'),
-        ('days', 'Days'),
-        ('weeks', 'Weeks'),
-        ], string=_('RTO Unit'), default='hours', help="Time unit for the recovery time objective duration.")
-    rto_total_hours = fields.Float(string=_('RTO Total Hours'), compute='_compute_rto_total_hours', store=True, help="Recovery time objective expressed in total hours.")
-
-    @api.depends('rto_value', 'rto_unit')
-    def _compute_rto_total_hours(self):
-        """Convert the RTO duration into total hours for easier reporting."""
-        unit_factors = {
-            'minutes': 1.0 / 60.0,
-            'hours': 1.0,
-            'days': 24.0,
-            'weeks': 24.0 * 7.0,
-        }
-        for record in self:
-            value = record.rto_value or 0.0
-            factor = unit_factors.get(record.rto_unit, 1.0)
-            record.rto_total_hours = value * factor
-
 
 class DataInventoryThirdParty(models.Model):
     _name = 'data.inventory.third.party'
@@ -185,29 +140,6 @@ class DataInventoryItInventory(models.Model):
     data_inventory_id = fields.Many2one('data.inventory', string='Data Inventory')
     it_inventory_id = fields.Many2one('it.inventory', string='IT Inventory')
     description = fields.Text(string='Description')
-    rto_value = fields.Float(string=_('RTO Value'), help="Numerical value for the recovery time objective duration.")
-    rto_unit = fields.Selection([
-        ('minutes', 'Minutes'),
-        ('hours', 'Hours'),
-        ('days', 'Days'),
-        ('weeks', 'Weeks'),
-        ], string=_('RTO Unit'), default='hours', help="Time unit for the recovery time objective duration.")
-    rto_total_hours = fields.Float(string=_('RTO Total Hours'), compute='_compute_rto_total_hours', store=True, help="Recovery time objective expressed in total hours.")
-
-    @api.depends('rto_value', 'rto_unit')
-    def _compute_rto_total_hours(self):
-        """Convert the RTO duration into total hours for easier reporting."""
-        unit_factors = {
-            'minutes': 1.0 / 60.0,
-            'hours': 1.0,
-            'days': 24.0,
-            'weeks': 24.0 * 7.0,
-        }
-        for record in self:
-            value = record.rto_value or 0.0
-            factor = unit_factors.get(record.rto_unit, 1.0)
-            record.rto_total_hours = value * factor
-
 class ItInventoryItComponent(models.Model):
     _name = 'it.inventory.it.component'
     _rec_name = 'it_component_id'

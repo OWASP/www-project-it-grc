@@ -32,7 +32,7 @@ graph TD;
 
 The primary catalog is the Data Asset Catalog, because ultimately, data is what we aim to protect. If data is exposed or compromised, it can have a significant negative impact on the organization. This module is designed to register the company’s critical data assets.
 
-Some attributes captured here include: asset name, data classification, asset owner, RPO (Recovery Point Objective) and RTO (Recovery Time Objective) values, retention period, IT systems and processes where data is managed, and suppliers with access to that data.
+Some attributes captured here include: asset name, data classification, asset owner, retention period, IT systems and processes where data is managed, and suppliers with access to that data.
 
 Record your data assets in as much detail as possible. This information will allow us to accurately assess potential impacts on the organization and define the most appropriate risk management strategies for these assets.
 
@@ -81,16 +81,6 @@ Definition: The duration for which the data must be retained.
 Guideline: Specify in years, months, or days, based on legal and business requirements.
 
 Example: 2 years.
-
-**Recovery Point Objective (RPO)**
-
-Definition: The maximum acceptable amount of data loss measured in time.
-
-Fields: RPO Value: Numeric value (e.g., 4). RPO Unit: Time unit (e.g., Hours). RPO Total Hours: Calculated total based on value and unit.
-
-Guideline: Define based on business continuity and disaster recovery plans.
-
-Example: RPO Value: 1, RPO Unit: Hours, RPO Total Hours: 1.00.
 
 **Business Impact Analysis (BIA) Section**
 
