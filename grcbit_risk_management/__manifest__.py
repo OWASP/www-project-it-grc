@@ -56,8 +56,8 @@
         'reports/report_cvss.xml',
     ],
     'assets': {
-        'web.assets_common': [
-            'grcbit_risk_management/static/src/css/control_style.css',            
+        'web.assets_backend': [
+            'grcbit_risk_management/static/src/css/control_style.css',
         ],
     },
     'installable': True,
