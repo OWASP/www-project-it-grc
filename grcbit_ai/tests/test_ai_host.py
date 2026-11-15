@@ -92,6 +92,16 @@ class TestAiHostInventory(TransactionCase):
             for name in ("mcp_server_ids", "ai_host_ids"):
                 self.assertEqual(bool(arch.xpath("//field[@name='%s']" % name)), visible)
 
+    def test_it_system_ai_records_have_open_form_controls(self):
+        arch = etree.fromstring(self.env.ref("grcbit_ai.it_inventory_form_inherit_ai").arch_db)
+        for name in ("mcp_server_ids", "ai_host_ids"):
+            with self.subTest(field=name):
+                lists = arch.xpath("//field[@name='%s']/list" % name)
+                self.assertEqual(len(lists), 1)
+                self.assertEqual(lists[0].get("editable"), "bottom")
+                self.assertEqual(lists[0].get("open_form_view"), "1")
+                self.assertTrue(all(field.get("readonly") == "1" for field in lists[0].xpath("./field")))
+
     def test_nonnegative_values(self):
         with self.assertRaises(ValidationError):
             self.host.estimated_users = -1

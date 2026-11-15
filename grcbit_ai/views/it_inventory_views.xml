@@ -8,24 +8,24 @@
             <xpath expr="//notebook" position="inside">
                 <page name="mcp_servers" string="MCP Servers" groups="grcbit_ai.group_ai">
                     <field name="mcp_server_ids" options="{'create': False}">
-                        <list>
-                            <field name="name"/>
-                            <field name="environment"/>
-                            <field name="transport"/>
-                            <field name="server_status"/>
-                            <field name="risk_level" widget="badge"/>
+                        <list editable="bottom" open_form_view="1">
+                            <field name="name" readonly="1"/>
+                            <field name="environment" readonly="1"/>
+                            <field name="transport" readonly="1"/>
+                            <field name="server_status" readonly="1"/>
+                            <field name="risk_level" widget="badge" readonly="1"/>
                         </list>
                     </field>
                 </page>
                 <page name="ai_hosts" string="AI Hosts" groups="grcbit_ai.group_ai">
                     <field name="ai_host_ids" options="{'create': False}">
-                        <list>
-                            <field name="name"/>
-                            <field name="product"/>
-                            <field name="vendor"/>
-                            <field name="environment"/>
-                            <field name="status"/>
-                            <field name="risk_level" widget="badge"/>
+                        <list editable="bottom" open_form_view="1">
+                            <field name="name" readonly="1"/>
+                            <field name="product" readonly="1"/>
+                            <field name="vendor" readonly="1"/>
+                            <field name="environment" readonly="1"/>
+                            <field name="status" readonly="1"/>
+                            <field name="risk_level" widget="badge" readonly="1"/>
                         </list>
                     </field>
                 </page>
