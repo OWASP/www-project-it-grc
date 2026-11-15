@@ -2,7 +2,7 @@ from unittest.mock import patch
 
 from lxml import etree
 
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests import Form, TransactionCase
 
 
@@ -93,12 +93,45 @@ class TestItComponentPorts(TransactionCase):
                 self.assertEqual(groups[1].xpath('./field/@name'), list(right))
 
         arch = etree.fromstring(self.env.ref('grcbit_base.data_inventory_form').arch_db)
-        for page in ('business_process', 'it_inventory', 'third_party', 'security_requirement'):
+        for page, field in (
+            ('business_process', 'business_process_id'),
+            ('it_inventory', 'it_inventory_id'),
+            ('third_party', 'third_party_id'),
+        ):
             with self.subTest(page=page):
                 lists = arch.xpath("//page[@name='%s']/field/list" % page)
                 self.assertEqual(len(lists), 1)
                 self.assertEqual(lists[0].get('editable'), 'bottom')
-                self.assertEqual(lists[0].get('open_form_view'), '1')
+                self.assertNotEqual(lists[0].get('open_form_view'), '1')
+                buttons = lists[0].xpath("./button[@name='action_open_related_record' and @type='object']")
+                self.assertEqual(len(buttons), 1)
+                self.assertEqual(buttons[0].get('invisible'), 'not ' + field)
+        security_list = arch.xpath("//page[@name='security_requirement']/field/list")[0]
+        self.assertEqual(security_list.get('editable'), 'bottom')
+        self.assertEqual(security_list.get('open_form_view'), '1')
+
+    def test_data_asset_related_record_navigation(self):
+        process = self.env['business.process'].create({'process_name': 'Navigation process'})
+        vendor = self.env['third.party'].create({
+            'name': 'Navigation vendor', 'description': 'Vendor description',
+        })
+        cases = (
+            ('data.inventory.business.process', 'business_process_id', process),
+            ('data.inventory.it.inventory', 'it_inventory_id', self.system),
+            ('data.inventory.third.party', 'third_party_id', vendor),
+        )
+        for model, field, target in cases:
+            with self.subTest(model=model):
+                link = self.env[model].create({field: target.id})
+                action = link.action_open_related_record()
+                self.assertEqual(action['type'], 'ir.actions.act_window')
+                self.assertEqual(action['res_model'], target._name)
+                self.assertEqual(action['res_id'], target.id)
+                self.assertEqual(action['views'], [(False, 'form')])
+                self.assertEqual(action['target'], 'current')
+                link[field] = False
+                with self.assertRaises(UserError):
+                    link.action_open_related_record()
 
     def test_data_inventory_vendor_labels(self):
         arch = etree.fromstring(self.env.ref('grcbit_base.data_inventory_form').arch_db)

@@ -36,6 +36,8 @@ Some attributes captured here include: asset name, data classification, asset ow
 
 Record your data assets in as much detail as possible. This information will allow us to accurately assess potential impacts on the organization and define the most appropriate risk management strategies for these assets.
 
+In the Business Process, IT Asset, and Vendor tabs, use the open button to navigate to the linked record. Relationship descriptions remain editable in the data asset.
+
 <img width="1770" height="615" alt="image" src="https://github.com/user-attachments/assets/62fda848-f5dc-460c-b210-6a8969327a0c" />
 
 #### **Field Descriptions and Guidelines**

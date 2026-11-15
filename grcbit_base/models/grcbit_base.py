@@ -4,9 +4,23 @@ import logging
 import random as r
 
 from odoo import api, fields, models, _
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 
 _logger = logging.getLogger(__name__)
+
+
+def _open_related_record(record):
+    if not record:
+        raise UserError(record.env._("Select a related record before opening it."))
+    record.ensure_one()
+    return {
+        'type': 'ir.actions.act_window',
+        'name': record.display_name,
+        'res_model': record._name,
+        'res_id': record.id,
+        'views': [(False, 'form')],
+        'target': 'current',
+    }
 
 
 class DataClassification(models.Model):
@@ -127,6 +141,10 @@ class DataInventoryBusinessProcess(models.Model):
     business_process_id = fields.Many2one('business.process', string='Business Process')
     description = fields.Text(string='Description')
 
+    def action_open_related_record(self):
+        self.ensure_one()
+        return _open_related_record(self.business_process_id)
+
 class DataInventoryThirdParty(models.Model):
     _name = 'data.inventory.third.party'
     _rec_name = 'third_party_id'
@@ -134,12 +152,21 @@ class DataInventoryThirdParty(models.Model):
     third_party_id = fields.Many2one('third.party', string='Supplier')
     description = fields.Text(string='Description')
 
+    def action_open_related_record(self):
+        self.ensure_one()
+        return _open_related_record(self.third_party_id)
+
 class DataInventoryItInventory(models.Model):
     _name = 'data.inventory.it.inventory'
     _rec_name = 'it_inventory_id'
     data_inventory_id = fields.Many2one('data.inventory', string='Data Inventory')
     it_inventory_id = fields.Many2one('it.inventory', string='IT Inventory')
     description = fields.Text(string='Description')
+
+    def action_open_related_record(self):
+        self.ensure_one()
+        return _open_related_record(self.it_inventory_id)
+
 class ItInventoryItComponent(models.Model):
     _name = 'it.inventory.it.component'
     _rec_name = 'it_component_id'
