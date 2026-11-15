@@ -10,7 +10,7 @@ class OrganizationalProfile(models.Model):
     _order = "name"
 
     name = fields.Char(string="Nombre", tracking=True)
-    description = fields.Html(string="Descripción general", tracking=True)
+    description = fields.Html(string="Descripción general")
     state = fields.Selection([
         ("draft", "Borrador"),
         ("review", "En revisión"),

@@ -8,6 +8,8 @@ Organizational profiles centralize context, issues, stakeholders, requirements,
 objectives, products/services, strategic risks and links to existing asset
 catalogs. Submit a profile for review and approve it from its form; reopening a
 profile as draft clears its approval. Obsolete profiles are archived.
+The profile description supports HTML but its changes are not tracked in the
+chatter, because Odoo 19 does not support tracking HTML fields.
 
 On upgrade from versions earlier than 19.0.2.5.0, existing profile text is
 converted to HTML as literal text. Existing objectives, products/services

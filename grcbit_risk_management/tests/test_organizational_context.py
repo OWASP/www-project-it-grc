@@ -6,6 +6,23 @@ from odoo.tests.common import new_test_user
 
 
 class TestOrganizationalContext(TransactionCase):
+    def test_profile_html_description_can_be_saved_with_chatter_tracking(self):
+        profile = self.env['organizational.profile'].create({
+            'name': 'Original profile', 'description': '<p>Original <strong>text</strong></p>',
+        })
+        self.env.cr.flush()
+        profile.write({
+            'name': 'Updated profile',
+            'description': '<p>Updated <strong>text</strong></p>',
+        })
+        self.env.cr.flush()
+        profile.invalidate_recordset(['description'])
+        self.assertIn('<strong>text</strong>', profile.description)
+        self.assertIn('Updated', profile.description)
+        tracked = profile.message_ids.tracking_value_ids.mapped('field_id.name')
+        self.assertIn('name', tracked)
+        self.assertNotIn('description', tracked)
+
     def test_profile_form_and_catalog_relations(self):
         process = self.env['business.process'].create({'process_name': 'Profile process'})
         system = self.env['it.inventory'].create({
