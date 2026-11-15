@@ -695,6 +695,7 @@
                 <field name="objective_description"/>
                 <field name="profile_id"/>
                 <field name="owner_id"/>
+                <field name="legacy_owner_login" invisible="not legacy_owner_login"/>
                 <field name="target"/>
                 <field name="target_date"/>
                 <field name="indicator"/>
@@ -756,6 +757,9 @@
           <field name="risk_name"/>
           <field name="risk_description"/>
           <field name="risk_consequence"/>
+          <field name="likelihood"/>
+          <field name="impact"/>
+          <field name="risk_level"/>
           <field name="company_objective_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}"/>
           <field name="risk_classification" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}"/>
         </list>
@@ -771,6 +775,7 @@
                 <field name="risk_name"/>
                 <field name="profile_id"/>
                 <field name="owner_id"/>
+                <field name="legacy_owner_login" invisible="not legacy_owner_login"/>
                 <field name="company_objective_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}"/>
                 <field name="risk_classification" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}"/>
                 <field name="risk_description"/>
@@ -779,10 +784,12 @@
                 <field name="existing_controls"/>
                 <field name="likelihood"/>
                 <field name="impact"/>
+                <field name="risk_level" readonly="1"/>
+                <div class="alert alert-warning" invisible="not likelihood or not impact or risk_level">No existe una combinación activa en la matriz de riesgo inherente.</div>
                 <field name="treatment_option"/>
                 <field name="treatment_plan"/>
-                <field name="residual_risk"/>
-                <field name="acceptance_justification"/>
+                <field name="legacy_residual_risk" invisible="not legacy_residual_risk"/>
+                <field name="acceptance_justification" invisible="treatment_option != 'accept'"/>
                 <field name="review_date"/>
             </group>
             <chatter/>
@@ -841,10 +848,9 @@
       <field name="arch" type="xml">
         <list>
           <field name="name" />
-          <field name="company_id"/>
-          <field name="owner_id"/>
           <field name="state" widget="badge"/>
-          <field name="next_review_date"/>
+          <field name="review_date" options="{'numeric': True}"/>
+          <field name="next_review_date" options="{'numeric': True}"/>
         </list>
       </field>
     </record>
@@ -864,14 +870,13 @@
             <group>
                 <group>
                   <field name="name" required="1"/>
-                  <field name="company_id"/>
-                  <field name="owner_id"/>
+                  <field name="review_date" options="{'numeric': True}"/>
+                  <field name="next_review_date" options="{'numeric': True}"/>
                 </group>
                 <group>
-                  <field name="review_date"/>
-                  <field name="next_review_date"/>
-                  <field name="approved_by_id"/>
-                  <field name="approved_date"/>
+                  <field name="approved_by_id" readonly="not legacy_approver_login"/>
+                  <field name="legacy_approver_login" invisible="not legacy_approver_login"/>
+                  <field name="approved_date" options="{'numeric': True}"/>
                   <field name="active" invisible="1"/>
                 </group>
             </group>
@@ -891,24 +896,24 @@
                 <field name="issue_ids">
                   <list editable="bottom" open_form_view="1">
                     <field name="sequence" widget="handle"/>
-                    <field name="name"/><field name="issue_type"/><field name="category"/>
-                    <field name="relevance"/><field name="owner_id"/>
+                    <field name="name"/><field name="issue_type"/><field name="category" required="1"/>
+                    <field name="relevance"/>
                   </list>
                   <form><group>
-                    <field name="name"/><field name="issue_type"/><field name="category"/>
+                    <field name="name"/><field name="issue_type"/><field name="category" required="1"/>
                     <field name="description"/><field name="relevance"/><field name="impact"/>
-                    <field name="evidence"/><field name="owner_id"/><field name="active"/>
+                    <field name="evidence"/><field name="active"/>
                   </group></form>
                 </field>
               </page>
               <page name="stakeholders" string="Partes interesadas">
                 <field name="stakeholder_ids">
                   <list editable="bottom" open_form_view="1">
-                    <field name="name"/><field name="stakeholder_type"/><field name="influence"/><field name="owner_id"/>
+                    <field name="name"/><field name="stakeholder_type"/><field name="influence"/>
                   </list>
                   <form><group>
                     <field name="name"/><field name="stakeholder_type"/><field name="needs_expectations"/>
-                    <field name="influence"/><field name="communication"/><field name="owner_id"/><field name="active"/>
+                    <field name="influence"/><field name="communication"/><field name="active"/>
                   </group></form>
                 </field>
               </page>
@@ -917,12 +922,12 @@
                   <list editable="bottom" open_form_view="1">
                     <field name="name"/><field name="requirement_type"/>
                     <field name="stakeholder_id" domain="[('profile_id', '=', parent.id)]"/>
-                    <field name="status"/><field name="owner_id"/>
+                    <field name="status"/>
                   </list>
                   <form><group>
                     <field name="name"/><field name="requirement_type"/>
                     <field name="stakeholder_id" domain="[('profile_id', '=', parent.id)]"/>
-                    <field name="description"/><field name="evidence"/><field name="owner_id"/>
+                    <field name="description"/><field name="evidence"/>
                     <field name="status"/><field name="justification"/><field name="active"/>
                   </group></form>
                 </field>
@@ -935,7 +940,8 @@
                   </list>
                   <form><group>
                     <field name="objective_name" required="1"/><field name="objective_description"/>
-                    <field name="owner_id"/><field name="target"/><field name="target_date"/>
+                    <field name="owner_id"/><field name="legacy_owner_login" invisible="not legacy_owner_login"/>
+                    <field name="target"/><field name="target_date"/>
                     <field name="indicator"/><field name="status"/><field name="active"/>
                   </group></form>
                 </field>
@@ -944,11 +950,11 @@
                 <field name="product_service_ids">
                   <list editable="bottom" open_form_view="1">
                     <field name="name"/><field name="type_product_service"/>
-                    <field name="criticality"/><field name="owner_id"/>
+                    <field name="criticality"/>
                   </list>
                   <form><group>
                     <field name="name"/><field name="type_product_service"/><field name="description"/>
-                    <field name="owner_id"/><field name="criticality"/><field name="dependencies"/><field name="active"/>
+                    <field name="criticality"/><field name="dependencies"/><field name="active"/>
                   </group></form>
                 </field>
               </page>
@@ -956,16 +962,20 @@
                 <field name="risk_ids">
                   <list editable="bottom" open_form_view="1">
                     <field name="risk_name" required="1"/><field name="owner_id"/>
-                    <field name="likelihood"/><field name="impact"/><field name="treatment_option"/>
+                    <field name="likelihood"/><field name="impact"/><field name="risk_level"/><field name="treatment_option"/>
                   </list>
                   <form><group>
                     <field name="risk_name" required="1"/><field name="owner_id"/>
+                    <field name="legacy_owner_login" invisible="not legacy_owner_login"/>
                     <field name="company_objective_id" widget="many2many_tags" options="{'no_create': True}"/>
                     <field name="risk_classification" widget="many2many_tags" options="{'no_create': True}"/>
                     <field name="risk_description"/><field name="risk_consequence"/><field name="source"/>
                     <field name="existing_controls"/><field name="likelihood"/><field name="impact"/>
-                    <field name="treatment_option"/><field name="treatment_plan"/><field name="residual_risk"/>
-                    <field name="acceptance_justification"/><field name="review_date"/><field name="active"/>
+                    <field name="risk_level" readonly="1"/>
+                    <div class="alert alert-warning" invisible="not likelihood or not impact or risk_level">No existe una combinación activa en la matriz de riesgo inherente.</div>
+                    <field name="treatment_option"/><field name="treatment_plan"/>
+                    <field name="legacy_residual_risk" invisible="not legacy_residual_risk"/>
+                    <field name="acceptance_justification" invisible="treatment_option != 'accept'"/><field name="review_date"/><field name="active"/>
                   </group></form>
                 </field>
               </page>

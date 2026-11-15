@@ -1,6 +1,6 @@
 from lxml import etree
 
-from odoo.exceptions import AccessError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import Form, TransactionCase
 from odoo.tests.common import new_test_user
 
@@ -59,9 +59,10 @@ class TestOrganizationalContext(TransactionCase):
             profile.write({'review_date': '2026-03-02', 'next_review_date': '2026-03-01'})
         profile.action_submit_review()
         self.assertEqual(profile.state, 'review')
+        employee = self.env['hr.employee'].create({'name': 'Approver', 'user_id': self.env.user.id})
         profile.action_approve()
         self.assertEqual(profile.state, 'approved')
-        self.assertEqual(profile.approved_by_id, self.env.user)
+        self.assertEqual(profile.approved_by_id, employee)
         self.assertTrue(profile.approved_date)
         profile.action_obsolete()
         self.assertFalse(profile.active)
@@ -70,6 +71,79 @@ class TestOrganizationalContext(TransactionCase):
         self.assertTrue(profile.active)
         self.assertFalse(profile.approved_by_id)
         self.assertFalse(profile.approved_date)
+
+    def test_approval_requires_employee(self):
+        user = new_test_user(
+            self.env, login='no_employee_approver',
+            groups='base.group_user,grcbit_base.group_risk_management',
+        )
+        profile = self.env['organizational.profile'].with_user(user).create({'name': 'No employee'})
+        profile.action_submit_review()
+        with self.assertRaises(UserError):
+            profile.action_approve()
+        self.assertEqual(profile.state, 'review')
+        employee = self.env['hr.employee'].create({'name': 'Reviewer', 'user_id': user.id})
+        profile.action_approve()
+        self.assertEqual(profile.approved_by_id, employee)
+
+    def test_profile_dates_and_risk_views(self):
+        arch = etree.fromstring(self.env.ref('grcbit_risk_management.organizational_profile_form').arch_db)
+        self.assertEqual(arch.xpath("/form/sheet/group/group/field[@name='review_date']")[0].get('options'), "{'numeric': True}")
+        self.assertFalse(arch.xpath("/form/sheet/group//field[@name='company_id' or @name='owner_id']"))
+        for view_name in ('organizational_profile_form', 'company_risk_form'):
+            risk_arch = etree.fromstring(self.env.ref('grcbit_risk_management.' + view_name).arch_db)
+            self.assertEqual(
+                risk_arch.xpath("//field[@name='acceptance_justification']")[0].get('invisible'),
+                "treatment_option != 'accept'",
+            )
+            self.assertEqual(risk_arch.xpath("//field[@name='risk_level' and @readonly='1']")[0].get('readonly'), '1')
+
+    def test_configurable_issue_category_and_employee_owners(self):
+        category = self.env['organizational.issue.category'].create({'name': 'Custom category'})
+        profile = self.env['organizational.profile'].create({'name': 'Custom context'})
+        issue = self.env['organizational.issue'].create({
+            'name': 'Custom issue', 'issue_type': 'external', 'profile_id': profile.id, 'category': category.id,
+        })
+        self.assertEqual(issue.category, category)
+        for model in ('company.objective', 'company.risk'):
+            self.assertEqual(self.env[model]._fields['owner_id'].comodel_name, 'hr.employee')
+        self.assertEqual(self.env['organizational.profile']._fields['approved_by_id'].comodel_name, 'hr.employee')
+        for model in ('organizational.profile', 'organizational.issue', 'organizational.stakeholder',
+                      'organizational.requirement', 'company.product.service'):
+            self.assertNotIn('owner_id', self.env[model]._fields)
+        self.assertNotIn('company_id', self.env['organizational.profile']._fields)
+
+    def test_strategic_risk_uses_inherent_risk_matrix(self):
+        probability = self.env.ref('grcbit_risk_management.probability_level_4')
+        impact = self.env.ref('grcbit_risk_management.impact_level_3')
+        matrix = self.env['inherent.risk.level'].search([
+            ('probability_level_id', '=', probability.id), ('impact_level_id', '=', impact.id),
+        ], limit=1)
+        with Form(self.env['organizational.profile'], view='grcbit_risk_management.organizational_profile_form') as form:
+            form.name = 'Matrix profile'
+            with form.risk_ids.new() as form_risk:
+                form_risk.risk_name = 'Inline matrix risk'
+                form_risk.likelihood = probability
+                form_risk.impact = impact
+                self.assertEqual(form_risk.risk_level, matrix.risk_level_id)
+        risk = self.env['company.risk'].create({
+            'risk_name': 'Matrix risk', 'likelihood': probability.id, 'impact': impact.id,
+        })
+        self.assertEqual(risk.risk_level, matrix.risk_level_id)
+        custom_level = self.env.ref('grcbit_risk_management.risk_level_1')
+        matrix.risk_level_id = custom_level
+        risk.invalidate_recordset(['risk_level'])
+        self.assertEqual(risk.risk_level, custom_level)
+        risk.impact = self.env.ref('grcbit_risk_management.impact_level_5')
+        self.assertEqual(risk.risk_level, self.env.ref('grcbit_risk_management.risk_level_5'))
+        matrix = self.env['inherent.risk.level'].search([
+            ('probability_level_id', '=', probability.id), ('impact_level_id', '=', risk.impact.id),
+        ], limit=1)
+        matrix.active = False
+        risk.invalidate_recordset(['risk_level'])
+        self.assertFalse(risk.risk_level)
+        risk.likelihood = False
+        self.assertFalse(risk.risk_level)
 
     def test_stakeholder_and_requirement_belong_to_same_profile(self):
         first, second = self.env['organizational.profile'].create([

@@ -27,7 +27,6 @@
                             <field name="type_product_service"/>
                             <field name="description"/>
                             <field name="profile_id"/>
-                            <field name="owner_id"/>
                             <field name="criticality"/>
                             <field name="dependencies"/>
                         </group>

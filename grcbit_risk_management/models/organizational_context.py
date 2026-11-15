@@ -1,5 +1,5 @@
 from odoo import api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 
 
 class OrganizationalProfile(models.Model):
@@ -11,14 +11,6 @@ class OrganizationalProfile(models.Model):
 
     name = fields.Char(string="Nombre", tracking=True)
     description = fields.Html(string="Descripción general", tracking=True)
-    company_id = fields.Many2one(
-        "res.company", string="Compañía", required=True,
-        default=lambda self: self.env.company, index=True, tracking=True
-    )
-    owner_id = fields.Many2one(
-        "res.users", string="Responsable", default=lambda self: self.env.user,
-        tracking=True
-    )
     state = fields.Selection([
         ("draft", "Borrador"),
         ("review", "En revisión"),
@@ -27,7 +19,8 @@ class OrganizationalProfile(models.Model):
     ], default="draft", required=True, tracking=True, index=True)
     review_date = fields.Date(string="Fecha de revisión", tracking=True)
     next_review_date = fields.Date(string="Próxima revisión", tracking=True)
-    approved_by_id = fields.Many2one("res.users", string="Aprobado por", readonly=True, tracking=True)
+    approved_by_id = fields.Many2one("hr.employee", string="Aprobado por", readonly=True, tracking=True)
+    legacy_approver_login = fields.Char(string="Usuario aprobador anterior", readonly=True, copy=False)
     approved_date = fields.Date(string="Fecha de aprobación", readonly=True, tracking=True)
     active = fields.Boolean(default=True, tracking=True)
 
@@ -79,9 +72,12 @@ class OrganizationalProfile(models.Model):
         self.write({"state": "review", "approved_by_id": False, "approved_date": False})
 
     def action_approve(self):
+        employee = self.env.user.employee_id
+        if not employee:
+            raise UserError(self.env._("Su usuario debe tener un empleado vinculado en la compañía actual para aprobar."))
         self.write({
             "state": "approved",
-            "approved_by_id": self.env.user.id,
+            "approved_by_id": employee.id,
             "approved_date": fields.Date.context_today(self),
         })
 
@@ -98,6 +94,15 @@ class OrganizationalProfile(models.Model):
                 raise ValidationError(self.env._("La próxima revisión no puede ser anterior a la fecha de revisión."))
 
 
+class OrganizationalIssueCategory(models.Model):
+    _name = "organizational.issue.category"
+    _description = "Categoría de cuestión organizacional"
+    _order = "name"
+
+    name = fields.Char(string="Nombre", required=True, translate=True)
+    active = fields.Boolean(default=True)
+
+
 class OrganizationalIssue(models.Model):
     _name = "organizational.issue"
     _description = "Cuestión organizacional"
@@ -107,21 +112,14 @@ class OrganizationalIssue(models.Model):
     profile_id = fields.Many2one("organizational.profile", required=True, ondelete="cascade", index=True)
     name = fields.Char(string="Cuestión", required=True)
     issue_type = fields.Selection([("internal", "Interna"), ("external", "Externa")], required=True)
-    category = fields.Selection([
-        ("governance", "Gobierno y organización"),
-        ("market", "Mercado y clientes"),
-        ("legal", "Legal / regulatorio / contractual"),
-        ("technology", "Tecnología y amenazas"),
-        ("people", "Personas y cultura"),
-        ("environment", "Ambiente / cambio climático"),
-        ("economic", "Económico / geopolítico"),
-        ("other", "Otro"),
-    ], required=True, default="other")
+    category = fields.Many2one(
+        "organizational.issue.category", string="Categoría", required=True, ondelete="restrict",
+        default=lambda self: self.env.ref("grcbit_risk_management.issue_category_other", raise_if_not_found=False),
+    )
     description = fields.Text(string="Descripción")
     relevance = fields.Selection([("low", "Baja"), ("medium", "Media"), ("high", "Alta")], default="medium")
     impact = fields.Text(string="Impacto en el SGSI / negocio")
     evidence = fields.Char(string="Fuente o evidencia")
-    owner_id = fields.Many2one("res.users", string="Responsable")
     active = fields.Boolean(default=True)
 
 
@@ -140,7 +138,6 @@ class OrganizationalStakeholder(models.Model):
     needs_expectations = fields.Text(string="Necesidades y expectativas")
     influence = fields.Selection([("low", "Baja"), ("medium", "Media"), ("high", "Alta")], default="medium")
     communication = fields.Text(string="Comunicación / seguimiento")
-    owner_id = fields.Many2one("res.users", string="Responsable")
     active = fields.Boolean(default=True)
 
     def write(self, vals):
@@ -168,7 +165,6 @@ class OrganizationalRequirement(models.Model):
     stakeholder_id = fields.Many2one("organizational.stakeholder", string="Parte interesada")
     description = fields.Text(string="Descripción")
     evidence = fields.Char(string="Fuente / evidencia")
-    owner_id = fields.Many2one("res.users", string="Responsable")
     status = fields.Selection([("applicable", "Aplicable"), ("review", "En revisión"), ("not_applicable", "No aplicable")], default="review")
     justification = fields.Text(string="Justificación")
     active = fields.Boolean(default=True)
@@ -190,7 +186,8 @@ class CompanyObjective(models.Model):
     objective_name = fields.Char(string="Nombre", tracking=True)
     objective_description = fields.Text(string="Descripción", tracking=True)
     profile_id = fields.Many2one("organizational.profile", string="Perfil organizacional", ondelete="set null", index=True)
-    owner_id = fields.Many2one("res.users", string="Responsable", tracking=True)
+    owner_id = fields.Many2one("hr.employee", string="Responsable", tracking=True)
+    legacy_owner_login = fields.Char(string="Usuario responsable anterior", readonly=True, copy=False)
     target = fields.Char(string="Meta / criterio de logro")
     target_date = fields.Date(string="Fecha objetivo")
     indicator = fields.Char(string="Indicador")
@@ -209,7 +206,6 @@ class CompanyProductService(models.Model):
     description = fields.Text(string="Descripción", tracking=True)
     type_product_service = fields.Selection([("product", "Producto"), ("service", "Servicio")], string="Tipo", required=True, tracking=True)
     profile_id = fields.Many2one("organizational.profile", string="Perfil organizacional", ondelete="set null", index=True)
-    owner_id = fields.Many2one("res.users", string="Responsable")
     criticality = fields.Selection([("low", "Baja"), ("medium", "Media"), ("high", "Alta"), ("critical", "Crítica")], default="medium")
     dependencies = fields.Text(string="Dependencias e interfaces")
     active = fields.Boolean(default=True)
@@ -228,14 +224,29 @@ class CompanyRisk(models.Model):
     company_objective_id = fields.Many2many("company.objective", string="Objetivos afectados")
     risk_classification = fields.Many2many("risk.classification", string="Categoría de riesgo")
     profile_id = fields.Many2one("organizational.profile", string="Perfil organizacional", ondelete="set null", index=True, tracking=True)
-    owner_id = fields.Many2one("res.users", string="Propietario del riesgo", tracking=True)
+    owner_id = fields.Many2one("hr.employee", string="Propietario del riesgo", tracking=True)
+    legacy_owner_login = fields.Char(string="Usuario responsable anterior", readonly=True, copy=False)
     source = fields.Char(string="Fuente / causa")
     existing_controls = fields.Html(string="Controles existentes y evidencia")
-    likelihood = fields.Selection([("1", "1 - Rara"), ("2", "2 - Improbable"), ("3", "3 - Posible"), ("4", "4 - Probable"), ("5", "5 - Casi segura")], tracking=True)
-    impact = fields.Selection([("1", "1 - Insignificante"), ("2", "2 - Menor"), ("3", "3 - Moderado"), ("4", "4 - Mayor"), ("5", "5 - Catastrófico")], tracking=True)
+    likelihood = fields.Many2one("probability.level", string="Probabilidad", tracking=True, ondelete="restrict")
+    impact = fields.Many2one("impact.level", string="Impacto", tracking=True, ondelete="restrict")
     treatment_option = fields.Selection([("avoid", "Evitar"), ("mitigate", "Mitigar"), ("transfer", "Compartir / transferir"), ("accept", "Aceptar")], tracking=True)
     treatment_plan = fields.Html(string="Plan de tratamiento")
-    residual_risk = fields.Char(string="Riesgo residual")
+    risk_level = fields.Many2one("risk.level", string="Nivel de riesgo", compute="_compute_risk_level")
+    legacy_residual_risk = fields.Char(string="Riesgo residual anterior", readonly=True, copy=False)
     acceptance_justification = fields.Text(string="Justificación de aceptación")
     review_date = fields.Date(string="Fecha de revisión")
     active = fields.Boolean(default=True)
+
+    @api.depends("likelihood", "impact")
+    def _compute_risk_level(self):
+        combinations = self.env["inherent.risk.level"].search([
+            ("probability_level_id", "in", self.mapped("likelihood").ids),
+            ("impact_level_id", "in", self.mapped("impact").ids),
+        ], order="id")
+        levels = {}
+        for combination in combinations:
+            key = (combination.probability_level_id.id, combination.impact_level_id.id)
+            levels.setdefault(key, combination.risk_level_id)
+        for risk in self:
+            risk.risk_level = levels.get((risk.likelihood.id, risk.impact.id), False)

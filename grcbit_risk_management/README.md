@@ -9,9 +9,8 @@ objectives, products/services, strategic risks and links to existing asset
 catalogs. Submit a profile for review and approve it from its form; reopening a
 profile as draft clears its approval. Obsolete profiles are archived.
 
-On upgrade, existing profile text is converted to HTML as literal text. The
-company on existing profiles defaults to the current company during the upgrade;
-verify it when using multiple companies. Existing objectives, products/services
+On upgrade from versions earlier than 19.0.2.5.0, existing profile text is
+converted to HTML as literal text. Existing objectives, products/services
 and strategic risks remain unassigned because older versions did not associate
 them with a profile. Assign their **Perfil organizacional** in their existing
 catalog forms; they then appear in the corresponding profile tab. Archived
@@ -21,6 +20,28 @@ names `company.objective`, `company.product.service`, `company.risk` and
 `organizational.profile` are unchanged; their older Python definitions have
 been replaced rather than introducing duplicate models. Legacy profile,
 objective and risk names that were empty remain empty and should be completed.
+
+Issue categories are configurable under **Context > Categorías de cuestiones**;
+existing category selections are migrated to that catalog. Dates in the profile
+use the numeric format of the user's language so the year is shown.
+
+Starting with 19.0.2.6.0, company and profile owner are no longer profile
+fields; the owner fields on issues, stakeholders, requirements and
+products/services are also removed. Old values remain in legacy database
+columns. Objective and strategic-risk owners and profile approvers are employees.
+During upgrade, a user is matched to their employee in the former profile's
+company, or in the user's company for unassigned objectives and risks. If no
+match exists, the employee is left empty and the previous login is shown on the
+record for manual assignment; an unmatched historical approver can be edited
+on the profile. A new approval requires the current user to have an employee
+in the current company.
+
+The strategic risk level is computed from the active inherent risk matrix and
+is empty with a warning if the chosen probability/impact combination is missing.
+Historical likelihood and impact values are mapped to their catalog levels by
+numeric value. The former free-text residual risk is kept read-only as
+**Riesgo residual anterior**; it is not the calculated inherent risk level.
+The original likelihood, impact and user IDs remain in legacy database columns.
 
 Risk management catalog actions open in list view and offer list and form views.
 Many-to-many selectors link existing records without creating records from the selector.
