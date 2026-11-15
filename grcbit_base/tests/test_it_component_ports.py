@@ -64,6 +64,8 @@ class TestItComponentPorts(TransactionCase):
 
     def test_component_port_views_expose_editable_details(self):
         arch = etree.fromstring(self.env.ref('grcbit_base.it_inventory_form').arch_db)
+        component_list = arch.xpath("//page[@name='it_component']/field[@name='it_component_ids']/list")[0]
+        self.assertEqual(component_list.get('open_form_view'), '1')
         lists = arch.xpath("//field[@name='it_component_ids']/form/field[@name='tcp_inventory_ids']/list")
         self.assertEqual(len(lists), 1)
         self.assertEqual(lists[0].get('editable'), 'bottom')
@@ -76,6 +78,27 @@ class TestItComponentPorts(TransactionCase):
             component_arch = etree.fromstring(self.env.ref('grcbit_base.' + view_id).arch_db)
             for field in ('business_justification', 'is_open'):
                 self.assertTrue(component_arch.xpath("//field[@name='%s' and not(@readonly)]" % field))
+
+    def test_inventory_form_layout_and_record_navigation(self):
+        forms = (
+            ('it_inventory_form', ('name', 'description'), ('environment', 'users_qty')),
+            ('data_inventory_form', ('name', 'description'), ('data_classification_id', 'owner')),
+        )
+        for view_name, left, right in forms:
+            with self.subTest(view=view_name):
+                arch = etree.fromstring(self.env.ref('grcbit_base.' + view_name).arch_db)
+                groups = arch.xpath('/form/sheet/group/group')
+                self.assertEqual(len(groups), 2)
+                self.assertEqual(groups[0].xpath('./field/@name'), list(left))
+                self.assertEqual(groups[1].xpath('./field/@name'), list(right))
+
+        arch = etree.fromstring(self.env.ref('grcbit_base.data_inventory_form').arch_db)
+        for page in ('business_process', 'it_inventory', 'third_party', 'security_requirement'):
+            with self.subTest(page=page):
+                lists = arch.xpath("//page[@name='%s']/field/list" % page)
+                self.assertEqual(len(lists), 1)
+                self.assertEqual(lists[0].get('editable'), 'bottom')
+                self.assertEqual(lists[0].get('open_form_view'), '1')
 
     def test_data_inventory_vendor_labels(self):
         arch = etree.fromstring(self.env.ref('grcbit_base.data_inventory_form').arch_db)

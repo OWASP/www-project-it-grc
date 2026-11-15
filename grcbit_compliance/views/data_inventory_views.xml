@@ -9,7 +9,7 @@
                 <xpath expr="//notebook" position="inside">
                     <page name="compliance_version" string="Compliance">
                         <field name="data_inventory_compliance_version_ids" string="Compliance">
-                            <list editable="bottom">
+                            <list editable="bottom" open_form_view="1">
                                 <field name="compliance_version_id" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}"/>
                                 <field name="description" />
                             </list>
