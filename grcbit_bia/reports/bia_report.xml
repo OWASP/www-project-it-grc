@@ -1,0 +1,24 @@
+<odoo>
+  <record id="action_report_bia" model="ir.actions.report">
+    <field name="name">Business Impact Analysis</field><field name="model">grc.bia.analysis</field>
+    <field name="report_type">qweb-pdf</field><field name="report_name">grcbit_bia.report_bia_document</field>
+    <field name="report_file">grcbit_bia.report_bia_document</field><field name="binding_model_id" ref="model_grc_bia_analysis"/>
+  </record>
+  <template id="report_bia_document">
+    <t t-call="web.html_container"><t t-foreach="docs" t-as="doc"><t t-call="web.external_layout">
+      <div class="page">
+        <h2><span t-field="doc.code"/> - <span t-field="doc.name"/></h2>
+        <p>Process: <span t-field="doc.process_id"/> | Version: <span t-field="doc.version"/> | Status: <span t-field="doc.state"/></p>
+        <h3>Scope</h3><div t-field="doc.scope"/>
+        <h3>Continuity objectives</h3>
+        <p>RTO: <span t-field="doc.rto_value"/> <span t-field="doc.rto_unit"/> | MTPD: <span t-field="doc.mtpd_value"/> <span t-field="doc.mtpd_unit"/></p>
+        <p>MBCO: <span t-field="doc.minimum_capacity"/> (<span t-field="doc.mbco_percentage"/>%)</p>
+        <div t-field="doc.objectives_justification"/>
+        <h3>Impact assessments</h3>
+        <table class="table table-sm"><thead><tr><th>Scenario</th><th>Horizon</th><th>Category</th><th>Level</th></tr></thead>
+          <tbody><tr t-foreach="doc.assessment_ids" t-as="assessment"><td><span t-field="assessment.scenario_id"/></td><td><span t-field="assessment.horizon_id"/></td><td><span t-field="assessment.category_id"/></td><td><span t-field="assessment.impact_level_id"/></td></tr></tbody>
+        </table>
+      </div>
+    </t></t></t>
+  </template>
+</odoo>

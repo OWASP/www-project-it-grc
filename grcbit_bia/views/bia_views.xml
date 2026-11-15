@@ -1,0 +1,184 @@
+<odoo>
+  <record id="view_grc_bia_analysis_list" model="ir.ui.view">
+    <field name="name">grc.bia.analysis.list</field><field name="model">grc.bia.analysis</field>
+    <field name="arch" type="xml">
+      <list><field name="code"/><field name="name"/><field name="process_id"/><field name="company_id" groups="base.group_multi_company"/>
+        <field name="version"/><field name="analysis_date" options="{'numeric': True}"/><field name="state" widget="badge"/><field name="is_current"/>
+        <field name="next_review_date" options="{'numeric': True}"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_grc_bia_analysis_form" model="ir.ui.view">
+    <field name="name">grc.bia.analysis.form</field><field name="model">grc.bia.analysis</field>
+    <field name="arch" type="xml">
+      <form>
+        <header>
+          <button name="action_start_assessment" type="object" string="Start assessment" class="btn-primary" invisible="state != 'draft'" groups="grcbit_bia.group_bia_analyst"/>
+          <button name="action_submit_review" type="object" string="Submit for review" class="btn-primary" invisible="state not in ('draft', 'in_assessment')" groups="grcbit_bia.group_bia_analyst"/>
+          <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'pending_review'" groups="grcbit_bia.group_bia_approver"/>
+          <button name="action_reject" type="object" string="Return to draft" invisible="state != 'pending_review'" groups="grcbit_bia.group_bia_approver"/>
+          <button name="action_create_new_version" type="object" string="New version" invisible="state not in ('approved', 'expired', 'superseded')" groups="grcbit_bia.group_bia_manager"/>
+          <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('draft', 'in_assessment', 'pending_review')" groups="grcbit_bia.group_bia_manager"/>
+          <button name="action_print_bia" type="object" string="Print"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,in_assessment,pending_review,approved,superseded,expired,cancelled"/>
+        </header>
+        <sheet>
+          <div class="oe_title"><h1><field name="name" readonly="state not in ('draft', 'in_assessment')"/></h1></div>
+          <group>
+            <group>
+              <field name="code"/><field name="process_id" readonly="state not in ('draft', 'in_assessment')"/>
+              <field name="company_id" groups="base.group_multi_company" readonly="state not in ('draft', 'in_assessment')"/>
+              <field name="version" readonly="1"/><field name="previous_version_id" readonly="1"/><field name="is_current" readonly="1"/>
+            </group>
+            <group>
+              <field name="owner_id" readonly="state not in ('draft', 'in_assessment')"/>
+              <field name="analyst_id" readonly="state not in ('draft', 'in_assessment')"/>
+              <field name="approver_id" readonly="state not in ('draft', 'in_assessment')"/>
+              <field name="participant_ids" widget="many2many_tags" readonly="state not in ('draft', 'in_assessment')"/>
+              <field name="analysis_date" options="{'numeric': True}" readonly="state not in ('draft', 'in_assessment')"/>
+              <field name="approval_date" options="{'numeric': True}"/><field name="next_review_date" options="{'numeric': True}" readonly="state not in ('draft', 'in_assessment')"/>
+              <field name="review_interval_months" readonly="state not in ('draft', 'in_assessment')"/><field name="completeness_percentage" widget="progressbar"/>
+            </group>
+          </group>
+          <notebook>
+            <page name="scope" string="Scope and context">
+              <group><field name="scope" readonly="state not in ('draft', 'in_assessment')"/><field name="assumptions" readonly="state not in ('draft', 'in_assessment')"/>
+                <field name="exclusions" readonly="state not in ('draft', 'in_assessment')"/><field name="methodology" readonly="state not in ('draft', 'in_assessment')"/>
+                <field name="operating_schedule" readonly="state not in ('draft', 'in_assessment')"/>
+                <field name="normal_capacity" readonly="state not in ('draft', 'in_assessment')"/><field name="capacity_uom" readonly="state not in ('draft', 'in_assessment')"/>
+                <field name="maximum_backlog" readonly="state not in ('draft', 'in_assessment')"/><field name="backlog_uom" readonly="state not in ('draft', 'in_assessment')"/>
+              </group>
+            </page>
+            <page name="scenarios" string="Scenarios and horizons">
+              <field name="scenario_ids" readonly="state not in ('draft', 'in_assessment')">
+                <list editable="bottom" open_form_view="1"><field name="name"/><field name="scenario_type"/><field name="initial_capacity_percentage"/><field name="description"/></list>
+                <form><group><field name="name"/><field name="scenario_type"/><field name="description"/><field name="trigger_condition"/>
+                  <field name="affected_scope"/><field name="initial_capacity_percentage"/><field name="assumptions"/></group></form>
+              </field>
+              <field name="horizon_ids" readonly="state not in ('draft', 'in_assessment')">
+                <list editable="bottom"><field name="value"/><field name="unit"/><field name="hours" readonly="1"/></list>
+              </field>
+            </page>
+            <page name="impacts" string="Impact assessment">
+              <field name="assessment_ids" readonly="state not in ('draft', 'in_assessment')">
+                <list editable="bottom" open_form_view="1">
+                  <field name="scenario_id" domain="[('analysis_id', '=', parent.id)]"/>
+                  <field name="horizon_id" domain="[('analysis_id', '=', parent.id)]"/>
+                  <field name="category_id"/><field name="impact_level_id"/><field name="financial_amount"/>
+                </list>
+                <form><group>
+                  <field name="scenario_id" domain="[('analysis_id', '=', parent.id)]"/><field name="horizon_id" domain="[('analysis_id', '=', parent.id)]"/>
+                  <field name="category_id"/><field name="impact_level_id"/><field name="description"/><field name="currency_id" invisible="1"/>
+                  <field name="financial_amount"/><field name="assumptions"/><field name="evidence"/><field name="evaluator_id"/>
+                </group></form>
+              </field>
+              <group><field name="maximum_impact_level_id"/><field name="maximum_impact_score"/><field name="first_unacceptable_assessment_id"/>
+                <field name="suggested_rto_hours"/><field name="suggested_mtpd_hours"/>
+                <button name="action_apply_suggestions" type="object" string="Apply suggestions" invisible="state not in ('draft', 'in_assessment')" groups="grcbit_bia.group_bia_analyst"/>
+              </group>
+            </page>
+            <page name="objectives" string="Continuity objectives">
+              <group>
+                <field name="rto_value" readonly="state not in ('draft', 'in_assessment')"/><field name="rto_unit" readonly="state not in ('draft', 'in_assessment')"/><field name="rto_hours"/>
+                <field name="mtpd_value" readonly="state not in ('draft', 'in_assessment')"/><field name="mtpd_unit" readonly="state not in ('draft', 'in_assessment')"/><field name="mtpd_hours"/>
+                <field name="normal_recovery_value" readonly="state not in ('draft', 'in_assessment')"/><field name="normal_recovery_unit" readonly="state not in ('draft', 'in_assessment')"/><field name="normal_recovery_hours"/>
+                <field name="minimum_capacity" readonly="state not in ('draft', 'in_assessment')"/><field name="mbco_percentage"/><field name="minimum_service_description" readonly="state not in ('draft', 'in_assessment')"/>
+                <field name="objectives_justification" readonly="state not in ('draft', 'in_assessment')"/>
+              </group>
+            </page>
+            <page name="critical_periods" string="Critical periods">
+              <field name="critical_period_ids" readonly="state not in ('draft', 'in_assessment')">
+                <list editable="bottom" open_form_view="1"><field name="name"/><field name="period_type"/><field name="start_date"/><field name="end_date"/><field name="description"/></list>
+                <form><group><field name="name"/><field name="period_type"/><field name="start_date"/><field name="end_date"/><field name="description"/>
+                  <field name="rto_override_value"/><field name="rto_override_unit"/><field name="rto_override_hours"/><field name="minimum_capacity_override"/></group></form>
+              </field>
+            </page>
+            <page name="workarounds" string="Alternate procedures">
+              <field name="workaround_ids" readonly="state not in ('draft', 'in_assessment')">
+                <list editable="bottom" open_form_view="1"><field name="name"/><field name="description"/><field name="capacity_percentage"/><field name="tested"/></list>
+                <form><group><field name="name"/><field name="description"/><field name="activation_time_value"/><field name="activation_time_unit"/>
+                  <field name="maximum_duration_value"/><field name="maximum_duration_unit"/><field name="capacity_percentage"/><field name="limitations"/>
+                  <field name="activation_authority_id"/><field name="procedure_document" filename="procedure_filename"/><field name="procedure_filename" invisible="1"/>
+                  <field name="tested"/><field name="last_test_date"/><field name="test_result"/></group></form>
+              </field>
+            </page>
+            <page name="resources" string="Resources and dependencies">
+              <field name="resource_ids" readonly="state not in ('draft', 'in_assessment')">
+                <list editable="bottom" open_form_view="1"><field name="name"/><field name="resource_type"/><field name="quantity"/><field name="uom"/><field name="responsible_id"/></list>
+                <form><group><field name="name"/><field name="resource_type"/><field name="quantity"/><field name="uom"/><field name="required_by_value"/>
+                  <field name="required_by_unit"/><field name="responsible_id"/><field name="source"/><field name="notes"/></group></form>
+              </field>
+              <field name="dependency_ids" readonly="state not in ('draft', 'in_assessment')">
+                <list editable="bottom" open_form_view="1"><field name="related_process_id"/><field name="direction"/><field name="dependency_type"/><field name="description"/></list>
+                <form><group><field name="related_process_id"/><field name="direction"/><field name="dependency_type"/><field name="description"/>
+                  <field name="tolerance_value"/><field name="tolerance_unit"/><field name="workaround"/></group></form>
+              </field>
+            </page>
+            <page name="assets" string="IT, data and vendors">
+              <field name="it_relation_ids" readonly="state not in ('draft', 'in_assessment')">
+                <list editable="bottom" open_form_view="1"><field name="it_inventory_id"/><field name="role"/><field name="criticality"/><field name="recovery_priority"/></list>
+                <form><group><field name="it_inventory_id"/><field name="role"/><field name="criticality"/><field name="minimum_requirement"/>
+                  <field name="recovery_priority"/><field name="required_by_value"/><field name="required_by_unit"/><field name="workaround"/></group></form>
+              </field>
+              <field name="data_relation_ids" readonly="state not in ('draft', 'in_assessment')">
+                <list editable="bottom" open_form_view="1"><field name="data_inventory_id"/><field name="role"/><field name="criticality"/><field name="recovery_priority"/></list>
+                <form><group><field name="data_inventory_id"/><field name="role"/><field name="criticality"/><field name="minimum_requirement"/>
+                  <field name="recovery_priority"/><field name="required_by_value"/><field name="required_by_unit"/><field name="notes"/></group></form>
+              </field>
+              <field name="third_party_relation_ids" readonly="state not in ('draft', 'in_assessment')">
+                <list editable="bottom" open_form_view="1"><field name="third_party_id"/><field name="service"/><field name="criticality"/><field name="recovery_priority"/></list>
+                <form><group><field name="third_party_id"/><field name="service"/><field name="criticality"/><field name="minimum_service_level"/>
+                  <field name="recovery_priority"/><field name="required_by_value"/><field name="required_by_unit"/><field name="alternate_supplier"/><field name="notes"/></group></form>
+              </field>
+            </page>
+            <page name="actions" string="Improvement actions">
+              <field name="action_ids" readonly="state not in ('draft', 'in_assessment')">
+                <list editable="bottom" open_form_view="1"><field name="name"/><field name="responsible_id"/><field name="due_date"/><field name="state"/><field name="description"/></list>
+                <form><group><field name="name"/><field name="description"/><field name="responsible_id"/><field name="due_date"/><field name="priority"/>
+                  <field name="state"/><field name="source"/><field name="is_relevant"/><field name="evidence"/></group></form>
+              </field>
+            </page>
+            <page name="history" string="History"><field name="history_ids" readonly="1">
+              <list><field name="from_state"/><field name="to_state"/><field name="changed_by_id"/><field name="changed_on"/><field name="notes"/></list>
+            </field></page>
+          </notebook>
+        </sheet><chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="action_grc_bia_analysis" model="ir.actions.act_window"><field name="name">Business Impact Analyses</field><field name="res_model">grc.bia.analysis</field><field name="view_mode">list,form</field></record>
+  <record id="view_bia_category_list" model="ir.ui.view"><field name="name">bia.category.list</field><field name="model">grc.bia.impact.category</field><field name="arch" type="xml">
+    <list><field name="name"/><field name="code"/><field name="company_id" groups="base.group_multi_company"/><field name="requires_financial_value"/></list>
+  </field></record>
+  <record id="view_bia_category_form" model="ir.ui.view"><field name="name">bia.category.form</field><field name="model">grc.bia.impact.category</field><field name="arch" type="xml">
+    <form><sheet><group><field name="name"/><field name="code"/><field name="company_id" groups="base.group_multi_company"/><field name="description"/><field name="guidance"/><field name="sequence"/><field name="requires_financial_value"/><field name="active"/></group></sheet></form>
+  </field></record>
+  <record id="action_bia_categories" model="ir.actions.act_window"><field name="name">Impact Categories</field><field name="res_model">grc.bia.impact.category</field><field name="view_mode">list,form</field></record>
+  <record id="view_bia_level_list" model="ir.ui.view"><field name="name">bia.level.list</field><field name="model">grc.bia.impact.level</field><field name="arch" type="xml">
+    <list><field name="name"/><field name="code"/><field name="score"/><field name="is_unacceptable"/><field name="company_id" groups="base.group_multi_company"/></list>
+  </field></record>
+  <record id="view_bia_level_form" model="ir.ui.view"><field name="name">bia.level.form</field><field name="model">grc.bia.impact.level</field><field name="arch" type="xml">
+    <form><sheet><group><field name="name"/><field name="code"/><field name="score"/><field name="is_unacceptable"/><field name="company_id" groups="base.group_multi_company"/><field name="description"/><field name="sequence"/><field name="active"/></group></sheet></form>
+  </field></record>
+  <record id="action_bia_levels" model="ir.actions.act_window"><field name="name">Impact Levels</field><field name="res_model">grc.bia.impact.level</field><field name="view_mode">list,form</field></record>
+  <record id="view_bia_action_list" model="ir.ui.view"><field name="name">bia.action.list</field><field name="model">grc.bia.action</field><field name="arch" type="xml">
+    <list><field name="name"/><field name="analysis_id"/><field name="responsible_id"/><field name="due_date"/><field name="priority"/><field name="state"/></list>
+  </field></record>
+  <record id="view_bia_action_form" model="ir.ui.view"><field name="name">bia.action.form</field><field name="model">grc.bia.action</field><field name="arch" type="xml">
+    <form><header>
+      <button name="action_start" type="object" string="Start" invisible="state != 'open'" groups="grcbit_bia.group_bia_analyst"/>
+      <button name="action_done" type="object" string="Done" invisible="state not in ('open', 'in_progress')" groups="grcbit_bia.group_bia_analyst"/>
+      <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('open', 'in_progress')" groups="grcbit_bia.group_bia_analyst"/>
+      <field name="state" widget="statusbar"/>
+    </header><sheet><group>
+      <field name="analysis_id"/><field name="name"/><field name="description"/><field name="responsible_id"/>
+      <field name="due_date"/><field name="priority"/><field name="source"/><field name="is_relevant"/><field name="completion_date"/><field name="evidence"/>
+    </group></sheet><chatter/></form>
+  </field></record>
+  <record id="action_bia_improvements" model="ir.actions.act_window"><field name="name">Improvement Actions</field><field name="res_model">grc.bia.action</field><field name="view_mode">list,form</field></record>
+  <menuitem id="menu_bia" name="Business Impact Analysis" parent="grcbit_base.menu_root" sequence="5" groups="grcbit_bia.group_bia_reader"/>
+  <menuitem id="menu_bia_analyses" name="Analyses" parent="menu_bia" action="action_grc_bia_analysis" sequence="1"/>
+  <menuitem id="menu_bia_actions" name="Improvement Actions" parent="menu_bia" action="action_bia_improvements" sequence="2"/>
+  <menuitem id="menu_bia_categories" name="Impact Categories" parent="menu_bia" action="action_bia_categories" sequence="2" groups="grcbit_bia.group_bia_manager"/>
+  <menuitem id="menu_bia_levels" name="Impact Levels" parent="menu_bia" action="action_bia_levels" sequence="3" groups="grcbit_bia.group_bia_manager"/>
+</odoo>
