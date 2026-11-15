@@ -788,7 +788,6 @@
                 <div class="alert alert-warning" invisible="not likelihood or not impact or risk_level">No existe una combinación activa en la matriz de riesgo inherente.</div>
                 <field name="treatment_option"/>
                 <field name="treatment_plan"/>
-                <field name="legacy_residual_risk" invisible="not legacy_residual_risk"/>
                 <field name="acceptance_justification" invisible="treatment_option != 'accept'"/>
                 <field name="review_date"/>
             </group>
@@ -974,7 +973,6 @@
                     <field name="risk_level" readonly="1"/>
                     <div class="alert alert-warning" invisible="not likelihood or not impact or risk_level">No existe una combinación activa en la matriz de riesgo inherente.</div>
                     <field name="treatment_option"/><field name="treatment_plan"/>
-                    <field name="legacy_residual_risk" invisible="not legacy_residual_risk"/>
                     <field name="acceptance_justification" invisible="treatment_option != 'accept'"/><field name="review_date"/><field name="active"/>
                   </group></form>
                 </field>

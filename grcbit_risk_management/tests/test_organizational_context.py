@@ -92,11 +92,13 @@ class TestOrganizationalContext(TransactionCase):
         self.assertFalse(arch.xpath("/form/sheet/group//field[@name='company_id' or @name='owner_id']"))
         for view_name in ('organizational_profile_form', 'company_risk_form'):
             risk_arch = etree.fromstring(self.env.ref('grcbit_risk_management.' + view_name).arch_db)
+            self.assertFalse(risk_arch.xpath("//field[@name='legacy_residual_risk']"))
             self.assertEqual(
                 risk_arch.xpath("//field[@name='acceptance_justification']")[0].get('invisible'),
                 "treatment_option != 'accept'",
             )
             self.assertEqual(risk_arch.xpath("//field[@name='risk_level' and @readonly='1']")[0].get('readonly'), '1')
+        self.assertNotIn('legacy_residual_risk', self.env['company.risk']._fields)
 
     def test_configurable_issue_category_and_employee_owners(self):
         category = self.env['organizational.issue.category'].create({'name': 'Custom category'})

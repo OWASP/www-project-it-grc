@@ -39,8 +39,8 @@ in the current company.
 The strategic risk level is computed from the active inherent risk matrix and
 is empty with a warning if the chosen probability/impact combination is missing.
 Historical likelihood and impact values are mapped to their catalog levels by
-numeric value. The former free-text residual risk is kept read-only as
-**Riesgo residual anterior**; it is not the calculated inherent risk level.
+numeric value. Version 19.0.2.7.0 removes the former free-text residual risk
+and its stored values; it is not the calculated inherent risk level.
 The original likelihood, impact and user IDs remain in legacy database columns.
 
 Risk management catalog actions open in list view and offer list and form views.

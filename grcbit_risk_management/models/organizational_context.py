@@ -233,7 +233,6 @@ class CompanyRisk(models.Model):
     treatment_option = fields.Selection([("avoid", "Evitar"), ("mitigate", "Mitigar"), ("transfer", "Compartir / transferir"), ("accept", "Aceptar")], tracking=True)
     treatment_plan = fields.Html(string="Plan de tratamiento")
     risk_level = fields.Many2one("risk.level", string="Nivel de riesgo", compute="_compute_risk_level")
-    legacy_residual_risk = fields.Char(string="Riesgo residual anterior", readonly=True, copy=False)
     acceptance_justification = fields.Text(string="Justificación de aceptación")
     review_date = fields.Date(string="Fecha de revisión")
     active = fields.Boolean(default=True)
