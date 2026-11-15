@@ -237,6 +237,12 @@ class CompanyRisk(models.Model):
     review_date = fields.Date(string="Fecha de revisión")
     active = fields.Boolean(default=True)
 
+    @api.constrains("treatment_option", "acceptance_justification")
+    def _check_acceptance_justification(self):
+        for risk in self:
+            if risk.treatment_option == "accept" and not (risk.acceptance_justification or "").strip():
+                raise ValidationError(self.env._("La justificación de aceptación es obligatoria al aceptar el riesgo."))
+
     @api.depends("likelihood", "impact")
     def _compute_risk_level(self):
         combinations = self.env["inherent.risk.level"].search([

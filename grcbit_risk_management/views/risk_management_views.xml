@@ -788,7 +788,7 @@
                 <div class="alert alert-warning" invisible="not likelihood or not impact or risk_level">No existe una combinación activa en la matriz de riesgo inherente.</div>
                 <field name="treatment_option"/>
                 <field name="treatment_plan"/>
-                <field name="acceptance_justification" invisible="treatment_option != 'accept'"/>
+                <field name="acceptance_justification" invisible="treatment_option != 'accept'" required="treatment_option == 'accept'"/>
                 <field name="review_date"/>
             </group>
             <chatter/>
@@ -962,6 +962,7 @@
                   <list editable="bottom" open_form_view="1">
                     <field name="risk_name" required="1"/><field name="owner_id"/>
                     <field name="likelihood"/><field name="impact"/><field name="risk_level"/><field name="treatment_option"/>
+                    <field name="acceptance_justification" invisible="treatment_option != 'accept'" required="treatment_option == 'accept'"/>
                   </list>
                   <form><group>
                     <field name="risk_name" required="1"/><field name="owner_id"/>
@@ -973,7 +974,7 @@
                     <field name="risk_level" readonly="1"/>
                     <div class="alert alert-warning" invisible="not likelihood or not impact or risk_level">No existe una combinación activa en la matriz de riesgo inherente.</div>
                     <field name="treatment_option"/><field name="treatment_plan"/>
-                    <field name="acceptance_justification" invisible="treatment_option != 'accept'"/><field name="review_date"/><field name="active"/>
+                    <field name="acceptance_justification" invisible="treatment_option != 'accept'" required="treatment_option == 'accept'"/><field name="review_date"/><field name="active"/>
                   </group></form>
                 </field>
               </page>

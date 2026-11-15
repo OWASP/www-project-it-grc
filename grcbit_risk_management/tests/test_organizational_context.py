@@ -93,12 +93,39 @@ class TestOrganizationalContext(TransactionCase):
         for view_name in ('organizational_profile_form', 'company_risk_form'):
             risk_arch = etree.fromstring(self.env.ref('grcbit_risk_management.' + view_name).arch_db)
             self.assertFalse(risk_arch.xpath("//field[@name='legacy_residual_risk']"))
-            self.assertEqual(
-                risk_arch.xpath("//field[@name='acceptance_justification']")[0].get('invisible'),
-                "treatment_option != 'accept'",
-            )
+            fields = risk_arch.xpath("//field[@name='acceptance_justification']")
+            self.assertEqual(len(fields), 2 if view_name == 'organizational_profile_form' else 1)
+            for field in fields:
+                self.assertEqual(field.get('invisible'), "treatment_option != 'accept'")
+                self.assertEqual(field.get('required'), "treatment_option == 'accept'")
             self.assertEqual(risk_arch.xpath("//field[@name='risk_level' and @readonly='1']")[0].get('readonly'), '1')
         self.assertNotIn('legacy_residual_risk', self.env['company.risk']._fields)
+
+    def test_accepting_risk_requires_justification(self):
+        Risk = self.env['company.risk']
+        for justification in (False, '', ' \n\t'):
+            with self.subTest(justification=justification):
+                with self.assertRaises(ValidationError), self.cr.savepoint():
+                    Risk.create({
+                        'risk_name': 'Invalid accepted risk',
+                        'treatment_option': 'accept',
+                        'acceptance_justification': justification,
+                    })
+        risk = Risk.create({'risk_name': 'Risk', 'treatment_option': 'mitigate'})
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            risk.write({'treatment_option': 'accept'})
+        risk.write({'treatment_option': 'accept', 'acceptance_justification': 'Risk within tolerance'})
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            risk.write({'acceptance_justification': '  '})
+        risk.write({'treatment_option': 'transfer', 'acceptance_justification': False})
+        self.assertFalse(risk.acceptance_justification)
+        with Form(self.env['organizational.profile'], view='grcbit_risk_management.organizational_profile_form') as form:
+            form.name = 'Profile with accepted risk'
+            with form.risk_ids.new() as accepted:
+                accepted.risk_name = 'Accepted risk'
+                accepted.treatment_option = 'accept'
+                accepted.acceptance_justification = 'Risk within tolerance'
+        self.assertEqual(form.record.risk_ids.acceptance_justification, 'Risk within tolerance')
 
     def test_configurable_issue_category_and_employee_owners(self):
         category = self.env['organizational.issue.category'].create({'name': 'Custom category'})

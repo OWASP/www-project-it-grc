@@ -42,6 +42,9 @@ Historical likelihood and impact values are mapped to their catalog levels by
 numeric value. Version 19.0.2.7.0 removes the former free-text residual risk
 and its stored values; it is not the calculated inherent risk level.
 The original likelihood, impact and user IDs remain in legacy database columns.
+When a strategic risk's treatment is **Aceptar**, an acceptance justification
+is required. Existing accepted risks without one must be completed when their
+treatment or justification is edited.
 
 Risk management catalog actions open in list view and offer list and form views.
 Many-to-many selectors link existing records without creating records from the selector.
