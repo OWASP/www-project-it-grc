@@ -680,6 +680,7 @@
         <list multi_edit="1">
           <field name="objective_name"/>
           <field name="objective_description"/>
+          <field name="profile_id"/>
         </list>
       </field>
     </record>
@@ -692,6 +693,12 @@
             <group>
                 <field name="objective_name"/>
                 <field name="objective_description"/>
+                <field name="profile_id"/>
+                <field name="owner_id"/>
+                <field name="target"/>
+                <field name="target_date"/>
+                <field name="indicator"/>
+                <field name="status"/>
             </group>
             <chatter/>
           </sheet>
@@ -762,10 +769,21 @@
           <sheet>
             <group>
                 <field name="risk_name"/>
+                <field name="profile_id"/>
+                <field name="owner_id"/>
                 <field name="company_objective_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}"/>
                 <field name="risk_classification" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}"/>
                 <field name="risk_description"/>
                 <field name="risk_consequence"/>
+                <field name="source"/>
+                <field name="existing_controls"/>
+                <field name="likelihood"/>
+                <field name="impact"/>
+                <field name="treatment_option"/>
+                <field name="treatment_plan"/>
+                <field name="residual_risk"/>
+                <field name="acceptance_justification"/>
+                <field name="review_date"/>
             </group>
             <chatter/>
           </sheet>
@@ -823,13 +841,10 @@
       <field name="arch" type="xml">
         <list>
           <field name="name" />
-          <field name="description"/>
-	  <!--
-          <field name="business_market"/>
-          <field name="business_compliance"/>
-          <field name="business_geopolitical"/>
-          <field name="business_corporate"/
-	  -->
+          <field name="company_id"/>
+          <field name="owner_id"/>
+          <field name="state" widget="badge"/>
+          <field name="next_review_date"/>
         </list>
       </field>
     </record>
@@ -838,15 +853,131 @@
       <field name="model">organizational.profile</field>
       <field name="arch" type="xml">
         <form>
+          <header>
+            <button name="action_submit_review" type="object" string="Enviar a revisión" invisible="state != 'draft'" class="btn-primary"/>
+            <button name="action_approve" type="object" string="Aprobar" invisible="state != 'review'" class="btn-primary"/>
+            <button name="action_reset_draft" type="object" string="Volver a borrador" invisible="state == 'draft'"/>
+            <button name="action_obsolete" type="object" string="Marcar obsoleto" invisible="state == 'obsolete'"/>
+            <field name="state" widget="statusbar" statusbar_visible="draft,review,approved,obsolete"/>
+          </header>
           <sheet>
             <group>
-                <field name="name" />
+                <group>
+                  <field name="name" required="1"/>
+                  <field name="company_id"/>
+                  <field name="owner_id"/>
+                </group>
+                <group>
+                  <field name="review_date"/>
+                  <field name="next_review_date"/>
+                  <field name="approved_by_id"/>
+                  <field name="approved_date"/>
+                  <field name="active" invisible="1"/>
+                </group>
+            </group>
+            <notebook>
+              <page name="general_context" string="Contexto">
                 <field name="description"/>
+                <field name="purpose"/>
+                <field name="scope_description"/>
+                <field name="business_corporate"/>
                 <field name="business_market"/>
                 <field name="business_compliance"/>
                 <field name="business_geopolitical"/>
-                <field name="business_corporate"/>
-            </group>
+                <field name="technology_context"/>
+                <field name="environmental_context"/>
+              </page>
+              <page name="issues" string="Cuestiones internas y externas">
+                <field name="issue_ids">
+                  <list editable="bottom" open_form_view="1">
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/><field name="issue_type"/><field name="category"/>
+                    <field name="relevance"/><field name="owner_id"/>
+                  </list>
+                  <form><group>
+                    <field name="name"/><field name="issue_type"/><field name="category"/>
+                    <field name="description"/><field name="relevance"/><field name="impact"/>
+                    <field name="evidence"/><field name="owner_id"/><field name="active"/>
+                  </group></form>
+                </field>
+              </page>
+              <page name="stakeholders" string="Partes interesadas">
+                <field name="stakeholder_ids">
+                  <list editable="bottom" open_form_view="1">
+                    <field name="name"/><field name="stakeholder_type"/><field name="influence"/><field name="owner_id"/>
+                  </list>
+                  <form><group>
+                    <field name="name"/><field name="stakeholder_type"/><field name="needs_expectations"/>
+                    <field name="influence"/><field name="communication"/><field name="owner_id"/><field name="active"/>
+                  </group></form>
+                </field>
+              </page>
+              <page name="requirements" string="Requisitos aplicables">
+                <field name="requirement_ids">
+                  <list editable="bottom" open_form_view="1">
+                    <field name="name"/><field name="requirement_type"/>
+                    <field name="stakeholder_id" domain="[('profile_id', '=', parent.id)]"/>
+                    <field name="status"/><field name="owner_id"/>
+                  </list>
+                  <form><group>
+                    <field name="name"/><field name="requirement_type"/>
+                    <field name="stakeholder_id" domain="[('profile_id', '=', parent.id)]"/>
+                    <field name="description"/><field name="evidence"/><field name="owner_id"/>
+                    <field name="status"/><field name="justification"/><field name="active"/>
+                  </group></form>
+                </field>
+              </page>
+              <page name="objectives" string="Objetivos">
+                <field name="objective_ids">
+                  <list editable="bottom" open_form_view="1">
+                    <field name="objective_name" required="1"/><field name="owner_id"/>
+                    <field name="target_date"/><field name="status"/>
+                  </list>
+                  <form><group>
+                    <field name="objective_name" required="1"/><field name="objective_description"/>
+                    <field name="owner_id"/><field name="target"/><field name="target_date"/>
+                    <field name="indicator"/><field name="status"/><field name="active"/>
+                  </group></form>
+                </field>
+              </page>
+              <page name="products_services" string="Productos y servicios">
+                <field name="product_service_ids">
+                  <list editable="bottom" open_form_view="1">
+                    <field name="name"/><field name="type_product_service"/>
+                    <field name="criticality"/><field name="owner_id"/>
+                  </list>
+                  <form><group>
+                    <field name="name"/><field name="type_product_service"/><field name="description"/>
+                    <field name="owner_id"/><field name="criticality"/><field name="dependencies"/><field name="active"/>
+                  </group></form>
+                </field>
+              </page>
+              <page name="risks" string="Riesgos">
+                <field name="risk_ids">
+                  <list editable="bottom" open_form_view="1">
+                    <field name="risk_name" required="1"/><field name="owner_id"/>
+                    <field name="likelihood"/><field name="impact"/><field name="treatment_option"/>
+                  </list>
+                  <form><group>
+                    <field name="risk_name" required="1"/><field name="owner_id"/>
+                    <field name="company_objective_id" widget="many2many_tags" options="{'no_create': True}"/>
+                    <field name="risk_classification" widget="many2many_tags" options="{'no_create': True}"/>
+                    <field name="risk_description"/><field name="risk_consequence"/><field name="source"/>
+                    <field name="existing_controls"/><field name="likelihood"/><field name="impact"/>
+                    <field name="treatment_option"/><field name="treatment_plan"/><field name="residual_risk"/>
+                    <field name="acceptance_justification"/><field name="review_date"/><field name="active"/>
+                  </group></form>
+                </field>
+              </page>
+              <page name="related_assets" string="Activos y relaciones">
+                <group>
+                  <field name="it_asset_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                  <field name="process_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                  <field name="third_party_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                  <field name="data_inventory_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                </group>
+              </page>
+            </notebook>
             <chatter/>
           </sheet>
         </form>

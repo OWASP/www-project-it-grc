@@ -327,39 +327,3 @@ class ResidualRiskLevel(models.Model):
     residual_risk_level_name = fields.Char(related='residual_risk_level_id.name', string=_('Residual Risk'), required=True)
     residual_risk_level_value = fields.Integer(related='residual_risk_level_id.value')
     active = fields.Boolean(default=True)
-
-class CompanyObjective(models.Model):
-    _name = 'company.objective'
-    _inherit = ["mail.thread", "mail.activity.mixin"]
-    _rec_name ='objective_name'
-
-    objective_name = fields.Char(string="Name")
-    objective_description = fields.Text(string="Description")
-    active = fields.Boolean(default=True)
-
-class CompanyRisk(models.Model):
-    _name = 'company.risk'
-    _description = 'Strategic Risk'
-    _inherit = ["mail.thread", "mail.activity.mixin"]
-    _rec_name ='risk_name'
-
-    risk_name = fields.Char(string="Name")
-    risk_description = fields.Html(string="Description")
-    risk_consequence = fields.Html(string="Risk Consequence")
-    company_objective_id = fields.Many2many('company.objective', string="Objective Affected")
-    risk_classification = fields.Many2many('risk.classification', string="Risk Category")
-    active = fields.Boolean(default=True)
-
-class OrganizationalProfile(models.Model):
-    _name = 'organizational.profile'
-    _description = 'Organizational Profile'
-    _inherit = ["mail.thread", "mail.activity.mixin"]
-    #_rec_name = 'description'
-
-    name = fields.Char(string="Name")
-    description = fields.Text(string="Description")
-    business_market = fields.Text(string="Business Market")
-    business_compliance = fields.Text(string="Business Compliance")
-    business_geopolitical = fields.Text(string="Business Geopolitical")
-    business_corporate = fields.Text(string="Business Corporate")
-    active = fields.Boolean(default=True)

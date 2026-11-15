@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from . import risk_management
 from . import controls
-from . import company_product_service
+from . import organizational_context
 from . import threat_scenario
 from . import vulnerability
 from . import vulnerability_risk_factor

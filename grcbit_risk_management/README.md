@@ -4,6 +4,24 @@
 Install the Python dependencies declared in its manifest (`cvss`, `json2table` and
 `requests`) in the Odoo environment before installing or upgrading the module.
 
+Organizational profiles centralize context, issues, stakeholders, requirements,
+objectives, products/services, strategic risks and links to existing asset
+catalogs. Submit a profile for review and approve it from its form; reopening a
+profile as draft clears its approval. Obsolete profiles are archived.
+
+On upgrade, existing profile text is converted to HTML as literal text. The
+company on existing profiles defaults to the current company during the upgrade;
+verify it when using multiple companies. Existing objectives, products/services
+and strategic risks remain unassigned because older versions did not associate
+them with a profile. Assign their **Perfil organizacional** in their existing
+catalog forms; they then appear in the corresponding profile tab. Archived
+records can be found with the Archived search filter. Record IDs and existing
+risk-factor, objective and risk-category relationships are retained. The model
+names `company.objective`, `company.product.service`, `company.risk` and
+`organizational.profile` are unchanged; their older Python definitions have
+been replaced rather than introducing duplicate models. Legacy profile,
+objective and risk names that were empty remain empty and should be completed.
+
 Risk management catalog actions open in list view and offer list and form views.
 Many-to-many selectors link existing records without creating records from the selector.
 Attachment uploads and form-only configuration wizards are unaffected.
