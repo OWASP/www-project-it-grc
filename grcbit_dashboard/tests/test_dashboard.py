@@ -1,10 +1,28 @@
+from pathlib import Path
+
 from odoo import Command
 from odoo.exceptions import ValidationError
 from odoo.tests import TransactionCase
 from odoo.tests.common import new_test_user
+from odoo.tools.translate import PoFileReader
 
 
 class TestRiskDashboard(TransactionCase):
+    def test_spanish_translation_file_is_readable_by_odoo(self):
+        path = Path(__file__).resolve().parents[1] / 'i18n' / 'es.po'
+        rows = list(PoFileReader(str(path)))
+        self.assertTrue(any(
+            row['type'] == 'code'
+            and row['src'] == 'Risk heat map'
+            and row['value'] == 'Mapa de calor de riesgos'
+            for row in rows
+        ))
+        self.assertTrue(any(
+            row['type'] == 'model' and row['imd_name'] == 'menu_executive_dashboard'
+            and row['value'] == 'Tablero ejecutivo'
+            for row in rows
+        ))
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()

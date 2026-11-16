@@ -13,83 +13,83 @@ msgstr ""
 #. module: grcbit_dashboard
 #: model:ir.actions.client,name:grcbit_dashboard.action_executive_dashboard
 #: model:ir.ui.menu,name:grcbit_dashboard.menu_executive_dashboard
-#: code:addons/grcbit_dashboard/static/src/dashboard.xml
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
 msgid "Executive Dashboard"
 msgstr "Tablero ejecutivo"
 
 #. module: grcbit_dashboard
-#: code:addons/grcbit_dashboard/static/src/dashboard.xml
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
 msgid "Risk heat map"
 msgstr "Mapa de calor de riesgos"
 
 #. module: grcbit_dashboard
-#: code:addons/grcbit_dashboard/static/src/dashboard.xml
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
 msgid "Number of active risk factors by inherent and residual risk level."
 msgstr "Número de factores de riesgo activos por nivel de riesgo inherente y residual."
 
 #. module: grcbit_dashboard
-#: code:addons/grcbit_dashboard/static/src/dashboard.xml
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
 msgid "Risk classification"
 msgstr "Clasificación de riesgo"
 
 #. module: grcbit_dashboard
-#: code:addons/grcbit_dashboard/static/src/dashboard.xml
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
 msgid "Risk assessment type"
 msgstr "Tipo de evaluación de riesgo"
 
 #. module: grcbit_dashboard
-#: code:addons/grcbit_dashboard/static/src/dashboard.xml
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
 msgid "Strategic risk"
 msgstr "Riesgo estratégico"
 
 #. module: grcbit_dashboard
-#: code:addons/grcbit_dashboard/static/src/dashboard.xml
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
 msgid "All"
 msgstr "Todos"
 
 #. module: grcbit_dashboard
-#: code:addons/grcbit_dashboard/static/src/dashboard.xml
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
 msgid "Total risk factors:"
 msgstr "Total de factores de riesgo:"
 
 #. module: grcbit_dashboard
-#: code:addons/grcbit_dashboard/static/src/dashboard.xml
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
 msgid "Rows: residual risk. Columns: inherent risk. Colors indicate residual severity."
 msgstr "Filas: riesgo residual. Columnas: riesgo inherente. Los colores indican la severidad residual."
 
 #. module: grcbit_dashboard
-#: code:addons/grcbit_dashboard/static/src/dashboard.xml
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
 msgid "Residual / Inherent"
 msgstr "Residual / Inherente"
 
 #. module: grcbit_dashboard
-#: code:addons/grcbit_dashboard/static/src/dashboard.js
-#: code:addons/grcbit_dashboard/static/src/dashboard.xml
+#: code:addons/grcbit_dashboard/static/src/dashboard.js:0
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
 msgid "Unknown"
 msgstr "Desconocido"
 
 #. module: grcbit_dashboard
-#: code:addons/grcbit_dashboard/static/src/dashboard.js
+#: code:addons/grcbit_dashboard/static/src/dashboard.js:0
 msgid "Not assessed / unknown"
 msgstr "Sin evaluar / desconocido"
 
 #. module: grcbit_dashboard
-#: code:addons/grcbit_dashboard/static/src/dashboard.xml
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
 msgid "Loading dashboard..."
 msgstr "Cargando tablero..."
 
 #. module: grcbit_dashboard
-#: code:addons/grcbit_dashboard/static/src/dashboard.js
-#: code:addons/grcbit_dashboard/static/src/dashboard.xml
+#: code:addons/grcbit_dashboard/static/src/dashboard.js:0
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
 msgid "Unable to load the risk dashboard."
 msgstr "No se pudo cargar el tablero de riesgos."
 
 #. module: grcbit_dashboard
-#: code:addons/grcbit_dashboard/static/src/dashboard.xml
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
 msgid "Retry"
 msgstr "Reintentar"
 
 #. module: grcbit_dashboard
-#: code:addons/grcbit_dashboard/models/risk_factor.py
+#: code:addons/grcbit_dashboard/models/risk_factor.py:0
 msgid "The selected dashboard filter is not available."
 msgstr "El filtro seleccionado del tablero no está disponible."
