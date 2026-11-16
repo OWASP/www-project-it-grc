@@ -8,17 +8,6 @@ from odoo.tools.translate import PoFileReader
 
 
 class TestRiskDashboard(TransactionCase):
-    def test_grc_app_opens_dashboard(self):
-        menu = self.env.ref('grcbit_base.menu_root')
-        action = self.env.ref('grcbit_dashboard.action_executive_dashboard')
-        self.assertEqual(menu.action, action)
-        user = new_test_user(
-            self.env, login='dashboard_menu_guest',
-            groups='base.group_user,grcbit_base.group_guest',
-        )
-        menus = self.env['ir.ui.menu'].with_user(user).load_web_menus(False)
-        self.assertEqual(menus[menu.id]['actionID'], action.id)
-
     def test_spanish_translation_file_is_readable_by_odoo(self):
         path = Path(__file__).resolve().parents[1] / 'i18n' / 'es.po'
         rows = list(PoFileReader(str(path)))

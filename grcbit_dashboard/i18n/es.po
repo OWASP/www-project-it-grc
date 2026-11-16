@@ -111,21 +111,6 @@ msgstr "El porcentaje es el promedio de todos los requisitos activos de objetivo
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
-msgid "Scroll horizontally to see all columns."
-msgstr "Desplácese horizontalmente para ver todas las columnas."
-
-#. module: grcbit_dashboard
-#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
-msgid "Low compliance"
-msgstr "Cumplimiento bajo"
-
-#. module: grcbit_dashboard
-#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
-msgid "High compliance"
-msgstr "Cumplimiento alto"
-
-#. module: grcbit_dashboard
-#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
 msgid "Compliance version"
 msgstr "Versión de cumplimiento"
 
