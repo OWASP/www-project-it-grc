@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-name="grcbit_dashboard.ExecutiveDashboard">
+    <div class="o_grc_dashboard o_action overflow-auto p-4">
+      <h1>Executive Dashboard</h1>
+      <h2 class="h4 mt-4">Risk heat map</h2>
+      <p>Number of active risk factors by inherent and residual risk level.</p>
+      <t t-if="state.data">
+        <div class="d-flex flex-wrap gap-3 mb-4">
+          <label>Risk classification
+            <select class="form-select" name="classification" t-att-value="state.filters.classification" t-on-change="onFilterChange">
+              <option value="">All</option>
+              <t t-foreach="state.data.options.classifications" t-as="option" t-key="option.id">
+                <option t-att-value="option.id" t-esc="option.name"/>
+              </t>
+            </select>
+          </label>
+          <label>Risk assessment type
+            <select class="form-select" name="assessment" t-att-value="state.filters.assessment" t-on-change="onFilterChange">
+              <option value="">All</option>
+              <t t-foreach="state.data.options.assessment_types" t-as="option" t-key="option.id">
+                <option t-att-value="option.id" t-esc="option.name"/>
+              </t>
+            </select>
+          </label>
+          <label>Strategic risk
+            <select class="form-select" name="company" t-att-value="state.filters.company" t-on-change="onFilterChange">
+              <option value="">All</option>
+              <t t-foreach="state.data.options.company_risks" t-as="option" t-key="option.id">
+                <option t-att-value="option.id" t-esc="option.name"/>
+              </t>
+            </select>
+          </label>
+        </div>
+        <p><strong>Total risk factors: <t t-esc="state.data.total"/></strong></p>
+        <div class="table-responsive">
+          <table class="table table-bordered o_grc_heatmap">
+            <caption>Rows: residual risk. Columns: inherent risk. Colors indicate residual severity.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Residual / Inherent</th>
+                <t t-foreach="state.data.levels" t-as="level" t-key="level.id">
+                  <th scope="col" t-esc="level.name"/>
+                </t>
+                <th scope="col">Unknown</th>
+              </tr>
+            </thead>
+            <tbody>
+              <t t-foreach="rows" t-as="row" t-key="row.id || 0">
+                <tr>
+                  <th scope="row" t-esc="row.name"/>
+                  <t t-foreach="row.cells" t-as="cell" t-key="cell.id">
+                    <td t-att-style="'background-color: ' + cell.color" t-esc="cell.count"/>
+                  </t>
+                </tr>
+              </t>
+            </tbody>
+          </table>
+        </div>
+      </t>
+      <p t-if="state.loading" role="status">Loading dashboard...</p>
+      <div t-if="state.error" role="alert">
+        <p>Unable to load the risk dashboard.</p>
+        <button class="btn btn-primary" t-on-click="load">Retry</button>
+      </div>
+    </div>
+  </t>
+</templates>

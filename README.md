@@ -14,6 +14,16 @@ The platform has the following functionalities:
 - ISMS: Information Security Management System (based on ISO27001:2022).
 - Compliance.
 
+## Executive Dashboard
+
+Install `grcbit_dashboard` to open the executive dashboard from the GRC menu.
+The first dashboard counts active risk factors by inherent and residual risk
+level, with filters for risk classification, assessment type and strategic
+risk. Classification follows the strategic risks linked to a risk factor,
+including both existing relationship types. Risks without a known residual
+level are shown separately rather than treated as low risk. The dashboard uses
+the current user's access rights and reads the existing risk calculations.
+
 ## **Asset Management**
 
 Assets that enable the organization to achieve business purposes are identified and managed consistent with their relative importance to organizational objectives and the organization’s risk strategy.

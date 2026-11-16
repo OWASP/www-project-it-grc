@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: grcbit_dashboard 19.0\n"
+"PO-Revision-Date: 2026-11-16 00:00+0000\n"
+"Last-Translator: grc4ciso\n"
+"Language-Team: Spanish\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"MIME-Version: 1.0\n"
+"Language: es\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: grcbit_dashboard
+#: model:ir.actions.client,name:grcbit_dashboard.action_executive_dashboard
+#: model:ir.ui.menu,name:grcbit_dashboard.menu_executive_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml
+msgid "Executive Dashboard"
+msgstr "Tablero ejecutivo"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml
+msgid "Risk heat map"
+msgstr "Mapa de calor de riesgos"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml
+msgid "Number of active risk factors by inherent and residual risk level."
+msgstr "Número de factores de riesgo activos por nivel de riesgo inherente y residual."
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml
+msgid "Risk classification"
+msgstr "Clasificación de riesgo"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml
+msgid "Risk assessment type"
+msgstr "Tipo de evaluación de riesgo"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml
+msgid "Strategic risk"
+msgstr "Riesgo estratégico"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml
+msgid "All"
+msgstr "Todos"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml
+msgid "Total risk factors:"
+msgstr "Total de factores de riesgo:"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml
+msgid "Rows: residual risk. Columns: inherent risk. Colors indicate residual severity."
+msgstr "Filas: riesgo residual. Columnas: riesgo inherente. Los colores indican la severidad residual."
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml
+msgid "Residual / Inherent"
+msgstr "Residual / Inherente"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.js
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml
+msgid "Unknown"
+msgstr "Desconocido"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.js
+msgid "Not assessed / unknown"
+msgstr "Sin evaluar / desconocido"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml
+msgid "Loading dashboard..."
+msgstr "Cargando tablero..."
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.js
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml
+msgid "Unable to load the risk dashboard."
+msgstr "No se pudo cargar el tablero de riesgos."
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml
+msgid "Retry"
+msgstr "Reintentar"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/models/risk_factor.py
+msgid "The selected dashboard filter is not available."
+msgstr "El filtro seleccionado del tablero no está disponible."
