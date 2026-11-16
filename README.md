@@ -196,6 +196,10 @@ Also you can generate reports and charts about TCP ports, IT components, data cl
 
 ## **Risk Management**
 
+Strategic risks display probability, impact and calculated risk levels using the
+configured green-to-red level colors. Probability and impact remain editable
+in the risk form and organizational profile.
+
 You can evaluate risks using CVSS (Common Vulnerability Score System) calculator integrated in the risk module.
 
 <img width="959" alt="image" src="https://github.com/grcbit/grc4ciso/assets/60721087/21335b85-f667-45c4-9d60-c39e65bbee7e">

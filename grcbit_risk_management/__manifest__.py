@@ -6,7 +6,7 @@
     'author':"grc4ciso",
     'website': "https://grc4ciso.com/",
     'category': 'grc4ciso',
-    'version': '19.0.2.9.0',
+    'version': '19.0.2.10.0',
     'depends': [
         'base',
         'hr',
@@ -58,6 +58,8 @@
     'assets': {
         'web.assets_backend': [
             'grcbit_risk_management/static/src/css/control_style.css',
+            'grcbit_risk_management/static/src/js/risk_level_many2one.js',
+            'grcbit_risk_management/static/src/xml/risk_level_many2one.xml',
         ],
     },
     'installable': True,
