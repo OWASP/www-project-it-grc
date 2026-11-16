@@ -904,3 +904,193 @@ msgstr "Personas del SGSI"
 #: model:ir.model,name:grcbit_iso27001.model_isms_role
 msgid "isms.role"
 msgstr "Rol del SGSI"
+
+#. module: grcbit_iso27001
+#: model:security.domain,name:grcbit_iso27001.government_ecosystem_domain
+msgid "#Governance_and_Ecosystem"
+msgstr "#Gobernanza_y_ecosistema"
+
+#. module: grcbit_iso27001
+#: model_terms:security.domain,description:grcbit_iso27001.government_ecosystem_domain
+msgid "Includes “Information System Security Governance &amp; Risk Management” and “Ecosystem cybersecurity management” (including internal and external stakeholders)."
+msgstr "Incluye la gobernanza y la gestión de riesgos de seguridad de los sistemas de información y la gestión de la ciberseguridad del ecosistema, incluidas las partes interesadas internas y externas."
+
+#. module: grcbit_iso27001
+#: model:security.domain,name:grcbit_iso27001.protection_domain
+msgid "#Protection"
+msgstr "#Protección"
+
+#. module: grcbit_iso27001
+#: model_terms:security.domain,description:grcbit_iso27001.protection_domain
+msgid "Includes “IT Security Architecture”, “IT Security Administration”, “Identity and access management”, “IT Security Maintenance” and “Physical and environmental security”."
+msgstr "Incluye la arquitectura de seguridad de TI, la administración de seguridad de TI, la gestión de identidades y accesos, el mantenimiento de la seguridad de TI y la seguridad física y ambiental."
+
+#. module: grcbit_iso27001
+#: model:security.domain,name:grcbit_iso27001.defense_domain
+msgid "#Defense"
+msgstr "#Defensa"
+
+#. module: grcbit_iso27001
+#: model_terms:security.domain,description:grcbit_iso27001.defense_domain
+msgid "Includes “Detection” and “Computer Security Incident Management”."
+msgstr "Incluye la detección y la gestión de incidentes de seguridad informática."
+
+#. module: grcbit_iso27001
+#: model:security.domain,name:grcbit_iso27001.resilience_domain
+msgid "#Resilience"
+msgstr "#Resiliencia"
+
+#. module: grcbit_iso27001
+#: model_terms:security.domain,description:grcbit_iso27001.resilience_domain
+msgid "Includes “Continuity of operations” and “Crisis management”."
+msgstr "Incluye la continuidad de las operaciones y la gestión de crisis."
+
+#. module: grcbit_iso27001
+#: model:operational.capability,name:grcbit_iso27001.asset_management_capability
+msgid "#Asset_management"
+msgstr "#Gestión_de_activos"
+
+#. module: grcbit_iso27001
+#: model_terms:operational.capability,description:grcbit_iso27001.asset_management_capability
+msgid "The data, personnel, devices, systems, and facilities that enable the organization to achieve business purposes are identified and managed consistent with their relative importance to organizational objectives and the organization’s risk strategy."
+msgstr "Los datos, el personal, los dispositivos, los sistemas y las instalaciones que permiten a la organización alcanzar sus objetivos de negocio se identifican y gestionan según su importancia para los objetivos organizacionales y la estrategia de riesgos."
+
+#. module: grcbit_iso27001
+#: model:operational.capability,name:grcbit_iso27001.information_protection_capability
+msgid "#Information_protection"
+msgstr "#Protección_de_la_información"
+
+#. module: grcbit_iso27001
+#: model_terms:operational.capability,description:grcbit_iso27001.information_protection_capability
+msgid "Information protection applies security solutions and other technologies, as well as processes and policies, to secure information."
+msgstr "La protección de la información aplica soluciones de seguridad y otras tecnologías, así como procesos y políticas, para proteger la información."
+
+#. module: grcbit_iso27001
+#: model:operational.capability,name:grcbit_iso27001.human_resources_security_capability
+msgid "#Human_resource_security"
+msgstr "#Seguridad_de_recursos_humanos"
+
+#. module: grcbit_iso27001
+#: model_terms:operational.capability,description:grcbit_iso27001.human_resources_security_capability
+msgid "Include Screening, Terms and conditions of employment, Information security awareness, education and training, Disciplinary process, Responsibilities after termination or change of employment, Confidentiality or non-disclosure agreements, Disciplinary process."
+msgstr "Incluye la verificación de antecedentes, los términos y condiciones de empleo, la concienciación, educación y formación en seguridad de la información, el proceso disciplinario, las responsabilidades después de la terminación o cambio de empleo, los acuerdos de confidencialidad o de no divulgación y el proceso disciplinario."
+
+#. module: grcbit_iso27001
+#: model:operational.capability,name:grcbit_iso27001.physic_security_capability
+msgid "#Physical_security"
+msgstr "#Seguridad_física"
+
+#. module: grcbit_iso27001
+#: model_terms:operational.capability,description:grcbit_iso27001.physic_security_capability
+msgid "Include physical security perimeter, physical entry, securing offices, rooms, and facilities, security monitoring, physical and environmental threats, working in secure areas, clear desk and clear screen policy, equipment siting and protection, security of assets off-premises, storage media, supporting utilities, cabling security, equipment maintenance, disposal or  re-use of equipment."
+msgstr "Incluye el perímetro de seguridad física, el acceso físico, la protección de oficinas, salas e instalaciones, la vigilancia de seguridad, las amenazas físicas y ambientales, el trabajo en áreas seguras, la política de escritorio y pantalla despejados, la ubicación y protección de equipos, la seguridad de los activos fuera de las instalaciones, los medios de almacenamiento, los servicios de apoyo, la seguridad del cableado, el mantenimiento y la eliminación o reutilización de equipos."
+
+#. module: grcbit_iso27001
+#: model:operational.capability,name:grcbit_iso27001.systems_networks_security_capability
+msgid "#System_and_network_security"
+msgstr "#Seguridad_de_sistemas_y_redes"
+
+#. module: grcbit_iso27001
+#: model_terms:operational.capability,description:grcbit_iso27001.systems_networks_security_capability
+msgid "Protection of the underlying networking infrastructure from unauthorized access, misuse, or theft. It involves creating a secure infrastructure for devices, applications, users, and applications to work in a secure manner. Network security combines multiple layers of defenses at the edge and in the network. Each network security layer implements policies and controls. Authorized users gain access to network resources, but malicious actors are blocked from carrying out exploits and threats."
+msgstr "Protección de la infraestructura de red subyacente frente al acceso no autorizado, el uso indebido o el robo. Implica crear una infraestructura segura para que dispositivos, aplicaciones y usuarios trabajen de forma segura. La seguridad de red combina varias capas de defensa en el perímetro y en la red. Cada capa aplica políticas y controles. Los usuarios autorizados acceden a los recursos de red, mientras se impide que actores maliciosos ejecuten ataques y amenazas."
+
+#. module: grcbit_iso27001
+#: model:operational.capability,name:grcbit_iso27001.apps_security_capability
+msgid "#Application_security"
+msgstr "#Seguridad_de_aplicaciones"
+
+#. module: grcbit_iso27001
+#: model_terms:operational.capability,description:grcbit_iso27001.apps_security_capability
+msgid "Application security is the process of developing, adding, and testing security features within applications to prevent security vulnerabilities against threats such as unauthorized access and modification."
+msgstr "La seguridad de aplicaciones es el proceso de desarrollar, incorporar y probar funciones de seguridad en las aplicaciones para prevenir vulnerabilidades ante amenazas como el acceso y la modificación no autorizados."
+
+#. module: grcbit_iso27001
+#: model:operational.capability,name:grcbit_iso27001.secure_settings_capability
+msgid "#Secure_configuration"
+msgstr "#Configuración_segura"
+
+#. module: grcbit_iso27001
+#: model_terms:operational.capability,description:grcbit_iso27001.secure_settings_capability
+msgid "Secure configuration refers to security measures that are implemented when building and installing computers and network devices to reduce unnecessary cyber vulnerabilities. Security misconfigurations are one of the most common gaps that criminal hackers look to exploit."
+msgstr "La configuración segura se refiere a las medidas de seguridad implementadas al crear e instalar computadoras y dispositivos de red para reducir vulnerabilidades cibernéticas innecesarias. Las configuraciones de seguridad incorrectas son una de las brechas más comunes que los atacantes buscan explotar."
+
+#. module: grcbit_iso27001
+#: model:operational.capability,name:grcbit_iso27001.identity_access_mngmt_capability
+msgid "#Identity_and_access_management"
+msgstr "#Gestión_de_identidades_y_accesos"
+
+#. module: grcbit_iso27001
+#: model_terms:operational.capability,description:grcbit_iso27001.identity_access_mngmt_capability
+msgid "Access to physical and logical assets and associated facilities is limited to authorized users, processes, and devices, and is managed consistent with the assessed risk of unauthorized access to authorized activities and transactions."
+msgstr "El acceso a los activos físicos y lógicos y a las instalaciones asociadas se limita a usuarios, procesos y dispositivos autorizados, y se gestiona de acuerdo con el riesgo evaluado de acceso no autorizado a actividades y transacciones autorizadas."
+
+#. module: grcbit_iso27001
+#: model:operational.capability,name:grcbit_iso27001.threat_vulnerability_mngmt_capability
+msgid "#Threat_and_vulnerability_management"
+msgstr "#Gestión_de_amenazas_y_vulnerabilidades"
+
+#. module: grcbit_iso27001
+#: model_terms:operational.capability,description:grcbit_iso27001.threat_vulnerability_mngmt_capability
+msgid "Vulnerability management is a continuous, proactive, and often automated process that keeps your computer systems, networks, and enterprise applications safe from cyberattacks and data breaches."
+msgstr "La gestión de vulnerabilidades es un proceso continuo, proactivo y con frecuencia automatizado que protege los sistemas informáticos, las redes y las aplicaciones empresariales frente a ciberataques y filtraciones de datos."
+
+#. module: grcbit_iso27001
+#: model:operational.capability,name:grcbit_iso27001.continuity_capability
+msgid "#Continuity"
+msgstr "#Continuidad"
+
+#. module: grcbit_iso27001
+#: model_terms:operational.capability,description:grcbit_iso27001.continuity_capability
+msgid "Refers to proper planning that ensures smooth running or speedy recovery of operations after major natural/man-made disasters or cybersecurity events."
+msgstr "Se refiere a una planificación adecuada que garantiza el funcionamiento continuo o la recuperación rápida de las operaciones después de grandes desastres naturales o causados por el ser humano, o de eventos de ciberseguridad."
+
+#. module: grcbit_iso27001
+#: model:operational.capability,name:grcbit_iso27001.supplier_relationshio_security_capability
+msgid "#Supplier_relationships_security"
+msgstr "#Seguridad_de_relaciones_con_proveedores"
+
+#. module: grcbit_iso27001
+#: model_terms:operational.capability,description:grcbit_iso27001.supplier_relationshio_security_capability
+msgid "Ensure protection of the organisation’s assets that are accessible by suppliers."
+msgstr "Garantizar la protección de los activos de la organización a los que pueden acceder los proveedores."
+
+#. module: grcbit_iso27001
+#: model:operational.capability,name:grcbit_iso27001.compliance_legal_capability
+msgid "#Legal_and_compliance"
+msgstr "#Aspectos_legales_y_cumplimiento"
+
+#. module: grcbit_iso27001
+#: model_terms:operational.capability,description:grcbit_iso27001.compliance_legal_capability
+msgid "Standards and regulatory requirements set forth by some agency, law or authority group. Organizations must achieve compliance by  establishing risk-based controls that protect the confidentiality, integrity and availability (CIA) of information. The information must be protected, whether stored, processed, integrated or transferred."
+msgstr "Normas y requisitos regulatorios establecidos por una agencia, ley o autoridad. Las organizaciones deben cumplirlos mediante controles basados en riesgos que protejan la confidencialidad, integridad y disponibilidad de la información. La información debe protegerse cuando se almacena, procesa, integra o transfiere."
+
+#. module: grcbit_iso27001
+#: model:operational.capability,name:grcbit_iso27001.security_information_mngmt_capability
+msgid "#Information_security_event_management"
+msgstr "#Gestión_de_eventos_de_seguridad_de_la_información"
+
+#. module: grcbit_iso27001
+#: model_terms:operational.capability,description:grcbit_iso27001.security_information_mngmt_capability
+msgid "Anomalous activity is detected and the potential impact of events is understood."
+msgstr "Se detecta la actividad anómala y se comprende el posible impacto de los eventos."
+
+#. module: grcbit_iso27001
+#: model:operational.capability,name:grcbit_iso27001.security_information_assurance_capability
+msgid "#Information_security_assurance"
+msgstr "#Aseguramiento_de_la_seguridad_de_la_información"
+
+#. module: grcbit_iso27001
+#: model_terms:operational.capability,description:grcbit_iso27001.security_information_assurance_capability
+msgid "Practice of managing information-related risks and the steps involved to protect information systems such as computer and network systems."
+msgstr "Práctica de gestionar los riesgos relacionados con la información y las medidas necesarias para proteger los sistemas de información, como los sistemas informáticos y de red."
+
+#. module: grcbit_iso27001
+#: model:operational.capability,name:grcbit_iso27001.government_capability
+msgid "#Governance"
+msgstr "#Gobernanza"
+
+#. module: grcbit_iso27001
+#: model_terms:operational.capability,description:grcbit_iso27001.government_capability
+msgid "The policies, procedures, and processes to manage and monitor the organization’s regulatory, legal, risk, environmental, and operational requirements are understood and inform the management of cybersecurity risk."
+msgstr "Se comprenden las políticas, procedimientos y procesos para gestionar y supervisar los requisitos regulatorios, legales, de riesgo, ambientales y operativos de la organización, y estos orientan la gestión del riesgo de ciberseguridad."

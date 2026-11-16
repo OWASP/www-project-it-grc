@@ -1,21 +1,21 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
-  <data>
-    <record model="security.domain" id="government_ecosystem_domain">
-      <field name="name">#Government and ecosystem</field>
-      <field name="description">Security Domains are an attribute to view controls from the perspective of four information security domains: "Governance and Ecosystem" includes "Information System Security Governance and Risk Management" and "Ecosystem Cybersecurity Management" (including internal and external stakeholders); “Protection” includes “IT Security Architecture,” “IT Security Management,” “Identity and Access Management,” “IT Security Maintenance,” and “Physical and Environmental Security”; “Defense” includes “Detection” and “Computer Security Incident Management”; “Resilience” includes “Continuity of operations” and “Crisis management”. The attribute values ​​consist of Governance_and_Ecosystem, Protection, Defense, and Resilience.</field>
+  <data noupdate="1">
+    <record id="government_ecosystem_domain" model="security.domain">
+      <field name="name">#Governance_and_Ecosystem</field>
+      <field name="description" type="html"><p>Includes “Information System Security Governance &amp; Risk Management” and “Ecosystem cybersecurity management” (including internal and external stakeholders).</p></field>
     </record>
-    <record model="security.domain" id="protection_domain">
+    <record id="protection_domain" model="security.domain">
       <field name="name">#Protection</field>
-      <field name="description">Security Domains are an attribute to view controls from the perspective of four information security domains: "Governance and Ecosystem" includes "Information System Security Governance and Risk Management" and "Ecosystem Cybersecurity Management" (including internal and external stakeholders); “Protection” includes “IT Security Architecture,” “IT Security Management,” “Identity and Access Management,” “IT Security Maintenance,” and “Physical and Environmental Security”; “Defense” includes “Detection” and “Computer Security Incident Management”; “Resilience” includes “Continuity of operations” and “Crisis management”. The attribute values ​​consist of Governance_and_Ecosystem, Protection, Defense, and Resilience.</field>
+      <field name="description" type="html"><p>Includes “IT Security Architecture”, “IT Security Administration”, “Identity and access management”, “IT Security Maintenance” and “Physical and environmental security”.</p></field>
     </record>
-    <record model="security.domain" id="defense_domain">
+    <record id="defense_domain" model="security.domain">
       <field name="name">#Defense</field>
-      <field name="description">Security Domains are an attribute to view controls from the perspective of four information security domains: "Governance and Ecosystem" includes "Information System Security Governance and Risk Management" and "Ecosystem Cybersecurity Management" (including internal and external stakeholders); “Protection” includes “IT Security Architecture,” “IT Security Management,” “Identity and Access Management,” “IT Security Maintenance,” and “Physical and Environmental Security”; “Defense” includes “Detection” and “Computer Security Incident Management”; “Resilience” includes “Continuity of operations” and “Crisis management”. The attribute values ​​consist of Governance_and_Ecosystem, Protection, Defense, and Resilience.</field>
+      <field name="description" type="html"><p>Includes “Detection” and “Computer Security Incident Management”.</p></field>
     </record>
-    <record model="security.domain" id="resilience_domain">
+    <record id="resilience_domain" model="security.domain">
       <field name="name">#Resilience</field>
-      <field name="description">Security Domains are an attribute to view controls from the perspective of four information security domains: "Governance and Ecosystem" includes "Information System Security Governance and Risk Management" and "Ecosystem Cybersecurity Management" (including internal and external stakeholders); “Protection” includes “IT Security Architecture,” “IT Security Management,” “Identity and Access Management,” “IT Security Maintenance,” and “Physical and Environmental Security”; “Defense” includes “Detection” and “Computer Security Incident Management”; “Resilience” includes “Continuity of operations” and “Crisis management”. The attribute values ​​consist of Governance_and_Ecosystem, Protection, Defense, and Resilience.</field>
+      <field name="description" type="html"><p>Includes “Continuity of operations” and “Crisis management”.</p></field>
     </record>
   </data>
 </odoo>
