@@ -1301,6 +1301,17 @@ msgstr "Volver Borrador"
 #. module: grcbit_bia
 #. odoo-python
 #: code:addons/grcbit_bia/models/bia.py:0
+msgid "Only an approved BIA can be returned to draft."
+msgstr "Solo un BIA aprobado puede volver a borrador."
+
+#. module: grcbit_bia
+#: model_terms:ir.ui.view,arch_db:grcbit_bia.view_grc_bia_analysis_form
+msgid "Returning this BIA to draft will remove its approved status."
+msgstr "Al volver a borrador, este BIA dejará de estar aprobado."
+
+#. module: grcbit_bia
+#. odoo-python
+#: code:addons/grcbit_bia/models/bia.py:0
 msgid "Review BIA %s"
 msgstr "Revisar BIA %s"
 

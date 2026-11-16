@@ -17,10 +17,11 @@
           <button name="action_submit_review" type="object" string="Submit for review" class="btn-primary" invisible="state not in ('draft', 'in_assessment')" groups="grcbit_bia.group_bia_analyst"/>
           <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'pending_review'" groups="grcbit_bia.group_bia_approver"/>
           <button name="action_reject" type="object" string="Return to draft" invisible="state != 'pending_review'" groups="grcbit_bia.group_bia_approver"/>
+          <button name="action_reset_draft" type="object" string="Return to draft" invisible="state != 'approved'" groups="grcbit_bia.group_bia_manager" confirm="Returning this BIA to draft will remove its approved status."/>
           <button name="action_create_new_version" type="object" string="New version" invisible="state not in ('approved', 'expired', 'superseded')" groups="grcbit_bia.group_bia_manager"/>
           <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('draft', 'in_assessment', 'pending_review')" groups="grcbit_bia.group_bia_manager"/>
           <button name="action_print_bia" type="object" string="Print"/>
-          <field name="state" widget="statusbar" statusbar_visible="draft,in_assessment,pending_review,approved,superseded,expired,cancelled"/>
+          <field name="state" widget="statusbar" readonly="1" statusbar_visible="draft,in_assessment,pending_review,approved,superseded,expired,cancelled"/>
         </header>
         <sheet>
           <div class="oe_title"><h1><field name="name" readonly="state not in ('draft', 'in_assessment')"/></h1></div>

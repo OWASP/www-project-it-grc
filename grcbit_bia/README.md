@@ -40,6 +40,10 @@ objetivos de recuperación; las sugerencias deben revisarse antes de aplicarlas.
    o sustituido. El análisis aprobado vigente se conserva hasta que se apruebe
    la nueva versión. El historial registra los cambios de estado.
 
+Un BIA aprobado es de solo lectura. El gerente puede devolverlo a borrador
+para editarlo; entonces deja de ser el análisis vigente hasta su nueva
+aprobación. Las acciones de mejora siguen gestionándose por separado.
+
 El proceso programado avisa de las revisiones próximas cuando el analista o
 responsable tiene un usuario asociado, y marca vencidos los análisis cuya
 fecha de revisión ya pasó. El reporte imprimible resume el alcance, los
