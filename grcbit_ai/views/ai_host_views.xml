@@ -50,7 +50,7 @@
                             <page string="Security Operations"><group><field name="audit_logging_enabled"/><field name="security_monitoring_enabled"/><field name="incident_response_defined"/></group></page>
                             <page string="Risk"><group><field name="risk_score"/><field name="risk_level" widget="badge"/></group><field name="attack_surface_summary"/></page>
                             <page string="Existing Inventory">
-                                <field name="llm_model_ids"><list><field name="name"/><field name="active"/></list></field>
+                                <field options="{'no_create': True, 'no_create_edit': True}" name="llm_model_ids"><list><field name="name"/><field name="active"/></list></field>
                                 <field name="mcp_client_capability_ids"><list editable="bottom"><field name="name"/><field name="description"/></list></field>
                                 <field name="ai_app_ids"><list editable="bottom"><field name="name"/><field name="description"/></list></field>
                                 <field name="ai_use_case_ids"><list editable="bottom"><field name="name"/><field name="description"/></list></field>

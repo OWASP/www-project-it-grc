@@ -24,7 +24,7 @@
           <field name="residual_risk_value" column_invisible="1"/><field name="residual_risk_display" widget="badge" class="risk_level_badge" decoration-success="residual_risk_value == 1" decoration-primary="residual_risk_value == 2" decoration-info="residual_risk_value == 3" decoration-warning="residual_risk_value == 4" decoration-danger="residual_risk_value == 5"/>
           <field name="responsible" optional="hide" widget="many2one_avatar_user"/>
           <field name="quantification" optional="hide"/>
-          <field name="attachment" widget="many2many_binary" optional="hide" />
+          <field options="{'no_create': True, 'no_create_edit': True}" name="attachment" widget="many2many_binary" optional="hide" />
         </list>
       </field>
     </record>
@@ -686,9 +686,12 @@
           <field name="risk_name"/>
           <field name="risk_description"/>
           <field name="risk_consequence"/>
-          <field name="likelihood"/>
-          <field name="impact"/>
-          <field name="risk_level"/>
+          <field name="likelihood_value" column_invisible="1"/>
+          <field name="impact_value" column_invisible="1"/>
+          <field name="risk_level_value" column_invisible="1"/>
+          <field name="likelihood" widget="badge" class="risk_level_badge" decoration-success="likelihood_value == 1" decoration-primary="likelihood_value == 2" decoration-info="likelihood_value == 3" decoration-warning="likelihood_value == 4" decoration-danger="likelihood_value == 5"/>
+          <field name="impact" widget="badge" class="risk_level_badge" decoration-success="impact_value == 1" decoration-primary="impact_value == 2" decoration-info="impact_value == 3" decoration-warning="impact_value == 4" decoration-danger="impact_value == 5"/>
+          <field name="risk_level" widget="badge" class="risk_level_badge" decoration-success="risk_level_value == 1" decoration-primary="risk_level_value == 2" decoration-info="risk_level_value == 3" decoration-warning="risk_level_value == 4" decoration-danger="risk_level_value == 5"/>
           <field name="company_objective_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}"/>
           <field name="risk_classification" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}"/>
         </list>
@@ -758,8 +761,8 @@
         <search>
           <field name="risk_name"/>
           <field name="risk_description"/>
-          <field name="company_objective_id"/>
-          <field name="risk_classification"/>
+          <field options="{'no_create': True, 'no_create_edit': True}" name="company_objective_id"/>
+          <field options="{'no_create': True, 'no_create_edit': True}" name="risk_classification"/>
 	      </search>
       </field>
     </record>
@@ -820,7 +823,7 @@
                 <field name="technology_context"/>
                 <field name="environmental_context"/>
               </page>
-              <page name="issues" string="Cuestiones internas y externas">
+              <page name="issues" string="Factors">
                 <field name="issue_ids">
                   <list editable="bottom" open_form_view="1">
                     <field name="sequence" widget="handle"/>
@@ -834,7 +837,7 @@
                   </group></form>
                 </field>
               </page>
-              <page name="stakeholders" string="Partes interesadas">
+              <page name="stakeholders" string="Interested Parties">
                 <field name="stakeholder_ids">
                   <list editable="bottom" open_form_view="1">
                     <field name="name"/><field name="stakeholder_type"/><field name="influence"/>
@@ -845,7 +848,7 @@
                   </group></form>
                 </field>
               </page>
-              <page name="requirements" string="Requisitos aplicables">
+              <page name="requirements" string="Security Requirements">
                 <field name="requirement_ids">
                   <list editable="bottom" open_form_view="1">
                     <field name="name"/><field name="requirement_type"/>
@@ -874,7 +877,7 @@
                   </group></form>
                 </field>
               </page>
-              <page name="products_services" string="Productos y servicios">
+              <page name="products_services" string="Products and Services">
                 <field name="product_service_ids">
                   <list editable="bottom" open_form_view="1">
                     <field name="name"/><field name="type_product_service"/>
@@ -896,8 +899,8 @@
                   <form><group>
                     <field name="risk_name" required="1"/><field name="owner_id"/>
                     <field name="legacy_owner_login" invisible="not legacy_owner_login"/>
-                    <field name="company_objective_id" widget="many2many_tags" options="{'no_create': True}"/>
-                    <field name="risk_classification" widget="many2many_tags" options="{'no_create': True}"/>
+                    <field name="company_objective_id" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True}"/>
+                    <field name="risk_classification" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True}"/>
                     <field name="risk_description"/><field name="risk_consequence"/><field name="source"/>
                     <field name="existing_controls"/><field name="likelihood"/><field name="impact"/>
                     <field name="risk_level" readonly="1"/>
@@ -907,12 +910,12 @@
                   </group></form>
                 </field>
               </page>
-              <page name="related_assets" string="Activos y relaciones">
+              <page name="related_assets" string="Related Assets">
                 <group>
-                  <field name="it_asset_ids" widget="many2many_tags" options="{'no_create': True}"/>
-                  <field name="process_ids" widget="many2many_tags" options="{'no_create': True}"/>
-                  <field name="third_party_ids" widget="many2many_tags" options="{'no_create': True}"/>
-                  <field name="data_inventory_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                  <field name="it_asset_ids" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True}"/>
+                  <field name="process_ids" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True}"/>
+                  <field name="third_party_ids" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True}"/>
+                  <field name="data_inventory_ids" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True}"/>
                 </group>
               </page>
             </notebook>

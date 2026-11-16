@@ -34,7 +34,7 @@
               <field name="owner_id" readonly="state not in ('draft', 'in_assessment')"/>
               <field name="analyst_id" readonly="state not in ('draft', 'in_assessment')"/>
               <field name="approver_id" readonly="state not in ('draft', 'in_assessment')"/>
-              <field name="participant_ids" widget="many2many_tags" readonly="state not in ('draft', 'in_assessment')"/>
+              <field options="{'no_create': True, 'no_create_edit': True}" name="participant_ids" widget="many2many_tags" readonly="state not in ('draft', 'in_assessment')"/>
               <field name="analysis_date" options="{'numeric': True}" readonly="state not in ('draft', 'in_assessment')"/>
               <field name="approval_date" options="{'numeric': True}"/><field name="next_review_date" options="{'numeric': True}" readonly="state not in ('draft', 'in_assessment')"/>
               <field name="review_interval_months" readonly="state not in ('draft', 'in_assessment')"/><field name="completeness_percentage" widget="progressbar"/>

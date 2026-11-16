@@ -41,18 +41,18 @@
       <field name="model">control.design</field>
       <field name="arch" type="xml">
         <search>
-          <field name="risk_factor_id" widget="many2many_tags_open" />
+          <field options="{'no_create': True, 'no_create_edit': True}" name="risk_factor_id" widget="many2many_tags_open" />
           <field name="name" />
           <field name="control_design_criteria_id"  />
           <field name="control_evaluation_criteria_id"  />
           <field name="description"  />
           <field name="evidence_guide" />
           <field name="responsible_id" />
-          <field name="control_type_id" />
-          <field name="security_property_id" />
-          <field name="cybersecurity_concept_id" />
-          <field name="operational_capability_id" />
-          <field name="security_domain_id" />
+          <field options="{'no_create': True, 'no_create_edit': True}" name="control_type_id" />
+          <field options="{'no_create': True, 'no_create_edit': True}" name="security_property_id" />
+          <field options="{'no_create': True, 'no_create_edit': True}" name="cybersecurity_concept_id" />
+          <field options="{'no_create': True, 'no_create_edit': True}" name="operational_capability_id" />
+          <field options="{'no_create': True, 'no_create_edit': True}" name="security_domain_id" />
         </search>
       </field>
     </record>
@@ -120,7 +120,7 @@
                       <field name="control_design_id" invisible="1" />
                       <field name="name" />
                       <field name="comment" />
-                      <field name="attachment" widget="many2many_binary" />
+                      <field options="{'no_create': True, 'no_create_edit': True}" name="attachment" widget="many2many_binary" />
                     </group>
 		  </form>
                   <list editable="bottom">
@@ -128,7 +128,7 @@
                     <field name="control_design_id" invisible="1" />
                     <field name="name" />
                     <field name="comment" />
-                    <field name="attachment" widget="many2many_binary" />
+                    <field options="{'no_create': True, 'no_create_edit': True}" name="attachment" widget="many2many_binary" />
                   </list>
                 </field>      
               </page>
@@ -189,7 +189,7 @@
         <graph type="bar" >
           <field name="display_name" />
           <field name="name" />
-          <field name="risk_factor_id" />
+          <field options="{'no_create': True, 'no_create_edit': True}" name="risk_factor_id" />
           <field name="state" />
         </graph>
       </field>

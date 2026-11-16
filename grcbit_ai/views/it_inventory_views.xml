@@ -7,7 +7,7 @@
         <field name="arch" type="xml">
             <xpath expr="//notebook" position="inside">
                 <page name="mcp_servers" string="MCP Servers" groups="grcbit_ai.group_ai">
-                    <field name="mcp_server_ids" options="{'create': False}">
+                    <field name="mcp_server_ids" options="{'create': False, 'no_create': True, 'no_create_edit': True}">
                         <list editable="bottom" open_form_view="1">
                             <field name="name" readonly="1"/>
                             <field name="environment" readonly="1"/>
@@ -18,7 +18,7 @@
                     </field>
                 </page>
                 <page name="ai_hosts" string="AI Hosts" groups="grcbit_ai.group_ai">
-                    <field name="ai_host_ids" options="{'create': False}">
+                    <field name="ai_host_ids" options="{'create': False, 'no_create': True, 'no_create_edit': True}">
                         <list editable="bottom" open_form_view="1">
                             <field name="name" readonly="1"/>
                             <field name="product" readonly="1"/>
