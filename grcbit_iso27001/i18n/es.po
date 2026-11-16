@@ -1204,3 +1204,43 @@ msgstr "#Disponibilidad"
 #: model_terms:security.property,description:grcbit_iso27001.availability_property
 msgid "Ensure that users can access the information they're authorized to access, when they need it. Availability dictates that information security measures and policies should never interfere with authorized data access."
 msgstr "Asegurar que los usuarios puedan acceder a la información para la que están autorizados cuando la necesiten. La disponibilidad establece que las medidas y políticas de seguridad de la información nunca deben interferir con el acceso autorizado a los datos."
+
+#. module: grcbit_iso27001
+#: model:control.category,name:grcbit_iso27001.organizational_control
+msgid "Organizational controls"
+msgstr "Controles organizacionales"
+
+#. module: grcbit_iso27001
+#: model_terms:control.category,description:grcbit_iso27001.organizational_control
+msgid "Policies, responsibilities and practices for managing information security across the organization."
+msgstr "Políticas, responsabilidades y prácticas para gestionar la seguridad de la información en toda la organización."
+
+#. module: grcbit_iso27001
+#: model:control.category,name:grcbit_iso27001.personal_control
+msgid "Personal controls"
+msgstr "Controles de personas"
+
+#. module: grcbit_iso27001
+#: model_terms:control.category,description:grcbit_iso27001.personal_control
+msgid "Information security practices concerning people and their responsibilities."
+msgstr "Prácticas de seguridad de la información relacionadas con las personas y sus responsabilidades."
+
+#. module: grcbit_iso27001
+#: model:control.category,name:grcbit_iso27001.physical_control
+msgid "Physical controls"
+msgstr "Controles físicos"
+
+#. module: grcbit_iso27001
+#: model_terms:control.category,description:grcbit_iso27001.physical_control
+msgid "Measures for protecting locations, equipment and other physical assets."
+msgstr "Medidas para proteger ubicaciones, equipos y otros activos físicos."
+
+#. module: grcbit_iso27001
+#: model:control.category,name:grcbit_iso27001.technological_control
+msgid "Technological controls"
+msgstr "Controles tecnológicos"
+
+#. module: grcbit_iso27001
+#: model_terms:control.category,description:grcbit_iso27001.technological_control
+msgid "Technical measures for protecting information, systems and networks."
+msgstr "Medidas técnicas para proteger la información, los sistemas y las redes."

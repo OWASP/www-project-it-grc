@@ -1,3 +1,4 @@
+from odoo.exceptions import ValidationError
 from odoo.tests import TransactionCase
 
 
@@ -14,7 +15,7 @@ class TestCatalogData(TransactionCase):
     def test_existing_catalog_columns_support_translations(self):
         tables = (
             'control_type', 'cybersecurity_concept', 'security_property',
-            'operational_capability', 'security_domain',
+            'operational_capability', 'security_domain', 'control_category',
         )
         self.env.cr.execute("""
             SELECT table_name, column_name, udt_name
@@ -30,6 +31,12 @@ class TestCatalogData(TransactionCase):
 
     def test_seeded_domains_and_capabilities_are_translated(self):
         catalogs = {
+            'control.category': (
+                'organizational_control',
+                'personal_control',
+                'physical_control',
+                'technological_control',
+            ),
             'control.type': (
                 'preventive_control',
                 'detective_control',
@@ -103,3 +110,43 @@ class TestCatalogData(TransactionCase):
             self.assertEqual(record.with_context(lang='en_US').name, english)
             self.assertEqual(record.with_context(lang='es_ES').name, spanish)
             self.assertEqual(record.with_context(lang='es_MX').name, spanish)
+
+    def test_existing_category_is_preserved_and_not_duplicated(self):
+        categories = self.env['control.category'].with_context(lang='en_US')
+        category = categories.create({
+            'id_control_category': 'test-5',
+            'name': 'Custom category',
+            'description': 'Custom description',
+            'active': False,
+        })
+        arguments = ('test_category', 'test-5', 'Default category', 'Default description')
+        categories._seed_iso_category(*arguments)
+        categories._seed_iso_category(*arguments)
+        self.assertEqual(self.env.ref('grcbit_iso27001.test_category_existing'), category)
+        self.assertEqual(category.name, 'Custom category')
+        self.assertEqual(category.description, '<p>Custom description</p>')
+        self.assertFalse(category.active)
+        self.assertEqual(
+            categories.with_context(active_test=False).search_count([('id_control_category', '=', 'test-5')]),
+            1,
+        )
+
+    def test_category_name_with_different_code_is_reported(self):
+        categories = self.env['control.category'].with_context(lang='en_US')
+        categories.create({'id_control_category': 'test-6', 'name': 'Existing category'})
+        with self.assertRaises(ValidationError):
+            categories._seed_iso_category('test_category_conflict', 'test-7', 'Existing category', 'Description')
+
+    def test_iso_actions_only_use_list_and_form(self):
+        action_ids = (
+            'statement_applicability_action', 'iso_control_action', 'iso_control_dash',
+            'control_category_action', 'control_category_dash', 'control_type_action',
+            'security_property_action', 'cybersecurity_concept_action',
+            'operational_capability_action', 'security_domain_action',
+            'isms_role_action', 'grc_employee_action',
+        )
+        for xmlid in action_ids:
+            action = self.env.ref('grcbit_iso27001.' + xmlid)
+            with self.subTest(action=xmlid):
+                self.assertEqual(action.view_mode, 'list,form')
+                self.assertEqual([view_type for _, view_type in action.views], ['list', 'form'])

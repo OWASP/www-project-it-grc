@@ -1,26 +1,29 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
   <data>
-    <record model="control.category" id="organizational_control">
-      <field name="name">Organizational controls</field>
-      <field name="description">Otherwise they are categorized as organizational.</field>
-      <field name="id_control_category">5</field>
-      
-    </record>
-    <record model="control.category" id="personal_control">
-      <field name="name">Personal controls</field>
-      <field name="description">Personal knowledge.</field>
-      <field name="id_control_category">6</field>
-    </record>
-    <record model="control.category" id="physical_control">
-      <field name="name">Physical controls</field>
-      <field name="description">They refer to physical objects.</field>
-      <field name="id_control_category">7</field>
-    </record>
-    <record model="control.category" id="technological_control">
-      <field name="name">Technological controls</field>
-      <field name="description">Concern about technology.</field>
-      <field name="id_control_category">8</field>
-    </record>
+    <function model="control.category" name="_seed_iso_category">
+      <value>organizational_control</value>
+      <value>5</value>
+      <value>Organizational controls</value>
+      <value>Policies, responsibilities and practices for managing information security across the organization.</value>
+    </function>
+    <function model="control.category" name="_seed_iso_category">
+      <value>personal_control</value>
+      <value>6</value>
+      <value>Personal controls</value>
+      <value>Information security practices concerning people and their responsibilities.</value>
+    </function>
+    <function model="control.category" name="_seed_iso_category">
+      <value>physical_control</value>
+      <value>7</value>
+      <value>Physical controls</value>
+      <value>Measures for protecting locations, equipment and other physical assets.</value>
+    </function>
+    <function model="control.category" name="_seed_iso_category">
+      <value>technological_control</value>
+      <value>8</value>
+      <value>Technological controls</value>
+      <value>Technical measures for protecting information, systems and networks.</value>
+    </function>
   </data>
 </odoo>

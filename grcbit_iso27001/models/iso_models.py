@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api, _
+from odoo.exceptions import ValidationError
 import logging
 from datetime import date
 from statistics import mode
@@ -19,8 +20,8 @@ class ControlCategory(models.Model):
 
     display_name = fields.Char(string=_('Control Category'), compute='_compute_display_name')
     id_control_category = fields.Char(string=_('ID Control Category'), required=True)
-    name = fields.Char(string=_('Control Category'), required=True)
-    description = fields.Html(string=_('Description'))
+    name = fields.Char(string=_('Control Category'), required=True, translate=True)
+    description = fields.Html(string=_('Description'), translate=True)
     statement_applicability_count = fields.Integer(string=_('Statement Applicability Acount'))
     active = fields.Boolean(default=True)
     _name_uniq = models.Constraint(
@@ -31,6 +32,37 @@ class ControlCategory(models.Model):
         'UNIQUE (id_control_category)',
         _("The control category ID already exists."),
     )
+
+    @api.model
+    def _seed_iso_category(self, xmlid, code, name, description):
+        prefix = 'grcbit_iso27001.'
+        if self.env.ref(prefix + xmlid, raise_if_not_found=False) or self.env.ref(
+            prefix + xmlid + '_existing', raise_if_not_found=False
+        ):
+            return
+        categories = self.with_context(lang='en_US', active_test=False)
+        category = categories.search([('id_control_category', '=', code)], limit=1)
+        if not category:
+            if categories.search([('name', '=', name)], limit=1):
+                raise ValidationError(_(
+                    "The control category %(name)s already exists with a different ID.",
+                    name=name,
+                ))
+            category = categories.create({
+                'id_control_category': code,
+                'name': name,
+                'description': description,
+            })
+        elif category.name != name:
+            # Do not apply the default name translation to a customized category.
+            xmlid += '_existing'
+        self.env['ir.model.data'].create({
+            'module': 'grcbit_iso27001',
+            'name': xmlid,
+            'model': self._name,
+            'res_id': category.id,
+            'noupdate': True,
+        })
 
     @api.depends('id_control_category','name')
     def _compute_display_name(self):

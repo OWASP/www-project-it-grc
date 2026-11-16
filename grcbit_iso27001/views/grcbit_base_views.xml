@@ -75,16 +75,6 @@
         </xpath>
       </field>
     </record>
-    <record model="ir.ui.view" id="grcbit_iso27001_data_inventory_inh_graphhview">
-      <field name="name">GRC ISO27001 Data Inventory.graphinherited</field>
-      <field name="model">data.inventory</field>
-      <field name="inherit_id" ref="grcbit_base.data_inventory_graph"/>
-      <field name="arch" type="xml">
-        <xpath expr="//field[@name='security_requirement']" position="after">
-          <field name="owner"/>
-        </xpath>
-      </field>
-    </record>
     
 
     <record model="ir.ui.view" id="grcbit_iso27001_data_inventory_inh_formhview">
