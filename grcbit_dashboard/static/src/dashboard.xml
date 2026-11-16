@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
   <t t-name="grcbit_dashboard.ExecutiveDashboard">
-    <div class="o_grc_dashboard o_action overflow-auto p-4">
-      <h1>Executive Dashboard</h1>
-      <h2 class="h4 mt-4">Risk heat map</h2>
+    <div class="o_grc_dashboard o_action">
+      <header class="o_grc_dashboard_header">
+        <h1>Executive Dashboard</h1>
+      </header>
+      <div class="o_grc_dashboard_grid">
+      <section class="o_grc_dashboard_card" t-att-aria-busy="state.loading ? 'true' : 'false'">
+      <h2>Risk heat map</h2>
       <p>Number of active risk factors by inherent and residual risk level.</p>
       <t t-if="state.data">
-        <div class="d-flex flex-wrap gap-3 mb-4">
+        <div class="o_grc_dashboard_filters">
           <label>Risk classification
             <select class="form-select" name="classification" t-att-value="state.filters.classification" t-on-change="onFilterChange">
               <option value="">All</option>
@@ -32,8 +36,9 @@
             </select>
           </label>
         </div>
-        <p><strong>Total risk factors: <t t-esc="state.data.total"/></strong></p>
-        <div class="table-responsive">
+        <p class="o_grc_dashboard_total"><strong>Total risk factors: <t t-esc="state.data.total"/></strong></p>
+        <p class="o_grc_heatmap_hint">Scroll horizontally to see all columns.</p>
+        <div class="o_grc_heatmap_scroll" tabindex="0" role="region" aria-label="Risk heat map">
           <table class="table table-bordered o_grc_heatmap">
             <caption>Rows: residual risk. Columns: inherent risk. Colors indicate residual severity.</caption>
             <thead>
@@ -63,12 +68,13 @@
         <p>Unable to load the risk dashboard.</p>
         <button class="btn btn-primary" t-on-click="load">Retry</button>
       </div>
-      <section class="mt-5" t-att-aria-busy="state.complianceLoading ? 'true' : 'false'">
-        <h2 class="h4">Compliance by version</h2>
+      </section>
+      <section class="o_grc_dashboard_card" t-att-aria-busy="state.complianceLoading ? 'true' : 'false'">
+        <h2>Compliance by version</h2>
         <p>Active requirements are scored using the highest status of their linked active controls: Draft 25%, Designed 50%, Implemented 75%, Approved 100%. Unlinked requirements score 0%.</p>
         <p>The percentage is the average across all active requirements under active objectives.</p>
         <t t-if="state.complianceData">
-          <div class="d-flex flex-wrap gap-3 mb-4">
+          <div class="o_grc_dashboard_filters">
             <label>Compliance version
               <select class="form-select" name="version" t-att-value="state.complianceFilters.version" t-on-change="onComplianceFilterChange">
                 <option value="">All</option>
@@ -90,17 +96,25 @@
           </div>
           <p t-if="!state.complianceData.rows.length">No applicable versions match the filters.</p>
           <div t-else="" class="o_grc_compliance_chart">
+            <div class="o_grc_compliance_legend">
+              <span>Low compliance</span>
+              <span class="o_grc_compliance_gradient" aria-hidden="true"/>
+              <span>High compliance</span>
+            </div>
             <t t-foreach="state.complianceData.rows" t-as="row" t-key="row.id">
-              <div class="mb-3">
+              <div class="o_grc_compliance_row">
                 <div class="d-flex justify-content-between gap-3">
                   <strong t-esc="row.name"/>
-                  <span t-if="row.percentage !== null"><t t-esc="row.percentage"/>%</span>
+                  <span t-if="row.percentage !== null" class="o_grc_compliance_value">
+                    <span class="o_grc_compliance_swatch" aria-hidden="true" t-att-style="'background-color: ' + complianceColor(row.percentage)"/>
+                    <t t-esc="row.percentage"/>%
+                  </span>
                   <span t-else="">Not assessed</span>
                 </div>
                 <div t-if="row.percentage !== null" class="progress" role="progressbar"
                      t-att-aria-label="row.name" aria-valuemin="0" aria-valuemax="100"
                      t-att-aria-valuenow="row.percentage">
-                  <div class="progress-bar" t-att-style="'width: ' + row.percentage + '%'"/>
+                  <div class="progress-bar" t-att-style="'width: ' + row.percentage + '%; background-color: ' + complianceColor(row.percentage)"/>
                 </div>
                 <small><t t-esc="row.covered"/> / <t t-esc="row.total"/> requirements linked to controls</small>
               </div>
@@ -113,6 +127,7 @@
           <button class="btn btn-primary" t-on-click="loadCompliance">Retry</button>
         </div>
       </section>
+      </div>
     </div>
   </t>
 </templates>

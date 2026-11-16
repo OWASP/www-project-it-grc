@@ -4,6 +4,9 @@
     <field name="name">Executive Dashboard</field>
     <field name="tag">grcbit_dashboard.executive</field>
   </record>
+  <record id="grcbit_base.menu_root" model="ir.ui.menu">
+    <field name="action" ref="action_executive_dashboard"/>
+  </record>
   <menuitem id="menu_executive_dashboard" name="Executive Dashboard"
             parent="grcbit_base.menu_root" action="action_executive_dashboard" sequence="0"
             groups="grcbit_base.group_grc_admin,grcbit_base.group_grc_consultant,grcbit_base.group_asset_management,grcbit_base.group_risk_management,grcbit_base.group_isms,grcbit_base.group_control,grcbit_base.group_compliance,grcbit_base.group_guest"/>
