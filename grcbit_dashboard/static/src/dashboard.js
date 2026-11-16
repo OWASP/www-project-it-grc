@@ -4,10 +4,12 @@ import { Component, onWillStart, useState } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { _t } from "@web/core/l10n/translation";
 import { useService } from "@web/core/utils/hooks";
+import { complianceColor } from "./compliance_colors";
 
 export class ExecutiveDashboard extends Component {
     static template = "grcbit_dashboard.ExecutiveDashboard";
     static props = ["*"];
+    complianceColor = complianceColor;
 
     setup() {
         this.orm = useService("orm");
