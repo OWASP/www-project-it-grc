@@ -33,7 +33,7 @@
           </label>
         </div>
         <p><strong>Total risk factors: <t t-esc="state.data.total"/></strong></p>
-        <div class="table-responsive">
+        <div class="table-responsive" tabindex="0" role="region" aria-label="Risk heat map">
           <table class="table table-bordered o_grc_heatmap">
             <caption>Rows: residual risk. Columns: inherent risk. Colors indicate residual severity.</caption>
             <thead>
@@ -89,22 +89,29 @@
             </label>
           </div>
           <p t-if="!state.complianceData.rows.length">No applicable versions match the filters.</p>
-          <div t-else="" class="o_grc_compliance_chart">
-            <t t-foreach="state.complianceData.rows" t-as="row" t-key="row.id">
-              <div class="mb-3">
-                <div class="d-flex justify-content-between gap-3">
+          <div t-else="">
+            <div class="o_grc_compliance_legend">
+              <span>Low compliance</span>
+              <span class="o_grc_compliance_gradient" aria-hidden="true"/>
+              <span>High compliance</span>
+            </div>
+            <div class="o_grc_compliance_chart">
+              <t t-foreach="state.complianceData.rows" t-as="row" t-key="row.id">
+                <article class="o_grc_compliance_card">
                   <strong t-esc="row.name"/>
-                  <span t-if="row.percentage !== null"><t t-esc="row.percentage"/>%</span>
-                  <span t-else="">Not assessed</span>
-                </div>
-                <div t-if="row.percentage !== null" class="progress" role="progressbar"
-                     t-att-aria-label="row.name" aria-valuemin="0" aria-valuemax="100"
-                     t-att-aria-valuenow="row.percentage">
-                  <div class="progress-bar" t-att-style="'width: ' + row.percentage + '%'"/>
-                </div>
-                <small><t t-esc="row.covered"/> / <t t-esc="row.total"/> requirements linked to controls</small>
-              </div>
-            </t>
+                  <div t-if="row.percentage !== null" class="o_grc_compliance_gauge" role="progressbar"
+                       t-att-aria-label="row.name" aria-valuemin="0" aria-valuemax="100"
+                       t-att-aria-valuenow="row.percentage"
+                       t-att-style="'--o-grc-compliance-color: ' + complianceColor(row.percentage) + '; --o-grc-compliance-value: ' + row.percentage + '%'">
+                    <span class="o_grc_compliance_gauge_value"><t t-esc="row.percentage"/>%</span>
+                  </div>
+                  <div t-else="" class="o_grc_compliance_gauge o_grc_compliance_gauge_empty">
+                    <span class="o_grc_compliance_gauge_value">Not assessed</span>
+                  </div>
+                  <small><t t-esc="row.covered"/> / <t t-esc="row.total"/> requirements linked to controls</small>
+                </article>
+              </t>
+            </div>
           </div>
         </t>
         <p t-if="state.complianceLoading" role="status">Loading compliance...</p>

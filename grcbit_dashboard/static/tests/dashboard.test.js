@@ -1,0 +1,70 @@
+import { expect, test } from "@odoo/hoot";
+import { queryAll, queryOne } from "@odoo/hoot-dom";
+import { allowTranslations, mountWithCleanup } from "@web/../tests/web_test_helpers";
+import { ExecutiveDashboard } from "../src/dashboard";
+
+test("heat map colors remain visible and compliance gauges reflect their scores", async () => {
+    allowTranslations();
+    const orm = {
+        async call(model) {
+            if (model === "risk.factor") {
+                return {
+                    options: { classifications: [], assessment_types: [], company_risks: [] },
+                    levels: [
+                        { id: 1, name: "Low" },
+                        { id: 2, name: "High" },
+                    ],
+                    counts: [{ inherent_id: 1, residual_id: 2, count: 3 }],
+                    total: 3,
+                };
+            }
+            return {
+                options: [],
+                rows: [0, 25, 50, 75, 100, null].map((percentage, index) => ({
+                    id: index + 1,
+                    name: `Version ${index + 1}`,
+                    percentage,
+                    covered: 0,
+                    total: percentage === null ? 0 : 1,
+                })),
+            };
+        },
+    };
+    await mountWithCleanup(ExecutiveDashboard, {
+        env: { services: { orm, notification: { add() {} } } },
+        noMainContainer: true,
+    });
+
+    expect(".o_grc_heatmap tbody tr").toHaveCount(3);
+    const heatCell = queryOne(".o_grc_heatmap tbody tr:first-child td:nth-child(2)");
+    expect(heatCell.textContent).toBe("3");
+    expect(getComputedStyle(heatCell).backgroundColor).toBe("rgb(224, 102, 102)");
+    expect(getComputedStyle(heatCell).boxShadow).toBe("none");
+    const unknownCell = queryOne(".o_grc_heatmap tbody tr:last-child td:nth-child(2)");
+    expect(getComputedStyle(unknownCell).backgroundColor).toBe("rgb(233, 236, 239)");
+
+    const gauges = queryAll(".o_grc_compliance_gauge[role='progressbar']");
+    expect(gauges.length).toBe(5);
+    for (const [index, percentage] of [0, 25, 50, 75, 100].entries()) {
+        expect(gauges[index].getAttribute("aria-valuenow")).toBe(String(percentage));
+        expect(gauges[index].style.getPropertyValue("--o-grc-compliance-color"))
+            .toBe(`hsl(${percentage * 1.2}, 68%, 40%)`);
+        expect(gauges[index].style.getPropertyValue("--o-grc-compliance-value"))
+            .toBe(`${percentage}%`);
+        expect(getComputedStyle(gauges[index]).backgroundImage.startsWith("conic-gradient(")).toBe(true);
+    }
+    expect(getComputedStyle(gauges[0].firstElementChild, "::before").backgroundColor)
+        .toBe("rgb(171, 33, 33)");
+    expect(getComputedStyle(gauges[4].firstElementChild, "::before").backgroundColor)
+        .toBe("rgb(33, 171, 33)");
+    expect(".o_grc_compliance_gauge_empty").toHaveCount(1);
+    expect(queryOne(".o_grc_compliance_gauge_empty").textContent.trim()).toBe("Not assessed");
+
+    queryOne(".o_grc_dashboard").style.width = "320px";
+    const scroll = queryOne(".table-responsive");
+    expect(scroll.scrollWidth > scroll.clientWidth).toBe(true);
+    scroll.scrollLeft = scroll.scrollWidth;
+    expect(scroll.scrollLeft > 0).toBe(true);
+    const chart = queryOne(".o_grc_compliance_chart");
+    expect(chart.scrollWidth <= chart.clientWidth).toBe(true);
+});

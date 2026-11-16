@@ -101,6 +101,16 @@ msgstr "Cumplimiento por versión"
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+msgid "Low compliance"
+msgstr "Cumplimiento bajo"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+msgid "High compliance"
+msgstr "Cumplimiento alto"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
 msgid "Active requirements are scored using the highest status of their linked active controls: Draft 25%, Designed 50%, Implemented 75%, Approved 100%. Unlinked requirements score 0%."
 msgstr "Los requisitos activos se valoran según el estado más avanzado de sus controles activos vinculados: Borrador 25 %, Diseñado 50 %, Implementado 75 %, Aprobado 100 %. Los requisitos sin controles vinculados valen 0 %."
 
