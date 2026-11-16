@@ -9,8 +9,8 @@ class ControlType(models.Model):
     _name = 'control.type'
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _description = 'Data Inventory'
-    name = fields.Char(string='Control Type', required=True, help="Attribute to view controls from the perspective of when and how the control modifies the risk with regard to the occurrence of an information security event.")
-    description = fields.Html(string='Description', required=True, help="Control type is an attribute to view controls from the perspective of when and how the control modifies the risk with regard to the occurrence of an information security event.")
+    name = fields.Char(string='Control Type', required=True, translate=True, help="Attribute to view controls from the perspective of when and how the control modifies the risk with regard to the occurrence of an information security event.")
+    description = fields.Html(string='Description', required=True, translate=True, help="Control type is an attribute to view controls from the perspective of when and how the control modifies the risk with regard to the occurrence of an information security event.")
     active = fields.Boolean(default=True)
     _name_uniq = models.Constraint(
         'UNIQUE (name)',
@@ -21,8 +21,8 @@ class SecurityProperty(models.Model):
     _name = 'security.property'
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _description = 'Data Inventory'
-    name = fields.Char(string='Security Property', required=True, help="Information security properties is an attribute to view controls from the perspective of which characteristic of information the control safeguards.")
-    description = fields.Html(string='Description', required=True, help="Information security properties is an attribute to view controls from the perspective of which characteristic of information the control safeguards.")
+    name = fields.Char(string='Security Property', required=True, translate=True, help="Information security properties is an attribute to view controls from the perspective of which characteristic of information the control safeguards.")
+    description = fields.Html(string='Description', required=True, translate=True, help="Information security properties is an attribute to view controls from the perspective of which characteristic of information the control safeguards.")
     active = fields.Boolean(default=True)
     _name_uniq = models.Constraint(
         'UNIQUE (name)',
@@ -34,8 +34,8 @@ class CybersecurityConcept(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _description = 'Data Inventory'
 
-    name = fields.Char(string='Cybersecurity Concept', required=True, help=" Cybersecurity concepts is an attribute to view controls from the perspective of the association of controls to cybersecurity concepts.")
-    description = fields.Html(string='Description', required=True, help=" Cybersecurity concepts is an attribute to view controls from the perspective of the association of controls to cybersecurity concepts.")
+    name = fields.Char(string='Cybersecurity Concept', required=True, translate=True, help=" Cybersecurity concepts is an attribute to view controls from the perspective of the association of controls to cybersecurity concepts.")
+    description = fields.Html(string='Description', required=True, translate=True, help=" Cybersecurity concepts is an attribute to view controls from the perspective of the association of controls to cybersecurity concepts.")
     active = fields.Boolean(default=True)
     _name_uniq = models.Constraint(
         'UNIQUE (name)',

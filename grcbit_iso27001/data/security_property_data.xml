@@ -1,27 +1,17 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
-  <data>
-    <record model="security.domain" id="confidentiality_property">
+  <data noupdate="1">
+    <record id="confidentiality_property" model="security.property">
       <field name="name">#Confidentiality</field>
-      <field name="description">
-        Information security properties are an attribute for viewing controls from the perspective of what information characteristic will help preserve the control.
-        Confidentiality ensures that data is only accessed by authorized users.
-      </field>
+      <field name="description" type="html"><p>Ensure parties cannot access data they're not authorized to access. Confidentiality defines a continuum, from privileged insiders with access to much of the company's data, to outsiders authorized to view only information the public is authorized or permitted to view.</p></field>
     </record>
-    <record model="security.domain" id="integrity_property">
+    <record id="integrity_property" model="security.property">
       <field name="name">#Integrity</field>
-      <field name="description">
-        Information security properties are an attribute for viewing controls from the perspective of what information characteristic will help preserve the control.
-        Confidentiality ensures that data is only accessed by authorized users.
-      </field>
+      <field name="description" type="html"><p>Ensure all information contained within company databases is complete and accurate, and has not been tampered with. Integrity applies to everything from preventing adversaries from intentionally altering data, to preventing well-intentioned users from intentionally or unintentionally altering data in unauthorized ways.</p></field>
     </record>
-    <record model="security.domain" id="availability_property">
+    <record id="availability_property" model="security.property">
       <field name="name">#Availability</field>
-      <field name="description">
-        Information security properties are an attribute for viewing controls from the perspective of what information characteristic will help preserve the control.
-        Confidentiality ensures that data is only accessed by authorized users.
-      </field>
+      <field name="description" type="html"><p>Ensure that users can access the information they're authorized to access, when they need it. Availability dictates that information security measures and policies should never interfere with authorized data access.</p></field>
     </record>
   </data>
 </odoo>
-

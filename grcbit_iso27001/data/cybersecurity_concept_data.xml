@@ -1,25 +1,25 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
-  <data>
-    <record model="cybersecurity.concept" id="identify_concept">
+  <data noupdate="1">
+    <record id="identify_concept" model="cybersecurity.concept">
       <field name="name">#Identify</field>
-      <field name="description">Cybersecurity concepts are an attribute for viewing controls from the perspective of associating controls to cybersecurity concepts defined in the cybersecurity framework described in ISO/IEC TS 27110. The attribute values ​consist of Identify, Protect, Detect, Reply and Recover.</field>
+      <field name="description" type="html"><p>Develop an organizational understanding to manage cybersecurity risk to systems, people, assets, data, and capabilities. Understanding the business context, the resources that support critical functions, and the related cybersecurity risks enables an organization to focus and prioritize its efforts, consistent with its risk management strategy and business needs. Examples of outcome Categories within this Function include: Asset Management; Business Environment; Governance; Risk Assessment; and Risk Management Strategy.</p></field>
     </record>
-    <record model="cybersecurity.concept" id="protect_concept">
+    <record id="protect_concept" model="cybersecurity.concept">
       <field name="name">#Protect</field>
-      <field name="description">Cybersecurity concepts are an attribute for viewing controls from the perspective of associating controls to cybersecurity concepts defined in the cybersecurity framework described in ISO/IEC TS 27110. The attribute values ​consist of Identify, Protect, Detect, Reply and Recover.</field>
+      <field name="description" type="html"><p>Develop and implement appropriate safeguards to ensure delivery of critical services. The Protect Function supports the ability to limit or contain the impact of a potential cybersecurity event. Examples of outcome Categories within this Function include: Identity Management and Access Control; Awareness and Training; Data Security; Information Protection Processes and Procedures; Maintenance; and Protective Technology</p></field>
     </record>
-    <record model="cybersecurity.concept" id="detect_concept">
+    <record id="detect_concept" model="cybersecurity.concept">
       <field name="name">#Detect</field>
-      <field name="description">Cybersecurity concepts are an attribute for viewing controls from the perspective of associating controls to cybersecurity concepts defined in the cybersecurity framework described in ISO/IEC TS 27110. The attribute values ​consist of Identify, Protect, Detect, Reply and Recover.</field>
+      <field name="description" type="html"><p>Develop and implement appropriate activities to identify the occurrence of a cybersecurity event. The Detect Function enables timely discovery of cybersecurity events. Examples of outcome Categories within this Function include: Anomalies and Events; Security Continuous Monitoring; and Detection Processes.</p></field>
     </record>
-    <record model="cybersecurity.concept" id="reply_concept">
-      <field name="name">#Reply</field>
-      <field name="description">Cybersecurity concepts are an attribute for viewing controls from the perspective of associating controls to cybersecurity concepts defined in the cybersecurity framework described in ISO/IEC TS 27110. The attribute values ​consist of Identify, Protect, Detect, Reply and Recover.</field>
+    <record id="reply_concept" model="cybersecurity.concept">
+      <field name="name">#Respond</field>
+      <field name="description" type="html"><p>Develop and implement appropriate activities to take action regarding a detected cybersecurity incident. The Respond Function supports the ability to contain the impact of a potential cybersecurity incident. Examples of outcome Categories within this Function include: Response Planning; Communications; Analysis; Mitigation; and Improvements.</p></field>
     </record>
-    <record model="cybersecurity.concept" id="recover_concept">
+    <record id="recover_concept" model="cybersecurity.concept">
       <field name="name">#Recover</field>
-      <field name="description">Cybersecurity concepts are an attribute for viewing controls from the perspective of associating controls to cybersecurity concepts defined in the cybersecurity framework described in ISO/IEC TS 27110. The attribute values ​consist of Identify, Protect, Detect, Reply and Recover.</field>
+      <field name="description" type="html"><p>Develop and implement appropriate activities to maintain plans for resilience and to restore any capabilities or services that were impaired due to a cybersecurity incident. The Recover Function supports timely recovery to normal operations to reduce the impact from a cybersecurity incident. Examples of outcome Categories within this Function include: Recovery Planning; Improvements; and Communications.</p></field>
     </record>
   </data>
 </odoo>

@@ -1094,3 +1094,113 @@ msgstr "#Gobernanza"
 #: model_terms:operational.capability,description:grcbit_iso27001.government_capability
 msgid "The policies, procedures, and processes to manage and monitor the organization’s regulatory, legal, risk, environmental, and operational requirements are understood and inform the management of cybersecurity risk."
 msgstr "Se comprenden las políticas, procedimientos y procesos para gestionar y supervisar los requisitos regulatorios, legales, de riesgo, ambientales y operativos de la organización, y estos orientan la gestión del riesgo de ciberseguridad."
+
+#. module: grcbit_iso27001
+#: model:control.type,name:grcbit_iso27001.preventive_control
+msgid "#Preventive"
+msgstr "#Preventivo"
+
+#. module: grcbit_iso27001
+#: model_terms:control.type,description:grcbit_iso27001.preventive_control
+msgid "The control that is intended to prevent the occurrence of an information security incident."
+msgstr "Control diseñado para prevenir que ocurra un incidente de seguridad de la información."
+
+#. module: grcbit_iso27001
+#: model:control.type,name:grcbit_iso27001.detective_control
+msgid "#Detective"
+msgstr "#Detectivo"
+
+#. module: grcbit_iso27001
+#: model_terms:control.type,description:grcbit_iso27001.detective_control
+msgid "The control acts when an information security incident occurs."
+msgstr "El control actúa cuando ocurre un incidente de seguridad de la información."
+
+#. module: grcbit_iso27001
+#: model:control.type,name:grcbit_iso27001.corrective_control
+msgid "#Corrective"
+msgstr "#Correctivo"
+
+#. module: grcbit_iso27001
+#: model_terms:control.type,description:grcbit_iso27001.corrective_control
+msgid "The control acts after an information security incident occurs."
+msgstr "El control actúa después de que ocurre un incidente de seguridad de la información."
+
+#. module: grcbit_iso27001
+#: model:cybersecurity.concept,name:grcbit_iso27001.identify_concept
+msgid "#Identify"
+msgstr "#Identificar"
+
+#. module: grcbit_iso27001
+#: model_terms:cybersecurity.concept,description:grcbit_iso27001.identify_concept
+msgid "Develop an organizational understanding to manage cybersecurity risk to systems, people, assets, data, and capabilities. Understanding the business context, the resources that support critical functions, and the related cybersecurity risks enables an organization to focus and prioritize its efforts, consistent with its risk management strategy and business needs. Examples of outcome Categories within this Function include: Asset Management; Business Environment; Governance; Risk Assessment; and Risk Management Strategy."
+msgstr "Desarrollar una comprensión organizacional para gestionar el riesgo de ciberseguridad de los sistemas, las personas, los activos, los datos y las capacidades. Comprender el contexto empresarial, los recursos que respaldan las funciones críticas y los riesgos de ciberseguridad relacionados permite a una organización enfocar y priorizar sus esfuerzos de acuerdo con su estrategia de gestión de riesgos y necesidades de negocio. Algunos ejemplos de categorías de resultados de esta función son: gestión de activos; entorno empresarial; gobernanza; evaluación de riesgos; y estrategia de gestión de riesgos."
+
+#. module: grcbit_iso27001
+#: model:cybersecurity.concept,name:grcbit_iso27001.protect_concept
+msgid "#Protect"
+msgstr "#Proteger"
+
+#. module: grcbit_iso27001
+#: model_terms:cybersecurity.concept,description:grcbit_iso27001.protect_concept
+msgid "Develop and implement appropriate safeguards to ensure delivery of critical services. The Protect Function supports the ability to limit or contain the impact of a potential cybersecurity event. Examples of outcome Categories within this Function include: Identity Management and Access Control; Awareness and Training; Data Security; Information Protection Processes and Procedures; Maintenance; and Protective Technology"
+msgstr "Desarrollar e implementar salvaguardas apropiadas para garantizar la prestación de servicios críticos. La función Proteger respalda la capacidad de limitar o contener el impacto de un posible evento de ciberseguridad. Algunos ejemplos de categorías de resultados de esta función son: gestión de identidades y control de acceso; concienciación y capacitación; seguridad de los datos; procesos y procedimientos de protección de la información; mantenimiento; y tecnologías de protección."
+
+#. module: grcbit_iso27001
+#: model:cybersecurity.concept,name:grcbit_iso27001.detect_concept
+msgid "#Detect"
+msgstr "#Detectar"
+
+#. module: grcbit_iso27001
+#: model_terms:cybersecurity.concept,description:grcbit_iso27001.detect_concept
+msgid "Develop and implement appropriate activities to identify the occurrence of a cybersecurity event. The Detect Function enables timely discovery of cybersecurity events. Examples of outcome Categories within this Function include: Anomalies and Events; Security Continuous Monitoring; and Detection Processes."
+msgstr "Desarrollar e implementar actividades apropiadas para identificar la ocurrencia de un evento de ciberseguridad. La función Detectar permite descubrir oportunamente los eventos de ciberseguridad. Algunos ejemplos de categorías de resultados de esta función son: anomalías y eventos; monitoreo continuo de seguridad; y procesos de detección."
+
+#. module: grcbit_iso27001
+#: model:cybersecurity.concept,name:grcbit_iso27001.reply_concept
+msgid "#Respond"
+msgstr "#Responder"
+
+#. module: grcbit_iso27001
+#: model_terms:cybersecurity.concept,description:grcbit_iso27001.reply_concept
+msgid "Develop and implement appropriate activities to take action regarding a detected cybersecurity incident. The Respond Function supports the ability to contain the impact of a potential cybersecurity incident. Examples of outcome Categories within this Function include: Response Planning; Communications; Analysis; Mitigation; and Improvements."
+msgstr "Desarrollar e implementar actividades apropiadas para actuar ante un incidente de ciberseguridad detectado. La función Responder respalda la capacidad de contener el impacto de un posible incidente de ciberseguridad. Algunos ejemplos de categorías de resultados de esta función son: planificación de respuestas; comunicaciones; análisis; mitigación; y mejoras."
+
+#. module: grcbit_iso27001
+#: model:cybersecurity.concept,name:grcbit_iso27001.recover_concept
+msgid "#Recover"
+msgstr "#Recuperar"
+
+#. module: grcbit_iso27001
+#: model_terms:cybersecurity.concept,description:grcbit_iso27001.recover_concept
+msgid "Develop and implement appropriate activities to maintain plans for resilience and to restore any capabilities or services that were impaired due to a cybersecurity incident. The Recover Function supports timely recovery to normal operations to reduce the impact from a cybersecurity incident. Examples of outcome Categories within this Function include: Recovery Planning; Improvements; and Communications."
+msgstr "Desarrollar e implementar actividades apropiadas para mantener planes de resiliencia y restaurar las capacidades o los servicios afectados por un incidente de ciberseguridad. La función Recuperar respalda la recuperación oportuna de las operaciones normales para reducir el impacto de un incidente de ciberseguridad. Algunos ejemplos de categorías de resultados de esta función son: planificación de la recuperación; mejoras; y comunicaciones."
+
+#. module: grcbit_iso27001
+#: model:security.property,name:grcbit_iso27001.confidentiality_property
+msgid "#Confidentiality"
+msgstr "#Confidencialidad"
+
+#. module: grcbit_iso27001
+#: model_terms:security.property,description:grcbit_iso27001.confidentiality_property
+msgid "Ensure parties cannot access data they're not authorized to access. Confidentiality defines a continuum, from privileged insiders with access to much of the company's data, to outsiders authorized to view only information the public is authorized or permitted to view."
+msgstr "Asegurar que las partes no puedan acceder a datos para los que no tienen autorización. La confidencialidad abarca un continuo que va desde personas internas privilegiadas con acceso a gran parte de los datos de la empresa hasta personas externas autorizadas a consultar únicamente la información cuyo acceso está permitido al público."
+
+#. module: grcbit_iso27001
+#: model:security.property,name:grcbit_iso27001.integrity_property
+msgid "#Integrity"
+msgstr "#Integridad"
+
+#. module: grcbit_iso27001
+#: model_terms:security.property,description:grcbit_iso27001.integrity_property
+msgid "Ensure all information contained within company databases is complete and accurate, and has not been tampered with. Integrity applies to everything from preventing adversaries from intentionally altering data, to preventing well-intentioned users from intentionally or unintentionally altering data in unauthorized ways."
+msgstr "Asegurar que toda la información de las bases de datos de la empresa esté completa y sea exacta, y que no haya sido manipulada. La integridad abarca desde prevenir que los adversarios alteren datos intencionalmente hasta evitar que usuarios bienintencionados los modifiquen de forma no autorizada, intencional o accidentalmente."
+
+#. module: grcbit_iso27001
+#: model:security.property,name:grcbit_iso27001.availability_property
+msgid "#Availability"
+msgstr "#Disponibilidad"
+
+#. module: grcbit_iso27001
+#: model_terms:security.property,description:grcbit_iso27001.availability_property
+msgid "Ensure that users can access the information they're authorized to access, when they need it. Availability dictates that information security measures and policies should never interfere with authorized data access."
+msgstr "Asegurar que los usuarios puedan acceder a la información para la que están autorizados cuando la necesiten. La disponibilidad establece que las medidas y políticas de seguridad de la información nunca deben interferir con el acceso autorizado a los datos."

@@ -13,6 +13,23 @@ class TestCatalogData(TransactionCase):
 
     def test_seeded_domains_and_capabilities_are_translated(self):
         catalogs = {
+            'control.type': (
+                'preventive_control',
+                'detective_control',
+                'corrective_control',
+            ),
+            'cybersecurity.concept': (
+                'identify_concept',
+                'protect_concept',
+                'detect_concept',
+                'reply_concept',
+                'recover_concept',
+            ),
+            'security.property': (
+                'confidentiality_property',
+                'integrity_property',
+                'availability_property',
+            ),
             'security.domain': (
                 'government_ecosystem_domain',
                 'protection_domain',
@@ -59,3 +76,13 @@ class TestCatalogData(TransactionCase):
             domain.with_context(lang='es_MX').name,
             '#Gobernanza_y_ecosistema',
         )
+        translated_names = (
+            ('preventive_control', '#Preventive', '#Preventivo'),
+            ('reply_concept', '#Respond', '#Responder'),
+            ('confidentiality_property', '#Confidentiality', '#Confidencialidad'),
+        )
+        for xmlid, english, spanish in translated_names:
+            record = self.env.ref('grcbit_iso27001.' + xmlid)
+            self.assertEqual(record.with_context(lang='en_US').name, english)
+            self.assertEqual(record.with_context(lang='es_ES').name, spanish)
+            self.assertEqual(record.with_context(lang='es_MX').name, spanish)

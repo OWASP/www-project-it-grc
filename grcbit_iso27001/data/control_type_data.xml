@@ -1,17 +1,17 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
-  <data>
-    <record model="control.type" id="preventive_control">
+  <data noupdate="1">
+    <record id="preventive_control" model="control.type">
       <field name="name">#Preventive</field>
-      <field name="description">The control that is intended to prevent the occurrence of an information security incident.</field>
+      <field name="description" type="html"><p>The control that is intended to prevent the occurrence of an information security incident.</p></field>
     </record>
-    <record model="control.type" id="detective_control">
-      <field name="name">Detective controls</field>
-      <field name="description">The control acts when an information security incident occurs.</field>
+    <record id="detective_control" model="control.type">
+      <field name="name">#Detective</field>
+      <field name="description" type="html"><p>The control acts when an information security incident occurs.</p></field>
     </record>
-    <record model="control.type" id="corrective_control">
-      <field name="name">Corrective controls</field>
-      <field name="description">The control acts after an information security incident occurs.</field>
+    <record id="corrective_control" model="control.type">
+      <field name="name">#Corrective</field>
+      <field name="description" type="html"><p>The control acts after an information security incident occurs.</p></field>
     </record>
   </data>
 </odoo>
