@@ -6,7 +6,7 @@
     'author':"grc4ciso",
     'website': "https://grc4ciso.com/",
     'category': 'grc4ciso',
-    'version': '19.0.1.0.2',
+    'version': '19.0.1.0.3',
     'depends': [
         'grcbit_base',
         'grcbit_iso27001',
@@ -27,6 +27,7 @@
 
         #views
         'views/compliance_views.xml',
+        'views/control_design_views.xml',
         'views/data_inventory_views.xml',
     ],
     'assets': {

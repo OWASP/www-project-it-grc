@@ -125,6 +125,12 @@ msgid "Compliance Requirement"
 msgstr "Requerimiento"
 
 #. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_control_design__compliance_control_ids
+#: model_terms:ir.ui.view,arch_db:grcbit_compliance.control_design_compliance_form
+msgid "Compliance Requirements"
+msgstr "Requerimientos de cumplimiento"
+
+#. module: grcbit_compliance
 #: model:ir.actions.act_window,name:grcbit_compliance.compliance_version_action
 #: model:ir.model,name:grcbit_compliance.model_compliance_version
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__compliance_version_id

@@ -6,6 +6,15 @@ from odoo import models, fields, api, _
 
 _logger = logging.getLogger(__name__)
 
+class ControlDesign(models.Model):
+    _inherit = 'control.design'
+
+    compliance_control_ids = fields.Many2many(
+        'compliance.control',
+        string='Compliance Requirements',
+    )
+
+
 class ComplianceVersion(models.Model):
     _name = 'compliance.version'
     _inherit = ["mail.thread", "mail.activity.mixin"]
