@@ -13,6 +13,7 @@
       <field name="arch" type="xml">
 	      <list multi_edit="1">
           <field name="name"/>
+          <field name="is_applicable"/>
           <field name="description"/>
         </list>
       </field>
@@ -26,6 +27,7 @@
             <group col="2">
               <group>
                 <field name="name"/>
+                <field name="is_applicable"/>
                 <field name="description"/>
               </group>
             </group>

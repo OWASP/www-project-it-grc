@@ -247,6 +247,8 @@ Also, you can get reports and charts about the Information Security Management S
 
 Stay compliant with cybersecurity frameworks. The platform also can be used to show compliance with legal, external or other compliance requirements like PCI, NIST, CIS Controls and OWASP.
 
+Mark a compliance version as **Is Applicable** to show its requirements in the Control Design compliance tab and make them available for selection. Versions are not applicable by default, including existing versions after upgrading. Existing mappings to non-applicable versions are preserved and become visible again when the version is marked applicable.
+
 <img width="959" alt="image" src="https://github.com/user-attachments/assets/83e2d39b-59d1-423a-9a98-7d4e144dd2a4">
 
 In this module you can register the controls associated to each compliance requirement, so you can link it with policies, procedures or evidence that demonstrate its implementation. You can also get reports and charts about compliance status. 

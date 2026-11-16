@@ -276,6 +276,7 @@ msgstr "Si está marcada, algunos mensajes tienen error de envío."
 
 #. module: grcbit_compliance
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_iso_control__is_applicable
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__is_applicable
 msgid "Is Applicable"
 msgstr "Es aplicable"
 

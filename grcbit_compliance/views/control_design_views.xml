@@ -7,7 +7,8 @@
     <field name="arch" type="xml">
       <xpath expr="//notebook" position="inside">
         <page name="compliance_requirements" string="Compliance Requirements">
-          <field name="compliance_control_ids" mode="list" readonly="not draft_control"
+          <field name="applicable_compliance_control_ids" mode="list" readonly="not draft_control"
+                 domain="[('compliance_control_objective_id.compliance_version_id.is_applicable', '=', True)]"
                  options="{'no_create': True, 'no_create_edit': True}">
             <list>
               <field name="compliance_control_objective_id"/>
