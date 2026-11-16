@@ -367,7 +367,6 @@ msgstr "Análisis Impacto Negocio"
 #. module: grcbit_bia
 #: model:ir.actions.report,name:grcbit_bia.action_report_bia
 #: model:ir.model,name:grcbit_bia.model_grc_bia_analysis
-#: model:ir.ui.menu,name:grcbit_bia.menu_bia
 #: model:res.groups.privilege,name:grcbit_bia.privilege_bia
 msgid "Business Impact Analysis"
 msgstr "Análisis Impacto Negocio"
