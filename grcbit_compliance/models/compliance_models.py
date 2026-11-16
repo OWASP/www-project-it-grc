@@ -13,6 +13,29 @@ class ControlDesign(models.Model):
         'compliance.control',
         string='Compliance Requirements',
     )
+    applicable_compliance_control_ids = fields.Many2many(
+        'compliance.control',
+        string='Compliance Requirements',
+        compute='_compute_applicable_compliance_controls',
+        inverse='_inverse_applicable_compliance_controls',
+    )
+
+    @api.depends(
+        'compliance_control_ids',
+        'compliance_control_ids.compliance_control_objective_id.compliance_version_id.is_applicable',
+    )
+    def _compute_applicable_compliance_controls(self):
+        for control in self:
+            control.applicable_compliance_control_ids = control.compliance_control_ids.filtered(
+                lambda requirement: requirement.compliance_control_objective_id.compliance_version_id.is_applicable
+            )
+
+    def _inverse_applicable_compliance_controls(self):
+        for control in self:
+            hidden = control.compliance_control_ids.filtered(
+                lambda requirement: not requirement.compliance_control_objective_id.compliance_version_id.is_applicable
+            )
+            control.compliance_control_ids = hidden | control.applicable_compliance_control_ids
 
 
 class ComplianceVersion(models.Model):
@@ -22,6 +45,7 @@ class ComplianceVersion(models.Model):
 
     name = fields.Char(string='Compliance Version', required=True, translate=True)
     active = fields.Boolean(default=True)
+    is_applicable = fields.Boolean(string="Is Applicable")
     description  = fields.Text(string='Description', translate=True)
     compliance_control_objective_ids = fields.One2many('compliance.control.objective', 'compliance_version_id', string=' ', required=True  )
     attachment_file = fields.Binary(string="Attachment")
