@@ -17,9 +17,14 @@ export class ExecutiveDashboard extends Component {
             data: null,
             loading: true,
             error: false,
+            complianceFilters: { version: "", progress: "" },
+            complianceData: null,
+            complianceLoading: true,
+            complianceError: false,
         });
         this.requestId = 0;
-        onWillStart(() => this.load());
+        this.complianceRequestId = 0;
+        onWillStart(() => Promise.all([this.load(), this.loadCompliance()]));
     }
 
     async load() {
@@ -51,6 +56,36 @@ export class ExecutiveDashboard extends Component {
     onFilterChange(event) {
         this.state.filters[event.target.name] = event.target.value;
         this.load();
+    }
+
+    async loadCompliance() {
+        const requestId = ++this.complianceRequestId;
+        this.state.complianceLoading = true;
+        this.state.complianceError = false;
+        try {
+            const data = await this.orm.call("compliance.version", "get_executive_compliance_dashboard", [], {
+                version_id: Number(this.state.complianceFilters.version) || false,
+                progress: this.state.complianceFilters.progress || false,
+            });
+            if (requestId === this.complianceRequestId) {
+                this.state.complianceData = data;
+            }
+        } catch (error) {
+            if (requestId === this.complianceRequestId) {
+                this.state.complianceData = null;
+                this.state.complianceError = true;
+                this.notification.add(_t("Unable to load the compliance dashboard."), { type: "danger" });
+            }
+        } finally {
+            if (requestId === this.complianceRequestId) {
+                this.state.complianceLoading = false;
+            }
+        }
+    }
+
+    onComplianceFilterChange(event) {
+        this.state.complianceFilters[event.target.name] = event.target.value;
+        this.loadCompliance();
     }
 
     get rows() {
