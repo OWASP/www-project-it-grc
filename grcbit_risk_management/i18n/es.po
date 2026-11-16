@@ -2358,7 +2358,7 @@ msgstr "Privilegio Requerido (PR)"
 #. module: grcbit_risk_management
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor__risk_assessment_type__process
 msgid "Process"
-msgstr "Procesar"
+msgstr "Proceso"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__user_interaction__required
