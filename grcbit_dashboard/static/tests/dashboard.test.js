@@ -36,6 +36,10 @@ test("heat map colors remain visible and compliance gauges reflect their scores"
     });
 
     expect(".o_grc_heatmap tbody tr").toHaveCount(3);
+    const heatmap = queryOne(".o_grc_heatmap");
+    const classificationFilter = queryOne("select[name='classification']");
+    expect(Boolean(heatmap.compareDocumentPosition(classificationFilter) & Node.DOCUMENT_POSITION_FOLLOWING))
+        .toBe(true);
     const heatCell = queryOne(".o_grc_heatmap tbody tr:first-child td:nth-child(2)");
     expect(heatCell.textContent).toBe("3");
     expect(getComputedStyle(heatCell).backgroundColor).toBe("rgb(224, 102, 102)");
@@ -67,4 +71,37 @@ test("heat map colors remain visible and compliance gauges reflect their scores"
     expect(scroll.scrollLeft > 0).toBe(true);
     const chart = queryOne(".o_grc_compliance_chart");
     expect(chart.scrollWidth <= chart.clientWidth).toBe(true);
+});
+
+test("the five-level heat map fits in a short desktop viewport before its filters", async () => {
+    allowTranslations();
+    const orm = {
+        async call(model) {
+            if (model === "risk.factor") {
+                return {
+                    options: {
+                        classifications: [],
+                        assessment_types: [],
+                        company_risks: [{ id: 1, name: "A long strategic risk name" }],
+                    },
+                    levels: Array.from({ length: 5 }, (_, i) => ({ id: i + 1, name: `Level ${i + 1}` })),
+                    counts: [],
+                    total: 0,
+                };
+            }
+            return { options: [], rows: [] };
+        },
+    };
+    await mountWithCleanup(ExecutiveDashboard, {
+        env: { services: { orm, notification: { add() {} } } },
+        noMainContainer: true,
+    });
+
+    const dashboard = queryOne(".o_grc_dashboard");
+    dashboard.style.width = "1366px";
+    dashboard.style.height = "539px";
+    const table = queryOne(".o_grc_heatmap");
+    expect(".o_grc_heatmap tbody tr").toHaveCount(6);
+    expect(table.getBoundingClientRect().bottom <= dashboard.getBoundingClientRect().bottom).toBe(true);
+    expect(queryOne("select[name='company']").options.length).toBe(2);
 });
