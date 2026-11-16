@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-name="grcbit_risk_management.RiskLevelMany2One">
+    <div class="d-flex align-items-center gap-2">
+      <Many2One t-if="!props.readonly" t-props="m2oProps"/>
+      <BadgeField name="props.name" record="props.record" decorations="props.decorations"/>
+    </div>
+  </t>
+</templates>

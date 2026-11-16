@@ -25,7 +25,7 @@ class TestRiskViews(TransactionCase):
         for view_id in (
             'risk_factor_view', 'risk_factor_form', 'probability_level_view',
             'impact_level_view', 'risk_level_view', 'inherent_risk_level_view',
-            'residual_risk_level_view', 'company_risk_treeview',
+            'residual_risk_level_view',
         ):
             view = self.env.ref(f'grcbit_risk_management.{view_id}')
             arch = etree.fromstring(view.arch_db.encode())
@@ -36,11 +36,35 @@ class TestRiskViews(TransactionCase):
                     self.assertIn('risk_level_badge', badge.get('class', '').split())
                     for decoration, level in palette.items():
                         self.assertRegex(badge.get(decoration, ''), rf'==\s*{level}$')
-        view = self.env.ref('grcbit_risk_management.company_risk_treeview')
-        arch = etree.fromstring(view.arch_db.encode())
-        for field in ('likelihood', 'impact', 'risk_level'):
-            self.assertTrue(arch.xpath(f".//field[@name='{field}'][@widget='badge']"))
-            self.assertTrue(arch.xpath(f".//field[@name='{field}_value'][@column_invisible='1']"))
+    def test_company_risk_views_show_colored_levels(self):
+        palette = {
+            'decoration-success': 1,
+            'decoration-primary': 2,
+            'decoration-info': 3,
+            'decoration-warning': 4,
+            'decoration-danger': 5,
+        }
+        cases = (
+            ('company_risk_treeview', '.', 'column_invisible', False),
+            ('company_risk_form', '.', 'invisible', False),
+            ('company_risk_kanban', '.', None, True),
+            ('organizational_profile_form', ".//field[@name='risk_ids']/list", 'column_invisible', False),
+            ('organizational_profile_form', ".//field[@name='risk_ids']/form", 'invisible', False),
+        )
+        for view_id, path, hidden_attr, readonly in cases:
+            arch = etree.fromstring(self.env.ref(f'grcbit_risk_management.{view_id}').arch_db.encode())
+            section = arch if path == '.' else arch.xpath(path)[0]
+            for name in ('likelihood', 'impact', 'risk_level'):
+                with self.subTest(view=view_id, section=path, field=name):
+                    field = section.xpath(f".//field[@name='{name}']")[0]
+                    expected_widget = 'badge' if readonly or name == 'risk_level' else 'risk_level_many2one'
+                    self.assertEqual(field.get('widget'), expected_widget)
+                    self.assertIn('risk_level_badge', field.get('class', '').split())
+                    for decoration, value in palette.items():
+                        self.assertEqual(field.get(decoration), f'{name}_value == {value}')
+                    value_field = section.xpath(f".//field[@name='{name}_value']")[0]
+                    if hidden_attr:
+                        self.assertEqual(value_field.get(hidden_attr), '1')
 
     def test_level_kanbans_use_value_based_colors(self):
         for view_id, value_field in (
