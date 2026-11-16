@@ -25,7 +25,7 @@ class TestRiskViews(TransactionCase):
         for view_id in (
             'risk_factor_view', 'risk_factor_form', 'probability_level_view',
             'impact_level_view', 'risk_level_view', 'inherent_risk_level_view',
-            'residual_risk_level_view',
+            'residual_risk_level_view', 'company_risk_treeview',
         ):
             view = self.env.ref(f'grcbit_risk_management.{view_id}')
             arch = etree.fromstring(view.arch_db.encode())
@@ -36,6 +36,11 @@ class TestRiskViews(TransactionCase):
                     self.assertIn('risk_level_badge', badge.get('class', '').split())
                     for decoration, level in palette.items():
                         self.assertRegex(badge.get(decoration, ''), rf'==\s*{level}$')
+        view = self.env.ref('grcbit_risk_management.company_risk_treeview')
+        arch = etree.fromstring(view.arch_db.encode())
+        for field in ('likelihood', 'impact', 'risk_level'):
+            self.assertTrue(arch.xpath(f".//field[@name='{field}'][@widget='badge']"))
+            self.assertTrue(arch.xpath(f".//field[@name='{field}_value'][@column_invisible='1']"))
 
     def test_level_kanbans_use_value_based_colors(self):
         for view_id, value_field in (
@@ -79,6 +84,10 @@ class TestRiskViews(TransactionCase):
             ),
             'company_risk_treeview': ('company_objective_id', 'risk_classification'),
             'company_risk_form': ('company_objective_id', 'risk_classification'),
+            'organizational_profile_form': (
+                'company_objective_id', 'risk_classification', 'it_asset_ids', 'process_ids',
+                'third_party_ids', 'data_inventory_ids',
+            ),
         }
         for view_id, fields in view_fields.items():
             view = self.env.ref(f'grcbit_risk_management.{view_id}')
@@ -90,3 +99,28 @@ class TestRiskViews(TransactionCase):
                     options = literal_eval(nodes[0].get('options', '{}'))
                     self.assertTrue(options.get('no_create'))
                     self.assertTrue(options.get('no_create_edit'))
+
+    def test_profile_tab_and_menu_titles_in_spanish(self):
+        labels = {
+            'issues': ('Factors', 'Factores'),
+            'stakeholders': ('Interested Parties', 'Partes Interesadas'),
+            'requirements': ('Security Requirements', 'Requerimientos Seguridad'),
+            'products_services': ('Products and Services', 'Productos y Servicios'),
+            'related_assets': ('Related Assets', 'Activos Relacionados'),
+        }
+        self.env['res.lang']._activate_lang('es_ES')
+        self.env['res.lang']._activate_lang('es_MX')
+        self.env['ir.module.module']._get('grcbit_risk_management')._update_translations(
+            ['es_ES', 'es_MX'], overwrite=True,
+        )
+        view = self.env.ref('grcbit_risk_management.organizational_profile_form')
+        for lang in ('en_US', 'es_ES', 'es_MX'):
+            arch = etree.fromstring(view.with_context(lang=lang).arch_db.encode())
+            for name, translations in labels.items():
+                with self.subTest(lang=lang, page=name):
+                    self.assertEqual(arch.xpath(f".//page[@name='{name}']")[0].get('string'),
+                                     translations[0 if lang == 'en_US' else 1])
+            expected = labels['products_services'][0 if lang == 'en_US' else 1]
+            for xmlid in ('menu_company_product_service', 'action_company_product_service'):
+                self.assertEqual(self.env.ref(f'grcbit_risk_management.{xmlid}').with_context(lang=lang).name,
+                                 expected)

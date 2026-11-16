@@ -9,7 +9,7 @@
       <field name="inherit_id" ref="hr.view_employee_form"/>
       <field name="arch" type="xml">
         <xpath expr="//field[@name='work_email']" position="after">
-          <field name="isms_roles_ids" widget="many2many_tags_open"/>
+          <field options="{'no_create': True, 'no_create_edit': True}" name="isms_roles_ids" widget="many2many_tags_open"/>
         </xpath>
         <xpath expr="//page[@name='personal_information']" position="attributes">
           <attribute name="groups">base.group_system,base.group_erp_manager</attribute>
@@ -105,7 +105,7 @@
       <field name="inherit_id" ref="grcbit_risk_management.control_design_view"/>
       <field name="arch" type="xml">
         <xpath expr="//field[@name='rejected_date']" position="after">
-          <field name="iso_control_id" optional="True"/>
+          <field options="{'no_create': True, 'no_create_edit': True}" name="iso_control_id" optional="True"/>
         </xpath>
       </field>
     </record>
@@ -115,7 +115,7 @@
       <field name="inherit_id" ref="grcbit_risk_management.control_design_search"/>
       <field name="arch" type="xml">
         <xpath expr="//field[@name='security_domain_id']" position="after">
-          <field name="iso_control_id"/>
+          <field options="{'no_create': True, 'no_create_edit': True}" name="iso_control_id"/>
         </xpath>
       </field>
     </record>

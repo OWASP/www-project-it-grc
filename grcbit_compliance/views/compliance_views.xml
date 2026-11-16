@@ -271,7 +271,7 @@
       <field name="arch" type="xml">
         <list multi_edit="1">
           <field name="compliance_control_id" />
-          <field name="iso_control_id" widget="many2many_tags_open"/>
+          <field options="{'no_create': True, 'no_create_edit': True}" name="iso_control_id" widget="many2many_tags_open"/>
           <field name="description"/>
         </list>
       </field>
@@ -329,7 +329,7 @@
           <field name="compliance_version" />
           <field name="compliance_control_id" />
           <field name="description"/>
-          <field name="iso_control_id"/>
+          <field options="{'no_create': True, 'no_create_edit': True}" name="iso_control_id"/>
           <group>
             <filter string="Compliance Version" name="group_by_compliance_version" context="{'group_by':'compliance_version'}"/>
           </group>

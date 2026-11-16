@@ -176,6 +176,8 @@ class TestOrganizationalContext(TransactionCase):
             'risk_name': 'Matrix risk', 'likelihood': probability.id, 'impact': impact.id,
         })
         self.assertEqual(risk.risk_level, matrix.risk_level_id)
+        self.assertEqual((risk.likelihood_value, risk.impact_value, risk.risk_level_value),
+                         (probability.value, impact.value, matrix.risk_level_id.value))
         custom_level = self.env.ref('grcbit_risk_management.risk_level_1')
         matrix.risk_level_id = custom_level
         risk.invalidate_recordset(['risk_level'])
@@ -190,6 +192,8 @@ class TestOrganizationalContext(TransactionCase):
         self.assertFalse(risk.risk_level)
         risk.likelihood = False
         self.assertFalse(risk.risk_level)
+        self.assertFalse(risk.likelihood_value)
+        self.assertFalse(risk.risk_level_value)
 
     def test_stakeholder_and_requirement_belong_to_same_profile(self):
         first, second = self.env['organizational.profile'].create([

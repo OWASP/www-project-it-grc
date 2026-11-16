@@ -17,7 +17,7 @@
           <field name="name"/>
           <field name="is_applicable" widget="boolean_toggle" />
           <field name="reason_selection" />
-          <field name="control_design_id" widget="many2many_tags_open"  />
+          <field options="{'no_create': True, 'no_create_edit': True}" name="control_design_id" widget="many2many_tags_open"  />
           <field name="control_status" widget="percentpie" force_save="1"/>
           <field name="control_real_status" widget="percentpie" force_save="1"/>
         </list>
@@ -31,7 +31,7 @@
           <field name="name"/>
           <field name="is_applicable" />
           <field name="reason_selection" />
-          <field name="control_design_id" />
+          <field options="{'no_create': True, 'no_create_edit': True}" name="control_design_id" />
           <field name="control_status" />
           <field name="control_real_status" />
         </search>
@@ -116,15 +116,15 @@
           <field name="control_category_id" />
           <field name="name"/>
           <field name="control" />
-          <field name="control_type_id"  widget="many2many_tags_open" optional="hide" />
-          <field name="security_property_id"  widget="many2many_tags_open" optional="hide" />
-          <field name="cybersecurity_concept_id" widget="many2many_tags_open" optional="hide" />
-          <field name="operational_capability_id"  widget="many2many_tags_open" optional="hide" />
-          <field name="security_domain_id" widget="many2many_tags_open" optional="hide" />
+          <field options="{'no_create': True, 'no_create_edit': True}" name="control_type_id"  widget="many2many_tags_open" optional="hide" />
+          <field options="{'no_create': True, 'no_create_edit': True}" name="security_property_id"  widget="many2many_tags_open" optional="hide" />
+          <field options="{'no_create': True, 'no_create_edit': True}" name="cybersecurity_concept_id" widget="many2many_tags_open" optional="hide" />
+          <field options="{'no_create': True, 'no_create_edit': True}" name="operational_capability_id"  widget="many2many_tags_open" optional="hide" />
+          <field options="{'no_create': True, 'no_create_edit': True}" name="security_domain_id" widget="many2many_tags_open" optional="hide" />
           <field name="purpose" optional="hide" />
           <field name="guidance" optional="hide" />
           <field name="other_information" optional="hide" />
-          <field name="attachment" widget="many2many_binary" optional="hide" />
+          <field options="{'no_create': True, 'no_create_edit': True}" name="attachment" widget="many2many_binary" optional="hide" />
         </list>
       </field>
     </record>
@@ -203,15 +203,15 @@
           <field name="control_category_id" />
           <field name="name"/>
           <field name="control"/>
-          <field name="control_type_id" />
-          <field name="security_property_id"/>
-          <field name="cybersecurity_concept_id"/>
-          <field name="operational_capability_id"/>
-          <field name="security_domain_id"/>
+          <field options="{'no_create': True, 'no_create_edit': True}" name="control_type_id" />
+          <field options="{'no_create': True, 'no_create_edit': True}" name="security_property_id"/>
+          <field options="{'no_create': True, 'no_create_edit': True}" name="cybersecurity_concept_id"/>
+          <field options="{'no_create': True, 'no_create_edit': True}" name="operational_capability_id"/>
+          <field options="{'no_create': True, 'no_create_edit': True}" name="security_domain_id"/>
           <field name="purpose"/>
           <field name="guidance"/>
           <field name="other_information"/>
-          <field name="attachment"/>
+          <field options="{'no_create': True, 'no_create_edit': True}" name="attachment"/>
         </search>
       </field>
     </record>

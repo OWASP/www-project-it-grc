@@ -1684,6 +1684,33 @@ msgid "Product/Service"
 msgstr "Producto/Servicio"
 
 #. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.organizational_profile_form
+msgid "Factors"
+msgstr "Factores"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.organizational_profile_form
+msgid "Interested Parties"
+msgstr "Partes Interesadas"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.organizational_profile_form
+msgid "Security Requirements"
+msgstr "Requerimientos Seguridad"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.organizational_profile_form
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_company_product_service
+#: model:ir.actions.act_window,name:grcbit_risk_management.action_company_product_service
+msgid "Products and Services"
+msgstr "Productos y Servicios"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.organizational_profile_form
+msgid "Related Assets"
+msgstr "Activos Relacionados"
+
+#. module: grcbit_risk_management
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.company_product_service_search_view
 msgid "Products"
 msgstr "Productos"
