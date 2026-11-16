@@ -169,7 +169,7 @@
     </group></sheet><chatter/></form>
   </field></record>
   <record id="action_bia_improvements" model="ir.actions.act_window"><field name="name">Improvement Actions</field><field name="res_model">grc.bia.action</field><field name="view_mode">list,form</field></record>
-  <menuitem id="menu_bia" name="Business Impact Analysis" parent="grcbit_base.menu_root" sequence="5" groups="grcbit_bia.group_bia_reader"/>
+  <menuitem id="menu_bia" name="BIA" parent="grcbit_base.menu_root" sequence="5" groups="grcbit_bia.group_bia_reader"/>
   <menuitem id="menu_bia_analyses" name="Analyses" parent="menu_bia" action="action_grc_bia_analysis" sequence="1"/>
   <menuitem id="menu_bia_actions" name="Improvement Actions" parent="menu_bia" action="action_bia_improvements" sequence="2"/>
   <menuitem id="menu_bia_categories" name="Impact Categories" parent="menu_bia" action="action_bia_categories" sequence="2" groups="grcbit_bia.group_bia_manager"/>
