@@ -12,4 +12,14 @@ msgstr "Servidores MCP"
 #. module: grcbit_ai
 #: model_terms:ir.ui.view,arch_db:grcbit_ai.it_inventory_form_inherit_ai
 msgid "AI Hosts"
-msgstr "Hosts de IA"
+msgstr "Hosts IA"
+
+#. module: grcbit_ai
+#: model:ir.ui.menu,name:grcbit_ai.ai_host_mcp_connection_menu
+msgid "Host–MCP Connections"
+msgstr "Conexiones Host–MCP"
+
+#. module: grcbit_ai
+#: model:ir.ui.menu,name:grcbit_ai.mcp_security_rule_menu
+msgid "Security Rules"
+msgstr "Reglas Seguridad"

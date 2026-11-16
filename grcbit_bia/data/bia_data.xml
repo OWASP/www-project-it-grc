@@ -8,9 +8,5 @@
     <record id="category_operational" model="grc.bia.impact.category"><field name="name">Operational</field><field name="code">operational</field></record>
     <record id="category_legal" model="grc.bia.impact.category"><field name="name">Legal and regulatory</field><field name="code">legal</field></record>
     <record id="category_reputation" model="grc.bia.impact.category"><field name="name">Reputation</field><field name="code">reputation</field></record>
-    <record id="level_low" model="grc.bia.impact.level"><field name="name">Low</field><field name="code">low</field><field name="score">1</field></record>
-    <record id="level_medium" model="grc.bia.impact.level"><field name="name">Medium</field><field name="code">medium</field><field name="score">2</field></record>
-    <record id="level_high" model="grc.bia.impact.level"><field name="name">High</field><field name="code">high</field><field name="score">3</field><field name="is_unacceptable" eval="True"/></record>
-    <record id="level_critical" model="grc.bia.impact.level"><field name="name">Critical</field><field name="code">critical</field><field name="score">4</field><field name="is_unacceptable" eval="True"/></record>
   </data>
 </odoo>

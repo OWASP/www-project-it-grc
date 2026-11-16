@@ -51,27 +51,6 @@ class ImpactLevel(models.Model):
         _("The impact level value already exists."),
     )
 
-class ImpactCategory(models.Model):
-    _name = 'impact.category'
-    _inherit = ["mail.thread", "mail.activity.mixin"]
-    _description = 'Impact Category'
-
-    name = fields.Char(string=_('Impact Category'), required=True, translate=True, help="Defines a specific type of business consequence that may result from the disruption or unavailability")
-    description = fields.Text(string=_('Description'), required=True, translate=True, help="Defines a specific type of business consequence that may result from the disruption or unavailability")
-    active = fields.Boolean(default=True)
-    _name_uniq = models.Constraint(
-        'UNIQUE (name)',
-        _("The impact category name already exists."),
-    )
-    _source_name_uniq = models.UniqueIndex(
-        "((name->>'en_US'))",
-        "The impact category name already exists.",
-    )
-
-    @api.model
-    def _seed_catalog_category(self, xmlid, name, description):
-        _seed_catalog_category(self, xmlid, name, description)
-
 class ProbabilityLevel(models.Model):
     _name = 'probability.level'
     _inherit = ['mail.thread', 'mail.activity.mixin']

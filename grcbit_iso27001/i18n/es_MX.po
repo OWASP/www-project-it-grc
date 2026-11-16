@@ -19,12 +19,12 @@ msgstr ""
 #. module: grcbit_iso27001
 #: model:ir.ui.menu,name:grcbit_iso27001.menu_control_type
 msgid "#Control_Type"
-msgstr "#Tipo_de_Control"
+msgstr "#Tipo_Control"
 
 #. module: grcbit_iso27001
 #: model:ir.ui.menu,name:grcbit_iso27001.menu_cybersecurity_concept
 msgid "#Cybersecurity_Concept"
-msgstr "#Concepto_de_Ciberseguridad"
+msgstr "#Concepto_Ciberseguridad"
 
 #. module: grcbit_iso27001
 #: model:ir.ui.menu,name:grcbit_iso27001.menu_opertaional_capability
@@ -34,12 +34,12 @@ msgstr "#Capacidad_Operacional"
 #. module: grcbit_iso27001
 #: model:ir.ui.menu,name:grcbit_iso27001.menu_security_domain
 msgid "#Security_Domain"
-msgstr "#Dominio_de_Seguridad"
+msgstr "#Dominio_Seguridad"
 
 #. module: grcbit_iso27001
 #: model:ir.ui.menu,name:grcbit_iso27001.menu_security_property
 msgid "#Security_Property"
-msgstr "#Propiedad_de_Seguridad"
+msgstr "#Propiedad_Seguridad"
 
 #. module: grcbit_iso27001
 #: model_terms:ir.ui.view,arch_db:grcbit_iso27001.statement_applicability_print_template
@@ -241,7 +241,7 @@ msgstr "Control"
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__control_category_id
 #: model:ir.ui.menu,name:grcbit_iso27001.menu_control_category
 msgid "Control Category"
-msgstr "Nombre Categoría Control"
+msgstr "Categoría Control"
 
 #. module: grcbit_iso27001
 #: model:ir.model,name:grcbit_iso27001.model_control_design
@@ -438,7 +438,7 @@ msgstr "Responsabilidades del SGSI"
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__isms_roles_ids
 #: model:ir.ui.menu,name:grcbit_iso27001.menu_isms_role
 msgid "ISMS Role"
-msgstr "Rol del SGSI"
+msgstr "Rol SGSI"
 
 #. module: grcbit_iso27001
 #: model:ir.model.constraint,message:grcbit_iso27001.constraint_isms_role_unique_isms_role_name
@@ -782,7 +782,7 @@ msgstr "Propiedad de seguridad"
 #: model:ir.model,name:grcbit_iso27001.model_statement_applicability
 #: model:ir.ui.menu,name:grcbit_iso27001.menu_statement_applicability
 msgid "Statement Applicability"
-msgstr "Matriz de aplicabilidad"
+msgstr "Matriz Aplicabilidad"
 
 #. module: grcbit_iso27001
 #. odoo-python

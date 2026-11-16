@@ -18,7 +18,6 @@ class TestCatalogTranslations(TransactionCase):
             'impact_level_data.xml', 'probability_level_data.xml', 'risk_level_data.xml',
             'inherent_risk_level_data.xml', 'control_design_criteria_data.xml',
             'control_evaluation_criteria_data.xml', 'risk_classification_data.xml',
-            'impact_category_data.xml',
         )
         data_dir = Path(__file__).resolve().parents[1] / 'data'
         counts = {}
@@ -43,7 +42,6 @@ class TestCatalogTranslations(TransactionCase):
                         self.assertTrue(item.with_context(lang='es_ES')[name])
                         self.assertNotEqual(item.with_context(lang='es_ES')[name], source)
         self.assertEqual(counts['risk.classification'], 7)
-        self.assertEqual(counts['impact.category'], 6)
         self.assertEqual(
             self.env.ref('grcbit_risk_management.control_design_criteria_1')
             .with_context(lang='es_ES').description,
@@ -76,17 +74,17 @@ class TestCatalogTranslations(TransactionCase):
         self.assertEqual(english.inherent_risk_display, 'Moderate')
 
     def test_translations_do_not_bypass_unique_source_name(self):
-        category = self.env['impact.category'].with_context(lang='en_US').create({
+        category = self.env['risk.classification'].with_context(lang='en_US').create({
             'name': 'Unique source name', 'description': 'Description',
         })
         category.with_context(lang='es_ES').name = 'Nombre traducido'
         with self.assertRaises(IntegrityError), self.env.cr.savepoint():
-            self.env['impact.category'].with_context(lang='en_US').create({
+            self.env['risk.classification'].with_context(lang='en_US').create({
                 'name': 'Unique source name', 'description': 'Another description',
             })
 
     def test_seed_does_not_replace_existing_custom_category(self):
-        for model in ('risk.classification', 'impact.category'):
+        for model in ('risk.classification',):
             xmlid = 'test_existing_' + model.replace('.', '_')
             category = self.env[model].with_context(lang='en_US').create({
                 'name': 'Existing category', 'description': 'Custom description', 'active': False,
@@ -106,8 +104,8 @@ class TestCatalogTranslations(TransactionCase):
     def test_mexican_spanish_catalogue_translation(self):
         self.env['res.lang']._activate_lang('es_MX')
         self.env['ir.module.module']._get('grcbit_risk_management')._update_translations(['es_MX'])
-        category = self.env.ref('grcbit_risk_management.impact_category_operational')
-        self.assertEqual(category.with_context(lang='es_MX').name, 'Impacto operativo')
+        category = self.env.ref('grcbit_risk_management.impact_level_4')
+        self.assertEqual(category.with_context(lang='es_MX').name, 'Mayor')
         self.assertNotEqual(category.with_context(lang='es_MX').description,
                             category.with_context(lang='en_US').description)
 
@@ -120,8 +118,8 @@ class TestCatalogTranslations(TransactionCase):
             record = self.env.ref('grcbit_risk_management.' + xmlid)
             for lang, name in (
                 ('en_US', 'Risk Register'),
-                ('es_ES', 'Registro de riesgos'),
-                ('es_MX', 'Registro de riesgos'),
+                ('es_ES', 'Registro Riesgos'),
+                ('es_MX', 'Registro Riesgos'),
             ):
                 with self.subTest(record=xmlid, lang=lang):
                     self.assertEqual(record.with_context(lang=lang).name, name)
@@ -150,20 +148,3 @@ class TestCatalogTranslations(TransactionCase):
         self.assertEqual(menu.with_context(lang='es_MX').name, 'Nombre personalizado')
         for lang in ('es_ES', 'es_MX'):
             self.assertEqual(action.with_context(lang=lang).name, 'Registro de riesgos')
-
-    def test_existing_category_translates_name_without_replacing_custom_description(self):
-        xmlid = 'impact_category_financial'
-        original = self.env.ref('grcbit_risk_management.' + xmlid)
-        source_name = original.with_context(lang='en_US').name
-        source_description = original.with_context(lang='en_US').description
-        self.env['ir.model.data'].search([
-            ('module', '=', 'grcbit_risk_management'), ('name', '=', xmlid),
-        ]).unlink()
-        original.unlink()
-        category = self.env['impact.category'].with_context(lang='en_US').create({
-            'name': source_name, 'description': 'Custom description',
-        })
-        self.env['impact.category']._seed_catalog_category(xmlid, source_name, source_description)
-        self.env['ir.module.module']._get('grcbit_risk_management')._update_translations(['es_ES'])
-        self.assertEqual(category.with_context(lang='es_ES').name, 'Impacto financiero')
-        self.assertEqual(category.with_context(lang='es_ES').description, 'Custom description')

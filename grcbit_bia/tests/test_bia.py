@@ -10,8 +10,8 @@ class TestBia(TransactionCase):
         cls.employee = cls.env["hr.employee"].create({"name": "BIA owner"})
         cls.process = cls.env["business.process"].create({"process_name": "BIA process", "process_owner": cls.employee.id})
         cls.category = cls.env.ref("grcbit_bia.category_operational")
-        cls.high = cls.env.ref("grcbit_bia.level_high")
-        cls.low = cls.env.ref("grcbit_bia.level_low")
+        cls.high = cls.env.ref("grcbit_risk_management.impact_level_4")
+        cls.low = cls.env.ref("grcbit_risk_management.impact_level_2")
 
     def create_analysis(self):
         return self.env["grc.bia.analysis"].create({
@@ -43,6 +43,9 @@ class TestBia(TransactionCase):
         scenario, horizons = self.add_matrix(bia)
         self.assertEqual(bia.suggested_rto_hours, 2)
         self.assertEqual(bia.suggested_mtpd_hours, 24)
+        self.assertEqual(bia.maximum_impact_level_id, self.high)
+        self.assertEqual(bia.maximum_impact_score, 4)
+        self.assertEqual(bia.assessment_ids.sorted("horizon_hours").mapped("is_unacceptable"), [False, True])
         self.assertEqual(bia.mbco_percentage, 50)
         bia.action_start_assessment()
         bia.action_submit_review()
@@ -80,6 +83,18 @@ class TestBia(TransactionCase):
                 "analysis_id": bia.id, "scenario_id": scenario.id, "horizon_id": other_horizon.id,
                 "category_id": self.category.id, "impact_level_id": self.low.id,
             })
+
+    def test_shared_impact_levels_determine_unacceptable_threshold(self):
+        bia = self.create_analysis()
+        self.add_matrix(bia)
+        assessment = bia.assessment_ids.sorted("horizon_hours")[-1]
+        self.assertEqual(assessment._fields["impact_level_id"].comodel_name, "impact.level")
+        for value in range(1, 6):
+            level = self.env.ref(f"grcbit_risk_management.impact_level_{value}")
+            assessment.impact_level_id = level
+            self.assertEqual(assessment.impact_score, value)
+            self.assertEqual(assessment.is_unacceptable, value >= 4)
+            self.assertEqual(bool(bia.first_unacceptable_assessment_id), value >= 4)
 
     def test_cannot_bypass_workflow_or_invalid_recovery(self):
         bia = self.create_analysis()

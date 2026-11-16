@@ -1,22 +1,28 @@
 # Business Impact Analysis
 
 Módulo para Odoo Community 19 que extiende `grcbit_base` sin modificar sus
-archivos. Requiere que sus dependencias estén disponibles en la ruta de
+archivos. Depende de `grcbit_risk_management` y requiere que sus dependencias estén disponibles en la ruta de
 addons. Para instalarlo, actualice la lista de aplicaciones e instale
 **GRCBIT Business Impact Analysis**; para una versión ya instalada, actualice
 el módulo desde Aplicaciones o con `-u grcbit_bia`.
+
+Al actualizar una instalación existente, los niveles BIA predeterminados se
+migran a los niveles compartidos: Bajo a Menor, Medio a Moderado, Alto a
+Mayor y Crítico a Catastrófico. Si existen niveles BIA personalizados, la
+actualización se detiene y requiere una migración manual previa.
 
 ## Configuración y acceso
 
 Asigne a cada usuario el rol BIA correspondiente: lector, analista, aprobador
 o gerente. El analista prepara análisis y acciones; el aprobador revisa y
-aprueba; el gerente reúne ambos permisos y configura las categorías y los
-niveles de impacto. Los registros BIA están limitados a las compañías
+aprueba; el gerente reúne ambos permisos y configura las categorías.
+Los registros BIA están limitados a las compañías
 permitidas al usuario. Los participantes y responsables se seleccionan del
 catálogo de empleados.
 
-Configure las categorías y niveles de impacto en el menú Business Impact
-Analysis. Los niveles marcados como inaceptables se utilizan para sugerir los
+Configure las categorías en el menú Business Impact Analysis. Los niveles se
+comparten con Gestión Riesgo; los valores 4 y superiores (Mayor y Catastrófico
+en el catálogo predeterminado) se consideran inaceptables para sugerir los
 objetivos de recuperación; las sugerencias deben revisarse antes de aplicarlas.
 
 ## Flujo

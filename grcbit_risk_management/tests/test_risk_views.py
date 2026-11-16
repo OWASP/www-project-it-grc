@@ -55,7 +55,7 @@ class TestRiskViews(TransactionCase):
     def test_catalog_actions_use_list_and_form(self):
         action_ids = (
             'risk_factor_action', 'risk_factor_dash', 'risk_factor_dash_residual',
-            'probability_level_action', 'impact_level_action', 'impact_category_action',
+            'probability_level_action', 'impact_level_action',
             'risk_level_action', 'risk_classification_action', 'inherent_risk_level_action',
             'residual_risk_level_action', 'company_objective_action', 'company_risk_action',
             'control_design_action', 'control_design_criteria_action',

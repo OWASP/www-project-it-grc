@@ -79,7 +79,7 @@ msgstr "Conexiones MCP del host de IA"
 #. module: grcbit_ai
 #: model:ir.actions.act_window,name:grcbit_ai.ai_host_action model:ir.model.fields,field_description:grcbit_ai.field_it_inventory__ai_host_ids model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__ai_host_count model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__ai_host_ids model:ir.ui.menu,name:grcbit_ai.ai_host_menu model_terms:ir.ui.view,arch_db:grcbit_ai.ai_host_search_view model_terms:ir.ui.view,arch_db:grcbit_ai.ai_host_view_list model_terms:ir.ui.view,arch_db:grcbit_ai.it_inventory_form_inherit_ai model_terms:ir.ui.view,arch_db:grcbit_ai.view_mcp_server_form_inherit_ai_hosts
 msgid "AI Hosts"
-msgstr "Hosts de IA"
+msgstr "Hosts IA"
 
 #. module: grcbit_ai
 #: model:ir.model,name:grcbit_ai.model_ai_use_case
@@ -761,7 +761,7 @@ msgstr "Tipo de host"
 #. module: grcbit_ai
 #: model:ir.actions.act_window,name:grcbit_ai.action_ai_host_mcp_connection model:ir.ui.menu,name:grcbit_ai.ai_host_mcp_connection_menu
 msgid "Host–MCP Connections"
-msgstr "Conexiones host–MCP"
+msgstr "Conexiones Host–MCP"
 
 #. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__human_approval_required model:ir.model.fields,field_description:grcbit_ai.field_ai_host_mcp_connection__human_approval_required
@@ -1772,7 +1772,7 @@ msgstr "Regla de seguridad"
 #. module: grcbit_ai
 #: model:ir.actions.act_window,name:grcbit_ai.rule_action model:ir.ui.menu,name:grcbit_ai.mcp_security_rule_menu
 msgid "Security Rules"
-msgstr "Reglas de seguridad"
+msgstr "Reglas Seguridad"
 
 #. module: grcbit_ai
 #: model_terms:ir.ui.view,arch_db:grcbit_ai.view_ai_host_mcp_connection_search

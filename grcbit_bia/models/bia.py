@@ -37,26 +37,6 @@ class GrcBiaImpactCategory(models.Model):
     _code_company = models.UniqueIndex("(code, COALESCE(company_id, 0))", "The impact category code must be unique per company.")
 
 
-class GrcBiaImpactLevel(models.Model):
-    _name = "grc.bia.impact.level"
-    _description = "BIA Impact Level"
-    _order = "score, sequence, name"
-    _check_company_auto = True
-
-    name = fields.Char(required=True, translate=True)
-    code = fields.Char(required=True)
-    score = fields.Integer(required=True, default=1)
-    color = fields.Integer()
-    description = fields.Text(translate=True)
-    is_unacceptable = fields.Boolean()
-    sequence = fields.Integer(default=10)
-    company_id = fields.Many2one("res.company", index=True)
-    active = fields.Boolean(default=True)
-
-    _code_company = models.UniqueIndex("(code, COALESCE(company_id, 0))", "The impact level code must be unique per company.")
-    _score_positive = models.Constraint("CHECK (score >= 0)", "The impact score cannot be negative.")
-
-
 class GrcBiaAnalysis(models.Model):
     _name = "grc.bia.analysis"
     _description = "Business Impact Analysis"
@@ -109,7 +89,7 @@ class GrcBiaAnalysis(models.Model):
     suggested_rto_hours = fields.Float(compute="_compute_impact_summary", store=True)
     suggested_mtpd_hours = fields.Float(compute="_compute_impact_summary", store=True)
     first_unacceptable_assessment_id = fields.Many2one("grc.bia.impact.assessment", compute="_compute_impact_summary", store=True)
-    maximum_impact_level_id = fields.Many2one("grc.bia.impact.level", compute="_compute_impact_summary", store=True)
+    maximum_impact_level_id = fields.Many2one("impact.level", compute="_compute_impact_summary", store=True)
     maximum_impact_score = fields.Integer(compute="_compute_impact_summary", store=True)
     completeness_percentage = fields.Float(compute="_compute_completeness", store=True)
     scenario_ids = fields.One2many("grc.bia.scenario", "analysis_id", copy=False)
@@ -190,16 +170,16 @@ class GrcBiaAnalysis(models.Model):
             record.mtpd_hours = to_hours(record.mtpd_value, record.mtpd_unit)
             record.normal_recovery_hours = to_hours(record.normal_recovery_value, record.normal_recovery_unit)
 
-    @api.depends("assessment_ids.impact_level_id", "assessment_ids.impact_level_id.score",
-                 "assessment_ids.impact_level_id.is_unacceptable", "assessment_ids.horizon_id.hours", "horizon_ids.hours")
+    @api.depends("assessment_ids.impact_level_id", "assessment_ids.impact_level_id.value",
+                 "assessment_ids.horizon_id.hours", "horizon_ids.hours")
     def _compute_impact_summary(self):
         for record in self:
             assessments = record.assessment_ids.filtered("impact_level_id")
-            maximum = assessments.sorted(key=lambda item: (item.impact_level_id.score, -item.horizon_id.hours), reverse=True)[:1]
-            first = assessments.filtered(lambda item: item.impact_level_id.is_unacceptable and item.horizon_id).sorted(
-                key=lambda item: (item.horizon_id.hours, -item.impact_level_id.score))[:1]
+            maximum = assessments.sorted(key=lambda item: (item.impact_level_id.value, -item.horizon_id.hours), reverse=True)[:1]
+            first = assessments.filtered(lambda item: item.impact_level_id.value >= 4 and item.horizon_id).sorted(
+                key=lambda item: (item.horizon_id.hours, -item.impact_level_id.value))[:1]
             record.maximum_impact_level_id = maximum.impact_level_id if maximum else False
-            record.maximum_impact_score = maximum.impact_level_id.score if maximum else 0
+            record.maximum_impact_score = maximum.impact_level_id.value if maximum else 0
             record.first_unacceptable_assessment_id = first
             record.suggested_mtpd_hours = first.horizon_id.hours if first else 0
             previous = record.horizon_ids.filtered(lambda horizon: first and horizon.hours < first.horizon_id.hours).sorted(
@@ -471,9 +451,9 @@ class GrcBiaImpactAssessment(models.Model):
     category_id = fields.Many2one("grc.bia.impact.category", required=True, ondelete="restrict", check_company=True)
     horizon_id = fields.Many2one("grc.bia.time.horizon", required=True, ondelete="cascade", check_company=True)
     horizon_hours = fields.Float(related="horizon_id.hours", store=True)
-    impact_level_id = fields.Many2one("grc.bia.impact.level", required=True, ondelete="restrict", check_company=True)
-    impact_score = fields.Integer(related="impact_level_id.score", store=True)
-    is_unacceptable = fields.Boolean(related="impact_level_id.is_unacceptable", store=True)
+    impact_level_id = fields.Many2one("impact.level", required=True, ondelete="restrict")
+    impact_score = fields.Integer(related="impact_level_id.value", store=True)
+    is_unacceptable = fields.Boolean(compute="_compute_is_unacceptable", store=True)
     description = fields.Text(translate=True)
     financial_amount = fields.Monetary()
     currency_id = fields.Many2one(related="company_id.currency_id", store=True)
@@ -482,6 +462,11 @@ class GrcBiaImpactAssessment(models.Model):
     evaluator_id = fields.Many2one("hr.employee", check_company=True)
     _matrix_unique = models.Constraint("UNIQUE(analysis_id, scenario_id, category_id, horizon_id)", "This assessment already exists.")
     _financial_positive = models.Constraint("CHECK(financial_amount >= 0)", "Financial impact cannot be negative.")
+
+    @api.depends("impact_level_id.value")
+    def _compute_is_unacceptable(self):
+        for record in self:
+            record.is_unacceptable = bool(record.impact_level_id and record.impact_level_id.value >= 4)
 
     @api.constrains("analysis_id", "scenario_id", "horizon_id")
     def _check_parent_consistency(self):

@@ -8,8 +8,7 @@ access_bia_analysis_analyst,bia.analysis.analyst,model_grc_bia_analysis,group_bi
 access_bia_analysis_approver,bia.analysis.approver,model_grc_bia_analysis,group_bia_approver,1,1,0,0
 access_bia_category_reader,bia.category.reader,model_grc_bia_impact_category,group_bia_reader,1,0,0,0
 access_bia_category_manager,bia.category.manager,model_grc_bia_impact_category,group_bia_manager,1,1,1,1
-access_bia_level_reader,bia.level.reader,model_grc_bia_impact_level,group_bia_reader,1,0,0,0
-access_bia_level_manager,bia.level.manager,model_grc_bia_impact_level,group_bia_manager,1,1,1,1
+access_bia_level_reader,bia.level.reader,grcbit_risk_management.model_impact_level,group_bia_reader,1,0,0,0
 access_bia_scenario_reader,bia.scenario.reader,model_grc_bia_scenario,group_bia_reader,1,0,0,0
 access_bia_scenario_analyst,bia.scenario.analyst,model_grc_bia_scenario,group_bia_analyst,1,1,1,1
 access_bia_horizon_reader,bia.horizon.reader,model_grc_bia_time_horizon,group_bia_reader,1,0,0,0

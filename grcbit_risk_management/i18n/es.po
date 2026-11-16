@@ -431,7 +431,7 @@ msgstr "Comentario/Descripción"
 #: model:ir.actions.act_window,name:grcbit_risk_management.company_objective_action
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_company_objective
 msgid "Company Objective"
-msgstr "Objetivo compañia"
+msgstr "Objetivo Compañía"
 
 #. module: grcbit_risk_management
 #: model:ir.actions.act_window,name:grcbit_risk_management.action_company_product_service
@@ -1639,7 +1639,7 @@ msgstr "Perfil organizacional"
 #. module: grcbit_risk_management
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_organizational_profile
 msgid "Organizational profile"
-msgstr "Perfil organizacional"
+msgstr "Perfil Organizacional"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__control_line__control_periodicity__pe
@@ -1856,7 +1856,7 @@ msgstr "Dueño Riesgo"
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_assessment
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_factor
 msgid "Risk Register"
-msgstr "Registro de riesgos"
+msgstr "Registro Riesgos"
 
 #. module: grcbit_risk_management
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_factor_print_template
@@ -1979,7 +1979,7 @@ msgstr ""
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_company_risk
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_factor_form
 msgid "Strategic Risk"
-msgstr "Riesgo estratégico"
+msgstr "Riesgo Estratégico"
 
 #. module: grcbit_risk_management
 #: model:ir.model.constraint,message:grcbit_risk_management.constraint_control_type_name_uniq
@@ -2197,7 +2197,7 @@ msgstr "Riesgo de la compañía"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_matrix_setting__risk_matrix_level
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_matrix_level
 msgid "Risk Matrix Level"
-msgstr "Nivel de matriz de riesgo"
+msgstr "Nivel Matriz Riesgo"
 
 #. module: grcbit_risk_management
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_configuration
@@ -2429,50 +2429,50 @@ msgstr "Características de objetivo del adversario"
 #: model:ir.actions.act_window,name:grcbit_risk_management.adversarial_threat_events_action
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_adversarial_threat_events
 msgid "NIST Adversarial Threat Event"
-msgstr "Evento de amenaza adversarial NIST"
+msgstr "Evento Amenaza Adversarial NIST"
 
 #. module: grcbit_risk_management
 #: model:ir.actions.act_window,name:grcbit_risk_management.characteristics_adversary_capability_action
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_characteristics_adversary_capability
 msgid "NIST Characteristic Adversary Capability"
-msgstr "Característica NIST de capacidad del adversario"
+msgstr "Característica Capacidad Adversario NIST"
 
 #. module: grcbit_risk_management
 #: model:ir.actions.act_window,name:grcbit_risk_management.characteristics_adversary_intent_action
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_characteristics_adversary_intent
 msgid "NIST Characteristic Adversary Intent"
-msgstr "Característica NIST de intención del adversario"
+msgstr "Característica Intención Adversario NIST"
 
 #. module: grcbit_risk_management
 #: model:ir.actions.act_window,name:grcbit_risk_management.characteristics_adversary_targeting_action
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_characteristics_adversary_targeting
 msgid "NIST Characteristic Adversary Targeting"
-msgstr "Característica NIST de objetivo del adversario"
+msgstr "Característica Objetivo Adversario NIST"
 
 #. module: grcbit_risk_management
 #: model:ir.actions.act_window,name:grcbit_risk_management.non_adversarial_threat_events_action
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_non_adversarial_threat_events
 msgid "NIST Non-Adversarial Threat Event"
-msgstr "Evento de amenaza no adversarial NIST"
+msgstr "Evento Amenaza No Adversarial NIST"
 
 #. module: grcbit_risk_management
 #: model:ir.actions.act_window,name:grcbit_risk_management.range_effect_non_adversarial_action
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_range_effect_non_adversarial
 msgid "NIST Range Effect Non-Adversarial"
-msgstr "Rango de efecto no adversarial NIST"
+msgstr "Rango Efecto No Adversarial NIST"
 
 #. module: grcbit_risk_management
 #: model:ir.actions.act_window,name:grcbit_risk_management.relevance_threat_events_action
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_relevance_threat_events
 msgid "NIST Relevance Threat Event"
-msgstr "Relevancia del evento de amenaza NIST"
+msgstr "Relevancia Evento Amenaza NIST"
 
 #. module: grcbit_risk_management
 #: model:ir.actions.act_window,name:grcbit_risk_management.taxonomy_threat_resource_action
 #: model:ir.model,name:grcbit_risk_management.model_taxonomy_threat_resource
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_taxonomy_threat_resource
 msgid "NIST Taxonomy Threat Source"
-msgstr "Taxonomía NIST de fuente de amenaza"
+msgstr "Taxonomía Fuente Amenaza NIST"
 
 #. module: grcbit_risk_management
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.threas_risk_factor_formview_inh
@@ -2591,9 +2591,10 @@ msgid "CVE ID"
 msgstr "ID de CVE"
 
 #. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_cve_search
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_vulnerability_search_wizard__search_type
 msgid "CVE Search"
-msgstr "Búsqueda de CVE"
+msgstr "Búsqueda CVE"
 
 #. module: grcbit_risk_management
 #: model:ir.model,name:grcbit_risk_management.model_vulnerability_search_wizard
@@ -3176,3 +3177,9 @@ msgstr ""
 "pacientes en sistemas sanitarios) o daños físicos a las infraestructuras o "
 "al medio ambiente derivados de ataques ciberfísicos contra IoT, tecnología "
 "operativa (OT) o sistemas operativos críticos."
+
+#. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_organizational_issue_category
+#: model:ir.actions.act_window,name:grcbit_risk_management.organizational_issue_category_action
+msgid "Issue Categories"
+msgstr "Categorías Cuestiones"

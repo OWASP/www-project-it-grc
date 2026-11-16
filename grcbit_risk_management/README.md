@@ -23,7 +23,7 @@ names `company.objective`, `company.product.service`, `company.risk` and
 been replaced rather than introducing duplicate models. Legacy profile,
 objective and risk names that were empty remain empty and should be completed.
 
-Issue categories are configurable under **Context > Categorías de cuestiones**;
+Issue categories are configurable under **Context > Issue Categories**;
 existing category selections are migrated to that catalog. Dates in the profile
 use the numeric format of the user's language so the year is shown.
 

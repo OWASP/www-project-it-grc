@@ -1,10 +1,10 @@
 {
     "name": "GRCBIT Business Impact Analysis",
     "summary": "Business impact analysis and continuity objectives",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "category": "grc4ciso",
     "license": "LGPL-3",
-    "depends": ["grcbit_base"],
+    "depends": ["grcbit_base", "grcbit_risk_management"],
     "data": [
         "security/groups.xml",
         "security/ir.model.access.csv",

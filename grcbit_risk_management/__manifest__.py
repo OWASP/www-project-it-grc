@@ -6,7 +6,7 @@
     'author':"grc4ciso",
     'website': "https://grc4ciso.com/",
     'category': 'grc4ciso',
-    'version': '19.0.2.8.1',
+    'version': '19.0.2.9.0',
     'depends': [
         'base',
         'hr',
@@ -29,7 +29,6 @@
         'data/organizational_issue_category_data.xml',
         'data/probability_level_data.xml',
         'data/risk_classification_data.xml',
-        'data/impact_category_data.xml',
         'data/risk_level_data.xml',
         'data/inherent_risk_level_data.xml',
         'data/control_design_criteria_data.xml',

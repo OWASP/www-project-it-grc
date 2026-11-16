@@ -15,7 +15,7 @@
     </field>
   </record>
   <record id="organizational_issue_category_action" model="ir.actions.act_window">
-    <field name="name">Categorías de cuestiones</field>
+    <field name="name">Issue Categories</field>
     <field name="res_model">organizational.issue.category</field>
     <field name="view_mode">list,form</field>
   </record>

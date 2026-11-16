@@ -1,7 +1,6 @@
 <odoo>
   <record id="rule_bia_company" model="ir.rule"><field name="name">BIA company</field><field name="model_id" ref="model_grc_bia_analysis"/><field name="domain_force">[('company_id', 'in', company_ids)]</field></record>
   <record id="rule_category_company" model="ir.rule"><field name="name">BIA category company</field><field name="model_id" ref="model_grc_bia_impact_category"/><field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field></record>
-  <record id="rule_level_company" model="ir.rule"><field name="name">BIA level company</field><field name="model_id" ref="model_grc_bia_impact_level"/><field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field></record>
   <record id="rule_scenario_company" model="ir.rule"><field name="name">BIA scenario company</field><field name="model_id" ref="model_grc_bia_scenario"/><field name="domain_force">[('company_id', 'in', company_ids)]</field></record>
   <record id="rule_horizon_company" model="ir.rule"><field name="name">BIA horizon company</field><field name="model_id" ref="model_grc_bia_time_horizon"/><field name="domain_force">[('company_id', 'in', company_ids)]</field></record>
   <record id="rule_assessment_company" model="ir.rule"><field name="name">BIA assessment company</field><field name="model_id" ref="model_grc_bia_impact_assessment"/><field name="domain_force">[('company_id', 'in', company_ids)]</field></record>

@@ -501,11 +501,12 @@ msgid "IT Asset"
 msgstr "Activo de TI"
 
 #. module: grcbit_base
+#: model:ir.ui.menu,name:grcbit_base.menu_it_components
 #: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__it_component_ids
 #: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_it_component__it_component_id
 #: model_terms:ir.ui.view,arch_db:grcbit_base.it_inventory_form
 msgid "IT Component"
-msgstr "Componente de TI"
+msgstr "Componente TI"
 
 #. module: grcbit_base
 #: model:ir.model.constraint,message:grcbit_base.constraint_it_components_unique_name
