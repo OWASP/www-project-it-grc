@@ -287,6 +287,16 @@ class GrcBiaAnalysis(models.Model):
             record.activity_ids.filtered(lambda activity: activity.activity_type_id == activity_type).action_feedback(feedback=self.env._("BIA returned for correction."))
         return True
 
+    def action_reset_draft(self):
+        self._require_group("grcbit_bia.group_bia_manager")
+        for record in self:
+            self.env.cr.execute("SELECT id FROM business_process WHERE id = %s FOR UPDATE", [record.process_id.id])
+            record.invalidate_recordset(["state", "is_current"])
+            if record.state != "approved":
+                raise UserError(self.env._("Only an approved BIA can be returned to draft."))
+            record._transition("draft", is_current=False, approval_date=False, submitted_date=False)
+        return True
+
     def action_cancel(self):
         self._require_group("grcbit_bia.group_bia_manager", "base.group_system")
         for record in self:

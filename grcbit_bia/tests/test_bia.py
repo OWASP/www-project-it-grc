@@ -181,6 +181,49 @@ class TestBia(TransactionCase):
         bia.with_user(approver).action_approve()
         self.assertEqual(bia.state, "approved")
 
+    def test_approved_bia_is_readonly_until_manager_returns_it_to_draft(self):
+        manager = new_test_user(self.env, login="bia_reset_manager", groups="base.group_user,grcbit_bia.group_bia_manager")
+        analyst = new_test_user(self.env, login="bia_reset_analyst", groups="base.group_user,grcbit_bia.group_bia_analyst")
+        approver = new_test_user(self.env, login="bia_reset_approver", groups="base.group_user,grcbit_bia.group_bia_approver")
+        bia = self.create_analysis()
+        scenario, _ = self.add_matrix(bia)
+        bia.action_submit_review()
+        bia.action_approve()
+        self.assertEqual(self.process.current_bia_id, bia)
+
+        with Form(bia, view="grcbit_bia.view_grc_bia_analysis_form") as form:
+            for name in ("name", "next_review_date", "scope", "participant_ids", "scenario_ids", "rto_value"):
+                with self.subTest(field=name):
+                    self.assertTrue(form._get_modifier(name, "readonly"))
+        with self.assertRaises(UserError):
+            bia.with_user(manager).write({"name": "Changed"})
+        with self.assertRaises(UserError):
+            bia.with_user(manager).write({"next_review_date": False})
+        with self.assertRaises(UserError):
+            scenario.with_user(manager).write({"name": "Changed"})
+        for user in (analyst, approver):
+            with self.assertRaises(AccessError):
+                bia.with_user(user).action_reset_draft()
+        self.assertEqual(bia.state, "approved")
+        bia.with_user(manager).action_reset_draft()
+        self.assertEqual(bia.state, "draft")
+        self.assertFalse(bia.is_current)
+        self.assertFalse(bia.approval_date)
+        self.assertFalse(bia.submitted_date)
+        self.assertFalse(self.process.current_bia_id)
+        self.assertEqual((bia.history_ids[0].from_state, bia.history_ids[0].to_state), ("approved", "draft"))
+        with Form(bia, view="grcbit_bia.view_grc_bia_analysis_form") as form:
+            for name in ("name", "next_review_date", "scope", "participant_ids", "scenario_ids", "rto_value"):
+                with self.subTest(field=name):
+                    self.assertFalse(form._get_modifier(name, "readonly"))
+        with self.assertRaises(UserError):
+            bia.with_user(manager).action_reset_draft()
+        bia.with_user(analyst).write({"name": "Edited"})
+        scenario.with_user(analyst).write({"name": "Edited scenario"})
+        bia.with_user(analyst).action_submit_review()
+        bia.with_user(approver).action_approve()
+        self.assertEqual(self.process.current_bia_id, bia)
+
     def test_report_and_review_expiration(self):
         bia = self.create_analysis()
         bia.write({"analysis_date": "2019-01-01"})
