@@ -1,7 +1,7 @@
 {
     'name': 'GRCBIT Dashboard',
     'summary': 'Executive GRC dashboards',
-    'version': '19.0.1.1.0',
+    'version': '19.0.1.2.0',
     'author': 'grc4ciso',
     'website': 'https://grc4ciso.com/',
     'category': 'grc4ciso',
@@ -12,6 +12,9 @@
             'grcbit_dashboard/static/src/dashboard.js',
             'grcbit_dashboard/static/src/dashboard.xml',
             'grcbit_dashboard/static/src/dashboard.scss',
+        ],
+        'web.assets_unit_tests': [
+            'grcbit_dashboard/static/tests/dashboard.test.js',
         ],
     },
     'installable': True,

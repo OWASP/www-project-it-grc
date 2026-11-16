@@ -88,6 +88,10 @@ export class ExecutiveDashboard extends Component {
         this.loadCompliance();
     }
 
+    complianceColor(percentage) {
+        return `hsl(${percentage * 1.2}, 68%, 40%)`;
+    }
+
     get rows() {
         const data = this.state.data;
         const levels = data.levels;

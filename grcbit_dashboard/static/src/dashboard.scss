@@ -11,13 +11,77 @@
             vertical-align: middle;
         }
 
-        td {
+        > tbody > tr > td {
+            box-shadow: none;
             color: #212529;
             font-weight: 600;
         }
+    }
 
-        .o_grc_compliance_chart {
-            max-width: 60rem;
-        }
+    .o_grc_compliance_legend {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        font-size: 0.875rem;
+    }
+
+    .o_grc_compliance_gradient {
+        width: 5rem;
+        height: 0.5rem;
+        border-radius: 1rem;
+        background: linear-gradient(to right, hsl(0, 68%, 40%), hsl(60, 68%, 40%), hsl(120, 68%, 40%));
+    }
+
+    .o_grc_compliance_chart {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+        gap: 1rem;
+        max-width: 75rem;
+    }
+
+    .o_grc_compliance_card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+        min-width: 0;
+        padding: 1rem;
+        border: 1px solid var(--border-color, #dee2e6);
+        border-radius: 0.5rem;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    .o_grc_compliance_gauge {
+        display: grid;
+        place-items: center;
+        width: 8rem;
+        height: 8rem;
+        border-radius: 50%;
+        background: conic-gradient(var(--o-grc-compliance-color) var(--o-grc-compliance-value), #e9ecef 0);
+    }
+
+    .o_grc_compliance_gauge_value {
+        display: grid;
+        place-items: center;
+        width: 6rem;
+        height: 6rem;
+        border-radius: 50%;
+        background: var(--body-bg, #fff);
+        font-weight: 700;
+    }
+
+    .o_grc_compliance_gauge:not(.o_grc_compliance_gauge_empty) .o_grc_compliance_gauge_value::before {
+        content: "";
+        width: 0.75rem;
+        height: 0.75rem;
+        margin-bottom: -1.5rem;
+        border-radius: 50%;
+        background: var(--o-grc-compliance-color);
+    }
+
+    .o_grc_compliance_gauge_empty {
+        background: #e9ecef;
     }
 }
