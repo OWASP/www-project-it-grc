@@ -1,11 +1,11 @@
 {
     'name': 'GRCBIT Dashboard',
     'summary': 'Executive GRC dashboards',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
     'author': 'grc4ciso',
     'website': 'https://grc4ciso.com/',
     'category': 'grc4ciso',
-    'depends': ['web', 'grcbit_risk_management'],
+    'depends': ['web', 'grcbit_risk_management', 'grcbit_compliance'],
     'data': ['views/dashboard_views.xml'],
     'assets': {
         'web.assets_backend': [

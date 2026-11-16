@@ -17,6 +17,13 @@ The platform has the following functionalities:
 ## Executive Dashboard
 
 Install `grcbit_dashboard` to open the executive dashboard from the GRC menu.
+The compliance chart shows active, applicable versions, with filters for version
+and compliance level. For each active requirement under an active objective, it
+uses the highest status weight among its linked active controls: draft 25%,
+designed 50%, implemented 75% and approved 100%. Unlinked requirements score
+zero. The percentage is the sum of those weights divided by the number of
+requirements; a version without requirements is shown as not assessed. Results
+reflect the records accessible to the current user, not an audit of effectiveness.
 The first dashboard counts active risk factors by inherent and residual risk
 level, with filters for risk classification, assessment type and strategic
 risk. Classification follows the strategic risks linked to a risk factor,

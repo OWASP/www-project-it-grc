@@ -93,3 +93,79 @@ msgstr "Reintentar"
 #: code:addons/grcbit_dashboard/models/risk_factor.py:0
 msgid "The selected dashboard filter is not available."
 msgstr "El filtro seleccionado del tablero no está disponible."
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+msgid "Compliance by version"
+msgstr "Cumplimiento por versión"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+msgid "Active requirements are scored using the highest status of their linked active controls: Draft 25%, Designed 50%, Implemented 75%, Approved 100%. Unlinked requirements score 0%."
+msgstr "Los requisitos activos se valoran según el estado más avanzado de sus controles activos vinculados: Borrador 25 %, Diseñado 50 %, Implementado 75 %, Aprobado 100 %. Los requisitos sin controles vinculados valen 0 %."
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+msgid "The percentage is the average across all active requirements under active objectives."
+msgstr "El porcentaje es el promedio de todos los requisitos activos de objetivos activos."
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+msgid "Compliance version"
+msgstr "Versión de cumplimiento"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+msgid "Compliance level"
+msgstr "Nivel de cumplimiento"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+msgid "Below 50%"
+msgstr "Menos del 50 %"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+msgid "50% to below 75%"
+msgstr "Del 50 % a menos del 75 %"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+msgid "75% to below 100%"
+msgstr "Del 75 % a menos del 100 %"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+msgid "No requirements"
+msgstr "Sin requisitos"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+msgid "No applicable versions match the filters."
+msgstr "Ninguna versión aplicable coincide con los filtros."
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+msgid "Not assessed"
+msgstr "Sin evaluar"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+msgid "requirements linked to controls"
+msgstr "requisitos vinculados a controles"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+msgid "Loading compliance..."
+msgstr "Cargando cumplimiento..."
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.js:0
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+msgid "Unable to load the compliance dashboard."
+msgstr "No se pudo cargar el tablero de cumplimiento."
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/models/compliance_version.py:0
+msgid "A control has an unsupported status for compliance scoring."
+msgstr "Un control tiene un estado no admitido para calcular el cumplimiento."

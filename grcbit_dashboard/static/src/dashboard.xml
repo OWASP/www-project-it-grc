@@ -63,6 +63,56 @@
         <p>Unable to load the risk dashboard.</p>
         <button class="btn btn-primary" t-on-click="load">Retry</button>
       </div>
+      <section class="mt-5" t-att-aria-busy="state.complianceLoading ? 'true' : 'false'">
+        <h2 class="h4">Compliance by version</h2>
+        <p>Active requirements are scored using the highest status of their linked active controls: Draft 25%, Designed 50%, Implemented 75%, Approved 100%. Unlinked requirements score 0%.</p>
+        <p>The percentage is the average across all active requirements under active objectives.</p>
+        <t t-if="state.complianceData">
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <label>Compliance version
+              <select class="form-select" name="version" t-att-value="state.complianceFilters.version" t-on-change="onComplianceFilterChange">
+                <option value="">All</option>
+                <t t-foreach="state.complianceData.options" t-as="option" t-key="option.id">
+                  <option t-att-value="option.id" t-esc="option.name"/>
+                </t>
+              </select>
+            </label>
+            <label>Compliance level
+              <select class="form-select" name="progress" t-att-value="state.complianceFilters.progress" t-on-change="onComplianceFilterChange">
+                <option value="">All</option>
+                <option value="low">Below 50%</option>
+                <option value="medium">50% to below 75%</option>
+                <option value="high">75% to below 100%</option>
+                <option value="complete">100%</option>
+                <option value="empty">No requirements</option>
+              </select>
+            </label>
+          </div>
+          <p t-if="!state.complianceData.rows.length">No applicable versions match the filters.</p>
+          <div t-else="" class="o_grc_compliance_chart">
+            <t t-foreach="state.complianceData.rows" t-as="row" t-key="row.id">
+              <div class="mb-3">
+                <div class="d-flex justify-content-between gap-3">
+                  <strong t-esc="row.name"/>
+                  <span t-if="row.percentage !== null"><t t-esc="row.percentage"/>%</span>
+                  <span t-else="">Not assessed</span>
+                </div>
+                <div t-if="row.percentage !== null" class="progress" role="progressbar"
+                     t-att-aria-label="row.name" aria-valuemin="0" aria-valuemax="100"
+                     t-att-aria-valuenow="row.percentage">
+                  <div class="progress-bar" t-att-style="'width: ' + row.percentage + '%'"/>
+                </div>
+                <small><t t-esc="row.covered"/> / <t t-esc="row.total"/> requirements linked to controls</small>
+              </div>
+            </t>
+          </div>
+        </t>
+        <p t-if="state.complianceLoading" role="status">Loading compliance...</p>
+        <div t-if="state.complianceError" role="alert">
+          <p>Unable to load the compliance dashboard.</p>
+          <button class="btn btn-primary" t-on-click="loadCompliance">Retry</button>
+        </div>
+      </section>
     </div>
   </t>
 </templates>
