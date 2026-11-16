@@ -32,6 +32,7 @@ risk. Classification follows the strategic risks linked to a risk factor,
 including both existing relationship types. Risks without a known residual
 level are shown separately rather than treated as low risk. The dashboard uses
 the current user's access rights and reads the existing risk calculations.
+The risk filters are below the heat map so the matrix stays visible on shorter screens.
 
 ## **Asset Management**
 

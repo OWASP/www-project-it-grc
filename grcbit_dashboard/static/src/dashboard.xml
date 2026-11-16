@@ -6,6 +6,31 @@
       <h2 class="h4 mt-4">Risk heat map</h2>
       <p>Number of active risk factors by inherent and residual risk level.</p>
       <t t-if="state.data">
+        <p><strong>Total risk factors: <t t-esc="state.data.total"/></strong></p>
+        <div class="table-responsive" tabindex="0" role="region" aria-label="Risk heat map">
+          <table class="table table-bordered o_grc_heatmap">
+            <caption>Rows: residual risk. Columns: inherent risk. Colors indicate residual severity.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Residual / Inherent</th>
+                <t t-foreach="state.data.levels" t-as="level" t-key="level.id">
+                  <th scope="col" t-esc="level.name"/>
+                </t>
+                <th scope="col">Unknown</th>
+              </tr>
+            </thead>
+            <tbody>
+              <t t-foreach="rows" t-as="row" t-key="row.id || 0">
+                <tr>
+                  <th scope="row" t-esc="row.name"/>
+                  <t t-foreach="row.cells" t-as="cell" t-key="cell.id">
+                    <td t-att-style="'background-color: ' + cell.color" t-esc="cell.count"/>
+                  </t>
+                </tr>
+              </t>
+            </tbody>
+          </table>
+        </div>
         <div class="d-flex flex-wrap gap-3 mb-4">
           <label>Risk classification
             <select class="form-select" name="classification" t-att-value="state.filters.classification" t-on-change="onFilterChange">
@@ -31,31 +56,6 @@
               </t>
             </select>
           </label>
-        </div>
-        <p><strong>Total risk factors: <t t-esc="state.data.total"/></strong></p>
-        <div class="table-responsive" tabindex="0" role="region" aria-label="Risk heat map">
-          <table class="table table-bordered o_grc_heatmap">
-            <caption>Rows: residual risk. Columns: inherent risk. Colors indicate residual severity.</caption>
-            <thead>
-              <tr>
-                <th scope="col">Residual / Inherent</th>
-                <t t-foreach="state.data.levels" t-as="level" t-key="level.id">
-                  <th scope="col" t-esc="level.name"/>
-                </t>
-                <th scope="col">Unknown</th>
-              </tr>
-            </thead>
-            <tbody>
-              <t t-foreach="rows" t-as="row" t-key="row.id || 0">
-                <tr>
-                  <th scope="row" t-esc="row.name"/>
-                  <t t-foreach="row.cells" t-as="cell" t-key="cell.id">
-                    <td t-att-style="'background-color: ' + cell.color" t-esc="cell.count"/>
-                  </t>
-                </tr>
-              </t>
-            </tbody>
-          </table>
         </div>
       </t>
       <p t-if="state.loading" role="status">Loading dashboard...</p>
