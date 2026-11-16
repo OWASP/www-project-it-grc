@@ -6,7 +6,7 @@
     'author':"grc4ciso",
     'website': "https://grc4ciso.com/",
     'category': 'grc4ciso',
-    'version': '19.0.1.0.1',
+    'version': '19.0.1.0.2',
     'depends': [
         'grcbit_base',
         'grcbit_iso27001',
@@ -18,9 +18,9 @@
         'security/ir.model.access.csv',
 
         #data
-        # 'data/compliance.version.csv',
-        # 'data/compliance.control.objective.csv',
-        # 'data/compliance.control.csv',
+        'data/compliance.version.xml',
+        'data/compliance.control.objective.xml',
+        'data/compliance.control.xml',
 
         #reports
         'reports/report_compliance.xml',

@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <data noupdate="1">
+    <record id="compliance_version_nist_800_53_r5" model="compliance.version">
+      <field name="name">NIST SP 800-53 Rev. 5</field>
+      <field name="description">Security and privacy control catalog for information systems and organizations.</field>
+      <field name="active" eval="True" />
+    </record>
+    <record id="compliance_version_pci_dss_4_0_1" model="compliance.version">
+      <field name="name">PCI DSS 4.0.1</field>
+      <field name="description">Payment card data security requirements for protecting account data.</field>
+      <field name="active" eval="True" />
+    </record>
+    <record id="compliance_version_nist_csf_2_0" model="compliance.version">
+      <field name="name">NIST Cybersecurity Framework 2.0</field>
+      <field name="description">Outcome-based framework for governing and reducing cybersecurity risk.</field>
+      <field name="active" eval="True" />
+    </record>
+    <record id="compliance_version_cis_controls_v8" model="compliance.version">
+      <field name="name">CIS Critical Security Controls v8</field>
+      <field name="description">Prioritized safeguards for common cyber threats, maintained in English as the module source language.</field>
+      <field name="active" eval="True" />
+    </record>
+    <record id="compliance_version_nist_ai_rmf_1_0" model="compliance.version">
+      <field name="name">NIST AI Risk Management Framework 1.0</field>
+      <field name="description">Voluntary framework for governing, mapping, measuring, and managing risks from AI systems.</field>
+      <field name="active" eval="True" />
+    </record>
+    <record id="compliance_version_eu_cra_2024_2847" model="compliance.version">
+      <field name="name">EU Cyber Resilience Act (EU) 2024/2847</field>
+      <field name="description">Cybersecurity requirements for products with digital elements and manufacturer vulnerability handling.</field>
+      <field name="active" eval="True" />
+    </record>
+    <record id="compliance_version_gdpr_2016_679" model="compliance.version">
+      <field name="name">EU GDPR 2016/679</field>
+      <field name="description">Data protection obligations for controllers and processors handling personal data.</field>
+      <field name="active" eval="True" />
+    </record>
+    <record id="compliance_version_nis2_2022_2555" model="compliance.version">
+      <field name="name">EU NIS2 Directive 2022/2555</field>
+      <field name="description">Cybersecurity risk-management and incident-reporting requirements for essential and important entities.</field>
+      <field name="active" eval="True" />
+    </record>
+    <record id="compliance_version_dora_2022_2554" model="compliance.version">
+      <field name="name">EU DORA Regulation 2022/2554</field>
+      <field name="description">Digital operational resilience requirements for financial entities and ICT third-party risk.</field>
+      <field name="active" eval="True" />
+    </record>
+    <record id="compliance_version_iso_iec_27001_2022" model="compliance.version">
+      <field name="name">ISO/IEC 27001:2022</field>
+      <field name="description">Information security management system requirements and control themes.</field>
+      <field name="active" eval="True" />
+    </record>
+    <record id="compliance_version_owasp_samm_2_0" model="compliance.version">
+      <field name="name">OWASP SAMM 2.0</field>
+      <field name="description">Software assurance maturity model covering governance, design, implementation, verification, and operations.</field>
+      <field name="active" eval="True" />
+    </record>
+  </data>
+</odoo>

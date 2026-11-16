@@ -480,3 +480,1528 @@ msgstr "Historial de comunicación del sitio web"
 #: model:ir.model,name:grcbit_compliance.model_data_inventory_compliance_version
 msgid "data.inventory.compliance.version"
 msgstr "Versión de cumplimiento del activo"
+
+#. module: grcbit_compliance
+#: model:compliance.version,description:grcbit_compliance.compliance_version_nist_800_53_r5
+msgid "Security and privacy control catalog for information systems and organizations."
+msgstr "Catálogo de controles de seguridad y privacidad para sistemas de información y organizaciones."
+
+#. module: grcbit_compliance
+#: model:compliance.version,description:grcbit_compliance.compliance_version_pci_dss_4_0_1
+msgid "Payment card data security requirements for protecting account data."
+msgstr "Requisitos de seguridad de datos de tarjetas de pago para proteger los datos de las cuentas."
+
+#. module: grcbit_compliance
+#: model:compliance.version,name:grcbit_compliance.compliance_version_nist_csf_2_0
+msgid "NIST Cybersecurity Framework 2.0"
+msgstr "Marco de Ciberseguridad NIST 2.0"
+
+#. module: grcbit_compliance
+#: model:compliance.version,description:grcbit_compliance.compliance_version_nist_csf_2_0
+msgid "Outcome-based framework for governing and reducing cybersecurity risk."
+msgstr "Marco basado en resultados para gobernar y reducir el riesgo de ciberseguridad."
+
+#. module: grcbit_compliance
+#: model:compliance.version,name:grcbit_compliance.compliance_version_cis_controls_v8
+msgid "CIS Critical Security Controls v8"
+msgstr "Controles Críticos de Seguridad CIS v8"
+
+#. module: grcbit_compliance
+#: model:compliance.version,description:grcbit_compliance.compliance_version_cis_controls_v8
+msgid "Prioritized safeguards for common cyber threats, maintained in English as the module source language."
+msgstr "Salvaguardas priorizadas para amenazas cibernéticas comunes, mantenidas en inglés como idioma fuente del módulo."
+
+#. module: grcbit_compliance
+#: model:compliance.version,name:grcbit_compliance.compliance_version_nist_ai_rmf_1_0
+msgid "NIST AI Risk Management Framework 1.0"
+msgstr "Marco de Gestión de Riesgos de IA NIST 1.0"
+
+#. module: grcbit_compliance
+#: model:compliance.version,description:grcbit_compliance.compliance_version_nist_ai_rmf_1_0
+msgid "Voluntary framework for governing, mapping, measuring, and managing risks from AI systems."
+msgstr "Marco voluntario para gobernar, identificar, medir y gestionar los riesgos de los sistemas de IA."
+
+#. module: grcbit_compliance
+#: model:compliance.version,name:grcbit_compliance.compliance_version_eu_cra_2024_2847
+msgid "EU Cyber Resilience Act (EU) 2024/2847"
+msgstr "Reglamento Europeo de Ciberresiliencia (UE) 2024/2847"
+
+#. module: grcbit_compliance
+#: model:compliance.version,description:grcbit_compliance.compliance_version_eu_cra_2024_2847
+msgid "Cybersecurity requirements for products with digital elements and manufacturer vulnerability handling."
+msgstr "Requisitos de ciberseguridad para productos con elementos digitales y gestión de vulnerabilidades por los fabricantes."
+
+#. module: grcbit_compliance
+#: model:compliance.version,name:grcbit_compliance.compliance_version_gdpr_2016_679
+msgid "EU GDPR 2016/679"
+msgstr "RGPD de la UE 2016/679"
+
+#. module: grcbit_compliance
+#: model:compliance.version,description:grcbit_compliance.compliance_version_gdpr_2016_679
+msgid "Data protection obligations for controllers and processors handling personal data."
+msgstr "Obligaciones de protección de datos para responsables y encargados que tratan datos personales."
+
+#. module: grcbit_compliance
+#: model:compliance.version,name:grcbit_compliance.compliance_version_nis2_2022_2555
+msgid "EU NIS2 Directive 2022/2555"
+msgstr "Directiva NIS2 de la UE 2022/2555"
+
+#. module: grcbit_compliance
+#: model:compliance.version,description:grcbit_compliance.compliance_version_nis2_2022_2555
+msgid "Cybersecurity risk-management and incident-reporting requirements for essential and important entities."
+msgstr "Requisitos de gestión de riesgos de ciberseguridad y notificación de incidentes para entidades esenciales e importantes."
+
+#. module: grcbit_compliance
+#: model:compliance.version,name:grcbit_compliance.compliance_version_dora_2022_2554
+msgid "EU DORA Regulation 2022/2554"
+msgstr "Reglamento DORA de la UE 2022/2554"
+
+#. module: grcbit_compliance
+#: model:compliance.version,description:grcbit_compliance.compliance_version_dora_2022_2554
+msgid "Digital operational resilience requirements for financial entities and ICT third-party risk."
+msgstr "Requisitos de resiliencia operativa digital para entidades financieras y riesgos de terceros de TIC."
+
+#. module: grcbit_compliance
+#: model:compliance.version,description:grcbit_compliance.compliance_version_iso_iec_27001_2022
+msgid "Information security management system requirements and control themes."
+msgstr "Requisitos del sistema de gestión de seguridad de la información y temas de control."
+
+#. module: grcbit_compliance
+#: model:compliance.version,description:grcbit_compliance.compliance_version_owasp_samm_2_0
+msgid "Software assurance maturity model covering governance, design, implementation, verification, and operations."
+msgstr "Modelo de madurez de aseguramiento de software que abarca gobernanza, diseño, implementación, verificación y operaciones."
+
+#. module: grcbit_compliance
+#: model:compliance.control.objective,name:grcbit_compliance.objective_nist_ai_rmf_1_0_govern
+msgid "GOVERN"
+msgstr "GOBERNAR"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control.objective,description:grcbit_compliance.objective_nist_ai_rmf_1_0_govern
+msgid "Cultivate and maintain an organization-wide culture of AI risk management."
+msgstr "Cultivar y mantener una cultura de gestión de riesgos de IA en toda la organización."
+
+#. module: grcbit_compliance
+#: model:compliance.control.objective,name:grcbit_compliance.objective_nist_ai_rmf_1_0_map
+msgid "MAP"
+msgstr "MAPEAR"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control.objective,description:grcbit_compliance.objective_nist_ai_rmf_1_0_map
+msgid "Establish context and identify risks related to an AI system and its intended use."
+msgstr "Establecer el contexto e identificar los riesgos relacionados con un sistema de IA y su uso previsto."
+
+#. module: grcbit_compliance
+#: model:compliance.control.objective,name:grcbit_compliance.objective_nist_ai_rmf_1_0_measure
+msgid "MEASURE"
+msgstr "MEDIR"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control.objective,description:grcbit_compliance.objective_nist_ai_rmf_1_0_measure
+msgid "Assess, analyze, and track identified AI risks and trustworthiness characteristics."
+msgstr "Evaluar, analizar y dar seguimiento a los riesgos identificados de IA y las características de confiabilidad."
+
+#. module: grcbit_compliance
+#: model:compliance.control.objective,name:grcbit_compliance.objective_nist_ai_rmf_1_0_manage
+msgid "MANAGE"
+msgstr "GESTIONAR"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control.objective,description:grcbit_compliance.objective_nist_ai_rmf_1_0_manage
+msgid "Prioritize and act on AI risks based on projected impact and organizational risk tolerance."
+msgstr "Priorizar y abordar los riesgos de IA según el impacto previsto y la tolerancia al riesgo de la organización."
+
+#. module: grcbit_compliance
+#: model:compliance.control.objective,name:grcbit_compliance.objective_eu_cra_2024_2847_cra_product
+msgid "Product cybersecurity properties"
+msgstr "Propiedades de ciberseguridad del producto"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control.objective,description:grcbit_compliance.objective_eu_cra_2024_2847_cra_product
+msgid "Essential cybersecurity properties for products with digital elements."
+msgstr "Propiedades esenciales de ciberseguridad para productos con elementos digitales."
+
+#. module: grcbit_compliance
+#: model:compliance.control.objective,name:grcbit_compliance.objective_eu_cra_2024_2847_cra_vuln
+msgid "Vulnerability handling"
+msgstr "Gestión de vulnerabilidades"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control.objective,description:grcbit_compliance.objective_eu_cra_2024_2847_cra_vuln
+msgid "Manufacturer processes for vulnerabilities and product support."
+msgstr "Procesos del fabricante para las vulnerabilidades y el soporte del producto."
+
+#. module: grcbit_compliance
+#: model:compliance.control.objective,name:grcbit_compliance.objective_gdpr_2016_679_gdpr_principles
+msgid "Principles and lawful processing"
+msgstr "Principios y tratamiento lícito"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control.objective,description:grcbit_compliance.objective_gdpr_2016_679_gdpr_principles
+msgid "Core principles and lawful bases for personal-data processing."
+msgstr "Principios fundamentales y bases legales para el tratamiento de datos personales."
+
+#. module: grcbit_compliance
+#: model:compliance.control.objective,name:grcbit_compliance.objective_gdpr_2016_679_gdpr_rights
+msgid "Transparency and data-subject rights"
+msgstr "Transparencia y derechos de los interesados"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control.objective,description:grcbit_compliance.objective_gdpr_2016_679_gdpr_rights
+msgid "Information duties and operational handling of individual rights."
+msgstr "Deberes de información y gestión operativa de los derechos individuales."
+
+#. module: grcbit_compliance
+#: model:compliance.control.objective,name:grcbit_compliance.objective_gdpr_2016_679_gdpr_accountability
+msgid "Controller and processor accountability"
+msgstr "Responsabilidad de responsables y encargados"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control.objective,description:grcbit_compliance.objective_gdpr_2016_679_gdpr_accountability
+msgid "Governance, contracts, records, security, breach response, and impact assessment."
+msgstr "Gobernanza, contratos, registros, seguridad, respuesta a brechas y evaluación de impacto."
+
+#. module: grcbit_compliance
+#: model:compliance.control.objective,name:grcbit_compliance.objective_nis2_2022_2555_nis2_gov
+msgid "Governance and accountability"
+msgstr "Gobernanza y responsabilidad"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control.objective,description:grcbit_compliance.objective_nis2_2022_2555_nis2_gov
+msgid "Management oversight and organizational governance of cybersecurity risk."
+msgstr "Supervisión de la dirección y gobernanza organizacional del riesgo de ciberseguridad."
+
+#. module: grcbit_compliance
+#: model:compliance.control.objective,name:grcbit_compliance.objective_nis2_2022_2555_nis2_measures
+msgid "Cybersecurity risk-management measures"
+msgstr "Medidas de gestión de riesgos de ciberseguridad"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control.objective,description:grcbit_compliance.objective_nis2_2022_2555_nis2_measures
+msgid "Proportionate technical, operational, and organizational measures."
+msgstr "Medidas técnicas, operativas y organizacionales proporcionales."
+
+#. module: grcbit_compliance
+#: model:compliance.control.objective,name:grcbit_compliance.objective_nis2_2022_2555_nis2_report
+msgid "Incident reporting"
+msgstr "Notificación de incidentes"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control.objective,description:grcbit_compliance.objective_nis2_2022_2555_nis2_report
+msgid "Regulatory and stakeholder reporting of significant incidents."
+msgstr "Notificación de incidentes significativos a los reguladores y partes interesadas."
+
+#. module: grcbit_compliance
+#: model:compliance.control.objective,name:grcbit_compliance.objective_dora_2022_2554_dora_ict
+msgid "ICT risk management"
+msgstr "Gestión de riesgos de TIC"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control.objective,description:grcbit_compliance.objective_dora_2022_2554_dora_ict
+msgid "Governance and controls for digital operational resilience."
+msgstr "Gobernanza y controles para la resiliencia operativa digital."
+
+#. module: grcbit_compliance
+#: model:compliance.control.objective,name:grcbit_compliance.objective_dora_2022_2554_dora_incidents
+msgid "ICT incident management and reporting"
+msgstr "Gestión y notificación de incidentes de TIC"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control.objective,description:grcbit_compliance.objective_dora_2022_2554_dora_incidents
+msgid "Classification, handling, and regulatory reporting of major incidents."
+msgstr "Clasificación, gestión y notificación regulatoria de incidentes graves."
+
+#. module: grcbit_compliance
+#: model:compliance.control.objective,name:grcbit_compliance.objective_dora_2022_2554_dora_test
+msgid "Operational resilience testing"
+msgstr "Pruebas de resiliencia operativa"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control.objective,description:grcbit_compliance.objective_dora_2022_2554_dora_test
+msgid "Risk-based testing of ICT systems and advanced threat-led testing."
+msgstr "Pruebas de sistemas de TIC basadas en riesgos y pruebas avanzadas dirigidas por amenazas."
+
+#. module: grcbit_compliance
+#: model:compliance.control.objective,name:grcbit_compliance.objective_dora_2022_2554_dora_tprm
+msgid "ICT third-party risk"
+msgstr "Riesgo de terceros de TIC"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control.objective,description:grcbit_compliance.objective_dora_2022_2554_dora_tprm
+msgid "Lifecycle governance of ICT third-party services and concentration risk."
+msgstr "Gobernanza del ciclo de vida de los servicios de TIC de terceros y del riesgo de concentración."
+
+#. module: grcbit_compliance
+#: model:compliance.control.objective,name:grcbit_compliance.objective_iso_iec_27001_2022_iso_isms
+msgid "ISMS requirements"
+msgstr "Requisitos del SGSI"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control.objective,description:grcbit_compliance.objective_iso_iec_27001_2022_iso_isms
+msgid "Management-system requirements for establishing, operating, evaluating, and improving an ISMS."
+msgstr "Requisitos del sistema de gestión para establecer, operar, evaluar y mejorar un SGSI."
+
+#. module: grcbit_compliance
+#: model:compliance.control.objective,name:grcbit_compliance.objective_iso_iec_27001_2022_iso_a5
+msgid "Organizational controls"
+msgstr "Controles organizacionales"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control.objective,description:grcbit_compliance.objective_iso_iec_27001_2022_iso_a5
+msgid "Governance, people, suppliers, assets, access, incidents, continuity, compliance, and assurance controls."
+msgstr "Controles de gobernanza, personas, proveedores, activos, acceso, incidentes, continuidad, cumplimiento y aseguramiento."
+
+#. module: grcbit_compliance
+#: model:compliance.control.objective,name:grcbit_compliance.objective_iso_iec_27001_2022_iso_a6
+msgid "People controls"
+msgstr "Controles de personas"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control.objective,description:grcbit_compliance.objective_iso_iec_27001_2022_iso_a6
+msgid "Screening, employment terms, awareness, responsibilities, confidentiality, remote work, and event reporting controls."
+msgstr "Controles de verificación, condiciones laborales, concienciación, responsabilidades, confidencialidad, trabajo remoto y notificación de eventos."
+
+#. module: grcbit_compliance
+#: model:compliance.control.objective,name:grcbit_compliance.objective_iso_iec_27001_2022_iso_a7
+msgid "Physical controls"
+msgstr "Controles físicos"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control.objective,description:grcbit_compliance.objective_iso_iec_27001_2022_iso_a7
+msgid "Secure areas, entry, monitoring, environmental protection, equipment, media, and disposal controls."
+msgstr "Controles de áreas seguras, acceso, monitoreo, protección ambiental, equipos, medios y eliminación."
+
+#. module: grcbit_compliance
+#: model:compliance.control.objective,name:grcbit_compliance.objective_iso_iec_27001_2022_iso_a8
+msgid "Technological controls"
+msgstr "Controles tecnológicos"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control.objective,description:grcbit_compliance.objective_iso_iec_27001_2022_iso_a8
+msgid "Identity, endpoint, configuration, vulnerability, logging, network, cryptography, development, change, and data-protection controls."
+msgstr "Controles de identidad, dispositivos, configuración, vulnerabilidades, registros, redes, criptografía, desarrollo, cambios y protección de datos."
+
+#. module: grcbit_compliance
+#: model:compliance.control.objective,name:grcbit_compliance.objective_owasp_samm_2_0_samm_gov
+msgid "Governance"
+msgstr "Gobernanza"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control.objective,description:grcbit_compliance.objective_owasp_samm_2_0_samm_gov
+msgid "Strategy and metrics, policy and compliance, and education and guidance."
+msgstr "Estrategia y métricas, políticas y cumplimiento, y educación y orientación."
+
+#. module: grcbit_compliance
+#: model:compliance.control.objective,name:grcbit_compliance.objective_owasp_samm_2_0_samm_des
+msgid "Design"
+msgstr "Diseño"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control.objective,description:grcbit_compliance.objective_owasp_samm_2_0_samm_des
+msgid "Threat assessment, security requirements, and secure architecture."
+msgstr "Evaluación de amenazas, requisitos de seguridad y arquitectura segura."
+
+#. module: grcbit_compliance
+#: model:compliance.control.objective,name:grcbit_compliance.objective_owasp_samm_2_0_samm_imp
+msgid "Implementation"
+msgstr "Implementación"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control.objective,description:grcbit_compliance.objective_owasp_samm_2_0_samm_imp
+msgid "Secure build, deployment, and defect management."
+msgstr "Construcción segura, despliegue y gestión de defectos."
+
+#. module: grcbit_compliance
+#: model:compliance.control.objective,name:grcbit_compliance.objective_owasp_samm_2_0_samm_ver
+msgid "Verification"
+msgstr "Verificación"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control.objective,description:grcbit_compliance.objective_owasp_samm_2_0_samm_ver
+msgid "Architecture assessment, requirements-driven testing, and security testing."
+msgstr "Evaluación de arquitectura, pruebas basadas en requisitos y pruebas de seguridad."
+
+#. module: grcbit_compliance
+#: model:compliance.control.objective,name:grcbit_compliance.objective_owasp_samm_2_0_samm_ops
+msgid "Operations"
+msgstr "Operaciones"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control.objective,description:grcbit_compliance.objective_owasp_samm_2_0_samm_ops
+msgid "Incident management, environment management, and operational management."
+msgstr "Gestión de incidentes, gestión del entorno y gestión operativa."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nist_ai_rmf_1_0_govern_001
+msgid "GOVERN 1"
+msgstr "GOBERNAR 1"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nist_ai_rmf_1_0_govern_001
+msgid "Establish policies, processes, procedures, and practices that align AI risk management with organizational values and legal obligations."
+msgstr "Establecer políticas, procesos, procedimientos y prácticas que alineen la gestión de riesgos de IA con los valores organizacionales y las obligaciones legales."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nist_ai_rmf_1_0_govern_002
+msgid "GOVERN 2"
+msgstr "GOBERNAR 2"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nist_ai_rmf_1_0_govern_002
+msgid "Define accountable AI roles, responsibilities, authorities, competencies, and executive oversight."
+msgstr "Definir funciones, responsabilidades, facultades, competencias y supervisión ejecutiva responsables de la IA."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nist_ai_rmf_1_0_govern_003
+msgid "GOVERN 3"
+msgstr "GOBERNAR 3"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nist_ai_rmf_1_0_govern_003
+msgid "Maintain a diverse, multidisciplinary workforce and include relevant external perspectives."
+msgstr "Mantener una fuerza laboral diversa y multidisciplinaria e incluir perspectivas externas pertinentes."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nist_ai_rmf_1_0_govern_004
+msgid "GOVERN 4"
+msgstr "GOBERNAR 4"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nist_ai_rmf_1_0_govern_004
+msgid "Integrate organizational risk tolerance, prioritization, documentation, and escalation into AI lifecycle decisions."
+msgstr "Integrar la tolerancia al riesgo, la priorización, la documentación y el escalamiento organizacionales en las decisiones del ciclo de vida de la IA."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nist_ai_rmf_1_0_govern_005
+msgid "GOVERN 5"
+msgstr "GOBERNAR 5"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nist_ai_rmf_1_0_govern_005
+msgid "Establish processes for engaging affected communities and incorporating feedback."
+msgstr "Establecer procesos para involucrar a las comunidades afectadas e incorporar sus comentarios."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nist_ai_rmf_1_0_govern_006
+msgid "GOVERN 6"
+msgstr "GOBERNAR 6"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nist_ai_rmf_1_0_govern_006
+msgid "Manage third-party AI, data, software, models, and supply-chain risks throughout the lifecycle."
+msgstr "Gestionar los riesgos de IA, datos, software, modelos y cadena de suministro de terceros durante todo el ciclo de vida."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nist_ai_rmf_1_0_map_001
+msgid "MAP 1"
+msgstr "MAPEAR 1"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nist_ai_rmf_1_0_map_001
+msgid "Document intended purpose, context, deployment conditions, affected parties, and expected benefits."
+msgstr "Documentar el propósito previsto, el contexto, las condiciones de despliegue, las partes afectadas y los beneficios esperados."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nist_ai_rmf_1_0_map_002
+msgid "MAP 2"
+msgstr "MAPEAR 2"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nist_ai_rmf_1_0_map_002
+msgid "Categorize the AI system, lifecycle stage, dependencies, human oversight, and impact boundaries."
+msgstr "Categorizar el sistema de IA, la etapa del ciclo de vida, las dependencias, la supervisión humana y los límites del impacto."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nist_ai_rmf_1_0_map_003
+msgid "MAP 3"
+msgstr "MAPEAR 3"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nist_ai_rmf_1_0_map_003
+msgid "Identify benefits, costs, foreseeable misuse, failure modes, and impacts to individuals, groups, organizations, and society."
+msgstr "Identificar beneficios, costos, usos indebidos previsibles, modos de falla e impactos en personas, grupos, organizaciones y la sociedad."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nist_ai_rmf_1_0_map_004
+msgid "MAP 4"
+msgstr "MAPEAR 4"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nist_ai_rmf_1_0_map_004
+msgid "Document risks and benefits using multidisciplinary input and representative knowledge."
+msgstr "Documentar riesgos y beneficios con aportaciones multidisciplinarias y conocimientos representativos."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nist_ai_rmf_1_0_map_005
+msgid "MAP 5"
+msgstr "MAPEAR 5"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nist_ai_rmf_1_0_map_005
+msgid "Assess impacts to people, communities, rights, safety, privacy, security, and the environment."
+msgstr "Evaluar los impactos en personas, comunidades, derechos, seguridad, privacidad y medio ambiente."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nist_ai_rmf_1_0_measure_001
+msgid "MEASURE 1"
+msgstr "MEDIR 1"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nist_ai_rmf_1_0_measure_001
+msgid "Select documented metrics and methods appropriate to context, risk, and trustworthiness characteristics."
+msgstr "Seleccionar métricas y métodos documentados adecuados al contexto, al riesgo y a las características de confiabilidad."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nist_ai_rmf_1_0_measure_002
+msgid "MEASURE 2"
+msgstr "MEDIR 2"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nist_ai_rmf_1_0_measure_002
+msgid "Evaluate validity, reliability, safety, security, resilience, accountability, transparency, explainability, privacy, and harmful bias."
+msgstr "Evaluar validez, fiabilidad, seguridad, protección, resiliencia, responsabilidad, transparencia, explicabilidad, privacidad y sesgos perjudiciales."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nist_ai_rmf_1_0_measure_003
+msgid "MEASURE 3"
+msgstr "MEDIR 3"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nist_ai_rmf_1_0_measure_003
+msgid "Use independent or internal evaluation with documented test data, limitations, uncertainty, and reproducibility."
+msgstr "Utilizar evaluaciones independientes o internas con datos de prueba, limitaciones, incertidumbre y reproducibilidad documentados."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nist_ai_rmf_1_0_measure_004
+msgid "MEASURE 4"
+msgstr "MEDIR 4"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nist_ai_rmf_1_0_measure_004
+msgid "Monitor production performance, incidents, distribution shifts, misuse, and emerging risks."
+msgstr "Monitorear el desempeño en producción, los incidentes, los cambios en la distribución, el uso indebido y los riesgos emergentes."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nist_ai_rmf_1_0_manage_001
+msgid "MANAGE 1"
+msgstr "GESTIONAR 1"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nist_ai_rmf_1_0_manage_001
+msgid "Prioritize risks and determine whether to avoid, mitigate, transfer, accept, or discontinue the AI system."
+msgstr "Priorizar los riesgos y determinar si se debe evitar, mitigar, transferir, aceptar o descontinuar el sistema de IA."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nist_ai_rmf_1_0_manage_002
+msgid "MANAGE 2"
+msgstr "GESTIONAR 2"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nist_ai_rmf_1_0_manage_002
+msgid "Plan, implement, document, and track risk treatments, controls, residual risk, and accountable owners."
+msgstr "Planificar, implementar, documentar y dar seguimiento a los tratamientos de riesgos, controles, riesgo residual y responsables."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nist_ai_rmf_1_0_manage_003
+msgid "MANAGE 3"
+msgstr "GESTIONAR 3"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nist_ai_rmf_1_0_manage_003
+msgid "Manage risks from third-party data, models, software, services, and dependencies."
+msgstr "Gestionar los riesgos de datos, modelos, software, servicios y dependencias de terceros."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nist_ai_rmf_1_0_manage_004
+msgid "MANAGE 4"
+msgstr "GESTIONAR 4"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nist_ai_rmf_1_0_manage_004
+msgid "Continuously improve risk responses using monitoring, incidents, feedback, audits, and lessons learned."
+msgstr "Mejorar continuamente las respuestas a los riesgos mediante monitoreo, incidentes, comentarios, auditorías y lecciones aprendidas."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_eu_cra_2024_2847_cra_product_001
+msgid "CRA-P1 Risk-based security"
+msgstr "CRA-P1 Seguridad basada en riesgos"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_eu_cra_2024_2847_cra_product_001
+msgid "Design, develop, and produce the product to provide cybersecurity appropriate to documented risks."
+msgstr "Diseñar, desarrollar y producir el producto para ofrecer ciberseguridad adecuada a los riesgos documentados."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_eu_cra_2024_2847_cra_product_002
+msgid "CRA-P2 No known exploitable vulnerabilities"
+msgstr "CRA-P2 Sin vulnerabilidades explotables conocidas"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_eu_cra_2024_2847_cra_product_002
+msgid "Release products without known exploitable vulnerabilities and document the release decision."
+msgstr "Publicar productos sin vulnerabilidades explotables conocidas y documentar la decisión de publicación."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_eu_cra_2024_2847_cra_product_003
+msgid "CRA-P3 Secure by default"
+msgstr "CRA-P3 Seguridad por defecto"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_eu_cra_2024_2847_cra_product_003
+msgid "Provide secure default configuration, safe reset capability, and user-controlled security options."
+msgstr "Proporcionar una configuración segura por defecto, capacidad de restablecimiento seguro y opciones de seguridad controladas por el usuario."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_eu_cra_2024_2847_cra_product_004
+msgid "CRA-P4 Security updates"
+msgstr "CRA-P4 Actualizaciones de seguridad"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_eu_cra_2024_2847_cra_product_004
+msgid "Provide timely security updates, including automated updates where appropriate and transparent user controls."
+msgstr "Proporcionar actualizaciones de seguridad oportunas, incluidas actualizaciones automáticas cuando corresponda y controles transparentes para el usuario."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_eu_cra_2024_2847_cra_product_005
+msgid "CRA-P5 Access control"
+msgstr "CRA-P5 Control de acceso"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_eu_cra_2024_2847_cra_product_005
+msgid "Protect against unauthorized access using authentication, identity, authorization, and monitoring controls."
+msgstr "Proteger contra el acceso no autorizado mediante controles de autenticación, identidad, autorización y monitoreo."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_eu_cra_2024_2847_cra_product_006
+msgid "CRA-P6 Confidentiality"
+msgstr "CRA-P6 Confidencialidad"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_eu_cra_2024_2847_cra_product_006
+msgid "Protect stored, transmitted, and processed data using suitable cryptographic and technical measures."
+msgstr "Proteger los datos almacenados, transmitidos y procesados mediante medidas criptográficas y técnicas adecuadas."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_eu_cra_2024_2847_cra_product_007
+msgid "CRA-P7 Integrity"
+msgstr "CRA-P7 Integridad"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_eu_cra_2024_2847_cra_product_007
+msgid "Protect data, commands, software, and configuration against unauthorized modification and detect corruption."
+msgstr "Proteger los datos, comandos, software y configuración contra modificaciones no autorizadas y detectar alteraciones."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_eu_cra_2024_2847_cra_product_008
+msgid "CRA-P8 Data minimization"
+msgstr "CRA-P8 Minimización de datos"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_eu_cra_2024_2847_cra_product_008
+msgid "Process only data adequate, relevant, and necessary for the intended purpose."
+msgstr "Procesar únicamente los datos adecuados, pertinentes y necesarios para el propósito previsto."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_eu_cra_2024_2847_cra_product_009
+msgid "CRA-P9 Availability and resilience"
+msgstr "CRA-P9 Disponibilidad y resiliencia"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_eu_cra_2024_2847_cra_product_009
+msgid "Protect essential functions and limit denial-of-service and cascading availability impacts."
+msgstr "Proteger las funciones esenciales y limitar los impactos en la disponibilidad por denegación de servicio y fallos en cascada."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_eu_cra_2024_2847_cra_product_010
+msgid "CRA-P10 Attack surface reduction"
+msgstr "CRA-P10 Reducción de la superficie de ataque"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_eu_cra_2024_2847_cra_product_010
+msgid "Minimize exposed interfaces, services, privileges, and unnecessary functionality."
+msgstr "Minimizar las interfaces, servicios y privilegios expuestos y las funciones innecesarias."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_eu_cra_2024_2847_cra_product_011
+msgid "CRA-P11 Exploitation mitigation"
+msgstr "CRA-P11 Mitigación de explotación"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_eu_cra_2024_2847_cra_product_011
+msgid "Use appropriate hardening and exploitation-mitigation techniques to reduce incident impact."
+msgstr "Aplicar técnicas adecuadas de endurecimiento y mitigación de explotación para reducir el impacto de los incidentes."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_eu_cra_2024_2847_cra_product_012
+msgid "CRA-P12 Security logging"
+msgstr "CRA-P12 Registro de seguridad"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_eu_cra_2024_2847_cra_product_012
+msgid "Record and monitor security-relevant activity with proportionate user controls."
+msgstr "Registrar y monitorear la actividad relevante para la seguridad con controles proporcionales para el usuario."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_eu_cra_2024_2847_cra_product_013
+msgid "CRA-P13 Secure deletion and transfer"
+msgstr "CRA-P13 Eliminación y transferencia seguras"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_eu_cra_2024_2847_cra_product_013
+msgid "Enable users to securely remove data and settings and transfer data safely where supported."
+msgstr "Permitir que los usuarios eliminen de forma segura datos y configuraciones y transfieran datos de manera segura cuando se admita."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_eu_cra_2024_2847_cra_vuln_001
+msgid "CRA-V1 SBOM and component inventory"
+msgstr "CRA-V1 SBOM e inventario de componentes"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_eu_cra_2024_2847_cra_vuln_001
+msgid "Identify and document product components and dependencies, including a software bill of materials where applicable."
+msgstr "Identificar y documentar los componentes y dependencias del producto, incluida una lista de materiales de software cuando corresponda."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_eu_cra_2024_2847_cra_vuln_002
+msgid "CRA-V2 Vulnerability intake"
+msgstr "CRA-V2 Recepción de vulnerabilidades"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_eu_cra_2024_2847_cra_vuln_002
+msgid "Provide a coordinated vulnerability disclosure channel and documented intake process."
+msgstr "Proporcionar un canal coordinado de divulgación de vulnerabilidades y un proceso de recepción documentado."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_eu_cra_2024_2847_cra_vuln_003
+msgid "CRA-V3 Vulnerability remediation"
+msgstr "CRA-V3 Corrección de vulnerabilidades"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_eu_cra_2024_2847_cra_vuln_003
+msgid "Investigate, prioritize, remediate, and verify vulnerabilities without undue delay."
+msgstr "Investigar, priorizar, corregir y verificar vulnerabilidades sin demoras indebidas."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_eu_cra_2024_2847_cra_vuln_004
+msgid "CRA-V4 Security update distribution"
+msgstr "CRA-V4 Distribución de actualizaciones de seguridad"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_eu_cra_2024_2847_cra_vuln_004
+msgid "Distribute updates securely and provide clear update information to users."
+msgstr "Distribuir actualizaciones de manera segura y proporcionar información clara a los usuarios."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_eu_cra_2024_2847_cra_vuln_005
+msgid "CRA-V5 Disclosure and advisories"
+msgstr "CRA-V5 Divulgación y avisos"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_eu_cra_2024_2847_cra_vuln_005
+msgid "Publish useful security advisories and avoid premature disclosure that increases risk."
+msgstr "Publicar avisos de seguridad útiles y evitar la divulgación prematura que aumente el riesgo."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_eu_cra_2024_2847_cra_vuln_006
+msgid "CRA-V6 Active exploitation reporting"
+msgstr "CRA-V6 Notificación de explotación activa"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_eu_cra_2024_2847_cra_vuln_006
+msgid "Report actively exploited vulnerabilities and severe incidents through required regulatory channels and timelines."
+msgstr "Notificar las vulnerabilidades explotadas activamente y los incidentes graves por los canales y en los plazos regulatorios exigidos."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_eu_cra_2024_2847_cra_vuln_007
+msgid "CRA-V7 Support period"
+msgstr "CRA-V7 Período de soporte"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_eu_cra_2024_2847_cra_vuln_007
+msgid "Define, communicate, and maintain an appropriate product support period."
+msgstr "Definir, comunicar y mantener un período adecuado de soporte del producto."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_eu_cra_2024_2847_cra_vuln_008
+msgid "CRA-V8 Technical documentation"
+msgstr "CRA-V8 Documentación técnica"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_eu_cra_2024_2847_cra_vuln_008
+msgid "Maintain risk assessment, architecture, testing, update, vulnerability, and conformity evidence."
+msgstr "Mantener evidencias de evaluación de riesgos, arquitectura, pruebas, actualizaciones, vulnerabilidades y conformidad."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_eu_cra_2024_2847_cra_vuln_009
+msgid "CRA-V9 Conformity and CE marking"
+msgstr "CRA-V9 Conformidad y marcado CE"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_eu_cra_2024_2847_cra_vuln_009
+msgid "Perform the applicable conformity assessment and maintain the EU declaration of conformity before market placement."
+msgstr "Realizar la evaluación de conformidad aplicable y mantener la declaración de conformidad de la UE antes de la comercialización."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_gdpr_2016_679_gdpr_principles_001
+msgid "Art. 5 Processing principles"
+msgstr "Art. 5 Principios del tratamiento"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_gdpr_2016_679_gdpr_principles_001
+msgid "Apply lawfulness, fairness, transparency, purpose limitation, data minimization, accuracy, storage limitation, security, and accountability."
+msgstr "Aplicar licitud, lealtad, transparencia, limitación del propósito, minimización de datos, exactitud, limitación de conservación, seguridad y responsabilidad."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_gdpr_2016_679_gdpr_principles_002
+msgid "Art. 6 Lawfulness"
+msgstr "Art. 6 Licitud"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_gdpr_2016_679_gdpr_principles_002
+msgid "Identify and document an applicable lawful basis for each processing purpose."
+msgstr "Identificar y documentar una base legal aplicable para cada finalidad del tratamiento."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_gdpr_2016_679_gdpr_principles_003
+msgid "Arts. 7-8 Consent"
+msgstr "Arts. 7-8 Consentimiento"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_gdpr_2016_679_gdpr_principles_003
+msgid "Where consent is used, make it demonstrable, specific, informed, freely given, withdrawable, and age-appropriate."
+msgstr "Cuando se utilice el consentimiento, garantizar que sea demostrable, específico, informado, libre, revocable y adecuado a la edad."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_gdpr_2016_679_gdpr_principles_004
+msgid "Arts. 9-10 Sensitive data"
+msgstr "Arts. 9-10 Datos sensibles"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_gdpr_2016_679_gdpr_principles_004
+msgid "Apply a permitted condition and additional safeguards to special-category and criminal-offence data."
+msgstr "Aplicar una condición permitida y salvaguardas adicionales a datos de categorías especiales y relativos a delitos."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_gdpr_2016_679_gdpr_rights_001
+msgid "Arts. 12-14 Transparency notices"
+msgstr "Arts. 12-14 Avisos de transparencia"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_gdpr_2016_679_gdpr_rights_001
+msgid "Provide concise, intelligible, accessible notices covering required processing information."
+msgstr "Proporcionar avisos concisos, comprensibles y accesibles que incluyan la información requerida sobre el tratamiento."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_gdpr_2016_679_gdpr_rights_002
+msgid "Art. 15 Access"
+msgstr "Art. 15 Acceso"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_gdpr_2016_679_gdpr_rights_002
+msgid "Authenticate and fulfill access requests, including a copy and required supplementary information."
+msgstr "Autenticar y atender las solicitudes de acceso, incluida una copia y la información complementaria requerida."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_gdpr_2016_679_gdpr_rights_003
+msgid "Art. 16 Rectification"
+msgstr "Art. 16 Rectificación"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_gdpr_2016_679_gdpr_rights_003
+msgid "Correct inaccurate personal data and complete incomplete data without undue delay."
+msgstr "Corregir los datos personales inexactos y completar los incompletos sin demoras indebidas."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_gdpr_2016_679_gdpr_rights_004
+msgid "Art. 17 Erasure"
+msgstr "Art. 17 Supresión"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_gdpr_2016_679_gdpr_rights_004
+msgid "Evaluate and fulfill applicable erasure requests, preserving documented legal exceptions."
+msgstr "Evaluar y atender las solicitudes de supresión aplicables, conservando las excepciones legales documentadas."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_gdpr_2016_679_gdpr_rights_005
+msgid "Art. 18 Restriction"
+msgstr "Art. 18 Limitación"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_gdpr_2016_679_gdpr_rights_005
+msgid "Restrict processing when statutory conditions apply and notify the data subject before lifting restriction."
+msgstr "Limitar el tratamiento cuando se cumplan las condiciones legales e informar al interesado antes de levantar la limitación."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_gdpr_2016_679_gdpr_rights_006
+msgid "Art. 20 Portability"
+msgstr "Art. 20 Portabilidad"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_gdpr_2016_679_gdpr_rights_006
+msgid "Provide applicable data in a structured, commonly used, machine-readable format."
+msgstr "Proporcionar los datos aplicables en un formato estructurado, de uso común y legible por máquina."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_gdpr_2016_679_gdpr_rights_007
+msgid "Art. 21 Objection"
+msgstr "Art. 21 Oposición"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_gdpr_2016_679_gdpr_rights_007
+msgid "Honor applicable objections, including objections to direct marketing."
+msgstr "Respetar las oposiciones aplicables, incluidas las relativas a la mercadotecnia directa."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_gdpr_2016_679_gdpr_rights_008
+msgid "Art. 22 Automated decisions"
+msgstr "Art. 22 Decisiones automatizadas"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_gdpr_2016_679_gdpr_rights_008
+msgid "Govern solely automated decisions with legal or significant effects and provide required safeguards."
+msgstr "Regular las decisiones exclusivamente automatizadas con efectos jurídicos o significativos y proporcionar las salvaguardas exigidas."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_gdpr_2016_679_gdpr_accountability_001
+msgid "Art. 24 Controller responsibility"
+msgstr "Art. 24 Responsabilidad del responsable"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_gdpr_2016_679_gdpr_accountability_001
+msgid "Implement and periodically review technical and organizational measures demonstrating compliance."
+msgstr "Implementar y revisar periódicamente medidas técnicas y organizacionales que demuestren el cumplimiento."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_gdpr_2016_679_gdpr_accountability_002
+msgid "Art. 25 Privacy by design and default"
+msgstr "Art. 25 Privacidad desde el diseño y por defecto"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_gdpr_2016_679_gdpr_accountability_002
+msgid "Embed data protection into design and ensure defaults limit data, access, retention, and processing."
+msgstr "Integrar la protección de datos en el diseño y garantizar que los valores predeterminados limiten datos, acceso, conservación y tratamiento."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_gdpr_2016_679_gdpr_accountability_003
+msgid "Arts. 26-28 Roles and processors"
+msgstr "Arts. 26-28 Roles y encargados"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_gdpr_2016_679_gdpr_accountability_003
+msgid "Define controller, joint-controller, and processor responsibilities in compliant written arrangements."
+msgstr "Definir las responsabilidades de responsables, corresponsables y encargados mediante acuerdos escritos conformes."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_gdpr_2016_679_gdpr_accountability_004
+msgid "Art. 30 Processing records"
+msgstr "Art. 30 Registros de tratamiento"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_gdpr_2016_679_gdpr_accountability_004
+msgid "Maintain required records of processing activities and make them available to the supervisory authority."
+msgstr "Mantener los registros exigidos de actividades de tratamiento y ponerlos a disposición de la autoridad supervisora."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_gdpr_2016_679_gdpr_accountability_005
+msgid "Art. 32 Security of processing"
+msgstr "Art. 32 Seguridad del tratamiento"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_gdpr_2016_679_gdpr_accountability_005
+msgid "Apply risk-appropriate confidentiality, integrity, availability, resilience, recovery, and testing measures."
+msgstr "Aplicar medidas de confidencialidad, integridad, disponibilidad, resiliencia, recuperación y pruebas adecuadas al riesgo."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_gdpr_2016_679_gdpr_accountability_006
+msgid "Arts. 33-34 Breach notification"
+msgstr "Arts. 33-34 Notificación de brechas"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_gdpr_2016_679_gdpr_accountability_006
+msgid "Assess personal-data breaches and perform required authority and individual notifications within applicable timelines."
+msgstr "Evaluar las brechas de datos personales y efectuar las notificaciones exigidas a autoridades y personas dentro de los plazos aplicables."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_gdpr_2016_679_gdpr_accountability_007
+msgid "Arts. 35-36 DPIA and consultation"
+msgstr "Arts. 35-36 Evaluación de impacto y consulta"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_gdpr_2016_679_gdpr_accountability_007
+msgid "Perform a data protection impact assessment for likely high-risk processing and consult when residual high risk remains."
+msgstr "Realizar una evaluación de impacto de protección de datos para tratamientos de probable alto riesgo y consultar cuando persista un alto riesgo residual."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_gdpr_2016_679_gdpr_accountability_008
+msgid "Arts. 37-39 DPO"
+msgstr "Arts. 37-39 Delegado de protección de datos"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_gdpr_2016_679_gdpr_accountability_008
+msgid "Designate, position, resource, and involve a data protection officer when required."
+msgstr "Designar, ubicar, dotar de recursos e involucrar a un delegado de protección de datos cuando sea necesario."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_gdpr_2016_679_gdpr_accountability_009
+msgid "Arts. 44-49 International transfers"
+msgstr "Arts. 44-49 Transferencias internacionales"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_gdpr_2016_679_gdpr_accountability_009
+msgid "Use a valid transfer mechanism and supplementary safeguards for restricted transfers."
+msgstr "Utilizar un mecanismo de transferencia válido y salvaguardas complementarias para las transferencias restringidas."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nis2_2022_2555_nis2_gov_001
+msgid "NIS2-G1 Management approval"
+msgstr "NIS2-G1 Aprobación de la dirección"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nis2_2022_2555_nis2_gov_001
+msgid "Management bodies approve cybersecurity risk-management measures and oversee implementation."
+msgstr "Los órganos de dirección aprueban las medidas de gestión de riesgos de ciberseguridad y supervisan su implementación."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nis2_2022_2555_nis2_gov_002
+msgid "NIS2-G2 Management training"
+msgstr "NIS2-G2 Capacitación de la dirección"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nis2_2022_2555_nis2_gov_002
+msgid "Management receives regular cybersecurity training and promotes relevant workforce training."
+msgstr "La dirección recibe capacitación periódica en ciberseguridad y promueve la formación pertinente del personal."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nis2_2022_2555_nis2_gov_003
+msgid "NIS2-G3 Policies and risk analysis"
+msgstr "NIS2-G3 Políticas y análisis de riesgos"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nis2_2022_2555_nis2_gov_003
+msgid "Maintain cybersecurity risk analysis and information-system security policies."
+msgstr "Mantener políticas de análisis de riesgos de ciberseguridad y de seguridad de los sistemas de información."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nis2_2022_2555_nis2_measures_001
+msgid "NIS2-M1 Incident handling"
+msgstr "NIS2-M1 Gestión de incidentes"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nis2_2022_2555_nis2_measures_001
+msgid "Maintain detection, analysis, containment, response, recovery, and lessons-learned capabilities."
+msgstr "Mantener capacidades de detección, análisis, contención, respuesta, recuperación y lecciones aprendidas."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nis2_2022_2555_nis2_measures_002
+msgid "NIS2-M2 Business continuity"
+msgstr "NIS2-M2 Continuidad del negocio"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nis2_2022_2555_nis2_measures_002
+msgid "Maintain backups, disaster recovery, crisis management, and continuity arrangements."
+msgstr "Mantener respaldos y disposiciones de recuperación ante desastres, gestión de crisis y continuidad."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nis2_2022_2555_nis2_measures_003
+msgid "NIS2-M3 Supply-chain security"
+msgstr "NIS2-M3 Seguridad de la cadena de suministro"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nis2_2022_2555_nis2_measures_003
+msgid "Assess suppliers and service providers, contract requirements, vulnerabilities, and product/service quality."
+msgstr "Evaluar proveedores y prestadores de servicios, requisitos contractuales, vulnerabilidades y calidad de productos y servicios."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nis2_2022_2555_nis2_measures_004
+msgid "NIS2-M4 Secure acquisition and development"
+msgstr "NIS2-M4 Adquisición y desarrollo seguros"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nis2_2022_2555_nis2_measures_004
+msgid "Address security in acquisition, development, maintenance, vulnerability handling, and disclosure."
+msgstr "Abordar la seguridad en la adquisición, desarrollo, mantenimiento, gestión de vulnerabilidades y divulgación."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nis2_2022_2555_nis2_measures_005
+msgid "NIS2-M5 Control effectiveness"
+msgstr "NIS2-M5 Eficacia de los controles"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nis2_2022_2555_nis2_measures_005
+msgid "Assess the effectiveness of cybersecurity risk-management measures."
+msgstr "Evaluar la eficacia de las medidas de gestión de riesgos de ciberseguridad."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nis2_2022_2555_nis2_measures_006
+msgid "NIS2-M6 Cyber hygiene and training"
+msgstr "NIS2-M6 Ciberhigiene y capacitación"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nis2_2022_2555_nis2_measures_006
+msgid "Apply baseline cyber hygiene and role-appropriate cybersecurity training."
+msgstr "Aplicar medidas básicas de ciberhigiene y capacitación en ciberseguridad apropiada para cada rol."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nis2_2022_2555_nis2_measures_007
+msgid "NIS2-M7 Cryptography"
+msgstr "NIS2-M7 Criptografía"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nis2_2022_2555_nis2_measures_007
+msgid "Establish policies and procedures for cryptography and encryption."
+msgstr "Establecer políticas y procedimientos para criptografía y cifrado."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nis2_2022_2555_nis2_measures_008
+msgid "NIS2-M8 HR, access, and assets"
+msgstr "NIS2-M8 Personal, acceso y activos"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nis2_2022_2555_nis2_measures_008
+msgid "Apply personnel security, access control, and asset-management controls."
+msgstr "Aplicar controles de seguridad del personal, control de acceso y gestión de activos."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nis2_2022_2555_nis2_measures_009
+msgid "NIS2-M9 MFA and secure communications"
+msgstr "NIS2-M9 MFA y comunicaciones seguras"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nis2_2022_2555_nis2_measures_009
+msgid "Use multi-factor or continuous authentication and secure communications where appropriate."
+msgstr "Utilizar autenticación multifactor o continua y comunicaciones seguras cuando corresponda."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nis2_2022_2555_nis2_report_001
+msgid "NIS2-R1 Early warning"
+msgstr "NIS2-R1 Alerta temprana"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nis2_2022_2555_nis2_report_001
+msgid "Issue the required early warning after becoming aware of a significant incident."
+msgstr "Emitir la alerta temprana exigida tras conocer un incidente significativo."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nis2_2022_2555_nis2_report_002
+msgid "NIS2-R2 Incident notification"
+msgstr "NIS2-R2 Notificación de incidentes"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nis2_2022_2555_nis2_report_002
+msgid "Submit the required incident notification with available severity, impact, and indicator information."
+msgstr "Presentar la notificación de incidente exigida con la información disponible sobre gravedad, impacto e indicadores."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nis2_2022_2555_nis2_report_003
+msgid "NIS2-R3 Intermediate and final reports"
+msgstr "NIS2-R3 Informes intermedios y finales"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nis2_2022_2555_nis2_report_003
+msgid "Provide updates and a final report with root cause, mitigation, and cross-border impact where required."
+msgstr "Proporcionar actualizaciones y un informe final con causa raíz, mitigación e impacto transfronterizo cuando corresponda."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_nis2_2022_2555_nis2_report_004
+msgid "NIS2-R4 Recipient communication"
+msgstr "NIS2-R4 Comunicación a destinatarios"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_nis2_2022_2555_nis2_report_004
+msgid "Inform service recipients of significant cyber threats and protective measures when required."
+msgstr "Informar a los destinatarios de servicios sobre amenazas cibernéticas significativas y medidas de protección cuando sea necesario."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_dora_2022_2554_dora_ict_001
+msgid "DORA-1 Governance framework"
+msgstr "DORA-1 Marco de gobernanza"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_dora_2022_2554_dora_ict_001
+msgid "Maintain an approved ICT risk-management framework with clear ownership and oversight."
+msgstr "Mantener un marco aprobado de gestión de riesgos de TIC con responsables y supervisión claros."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_dora_2022_2554_dora_ict_002
+msgid "DORA-2 Identify and classify"
+msgstr "DORA-2 Identificar y clasificar"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_dora_2022_2554_dora_ict_002
+msgid "Identify and classify ICT-supported functions, information assets, systems, dependencies, and risk scenarios."
+msgstr "Identificar y clasificar funciones apoyadas por TIC, activos de información, sistemas, dependencias y escenarios de riesgo."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_dora_2022_2554_dora_ict_003
+msgid "DORA-3 Protect and prevent"
+msgstr "DORA-3 Proteger y prevenir"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_dora_2022_2554_dora_ict_003
+msgid "Implement resilient architecture, access control, change management, patching, capacity, and data protection."
+msgstr "Implementar arquitectura resiliente, control de acceso, gestión de cambios, parches, capacidad y protección de datos."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_dora_2022_2554_dora_ict_004
+msgid "DORA-4 Detect"
+msgstr "DORA-4 Detectar"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_dora_2022_2554_dora_ict_004
+msgid "Continuously monitor anomalies, performance, cyber threats, and ICT-related incidents."
+msgstr "Monitorear continuamente anomalías, desempeño, amenazas cibernéticas e incidentes relacionados con TIC."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_dora_2022_2554_dora_ict_005
+msgid "DORA-5 Respond and recover"
+msgstr "DORA-5 Responder y recuperar"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_dora_2022_2554_dora_ict_005
+msgid "Maintain response, recovery, backup, restoration, communication, and crisis-management capabilities."
+msgstr "Mantener capacidades de respuesta, recuperación, respaldo, restauración, comunicación y gestión de crisis."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_dora_2022_2554_dora_ict_006
+msgid "DORA-6 Learning and improvement"
+msgstr "DORA-6 Aprendizaje y mejora"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_dora_2022_2554_dora_ict_006
+msgid "Perform post-incident reviews, resilience reviews, and continuous improvement."
+msgstr "Realizar revisiones posteriores a incidentes, revisiones de resiliencia y mejoras continuas."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_dora_2022_2554_dora_incidents_001
+msgid "DORA-I1 Incident process"
+msgstr "DORA-I1 Proceso de incidentes"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_dora_2022_2554_dora_incidents_001
+msgid "Record, classify, prioritize, escalate, and manage ICT-related incidents and significant cyber threats."
+msgstr "Registrar, clasificar, priorizar, escalar y gestionar incidentes relacionados con TIC y amenazas cibernéticas significativas."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_dora_2022_2554_dora_incidents_002
+msgid "DORA-I2 Major incident reporting"
+msgstr "DORA-I2 Notificación de incidentes graves"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_dora_2022_2554_dora_incidents_002
+msgid "Submit initial, intermediate, and final reports for reportable major ICT-related incidents."
+msgstr "Presentar informes iniciales, intermedios y finales de los incidentes graves de TIC sujetos a notificación."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_dora_2022_2554_dora_incidents_003
+msgid "DORA-I3 Client communication"
+msgstr "DORA-I3 Comunicación a clientes"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_dora_2022_2554_dora_incidents_003
+msgid "Inform clients when a major incident materially affects their financial interests."
+msgstr "Informar a los clientes cuando un incidente grave afecte significativamente sus intereses financieros."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_dora_2022_2554_dora_test_001
+msgid "DORA-T1 Testing program"
+msgstr "DORA-T1 Programa de pruebas"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_dora_2022_2554_dora_test_001
+msgid "Maintain a proportionate digital operational resilience testing program."
+msgstr "Mantener un programa proporcional de pruebas de resiliencia operativa digital."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_dora_2022_2554_dora_test_002
+msgid "DORA-T2 Vulnerability and scenario tests"
+msgstr "DORA-T2 Pruebas de vulnerabilidad y escenarios"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_dora_2022_2554_dora_test_002
+msgid "Conduct vulnerability assessments, scans, code reviews, performance, end-to-end, penetration, and scenario testing as applicable."
+msgstr "Realizar evaluaciones de vulnerabilidad, escaneos, revisiones de código, pruebas de rendimiento, de extremo a extremo, de penetración y de escenarios según corresponda."
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_dora_2022_2554_dora_test_003
+msgid "Perform threat-led penetration testing for in-scope entities and critical live systems at the required frequency."
+msgstr "Realizar pruebas de penetración dirigidas por amenazas para las entidades y los sistemas críticos en producción comprendidos en el alcance, con la frecuencia exigida."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_dora_2022_2554_dora_test_004
+msgid "DORA-T4 Remediation"
+msgstr "DORA-T4 Corrección"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_dora_2022_2554_dora_test_004
+msgid "Prioritize, track, retest, and close findings from resilience testing."
+msgstr "Priorizar, dar seguimiento, volver a probar y cerrar los hallazgos de las pruebas de resiliencia."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_dora_2022_2554_dora_tprm_001
+msgid "DORA-P1 Register of information"
+msgstr "DORA-P1 Registro de información"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_dora_2022_2554_dora_tprm_001
+msgid "Maintain the required register of contractual arrangements for ICT services."
+msgstr "Mantener el registro exigido de acuerdos contractuales para servicios de TIC."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_dora_2022_2554_dora_tprm_002
+msgid "DORA-P2 Pre-contract assessment"
+msgstr "DORA-P2 Evaluación previa al contrato"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_dora_2022_2554_dora_tprm_002
+msgid "Assess criticality, provider risk, concentration, subcontracting, location, auditability, and exit feasibility."
+msgstr "Evaluar criticidad, riesgo del proveedor, concentración, subcontratación, ubicación, capacidad de auditoría y viabilidad de salida."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_dora_2022_2554_dora_tprm_003
+msgid "DORA-P3 Contract clauses"
+msgstr "DORA-P3 Cláusulas contractuales"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_dora_2022_2554_dora_tprm_003
+msgid "Include required service, security, access, audit, incident, data, continuity, cooperation, and termination provisions."
+msgstr "Incluir las disposiciones exigidas sobre servicio, seguridad, acceso, auditoría, incidentes, datos, continuidad, cooperación y terminación."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_dora_2022_2554_dora_tprm_004
+msgid "DORA-P4 Monitoring"
+msgstr "DORA-P4 Monitoreo"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_dora_2022_2554_dora_tprm_004
+msgid "Continuously monitor provider performance, risk, incidents, changes, and compliance."
+msgstr "Monitorear continuamente el desempeño, los riesgos, incidentes, cambios y cumplimiento del proveedor."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_dora_2022_2554_dora_tprm_005
+msgid "DORA-P5 Exit strategies"
+msgstr "DORA-P5 Estrategias de salida"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_dora_2022_2554_dora_tprm_005
+msgid "Maintain tested exit and transition plans for ICT services supporting critical or important functions."
+msgstr "Mantener planes de salida y transición probados para servicios de TIC que apoyen funciones críticas o importantes."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_iso_iec_27001_2022_iso_isms_001
+msgid "Clause 4 Context"
+msgstr "Cláusula 4 Contexto"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_iso_iec_27001_2022_iso_isms_001
+msgid "Determine organizational context, interested parties, ISMS scope, and required processes."
+msgstr "Determinar el contexto organizacional, las partes interesadas, el alcance del SGSI y los procesos requeridos."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_iso_iec_27001_2022_iso_isms_002
+msgid "Clause 5 Leadership"
+msgstr "Cláusula 5 Liderazgo"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_iso_iec_27001_2022_iso_isms_002
+msgid "Establish policy, leadership commitment, and assigned information-security roles."
+msgstr "Establecer políticas, compromiso de liderazgo y roles asignados de seguridad de la información."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_iso_iec_27001_2022_iso_isms_003
+msgid "Clause 6 Planning"
+msgstr "Cláusula 6 Planificación"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_iso_iec_27001_2022_iso_isms_003
+msgid "Assess and treat information-security risks, define objectives, and plan changes."
+msgstr "Evaluar y tratar los riesgos de seguridad de la información, definir objetivos y planificar cambios."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_iso_iec_27001_2022_iso_isms_004
+msgid "Clause 7 Support"
+msgstr "Cláusula 7 Apoyo"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_iso_iec_27001_2022_iso_isms_004
+msgid "Provide resources, competence, awareness, communication, and controlled documented information."
+msgstr "Proporcionar recursos, competencias, concienciación, comunicación e información documentada controlada."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_iso_iec_27001_2022_iso_isms_005
+msgid "Clause 8 Operation"
+msgstr "Cláusula 8 Operación"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_iso_iec_27001_2022_iso_isms_005
+msgid "Operate risk assessment and treatment processes and control planned changes."
+msgstr "Operar procesos de evaluación y tratamiento de riesgos y controlar los cambios planificados."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_iso_iec_27001_2022_iso_isms_006
+msgid "Clause 9 Performance evaluation"
+msgstr "Cláusula 9 Evaluación del desempeño"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_iso_iec_27001_2022_iso_isms_006
+msgid "Monitor, measure, analyze, audit, and conduct management review."
+msgstr "Monitorear, medir, analizar, auditar y llevar a cabo la revisión por la dirección."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_iso_iec_27001_2022_iso_isms_007
+msgid "Clause 10 Improvement"
+msgstr "Cláusula 10 Mejora"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_iso_iec_27001_2022_iso_isms_007
+msgid "Manage nonconformities, corrective action, and continual improvement."
+msgstr "Gestionar no conformidades, acciones correctivas y mejora continua."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_owasp_samm_2_0_samm_gov_001
+msgid "SAMM-G1 Strategy and metrics"
+msgstr "SAMM-G1 Estrategia y métricas"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_owasp_samm_2_0_samm_gov_001
+msgid "Set measurable software-security objectives and align them to business risk."
+msgstr "Definir objetivos medibles de seguridad del software y alinearlos con los riesgos del negocio."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_owasp_samm_2_0_samm_gov_002
+msgid "SAMM-G2 Policy and compliance"
+msgstr "SAMM-G2 Políticas y cumplimiento"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_owasp_samm_2_0_samm_gov_002
+msgid "Maintain actionable policies and assess regulatory and contractual obligations."
+msgstr "Mantener políticas aplicables y evaluar obligaciones regulatorias y contractuales."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_owasp_samm_2_0_samm_gov_003
+msgid "SAMM-G3 Education and guidance"
+msgstr "SAMM-G3 Educación y orientación"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_owasp_samm_2_0_samm_gov_003
+msgid "Provide role-based training, standards, patterns, and secure-development guidance."
+msgstr "Proporcionar capacitación basada en roles, normas, patrones y orientación para el desarrollo seguro."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_owasp_samm_2_0_samm_des_001
+msgid "SAMM-D1 Threat assessment"
+msgstr "SAMM-D1 Evaluación de amenazas"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_owasp_samm_2_0_samm_des_001
+msgid "Identify assets, threats, abuse cases, and risk treatments during design."
+msgstr "Identificar activos, amenazas, casos de abuso y tratamientos de riesgos durante el diseño."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_owasp_samm_2_0_samm_des_002
+msgid "SAMM-D2 Security requirements"
+msgstr "SAMM-D2 Requisitos de seguridad"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_owasp_samm_2_0_samm_des_002
+msgid "Define and track security and privacy requirements."
+msgstr "Definir y dar seguimiento a los requisitos de seguridad y privacidad."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_owasp_samm_2_0_samm_des_003
+msgid "SAMM-D3 Secure architecture"
+msgstr "SAMM-D3 Arquitectura segura"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_owasp_samm_2_0_samm_des_003
+msgid "Apply security principles, architecture review, and reusable secure patterns."
+msgstr "Aplicar principios de seguridad, revisión de arquitectura y patrones seguros reutilizables."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_owasp_samm_2_0_samm_imp_001
+msgid "SAMM-I1 Secure build"
+msgstr "SAMM-I1 Construcción segura"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_owasp_samm_2_0_samm_imp_001
+msgid "Protect source, dependencies, pipelines, artifacts, and build integrity."
+msgstr "Proteger el código fuente, las dependencias, las canalizaciones, los artefactos y la integridad de la construcción."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_owasp_samm_2_0_samm_imp_002
+msgid "SAMM-I2 Secure deployment"
+msgstr "SAMM-I2 Despliegue seguro"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_owasp_samm_2_0_samm_imp_002
+msgid "Harden deployment, manage secrets and configuration, and protect releases."
+msgstr "Endurecer el despliegue, gestionar secretos y configuración, y proteger las versiones."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_owasp_samm_2_0_samm_imp_003
+msgid "SAMM-I3 Defect management"
+msgstr "SAMM-I3 Gestión de defectos"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_owasp_samm_2_0_samm_imp_003
+msgid "Triage, remediate, verify, and learn from security defects."
+msgstr "Clasificar, corregir, verificar y aprender de los defectos de seguridad."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_owasp_samm_2_0_samm_ver_001
+msgid "SAMM-V1 Architecture assessment"
+msgstr "SAMM-V1 Evaluación de arquitectura"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_owasp_samm_2_0_samm_ver_001
+msgid "Assess architecture against threats, principles, and security requirements."
+msgstr "Evaluar la arquitectura frente a amenazas, principios y requisitos de seguridad."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_owasp_samm_2_0_samm_ver_002
+msgid "SAMM-V2 Requirements-driven testing"
+msgstr "SAMM-V2 Pruebas basadas en requisitos"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_owasp_samm_2_0_samm_ver_002
+msgid "Derive and execute tests from security and abuse requirements."
+msgstr "Derivar y ejecutar pruebas a partir de requisitos de seguridad y casos de abuso."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_owasp_samm_2_0_samm_ver_003
+msgid "SAMM-V3 Security testing"
+msgstr "SAMM-V3 Pruebas de seguridad"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_owasp_samm_2_0_samm_ver_003
+msgid "Use automated and manual security testing with risk-based coverage."
+msgstr "Utilizar pruebas de seguridad automatizadas y manuales con cobertura basada en riesgos."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_owasp_samm_2_0_samm_ops_001
+msgid "SAMM-O1 Incident management"
+msgstr "SAMM-O1 Gestión de incidentes"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_owasp_samm_2_0_samm_ops_001
+msgid "Prepare, detect, respond, recover, communicate, and learn from incidents."
+msgstr "Prepararse, detectar, responder, recuperar, comunicar y aprender de los incidentes."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_owasp_samm_2_0_samm_ops_002
+msgid "SAMM-O2 Environment management"
+msgstr "SAMM-O2 Gestión del entorno"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_owasp_samm_2_0_samm_ops_002
+msgid "Maintain secure configurations, patching, monitoring, and operational hardening."
+msgstr "Mantener configuraciones seguras, aplicación de parches, monitoreo y endurecimiento operativo."
+
+#. module: grcbit_compliance
+#: model:compliance.control,name:grcbit_compliance.control_owasp_samm_2_0_samm_ops_003
+msgid "SAMM-O3 Operational management"
+msgstr "SAMM-O3 Gestión operativa"
+
+#. module: grcbit_compliance
+#: model_terms:compliance.control,description:grcbit_compliance.control_owasp_samm_2_0_samm_ops_003
+msgid "Manage data, backups, resilience, changes, capacity, and retirement securely."
+msgstr "Gestionar de forma segura datos, respaldos, resiliencia, cambios, capacidad y retiro."

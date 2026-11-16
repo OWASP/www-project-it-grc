@@ -1,0 +1,135 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <data noupdate="1">
+    <record id="objective_nist_ai_rmf_1_0_govern" model="compliance.control.objective">
+      <field name="name">GOVERN</field>
+      <field name="description">Cultivate and maintain an organization-wide culture of AI risk management.</field>
+      <field name="compliance_version_id" ref="compliance_version_nist_ai_rmf_1_0" />
+    </record>
+    <record id="objective_nist_ai_rmf_1_0_map" model="compliance.control.objective">
+      <field name="name">MAP</field>
+      <field name="description">Establish context and identify risks related to an AI system and its intended use.</field>
+      <field name="compliance_version_id" ref="compliance_version_nist_ai_rmf_1_0" />
+    </record>
+    <record id="objective_nist_ai_rmf_1_0_measure" model="compliance.control.objective">
+      <field name="name">MEASURE</field>
+      <field name="description">Assess, analyze, and track identified AI risks and trustworthiness characteristics.</field>
+      <field name="compliance_version_id" ref="compliance_version_nist_ai_rmf_1_0" />
+    </record>
+    <record id="objective_nist_ai_rmf_1_0_manage" model="compliance.control.objective">
+      <field name="name">MANAGE</field>
+      <field name="description">Prioritize and act on AI risks based on projected impact and organizational risk tolerance.</field>
+      <field name="compliance_version_id" ref="compliance_version_nist_ai_rmf_1_0" />
+    </record>
+    <record id="objective_eu_cra_2024_2847_cra_product" model="compliance.control.objective">
+      <field name="name">Product cybersecurity properties</field>
+      <field name="description">Essential cybersecurity properties for products with digital elements.</field>
+      <field name="compliance_version_id" ref="compliance_version_eu_cra_2024_2847" />
+    </record>
+    <record id="objective_eu_cra_2024_2847_cra_vuln" model="compliance.control.objective">
+      <field name="name">Vulnerability handling</field>
+      <field name="description">Manufacturer processes for vulnerabilities and product support.</field>
+      <field name="compliance_version_id" ref="compliance_version_eu_cra_2024_2847" />
+    </record>
+    <record id="objective_gdpr_2016_679_gdpr_principles" model="compliance.control.objective">
+      <field name="name">Principles and lawful processing</field>
+      <field name="description">Core principles and lawful bases for personal-data processing.</field>
+      <field name="compliance_version_id" ref="compliance_version_gdpr_2016_679" />
+    </record>
+    <record id="objective_gdpr_2016_679_gdpr_rights" model="compliance.control.objective">
+      <field name="name">Transparency and data-subject rights</field>
+      <field name="description">Information duties and operational handling of individual rights.</field>
+      <field name="compliance_version_id" ref="compliance_version_gdpr_2016_679" />
+    </record>
+    <record id="objective_gdpr_2016_679_gdpr_accountability" model="compliance.control.objective">
+      <field name="name">Controller and processor accountability</field>
+      <field name="description">Governance, contracts, records, security, breach response, and impact assessment.</field>
+      <field name="compliance_version_id" ref="compliance_version_gdpr_2016_679" />
+    </record>
+    <record id="objective_nis2_2022_2555_nis2_gov" model="compliance.control.objective">
+      <field name="name">Governance and accountability</field>
+      <field name="description">Management oversight and organizational governance of cybersecurity risk.</field>
+      <field name="compliance_version_id" ref="compliance_version_nis2_2022_2555" />
+    </record>
+    <record id="objective_nis2_2022_2555_nis2_measures" model="compliance.control.objective">
+      <field name="name">Cybersecurity risk-management measures</field>
+      <field name="description">Proportionate technical, operational, and organizational measures.</field>
+      <field name="compliance_version_id" ref="compliance_version_nis2_2022_2555" />
+    </record>
+    <record id="objective_nis2_2022_2555_nis2_report" model="compliance.control.objective">
+      <field name="name">Incident reporting</field>
+      <field name="description">Regulatory and stakeholder reporting of significant incidents.</field>
+      <field name="compliance_version_id" ref="compliance_version_nis2_2022_2555" />
+    </record>
+    <record id="objective_dora_2022_2554_dora_ict" model="compliance.control.objective">
+      <field name="name">ICT risk management</field>
+      <field name="description">Governance and controls for digital operational resilience.</field>
+      <field name="compliance_version_id" ref="compliance_version_dora_2022_2554" />
+    </record>
+    <record id="objective_dora_2022_2554_dora_incidents" model="compliance.control.objective">
+      <field name="name">ICT incident management and reporting</field>
+      <field name="description">Classification, handling, and regulatory reporting of major incidents.</field>
+      <field name="compliance_version_id" ref="compliance_version_dora_2022_2554" />
+    </record>
+    <record id="objective_dora_2022_2554_dora_test" model="compliance.control.objective">
+      <field name="name">Operational resilience testing</field>
+      <field name="description">Risk-based testing of ICT systems and advanced threat-led testing.</field>
+      <field name="compliance_version_id" ref="compliance_version_dora_2022_2554" />
+    </record>
+    <record id="objective_dora_2022_2554_dora_tprm" model="compliance.control.objective">
+      <field name="name">ICT third-party risk</field>
+      <field name="description">Lifecycle governance of ICT third-party services and concentration risk.</field>
+      <field name="compliance_version_id" ref="compliance_version_dora_2022_2554" />
+    </record>
+    <record id="objective_iso_iec_27001_2022_iso_isms" model="compliance.control.objective">
+      <field name="name">ISMS requirements</field>
+      <field name="description">Management-system requirements for establishing, operating, evaluating, and improving an ISMS.</field>
+      <field name="compliance_version_id" ref="compliance_version_iso_iec_27001_2022" />
+    </record>
+    <record id="objective_iso_iec_27001_2022_iso_a5" model="compliance.control.objective">
+      <field name="name">Organizational controls</field>
+      <field name="description">Governance, people, suppliers, assets, access, incidents, continuity, compliance, and assurance controls.</field>
+      <field name="compliance_version_id" ref="compliance_version_iso_iec_27001_2022" />
+    </record>
+    <record id="objective_iso_iec_27001_2022_iso_a6" model="compliance.control.objective">
+      <field name="name">People controls</field>
+      <field name="description">Screening, employment terms, awareness, responsibilities, confidentiality, remote work, and event reporting controls.</field>
+      <field name="compliance_version_id" ref="compliance_version_iso_iec_27001_2022" />
+    </record>
+    <record id="objective_iso_iec_27001_2022_iso_a7" model="compliance.control.objective">
+      <field name="name">Physical controls</field>
+      <field name="description">Secure areas, entry, monitoring, environmental protection, equipment, media, and disposal controls.</field>
+      <field name="compliance_version_id" ref="compliance_version_iso_iec_27001_2022" />
+    </record>
+    <record id="objective_iso_iec_27001_2022_iso_a8" model="compliance.control.objective">
+      <field name="name">Technological controls</field>
+      <field name="description">Identity, endpoint, configuration, vulnerability, logging, network, cryptography, development, change, and data-protection controls.</field>
+      <field name="compliance_version_id" ref="compliance_version_iso_iec_27001_2022" />
+    </record>
+    <record id="objective_owasp_samm_2_0_samm_gov" model="compliance.control.objective">
+      <field name="name">Governance</field>
+      <field name="description">Strategy and metrics, policy and compliance, and education and guidance.</field>
+      <field name="compliance_version_id" ref="compliance_version_owasp_samm_2_0" />
+    </record>
+    <record id="objective_owasp_samm_2_0_samm_des" model="compliance.control.objective">
+      <field name="name">Design</field>
+      <field name="description">Threat assessment, security requirements, and secure architecture.</field>
+      <field name="compliance_version_id" ref="compliance_version_owasp_samm_2_0" />
+    </record>
+    <record id="objective_owasp_samm_2_0_samm_imp" model="compliance.control.objective">
+      <field name="name">Implementation</field>
+      <field name="description">Secure build, deployment, and defect management.</field>
+      <field name="compliance_version_id" ref="compliance_version_owasp_samm_2_0" />
+    </record>
+    <record id="objective_owasp_samm_2_0_samm_ver" model="compliance.control.objective">
+      <field name="name">Verification</field>
+      <field name="description">Architecture assessment, requirements-driven testing, and security testing.</field>
+      <field name="compliance_version_id" ref="compliance_version_owasp_samm_2_0" />
+    </record>
+    <record id="objective_owasp_samm_2_0_samm_ops" model="compliance.control.objective">
+      <field name="name">Operations</field>
+      <field name="description">Incident management, environment management, and operational management.</field>
+      <field name="compliance_version_id" ref="compliance_version_owasp_samm_2_0" />
+    </record>
+  </data>
+</odoo>

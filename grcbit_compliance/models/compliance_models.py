@@ -11,13 +11,17 @@ class ComplianceVersion(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _description = 'Compliance Version'
 
-    name = fields.Char(string='Compliance Version', required=True)
+    name = fields.Char(string='Compliance Version', required=True, translate=True)
     active = fields.Boolean(default=True)
-    description  = fields.Text(string='Description')
+    description  = fields.Text(string='Description', translate=True)
     compliance_control_objective_ids = fields.One2many('compliance.control.objective', 'compliance_version_id', string=' ', required=True  )
     attachment_file = fields.Binary(string="Attachment")
     _name_uniq = models.Constraint(
         'UNIQUE (name)',
+        "The compliance version name already exists.",
+    )
+    _source_name_uniq = models.UniqueIndex(
+        "((name->>'en_US'))",
         "The compliance version name already exists.",
     )
 
@@ -58,13 +62,17 @@ class ComplianceControlObjective(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _description = 'Compliance Objective'
 
-    name = fields.Char(string='Compliance Objective', required=True)
+    name = fields.Char(string='Compliance Objective', required=True, translate=True)
     active = fields.Boolean(default=True)
     compliance_version_id = fields.Many2one('compliance.version', string='Compliance Version')
-    description  = fields.Html(string='Description')
+    description  = fields.Html(string='Description', translate=True)
     compliance_control_ids = fields.One2many('compliance.control','compliance_control_objective_id', string=' ')
     _name_uniq = models.Constraint(
         'UNIQUE (name)',
+        "The compliance objective name already exists.",
+    )
+    _source_name_uniq = models.UniqueIndex(
+        "((name->>'en_US'))",
         "The compliance objective name already exists.",
     )
 
@@ -78,12 +86,16 @@ class ComplianceControl(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _description = 'Compliance Requirement'
 
-    name = fields.Char(string='Compliance Requirement', required=True)
+    name = fields.Char(string='Compliance Requirement', required=True, translate=True)
     active = fields.Boolean(default=True)
     compliance_control_objective_id = fields.Many2one('compliance.control.objective', string='Compliance Objective', required=True)
-    description  = fields.Html(string='Description')
+    description  = fields.Html(string='Description', translate=True)
     _name_uniq = models.Constraint(
         'UNIQUE (name)',
+        "The compliance requirement name already exists.",
+    )
+    _source_name_uniq = models.UniqueIndex(
+        "((name->>'en_US'))",
         "The compliance requirement name already exists.",
     )
 

@@ -1,0 +1,713 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <data noupdate="1">
+    <record id="control_nist_ai_rmf_1_0_govern_001" model="compliance.control">
+      <field name="name">GOVERN 1</field>
+      <field name="description">Establish policies, processes, procedures, and practices that align AI risk management with organizational values and legal obligations.</field>
+      <field name="compliance_control_objective_id" ref="objective_nist_ai_rmf_1_0_govern" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nist_ai_rmf_1_0_govern_002" model="compliance.control">
+      <field name="name">GOVERN 2</field>
+      <field name="description">Define accountable AI roles, responsibilities, authorities, competencies, and executive oversight.</field>
+      <field name="compliance_control_objective_id" ref="objective_nist_ai_rmf_1_0_govern" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nist_ai_rmf_1_0_govern_003" model="compliance.control">
+      <field name="name">GOVERN 3</field>
+      <field name="description">Maintain a diverse, multidisciplinary workforce and include relevant external perspectives.</field>
+      <field name="compliance_control_objective_id" ref="objective_nist_ai_rmf_1_0_govern" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nist_ai_rmf_1_0_govern_004" model="compliance.control">
+      <field name="name">GOVERN 4</field>
+      <field name="description">Integrate organizational risk tolerance, prioritization, documentation, and escalation into AI lifecycle decisions.</field>
+      <field name="compliance_control_objective_id" ref="objective_nist_ai_rmf_1_0_govern" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nist_ai_rmf_1_0_govern_005" model="compliance.control">
+      <field name="name">GOVERN 5</field>
+      <field name="description">Establish processes for engaging affected communities and incorporating feedback.</field>
+      <field name="compliance_control_objective_id" ref="objective_nist_ai_rmf_1_0_govern" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nist_ai_rmf_1_0_govern_006" model="compliance.control">
+      <field name="name">GOVERN 6</field>
+      <field name="description">Manage third-party AI, data, software, models, and supply-chain risks throughout the lifecycle.</field>
+      <field name="compliance_control_objective_id" ref="objective_nist_ai_rmf_1_0_govern" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nist_ai_rmf_1_0_map_001" model="compliance.control">
+      <field name="name">MAP 1</field>
+      <field name="description">Document intended purpose, context, deployment conditions, affected parties, and expected benefits.</field>
+      <field name="compliance_control_objective_id" ref="objective_nist_ai_rmf_1_0_map" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nist_ai_rmf_1_0_map_002" model="compliance.control">
+      <field name="name">MAP 2</field>
+      <field name="description">Categorize the AI system, lifecycle stage, dependencies, human oversight, and impact boundaries.</field>
+      <field name="compliance_control_objective_id" ref="objective_nist_ai_rmf_1_0_map" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nist_ai_rmf_1_0_map_003" model="compliance.control">
+      <field name="name">MAP 3</field>
+      <field name="description">Identify benefits, costs, foreseeable misuse, failure modes, and impacts to individuals, groups, organizations, and society.</field>
+      <field name="compliance_control_objective_id" ref="objective_nist_ai_rmf_1_0_map" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nist_ai_rmf_1_0_map_004" model="compliance.control">
+      <field name="name">MAP 4</field>
+      <field name="description">Document risks and benefits using multidisciplinary input and representative knowledge.</field>
+      <field name="compliance_control_objective_id" ref="objective_nist_ai_rmf_1_0_map" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nist_ai_rmf_1_0_map_005" model="compliance.control">
+      <field name="name">MAP 5</field>
+      <field name="description">Assess impacts to people, communities, rights, safety, privacy, security, and the environment.</field>
+      <field name="compliance_control_objective_id" ref="objective_nist_ai_rmf_1_0_map" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nist_ai_rmf_1_0_measure_001" model="compliance.control">
+      <field name="name">MEASURE 1</field>
+      <field name="description">Select documented metrics and methods appropriate to context, risk, and trustworthiness characteristics.</field>
+      <field name="compliance_control_objective_id" ref="objective_nist_ai_rmf_1_0_measure" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nist_ai_rmf_1_0_measure_002" model="compliance.control">
+      <field name="name">MEASURE 2</field>
+      <field name="description">Evaluate validity, reliability, safety, security, resilience, accountability, transparency, explainability, privacy, and harmful bias.</field>
+      <field name="compliance_control_objective_id" ref="objective_nist_ai_rmf_1_0_measure" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nist_ai_rmf_1_0_measure_003" model="compliance.control">
+      <field name="name">MEASURE 3</field>
+      <field name="description">Use independent or internal evaluation with documented test data, limitations, uncertainty, and reproducibility.</field>
+      <field name="compliance_control_objective_id" ref="objective_nist_ai_rmf_1_0_measure" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nist_ai_rmf_1_0_measure_004" model="compliance.control">
+      <field name="name">MEASURE 4</field>
+      <field name="description">Monitor production performance, incidents, distribution shifts, misuse, and emerging risks.</field>
+      <field name="compliance_control_objective_id" ref="objective_nist_ai_rmf_1_0_measure" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nist_ai_rmf_1_0_manage_001" model="compliance.control">
+      <field name="name">MANAGE 1</field>
+      <field name="description">Prioritize risks and determine whether to avoid, mitigate, transfer, accept, or discontinue the AI system.</field>
+      <field name="compliance_control_objective_id" ref="objective_nist_ai_rmf_1_0_manage" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nist_ai_rmf_1_0_manage_002" model="compliance.control">
+      <field name="name">MANAGE 2</field>
+      <field name="description">Plan, implement, document, and track risk treatments, controls, residual risk, and accountable owners.</field>
+      <field name="compliance_control_objective_id" ref="objective_nist_ai_rmf_1_0_manage" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nist_ai_rmf_1_0_manage_003" model="compliance.control">
+      <field name="name">MANAGE 3</field>
+      <field name="description">Manage risks from third-party data, models, software, services, and dependencies.</field>
+      <field name="compliance_control_objective_id" ref="objective_nist_ai_rmf_1_0_manage" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nist_ai_rmf_1_0_manage_004" model="compliance.control">
+      <field name="name">MANAGE 4</field>
+      <field name="description">Continuously improve risk responses using monitoring, incidents, feedback, audits, and lessons learned.</field>
+      <field name="compliance_control_objective_id" ref="objective_nist_ai_rmf_1_0_manage" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_eu_cra_2024_2847_cra_product_001" model="compliance.control">
+      <field name="name">CRA-P1 Risk-based security</field>
+      <field name="description">Design, develop, and produce the product to provide cybersecurity appropriate to documented risks.</field>
+      <field name="compliance_control_objective_id" ref="objective_eu_cra_2024_2847_cra_product" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_eu_cra_2024_2847_cra_product_002" model="compliance.control">
+      <field name="name">CRA-P2 No known exploitable vulnerabilities</field>
+      <field name="description">Release products without known exploitable vulnerabilities and document the release decision.</field>
+      <field name="compliance_control_objective_id" ref="objective_eu_cra_2024_2847_cra_product" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_eu_cra_2024_2847_cra_product_003" model="compliance.control">
+      <field name="name">CRA-P3 Secure by default</field>
+      <field name="description">Provide secure default configuration, safe reset capability, and user-controlled security options.</field>
+      <field name="compliance_control_objective_id" ref="objective_eu_cra_2024_2847_cra_product" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_eu_cra_2024_2847_cra_product_004" model="compliance.control">
+      <field name="name">CRA-P4 Security updates</field>
+      <field name="description">Provide timely security updates, including automated updates where appropriate and transparent user controls.</field>
+      <field name="compliance_control_objective_id" ref="objective_eu_cra_2024_2847_cra_product" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_eu_cra_2024_2847_cra_product_005" model="compliance.control">
+      <field name="name">CRA-P5 Access control</field>
+      <field name="description">Protect against unauthorized access using authentication, identity, authorization, and monitoring controls.</field>
+      <field name="compliance_control_objective_id" ref="objective_eu_cra_2024_2847_cra_product" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_eu_cra_2024_2847_cra_product_006" model="compliance.control">
+      <field name="name">CRA-P6 Confidentiality</field>
+      <field name="description">Protect stored, transmitted, and processed data using suitable cryptographic and technical measures.</field>
+      <field name="compliance_control_objective_id" ref="objective_eu_cra_2024_2847_cra_product" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_eu_cra_2024_2847_cra_product_007" model="compliance.control">
+      <field name="name">CRA-P7 Integrity</field>
+      <field name="description">Protect data, commands, software, and configuration against unauthorized modification and detect corruption.</field>
+      <field name="compliance_control_objective_id" ref="objective_eu_cra_2024_2847_cra_product" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_eu_cra_2024_2847_cra_product_008" model="compliance.control">
+      <field name="name">CRA-P8 Data minimization</field>
+      <field name="description">Process only data adequate, relevant, and necessary for the intended purpose.</field>
+      <field name="compliance_control_objective_id" ref="objective_eu_cra_2024_2847_cra_product" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_eu_cra_2024_2847_cra_product_009" model="compliance.control">
+      <field name="name">CRA-P9 Availability and resilience</field>
+      <field name="description">Protect essential functions and limit denial-of-service and cascading availability impacts.</field>
+      <field name="compliance_control_objective_id" ref="objective_eu_cra_2024_2847_cra_product" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_eu_cra_2024_2847_cra_product_010" model="compliance.control">
+      <field name="name">CRA-P10 Attack surface reduction</field>
+      <field name="description">Minimize exposed interfaces, services, privileges, and unnecessary functionality.</field>
+      <field name="compliance_control_objective_id" ref="objective_eu_cra_2024_2847_cra_product" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_eu_cra_2024_2847_cra_product_011" model="compliance.control">
+      <field name="name">CRA-P11 Exploitation mitigation</field>
+      <field name="description">Use appropriate hardening and exploitation-mitigation techniques to reduce incident impact.</field>
+      <field name="compliance_control_objective_id" ref="objective_eu_cra_2024_2847_cra_product" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_eu_cra_2024_2847_cra_product_012" model="compliance.control">
+      <field name="name">CRA-P12 Security logging</field>
+      <field name="description">Record and monitor security-relevant activity with proportionate user controls.</field>
+      <field name="compliance_control_objective_id" ref="objective_eu_cra_2024_2847_cra_product" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_eu_cra_2024_2847_cra_product_013" model="compliance.control">
+      <field name="name">CRA-P13 Secure deletion and transfer</field>
+      <field name="description">Enable users to securely remove data and settings and transfer data safely where supported.</field>
+      <field name="compliance_control_objective_id" ref="objective_eu_cra_2024_2847_cra_product" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_eu_cra_2024_2847_cra_vuln_001" model="compliance.control">
+      <field name="name">CRA-V1 SBOM and component inventory</field>
+      <field name="description">Identify and document product components and dependencies, including a software bill of materials where applicable.</field>
+      <field name="compliance_control_objective_id" ref="objective_eu_cra_2024_2847_cra_vuln" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_eu_cra_2024_2847_cra_vuln_002" model="compliance.control">
+      <field name="name">CRA-V2 Vulnerability intake</field>
+      <field name="description">Provide a coordinated vulnerability disclosure channel and documented intake process.</field>
+      <field name="compliance_control_objective_id" ref="objective_eu_cra_2024_2847_cra_vuln" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_eu_cra_2024_2847_cra_vuln_003" model="compliance.control">
+      <field name="name">CRA-V3 Vulnerability remediation</field>
+      <field name="description">Investigate, prioritize, remediate, and verify vulnerabilities without undue delay.</field>
+      <field name="compliance_control_objective_id" ref="objective_eu_cra_2024_2847_cra_vuln" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_eu_cra_2024_2847_cra_vuln_004" model="compliance.control">
+      <field name="name">CRA-V4 Security update distribution</field>
+      <field name="description">Distribute updates securely and provide clear update information to users.</field>
+      <field name="compliance_control_objective_id" ref="objective_eu_cra_2024_2847_cra_vuln" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_eu_cra_2024_2847_cra_vuln_005" model="compliance.control">
+      <field name="name">CRA-V5 Disclosure and advisories</field>
+      <field name="description">Publish useful security advisories and avoid premature disclosure that increases risk.</field>
+      <field name="compliance_control_objective_id" ref="objective_eu_cra_2024_2847_cra_vuln" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_eu_cra_2024_2847_cra_vuln_006" model="compliance.control">
+      <field name="name">CRA-V6 Active exploitation reporting</field>
+      <field name="description">Report actively exploited vulnerabilities and severe incidents through required regulatory channels and timelines.</field>
+      <field name="compliance_control_objective_id" ref="objective_eu_cra_2024_2847_cra_vuln" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_eu_cra_2024_2847_cra_vuln_007" model="compliance.control">
+      <field name="name">CRA-V7 Support period</field>
+      <field name="description">Define, communicate, and maintain an appropriate product support period.</field>
+      <field name="compliance_control_objective_id" ref="objective_eu_cra_2024_2847_cra_vuln" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_eu_cra_2024_2847_cra_vuln_008" model="compliance.control">
+      <field name="name">CRA-V8 Technical documentation</field>
+      <field name="description">Maintain risk assessment, architecture, testing, update, vulnerability, and conformity evidence.</field>
+      <field name="compliance_control_objective_id" ref="objective_eu_cra_2024_2847_cra_vuln" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_eu_cra_2024_2847_cra_vuln_009" model="compliance.control">
+      <field name="name">CRA-V9 Conformity and CE marking</field>
+      <field name="description">Perform the applicable conformity assessment and maintain the EU declaration of conformity before market placement.</field>
+      <field name="compliance_control_objective_id" ref="objective_eu_cra_2024_2847_cra_vuln" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_gdpr_2016_679_gdpr_principles_001" model="compliance.control">
+      <field name="name">Art. 5 Processing principles</field>
+      <field name="description">Apply lawfulness, fairness, transparency, purpose limitation, data minimization, accuracy, storage limitation, security, and accountability.</field>
+      <field name="compliance_control_objective_id" ref="objective_gdpr_2016_679_gdpr_principles" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_gdpr_2016_679_gdpr_principles_002" model="compliance.control">
+      <field name="name">Art. 6 Lawfulness</field>
+      <field name="description">Identify and document an applicable lawful basis for each processing purpose.</field>
+      <field name="compliance_control_objective_id" ref="objective_gdpr_2016_679_gdpr_principles" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_gdpr_2016_679_gdpr_principles_003" model="compliance.control">
+      <field name="name">Arts. 7-8 Consent</field>
+      <field name="description">Where consent is used, make it demonstrable, specific, informed, freely given, withdrawable, and age-appropriate.</field>
+      <field name="compliance_control_objective_id" ref="objective_gdpr_2016_679_gdpr_principles" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_gdpr_2016_679_gdpr_principles_004" model="compliance.control">
+      <field name="name">Arts. 9-10 Sensitive data</field>
+      <field name="description">Apply a permitted condition and additional safeguards to special-category and criminal-offence data.</field>
+      <field name="compliance_control_objective_id" ref="objective_gdpr_2016_679_gdpr_principles" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_gdpr_2016_679_gdpr_rights_001" model="compliance.control">
+      <field name="name">Arts. 12-14 Transparency notices</field>
+      <field name="description">Provide concise, intelligible, accessible notices covering required processing information.</field>
+      <field name="compliance_control_objective_id" ref="objective_gdpr_2016_679_gdpr_rights" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_gdpr_2016_679_gdpr_rights_002" model="compliance.control">
+      <field name="name">Art. 15 Access</field>
+      <field name="description">Authenticate and fulfill access requests, including a copy and required supplementary information.</field>
+      <field name="compliance_control_objective_id" ref="objective_gdpr_2016_679_gdpr_rights" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_gdpr_2016_679_gdpr_rights_003" model="compliance.control">
+      <field name="name">Art. 16 Rectification</field>
+      <field name="description">Correct inaccurate personal data and complete incomplete data without undue delay.</field>
+      <field name="compliance_control_objective_id" ref="objective_gdpr_2016_679_gdpr_rights" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_gdpr_2016_679_gdpr_rights_004" model="compliance.control">
+      <field name="name">Art. 17 Erasure</field>
+      <field name="description">Evaluate and fulfill applicable erasure requests, preserving documented legal exceptions.</field>
+      <field name="compliance_control_objective_id" ref="objective_gdpr_2016_679_gdpr_rights" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_gdpr_2016_679_gdpr_rights_005" model="compliance.control">
+      <field name="name">Art. 18 Restriction</field>
+      <field name="description">Restrict processing when statutory conditions apply and notify the data subject before lifting restriction.</field>
+      <field name="compliance_control_objective_id" ref="objective_gdpr_2016_679_gdpr_rights" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_gdpr_2016_679_gdpr_rights_006" model="compliance.control">
+      <field name="name">Art. 20 Portability</field>
+      <field name="description">Provide applicable data in a structured, commonly used, machine-readable format.</field>
+      <field name="compliance_control_objective_id" ref="objective_gdpr_2016_679_gdpr_rights" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_gdpr_2016_679_gdpr_rights_007" model="compliance.control">
+      <field name="name">Art. 21 Objection</field>
+      <field name="description">Honor applicable objections, including objections to direct marketing.</field>
+      <field name="compliance_control_objective_id" ref="objective_gdpr_2016_679_gdpr_rights" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_gdpr_2016_679_gdpr_rights_008" model="compliance.control">
+      <field name="name">Art. 22 Automated decisions</field>
+      <field name="description">Govern solely automated decisions with legal or significant effects and provide required safeguards.</field>
+      <field name="compliance_control_objective_id" ref="objective_gdpr_2016_679_gdpr_rights" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_gdpr_2016_679_gdpr_accountability_001" model="compliance.control">
+      <field name="name">Art. 24 Controller responsibility</field>
+      <field name="description">Implement and periodically review technical and organizational measures demonstrating compliance.</field>
+      <field name="compliance_control_objective_id" ref="objective_gdpr_2016_679_gdpr_accountability" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_gdpr_2016_679_gdpr_accountability_002" model="compliance.control">
+      <field name="name">Art. 25 Privacy by design and default</field>
+      <field name="description">Embed data protection into design and ensure defaults limit data, access, retention, and processing.</field>
+      <field name="compliance_control_objective_id" ref="objective_gdpr_2016_679_gdpr_accountability" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_gdpr_2016_679_gdpr_accountability_003" model="compliance.control">
+      <field name="name">Arts. 26-28 Roles and processors</field>
+      <field name="description">Define controller, joint-controller, and processor responsibilities in compliant written arrangements.</field>
+      <field name="compliance_control_objective_id" ref="objective_gdpr_2016_679_gdpr_accountability" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_gdpr_2016_679_gdpr_accountability_004" model="compliance.control">
+      <field name="name">Art. 30 Processing records</field>
+      <field name="description">Maintain required records of processing activities and make them available to the supervisory authority.</field>
+      <field name="compliance_control_objective_id" ref="objective_gdpr_2016_679_gdpr_accountability" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_gdpr_2016_679_gdpr_accountability_005" model="compliance.control">
+      <field name="name">Art. 32 Security of processing</field>
+      <field name="description">Apply risk-appropriate confidentiality, integrity, availability, resilience, recovery, and testing measures.</field>
+      <field name="compliance_control_objective_id" ref="objective_gdpr_2016_679_gdpr_accountability" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_gdpr_2016_679_gdpr_accountability_006" model="compliance.control">
+      <field name="name">Arts. 33-34 Breach notification</field>
+      <field name="description">Assess personal-data breaches and perform required authority and individual notifications within applicable timelines.</field>
+      <field name="compliance_control_objective_id" ref="objective_gdpr_2016_679_gdpr_accountability" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_gdpr_2016_679_gdpr_accountability_007" model="compliance.control">
+      <field name="name">Arts. 35-36 DPIA and consultation</field>
+      <field name="description">Perform a data protection impact assessment for likely high-risk processing and consult when residual high risk remains.</field>
+      <field name="compliance_control_objective_id" ref="objective_gdpr_2016_679_gdpr_accountability" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_gdpr_2016_679_gdpr_accountability_008" model="compliance.control">
+      <field name="name">Arts. 37-39 DPO</field>
+      <field name="description">Designate, position, resource, and involve a data protection officer when required.</field>
+      <field name="compliance_control_objective_id" ref="objective_gdpr_2016_679_gdpr_accountability" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_gdpr_2016_679_gdpr_accountability_009" model="compliance.control">
+      <field name="name">Arts. 44-49 International transfers</field>
+      <field name="description">Use a valid transfer mechanism and supplementary safeguards for restricted transfers.</field>
+      <field name="compliance_control_objective_id" ref="objective_gdpr_2016_679_gdpr_accountability" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nis2_2022_2555_nis2_gov_001" model="compliance.control">
+      <field name="name">NIS2-G1 Management approval</field>
+      <field name="description">Management bodies approve cybersecurity risk-management measures and oversee implementation.</field>
+      <field name="compliance_control_objective_id" ref="objective_nis2_2022_2555_nis2_gov" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nis2_2022_2555_nis2_gov_002" model="compliance.control">
+      <field name="name">NIS2-G2 Management training</field>
+      <field name="description">Management receives regular cybersecurity training and promotes relevant workforce training.</field>
+      <field name="compliance_control_objective_id" ref="objective_nis2_2022_2555_nis2_gov" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nis2_2022_2555_nis2_gov_003" model="compliance.control">
+      <field name="name">NIS2-G3 Policies and risk analysis</field>
+      <field name="description">Maintain cybersecurity risk analysis and information-system security policies.</field>
+      <field name="compliance_control_objective_id" ref="objective_nis2_2022_2555_nis2_gov" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nis2_2022_2555_nis2_measures_001" model="compliance.control">
+      <field name="name">NIS2-M1 Incident handling</field>
+      <field name="description">Maintain detection, analysis, containment, response, recovery, and lessons-learned capabilities.</field>
+      <field name="compliance_control_objective_id" ref="objective_nis2_2022_2555_nis2_measures" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nis2_2022_2555_nis2_measures_002" model="compliance.control">
+      <field name="name">NIS2-M2 Business continuity</field>
+      <field name="description">Maintain backups, disaster recovery, crisis management, and continuity arrangements.</field>
+      <field name="compliance_control_objective_id" ref="objective_nis2_2022_2555_nis2_measures" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nis2_2022_2555_nis2_measures_003" model="compliance.control">
+      <field name="name">NIS2-M3 Supply-chain security</field>
+      <field name="description">Assess suppliers and service providers, contract requirements, vulnerabilities, and product/service quality.</field>
+      <field name="compliance_control_objective_id" ref="objective_nis2_2022_2555_nis2_measures" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nis2_2022_2555_nis2_measures_004" model="compliance.control">
+      <field name="name">NIS2-M4 Secure acquisition and development</field>
+      <field name="description">Address security in acquisition, development, maintenance, vulnerability handling, and disclosure.</field>
+      <field name="compliance_control_objective_id" ref="objective_nis2_2022_2555_nis2_measures" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nis2_2022_2555_nis2_measures_005" model="compliance.control">
+      <field name="name">NIS2-M5 Control effectiveness</field>
+      <field name="description">Assess the effectiveness of cybersecurity risk-management measures.</field>
+      <field name="compliance_control_objective_id" ref="objective_nis2_2022_2555_nis2_measures" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nis2_2022_2555_nis2_measures_006" model="compliance.control">
+      <field name="name">NIS2-M6 Cyber hygiene and training</field>
+      <field name="description">Apply baseline cyber hygiene and role-appropriate cybersecurity training.</field>
+      <field name="compliance_control_objective_id" ref="objective_nis2_2022_2555_nis2_measures" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nis2_2022_2555_nis2_measures_007" model="compliance.control">
+      <field name="name">NIS2-M7 Cryptography</field>
+      <field name="description">Establish policies and procedures for cryptography and encryption.</field>
+      <field name="compliance_control_objective_id" ref="objective_nis2_2022_2555_nis2_measures" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nis2_2022_2555_nis2_measures_008" model="compliance.control">
+      <field name="name">NIS2-M8 HR, access, and assets</field>
+      <field name="description">Apply personnel security, access control, and asset-management controls.</field>
+      <field name="compliance_control_objective_id" ref="objective_nis2_2022_2555_nis2_measures" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nis2_2022_2555_nis2_measures_009" model="compliance.control">
+      <field name="name">NIS2-M9 MFA and secure communications</field>
+      <field name="description">Use multi-factor or continuous authentication and secure communications where appropriate.</field>
+      <field name="compliance_control_objective_id" ref="objective_nis2_2022_2555_nis2_measures" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nis2_2022_2555_nis2_report_001" model="compliance.control">
+      <field name="name">NIS2-R1 Early warning</field>
+      <field name="description">Issue the required early warning after becoming aware of a significant incident.</field>
+      <field name="compliance_control_objective_id" ref="objective_nis2_2022_2555_nis2_report" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nis2_2022_2555_nis2_report_002" model="compliance.control">
+      <field name="name">NIS2-R2 Incident notification</field>
+      <field name="description">Submit the required incident notification with available severity, impact, and indicator information.</field>
+      <field name="compliance_control_objective_id" ref="objective_nis2_2022_2555_nis2_report" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nis2_2022_2555_nis2_report_003" model="compliance.control">
+      <field name="name">NIS2-R3 Intermediate and final reports</field>
+      <field name="description">Provide updates and a final report with root cause, mitigation, and cross-border impact where required.</field>
+      <field name="compliance_control_objective_id" ref="objective_nis2_2022_2555_nis2_report" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_nis2_2022_2555_nis2_report_004" model="compliance.control">
+      <field name="name">NIS2-R4 Recipient communication</field>
+      <field name="description">Inform service recipients of significant cyber threats and protective measures when required.</field>
+      <field name="compliance_control_objective_id" ref="objective_nis2_2022_2555_nis2_report" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_dora_2022_2554_dora_ict_001" model="compliance.control">
+      <field name="name">DORA-1 Governance framework</field>
+      <field name="description">Maintain an approved ICT risk-management framework with clear ownership and oversight.</field>
+      <field name="compliance_control_objective_id" ref="objective_dora_2022_2554_dora_ict" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_dora_2022_2554_dora_ict_002" model="compliance.control">
+      <field name="name">DORA-2 Identify and classify</field>
+      <field name="description">Identify and classify ICT-supported functions, information assets, systems, dependencies, and risk scenarios.</field>
+      <field name="compliance_control_objective_id" ref="objective_dora_2022_2554_dora_ict" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_dora_2022_2554_dora_ict_003" model="compliance.control">
+      <field name="name">DORA-3 Protect and prevent</field>
+      <field name="description">Implement resilient architecture, access control, change management, patching, capacity, and data protection.</field>
+      <field name="compliance_control_objective_id" ref="objective_dora_2022_2554_dora_ict" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_dora_2022_2554_dora_ict_004" model="compliance.control">
+      <field name="name">DORA-4 Detect</field>
+      <field name="description">Continuously monitor anomalies, performance, cyber threats, and ICT-related incidents.</field>
+      <field name="compliance_control_objective_id" ref="objective_dora_2022_2554_dora_ict" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_dora_2022_2554_dora_ict_005" model="compliance.control">
+      <field name="name">DORA-5 Respond and recover</field>
+      <field name="description">Maintain response, recovery, backup, restoration, communication, and crisis-management capabilities.</field>
+      <field name="compliance_control_objective_id" ref="objective_dora_2022_2554_dora_ict" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_dora_2022_2554_dora_ict_006" model="compliance.control">
+      <field name="name">DORA-6 Learning and improvement</field>
+      <field name="description">Perform post-incident reviews, resilience reviews, and continuous improvement.</field>
+      <field name="compliance_control_objective_id" ref="objective_dora_2022_2554_dora_ict" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_dora_2022_2554_dora_incidents_001" model="compliance.control">
+      <field name="name">DORA-I1 Incident process</field>
+      <field name="description">Record, classify, prioritize, escalate, and manage ICT-related incidents and significant cyber threats.</field>
+      <field name="compliance_control_objective_id" ref="objective_dora_2022_2554_dora_incidents" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_dora_2022_2554_dora_incidents_002" model="compliance.control">
+      <field name="name">DORA-I2 Major incident reporting</field>
+      <field name="description">Submit initial, intermediate, and final reports for reportable major ICT-related incidents.</field>
+      <field name="compliance_control_objective_id" ref="objective_dora_2022_2554_dora_incidents" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_dora_2022_2554_dora_incidents_003" model="compliance.control">
+      <field name="name">DORA-I3 Client communication</field>
+      <field name="description">Inform clients when a major incident materially affects their financial interests.</field>
+      <field name="compliance_control_objective_id" ref="objective_dora_2022_2554_dora_incidents" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_dora_2022_2554_dora_test_001" model="compliance.control">
+      <field name="name">DORA-T1 Testing program</field>
+      <field name="description">Maintain a proportionate digital operational resilience testing program.</field>
+      <field name="compliance_control_objective_id" ref="objective_dora_2022_2554_dora_test" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_dora_2022_2554_dora_test_002" model="compliance.control">
+      <field name="name">DORA-T2 Vulnerability and scenario tests</field>
+      <field name="description">Conduct vulnerability assessments, scans, code reviews, performance, end-to-end, penetration, and scenario testing as applicable.</field>
+      <field name="compliance_control_objective_id" ref="objective_dora_2022_2554_dora_test" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_dora_2022_2554_dora_test_003" model="compliance.control">
+      <field name="name">DORA-T3 TLPT</field>
+      <field name="description">Perform threat-led penetration testing for in-scope entities and critical live systems at the required frequency.</field>
+      <field name="compliance_control_objective_id" ref="objective_dora_2022_2554_dora_test" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_dora_2022_2554_dora_test_004" model="compliance.control">
+      <field name="name">DORA-T4 Remediation</field>
+      <field name="description">Prioritize, track, retest, and close findings from resilience testing.</field>
+      <field name="compliance_control_objective_id" ref="objective_dora_2022_2554_dora_test" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_dora_2022_2554_dora_tprm_001" model="compliance.control">
+      <field name="name">DORA-P1 Register of information</field>
+      <field name="description">Maintain the required register of contractual arrangements for ICT services.</field>
+      <field name="compliance_control_objective_id" ref="objective_dora_2022_2554_dora_tprm" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_dora_2022_2554_dora_tprm_002" model="compliance.control">
+      <field name="name">DORA-P2 Pre-contract assessment</field>
+      <field name="description">Assess criticality, provider risk, concentration, subcontracting, location, auditability, and exit feasibility.</field>
+      <field name="compliance_control_objective_id" ref="objective_dora_2022_2554_dora_tprm" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_dora_2022_2554_dora_tprm_003" model="compliance.control">
+      <field name="name">DORA-P3 Contract clauses</field>
+      <field name="description">Include required service, security, access, audit, incident, data, continuity, cooperation, and termination provisions.</field>
+      <field name="compliance_control_objective_id" ref="objective_dora_2022_2554_dora_tprm" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_dora_2022_2554_dora_tprm_004" model="compliance.control">
+      <field name="name">DORA-P4 Monitoring</field>
+      <field name="description">Continuously monitor provider performance, risk, incidents, changes, and compliance.</field>
+      <field name="compliance_control_objective_id" ref="objective_dora_2022_2554_dora_tprm" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_dora_2022_2554_dora_tprm_005" model="compliance.control">
+      <field name="name">DORA-P5 Exit strategies</field>
+      <field name="description">Maintain tested exit and transition plans for ICT services supporting critical or important functions.</field>
+      <field name="compliance_control_objective_id" ref="objective_dora_2022_2554_dora_tprm" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_iso_iec_27001_2022_iso_isms_001" model="compliance.control">
+      <field name="name">Clause 4 Context</field>
+      <field name="description">Determine organizational context, interested parties, ISMS scope, and required processes.</field>
+      <field name="compliance_control_objective_id" ref="objective_iso_iec_27001_2022_iso_isms" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_iso_iec_27001_2022_iso_isms_002" model="compliance.control">
+      <field name="name">Clause 5 Leadership</field>
+      <field name="description">Establish policy, leadership commitment, and assigned information-security roles.</field>
+      <field name="compliance_control_objective_id" ref="objective_iso_iec_27001_2022_iso_isms" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_iso_iec_27001_2022_iso_isms_003" model="compliance.control">
+      <field name="name">Clause 6 Planning</field>
+      <field name="description">Assess and treat information-security risks, define objectives, and plan changes.</field>
+      <field name="compliance_control_objective_id" ref="objective_iso_iec_27001_2022_iso_isms" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_iso_iec_27001_2022_iso_isms_004" model="compliance.control">
+      <field name="name">Clause 7 Support</field>
+      <field name="description">Provide resources, competence, awareness, communication, and controlled documented information.</field>
+      <field name="compliance_control_objective_id" ref="objective_iso_iec_27001_2022_iso_isms" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_iso_iec_27001_2022_iso_isms_005" model="compliance.control">
+      <field name="name">Clause 8 Operation</field>
+      <field name="description">Operate risk assessment and treatment processes and control planned changes.</field>
+      <field name="compliance_control_objective_id" ref="objective_iso_iec_27001_2022_iso_isms" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_iso_iec_27001_2022_iso_isms_006" model="compliance.control">
+      <field name="name">Clause 9 Performance evaluation</field>
+      <field name="description">Monitor, measure, analyze, audit, and conduct management review.</field>
+      <field name="compliance_control_objective_id" ref="objective_iso_iec_27001_2022_iso_isms" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_iso_iec_27001_2022_iso_isms_007" model="compliance.control">
+      <field name="name">Clause 10 Improvement</field>
+      <field name="description">Manage nonconformities, corrective action, and continual improvement.</field>
+      <field name="compliance_control_objective_id" ref="objective_iso_iec_27001_2022_iso_isms" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_owasp_samm_2_0_samm_gov_001" model="compliance.control">
+      <field name="name">SAMM-G1 Strategy and metrics</field>
+      <field name="description">Set measurable software-security objectives and align them to business risk.</field>
+      <field name="compliance_control_objective_id" ref="objective_owasp_samm_2_0_samm_gov" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_owasp_samm_2_0_samm_gov_002" model="compliance.control">
+      <field name="name">SAMM-G2 Policy and compliance</field>
+      <field name="description">Maintain actionable policies and assess regulatory and contractual obligations.</field>
+      <field name="compliance_control_objective_id" ref="objective_owasp_samm_2_0_samm_gov" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_owasp_samm_2_0_samm_gov_003" model="compliance.control">
+      <field name="name">SAMM-G3 Education and guidance</field>
+      <field name="description">Provide role-based training, standards, patterns, and secure-development guidance.</field>
+      <field name="compliance_control_objective_id" ref="objective_owasp_samm_2_0_samm_gov" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_owasp_samm_2_0_samm_des_001" model="compliance.control">
+      <field name="name">SAMM-D1 Threat assessment</field>
+      <field name="description">Identify assets, threats, abuse cases, and risk treatments during design.</field>
+      <field name="compliance_control_objective_id" ref="objective_owasp_samm_2_0_samm_des" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_owasp_samm_2_0_samm_des_002" model="compliance.control">
+      <field name="name">SAMM-D2 Security requirements</field>
+      <field name="description">Define and track security and privacy requirements.</field>
+      <field name="compliance_control_objective_id" ref="objective_owasp_samm_2_0_samm_des" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_owasp_samm_2_0_samm_des_003" model="compliance.control">
+      <field name="name">SAMM-D3 Secure architecture</field>
+      <field name="description">Apply security principles, architecture review, and reusable secure patterns.</field>
+      <field name="compliance_control_objective_id" ref="objective_owasp_samm_2_0_samm_des" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_owasp_samm_2_0_samm_imp_001" model="compliance.control">
+      <field name="name">SAMM-I1 Secure build</field>
+      <field name="description">Protect source, dependencies, pipelines, artifacts, and build integrity.</field>
+      <field name="compliance_control_objective_id" ref="objective_owasp_samm_2_0_samm_imp" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_owasp_samm_2_0_samm_imp_002" model="compliance.control">
+      <field name="name">SAMM-I2 Secure deployment</field>
+      <field name="description">Harden deployment, manage secrets and configuration, and protect releases.</field>
+      <field name="compliance_control_objective_id" ref="objective_owasp_samm_2_0_samm_imp" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_owasp_samm_2_0_samm_imp_003" model="compliance.control">
+      <field name="name">SAMM-I3 Defect management</field>
+      <field name="description">Triage, remediate, verify, and learn from security defects.</field>
+      <field name="compliance_control_objective_id" ref="objective_owasp_samm_2_0_samm_imp" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_owasp_samm_2_0_samm_ver_001" model="compliance.control">
+      <field name="name">SAMM-V1 Architecture assessment</field>
+      <field name="description">Assess architecture against threats, principles, and security requirements.</field>
+      <field name="compliance_control_objective_id" ref="objective_owasp_samm_2_0_samm_ver" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_owasp_samm_2_0_samm_ver_002" model="compliance.control">
+      <field name="name">SAMM-V2 Requirements-driven testing</field>
+      <field name="description">Derive and execute tests from security and abuse requirements.</field>
+      <field name="compliance_control_objective_id" ref="objective_owasp_samm_2_0_samm_ver" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_owasp_samm_2_0_samm_ver_003" model="compliance.control">
+      <field name="name">SAMM-V3 Security testing</field>
+      <field name="description">Use automated and manual security testing with risk-based coverage.</field>
+      <field name="compliance_control_objective_id" ref="objective_owasp_samm_2_0_samm_ver" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_owasp_samm_2_0_samm_ops_001" model="compliance.control">
+      <field name="name">SAMM-O1 Incident management</field>
+      <field name="description">Prepare, detect, respond, recover, communicate, and learn from incidents.</field>
+      <field name="compliance_control_objective_id" ref="objective_owasp_samm_2_0_samm_ops" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_owasp_samm_2_0_samm_ops_002" model="compliance.control">
+      <field name="name">SAMM-O2 Environment management</field>
+      <field name="description">Maintain secure configurations, patching, monitoring, and operational hardening.</field>
+      <field name="compliance_control_objective_id" ref="objective_owasp_samm_2_0_samm_ops" />
+      <field name="active" eval="True" />
+    </record>
+    <record id="control_owasp_samm_2_0_samm_ops_003" model="compliance.control">
+      <field name="name">SAMM-O3 Operational management</field>
+      <field name="description">Manage data, backups, resilience, changes, capacity, and retirement securely.</field>
+      <field name="compliance_control_objective_id" ref="objective_owasp_samm_2_0_samm_ops" />
+      <field name="active" eval="True" />
+    </record>
+  </data>
+</odoo>
