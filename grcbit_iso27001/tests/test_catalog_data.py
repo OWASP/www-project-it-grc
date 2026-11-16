@@ -11,6 +11,23 @@ class TestCatalogData(TransactionCase):
             ['es_ES', 'es_MX'],
         )
 
+    def test_existing_catalog_columns_support_translations(self):
+        tables = (
+            'control_type', 'cybersecurity_concept', 'security_property',
+            'operational_capability', 'security_domain',
+        )
+        self.env.cr.execute("""
+            SELECT table_name, column_name, udt_name
+              FROM information_schema.columns
+             WHERE table_schema = current_schema()
+               AND table_name IN %s
+               AND column_name IN ('name', 'description')
+        """, [tables])
+        self.assertEqual(
+            set(self.env.cr.fetchall()),
+            {(table, field, 'jsonb') for table in tables for field in ('name', 'description')},
+        )
+
     def test_seeded_domains_and_capabilities_are_translated(self):
         catalogs = {
             'control.type': (
