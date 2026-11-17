@@ -6,7 +6,7 @@
     'author': 'grc4ciso',
     'website': 'https://grc4ciso.com/',
     'category': 'grc4ciso',
-    'version': '19.0.1.1.0',
+    'version': '19.0.1.2.0',
     'depends': ['base', 'mail', 'hr', 'grcbit_base'],
     'external_dependencies': {'python': ['requests']},
     'data': [
@@ -14,6 +14,7 @@
         'security/agentsec_security.xml',
         'security/ai_host_security.xml',
         'security/ir.model.access.csv',
+        'security/ai_architecture_security.xml',
         'data/mcp_security_rule_data.xml',
         'views/mcp_server_views.xml',
         'views/mcp_security_rule_views.xml',
@@ -22,6 +23,7 @@
         'views/llm_model_views.xml',
         'views/ai_host_views.xml',
         'views/it_inventory_views.xml',
+        'views/ai_architecture_views.xml',
     ],
     'assets': {
         'web.assets_backend': [

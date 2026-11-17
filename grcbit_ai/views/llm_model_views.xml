@@ -7,6 +7,10 @@
             <field name="arch" type="xml">
                 <list string="LLM Models">
                     <field name="name"/>
+                    <field name="provider"/>
+                    <field name="version" optional="hide"/>
+                    <field name="hosting_type" optional="hide"/>
+                    <field name="approved_for_use" widget="boolean_toggle"/>
                     <field name="description"/>
                     <field name="active" optional="hide"/>
                 </list>
@@ -22,6 +26,14 @@
                         <field name="active" invisible="1"/>
                         <group>
                             <field name="name"/>
+                            <field name="provider"/>
+                            <field name="version"/>
+                            <field name="hosting_type"/>
+                            <field name="base_model_id"/>
+                            <field name="approved_for_use"/>
+                            <field name="contract_reference"/>
+                            <field name="data_used_for_training"/>
+                            <field name="data_retention_notes"/>
                             <field name="description"/>
                         </group>
                     </sheet>

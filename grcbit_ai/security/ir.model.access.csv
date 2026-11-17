@@ -16,3 +16,20 @@ access_mcp_security_rule_user,mcp.security.rule.user,model_mcp_security_rule,grc
 access_mcp_security_rule_admin,mcp.security.rule.admin,model_mcp_security_rule,grcbit_ai.group_ai_admin,1,1,1,1
 access_ai_host_mcp_connection_user,ai.host.mcp.connection.user,model_ai_host_mcp_connection,grcbit_ai.group_ai,1,1,1,0
 access_ai_host_mcp_connection_admin,ai.host.mcp.connection.admin,model_ai_host_mcp_connection,grcbit_ai.group_ai_admin,1,1,1,1
+access_ai_system_user,ai.system.user,model_ai_system,grcbit_ai.group_ai,1,1,1,0
+access_ai_system_admin,ai.system.admin,model_ai_system,grcbit_ai.group_ai_admin,1,1,1,1
+access_ai_application_user,ai.application.user,model_ai_application,grcbit_ai.group_ai,1,1,1,0
+access_ai_application_admin,ai.application.admin,model_ai_application,grcbit_ai.group_ai_admin,1,1,1,1
+access_ai_agent_user,ai.agent.user,model_ai_agent,grcbit_ai.group_ai,1,1,1,0
+access_ai_agent_admin,ai.agent.admin,model_ai_agent,grcbit_ai.group_ai_admin,1,1,1,1
+access_ai_agent_mcp_connection_user,ai.agent.mcp.connection.user,model_ai_agent_mcp_connection,grcbit_ai.group_ai,1,1,1,0
+access_ai_agent_mcp_connection_admin,ai.agent.mcp.connection.admin,model_ai_agent_mcp_connection,grcbit_ai.group_ai_admin,1,1,1,1
+access_ai_integration_user,ai.integration.user,model_ai_integration,grcbit_ai.group_ai,1,1,1,0
+access_ai_integration_admin,ai.integration.admin,model_ai_integration,grcbit_ai.group_ai_admin,1,1,1,1
+access_ai_knowledge_source_user,ai.knowledge.source.user,model_ai_knowledge_source,grcbit_ai.group_ai,1,1,1,0
+access_ai_knowledge_source_admin,ai.knowledge.source.admin,model_ai_knowledge_source,grcbit_ai.group_ai_admin,1,1,1,1
+access_ai_read_business_process,AI read business processes,grcbit_base.model_business_process,grcbit_ai.group_ai,1,0,0,0
+access_ai_read_data_inventory,AI read data inventory,grcbit_base.model_data_inventory,grcbit_ai.group_ai,1,0,0,0
+access_ai_read_it_inventory,AI read IT inventory,grcbit_base.model_it_inventory,grcbit_ai.group_ai,1,0,0,0
+access_ai_read_it_environment,AI read IT environments,grcbit_base.model_it_environment,grcbit_ai.group_ai,1,0,0,0
+access_ai_read_data_classification,AI read data classifications,grcbit_base.model_data_classification,grcbit_ai.group_ai,1,0,0,0

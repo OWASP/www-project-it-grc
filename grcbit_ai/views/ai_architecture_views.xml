@@ -1,0 +1,508 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="ai_system_view_list" model="ir.ui.view">
+            <field name="name">ai.system.list</field>
+            <field name="model">ai.system</field>
+            <field name="arch" type="xml">
+                <list string="AI Systems">
+                    <field name="name"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="owner_id"/>
+                    <field name="status" widget="badge"/>
+                    <field name="criticality" widget="badge"/>
+                </list>
+            </field>
+        </record>
+        <record id="ai_system_view_form" model="ir.ui.view">
+            <field name="name">ai.system.form</field>
+            <field name="model">ai.system</field>
+            <field name="arch" type="xml">
+                <form string="AI System">
+                    <header>
+                        <field name="status" widget="statusbar" statusbar_visible="draft,active,restricted,retired"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title"><h1><field name="name" placeholder="AI System Name"/></h1></div>
+                        <group>
+                            <group>
+                                <field name="active"/>
+                                <field name="owner_id" options="{'no_create': True}"/>
+                                <field name="third_party_id" options="{'no_create': True}"/>
+                            </group>
+                            <group>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                                <field name="criticality"/>
+                            </group>
+                        </group>
+                        <field name="description" placeholder="Purpose, scope, and architecture overview..."/>
+                        <notebook>
+                            <page name="applications" string="Applications">
+                                <field name="application_ids" context="{'default_ai_system_id': id}">
+                                    <list editable="bottom" open_form_view="1">
+                                        <field name="name"/>
+                                        <field name="ai_system_id" column_invisible="1"/>
+                                        <field name="owner_id"/>
+                                        <field name="ai_host_id" domain="[('ai_system_id', '=', ai_system_id)]"/>
+                                        <field name="status" widget="badge"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page name="agents" string="AI Agents">
+                                <field name="agent_ids" context="{'default_ai_system_id': id}">
+                                    <list editable="bottom" open_form_view="1">
+                                        <field name="name"/>
+                                        <field name="ai_system_id" column_invisible="1"/>
+                                        <field name="ai_host_id" domain="[('ai_system_id', '=', ai_system_id)]"/>
+                                        <field name="status" widget="badge"/>
+                                        <field name="autonomy_level"/>
+                                        <field name="human_approval_required"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page name="hosts" string="AI Hosts">
+                                <field name="host_ids">
+                                    <list open_form_view="1">
+                                        <field name="name"/>
+                                        <field name="product"/>
+                                        <field name="owner_id"/>
+                                        <field name="environment"/>
+                                        <field name="status" widget="badge"/>
+                                        <field name="risk_level" widget="badge"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page name="integrations" string="Integrations">
+                                <field name="integration_ids" context="{'default_ai_system_id': id}">
+                                    <list editable="bottom" open_form_view="1">
+                                        <field name="name"/>
+                                        <field name="ai_system_id" column_invisible="1"/>
+                                        <field name="integration_type"/>
+                                        <field name="ai_application_id" domain="[('ai_system_id', '=', ai_system_id)]"/>
+                                        <field name="ai_agent_id" domain="[('ai_system_id', '=', ai_system_id)]"/>
+                                        <field name="third_party_id"/>
+                                        <field name="target_it_inventory_id"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page name="knowledge_sources" string="Knowledge Sources">
+                                <field name="knowledge_source_ids">
+                                    <list create="0" edit="0" delete="0" open_form_view="1">
+                                        <field name="name"/>
+                                        <field name="source_type"/>
+                                        <field name="data_classification_id"/>
+                                        <field name="source_it_inventory_id"/>
+                                        <field name="vector_store_used"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page name="business_processes" string="Business Processes">
+                                <field name="business_process_ids" widget="many2many_tags"/>
+                            </page>
+                            <page name="inventory" string="IT Inventory">
+                                <field name="it_inventory_ids" options="{'no_create': True}">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="environment"/>
+                                        <field name="description"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page name="llm_models" string="LLM Models">
+                                <field name="llm_model_ids" options="{'no_create': True}">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="provider"/>
+                                        <field name="version"/>
+                                        <field name="approved_for_use"/>
+                                        <field name="data_used_for_training"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page name="mcp_servers" string="MCP Servers">
+                                <field name="mcp_server_ids" options="{'no_create': True}">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="environment"/>
+                                        <field name="server_status"/>
+                                        <field name="risk_level" widget="badge"/>
+                                    </list>
+                                </field>
+                                <field name="mcp_connection_ids" string="Agent MCP Assignments">
+                                    <list create="0" edit="0" delete="0" open_form_view="1">
+                                        <field name="agent_id"/>
+                                        <field name="ai_system_id" column_invisible="1"/>
+                                        <field name="host_connection_id" domain="[('ai_host_id.ai_system_id', '=', ai_system_id)]"/>
+                                        <field name="active"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="ai_application_view_list" model="ir.ui.view">
+            <field name="name">ai.application.list</field>
+            <field name="model">ai.application</field>
+            <field name="arch" type="xml">
+                <list string="AI Applications">
+                    <field name="name"/>
+                    <field name="ai_system_id"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="owner_id"/>
+                    <field name="ai_host_id" domain="[('ai_system_id', '=', ai_system_id)]"/>
+                    <field name="status" widget="badge"/>
+                </list>
+            </field>
+        </record>
+        <record id="ai_application_view_form" model="ir.ui.view">
+            <field name="name">ai.application.form</field>
+            <field name="model">ai.application</field>
+            <field name="arch" type="xml">
+                <form string="AI Application">
+                    <sheet>
+                        <div class="oe_title"><h1><field name="name"/></h1></div>
+                        <group>
+                            <group>
+                                <field name="ai_system_id"/>
+                                <field name="owner_id"/>
+                                <field name="ai_host_id" domain="[('ai_system_id', '=', ai_system_id)]"/>
+                                <field name="status"/>
+                            </group>
+                            <group>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                                <field name="active"/>
+                            </group>
+                        </group>
+                        <field name="description"/>
+                        <field name="purpose"/>
+                        <notebook>
+                            <page name="agents" string="Agents"><field name="agent_ids" widget="many2many_tags" domain="[('ai_system_id', '=', ai_system_id)]" context="{'default_ai_system_id': ai_system_id}"/></page>
+                            <page name="models" string="LLM Models"><field name="llm_model_ids" widget="many2many_tags"/></page>
+                            <page name="processes" string="Business Processes"><field name="business_process_ids" widget="many2many_tags"/></page>
+                            <page name="integrations" string="Integrations">
+                                <field name="integration_ids" context="{'default_ai_system_id': ai_system_id, 'default_ai_application_id': id}">
+                                    <list editable="bottom" open_form_view="1">
+                                        <field name="name"/>
+                                        <field name="integration_type"/>
+                                        <field name="third_party_id"/>
+                                        <field name="target_it_inventory_id"/>
+                                        <field name="data_classification_id"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page name="knowledge" string="Knowledge Sources">
+                                <field name="knowledge_source_ids" widget="many2many_tags" domain="[('ai_system_id', '=', ai_system_id)]"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="ai_agent_view_list" model="ir.ui.view">
+            <field name="name">ai.agent.list</field>
+            <field name="model">ai.agent</field>
+            <field name="arch" type="xml">
+                <list string="AI Agents">
+                    <field name="name"/>
+                    <field name="ai_system_id"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="ai_host_id"/>
+                    <field name="status" widget="badge"/>
+                    <field name="autonomy_level"/>
+                    <field name="human_approval_required"/>
+                </list>
+            </field>
+        </record>
+        <record id="ai_agent_view_form" model="ir.ui.view">
+            <field name="name">ai.agent.form</field>
+            <field name="model">ai.agent</field>
+            <field name="arch" type="xml">
+                <form string="AI Agent">
+                    <sheet>
+                        <div class="oe_title"><h1><field name="name"/></h1></div>
+                        <group>
+                            <group>
+                                <field name="ai_system_id"/>
+                                <field name="ai_host_id"/>
+                                <field name="owner_id"/>
+                                <field name="status"/>
+                            </group>
+                            <group>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                                <field name="autonomy_level"/>
+                                <field name="human_approval_required"/>
+                                <field name="active"/>
+                            </group>
+                        </group>
+                        <field name="description"/>
+                        <notebook>
+                            <page name="applications" string="Applications"><field name="application_ids" widget="many2many_tags" domain="[('ai_system_id', '=', ai_system_id)]" context="{'default_ai_system_id': ai_system_id}"/></page>
+                            <page name="models" string="LLM Models"><field name="llm_model_ids" widget="many2many_tags"/></page>
+                            <page name="mcp" string="MCP Connections">
+                                <field name="mcp_connection_ids" context="{'default_agent_id': id}">
+                                    <list editable="bottom" open_form_view="1">
+                                        <field name="ai_system_id" column_invisible="1"/>
+                                        <field name="host_connection_id" domain="[('ai_host_id.ai_system_id', '=', ai_system_id)]"/>
+                                        <field name="active"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page name="integrations" string="Integrations">
+                                <field name="integration_ids" context="{'default_ai_system_id': ai_system_id, 'default_ai_agent_id': id}">
+                                    <list editable="bottom" open_form_view="1">
+                                        <field name="name"/>
+                                        <field name="integration_type"/>
+                                        <field name="third_party_id"/>
+                                        <field name="target_it_inventory_id"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page name="knowledge" string="Knowledge Sources">
+                                <field name="knowledge_source_ids" widget="many2many_tags" domain="[('ai_system_id', '=', ai_system_id)]"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="ai_agent_mcp_connection_view_list" model="ir.ui.view">
+            <field name="name">ai.agent.mcp.connection.list</field>
+            <field name="model">ai.agent.mcp.connection</field>
+            <field name="arch" type="xml">
+                <list string="Agent MCP Assignments">
+                    <field name="agent_id"/>
+                    <field name="ai_system_id"/>
+                    <field name="host_connection_id"/>
+                    <field name="mcp_server_id" invisible="1"/>
+                    <field name="active"/>
+                    <field name="allowed_tool_ids" widget="many2many_tags" domain="[('server_id', '=', mcp_server_id)]"/>
+                </list>
+            </field>
+        </record>
+        <record id="ai_agent_mcp_connection_view_form" model="ir.ui.view">
+            <field name="name">ai.agent.mcp.connection.form</field>
+            <field name="model">ai.agent.mcp.connection</field>
+            <field name="arch" type="xml">
+                <form string="Agent MCP Assignment">
+                    <sheet>
+                        <div class="oe_title"><h1><field name="name"/></h1></div>
+                        <group>
+                            <field name="agent_id"/>
+                            <field name="host_connection_id"/>
+                            <field name="ai_system_id" groups="base.group_multi_company"/>
+                            <field name="active"/>
+                            <field name="mcp_server_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="allowed_tool_ids" widget="many2many_tags" domain="[('server_id', '=', mcp_server_id)]"/>
+                        </group>
+                        <field name="notes"/>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="ai_integration_view_list" model="ir.ui.view">
+            <field name="name">ai.integration.list</field>
+            <field name="model">ai.integration</field>
+            <field name="arch" type="xml">
+                <list string="AI Integrations">
+                    <field name="name"/>
+                    <field name="ai_system_id"/>
+                    <field name="ai_application_id" domain="[('ai_system_id', '=', ai_system_id)]"/>
+                    <field name="ai_agent_id" domain="[('ai_system_id', '=', ai_system_id)]"/>
+                    <field name="integration_type"/>
+                    <field name="third_party_id"/>
+                    <field name="data_classification_id"/>
+                </list>
+            </field>
+        </record>
+        <record id="ai_integration_view_form" model="ir.ui.view">
+            <field name="name">ai.integration.form</field>
+            <field name="model">ai.integration</field>
+            <field name="arch" type="xml">
+                <form string="AI Integration">
+                    <sheet>
+                        <div class="oe_title"><h1><field name="name"/></h1></div>
+                        <group>
+                            <group>
+                                <field name="ai_system_id"/>
+                                <field name="ai_application_id"/>
+                                <field name="ai_agent_id"/>
+                                <field name="integration_type"/>
+                            </group>
+                            <group>
+                                <field name="third_party_id"/>
+                                <field name="target_it_inventory_id"/>
+                                <field name="data_classification_id"/>
+                                <field name="authentication_method"/>
+                                <field name="human_approval_required"/>
+                                <field name="active"/>
+                            </group>
+                        </group>
+                        <field name="description"/>
+                        <field name="business_process_ids" widget="many2many_tags"/>
+                        <field name="notes"/>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="ai_knowledge_source_view_list" model="ir.ui.view">
+            <field name="name">ai.knowledge.source.list</field>
+            <field name="model">ai.knowledge.source</field>
+            <field name="arch" type="xml">
+                <list string="AI Knowledge Sources">
+                    <field name="name"/>
+                    <field name="ai_system_id"/>
+                    <field name="source_type"/>
+                    <field name="data_classification_id"/>
+                    <field name="source_it_inventory_id"/>
+                    <field name="vector_store_used"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+        <record id="ai_knowledge_source_view_form" model="ir.ui.view">
+            <field name="name">ai.knowledge.source.form</field>
+            <field name="model">ai.knowledge.source</field>
+            <field name="arch" type="xml">
+                <form string="AI Knowledge Source">
+                    <sheet>
+                        <div class="oe_title"><h1><field name="name"/></h1></div>
+                        <group>
+                            <group>
+                                <field name="ai_system_id"/>
+                                <field name="source_type"/>
+                                <field name="source_it_inventory_id"/>
+                                <field name="third_party_id"/>
+                            </group>
+                            <group>
+                                <field name="data_classification_id"/>
+                                <field name="embedding_model_id"/>
+                                <field name="vector_store_used"/>
+                                <field name="active"/>
+                            </group>
+                        </group>
+                        <field name="description"/>
+                        <notebook>
+                            <page name="consumers" string="Applications and Agents">
+                                <field name="application_ids" widget="many2many_tags" domain="[('ai_system_id', '=', ai_system_id)]"/>
+                                <field name="agent_ids" widget="many2many_tags" domain="[('ai_system_id', '=', ai_system_id)]"/>
+                            </page>
+                            <page name="data" string="Data and Retention">
+                                <field name="data_inventory_ids" widget="many2many_tags"/>
+                                <field name="retention_policy"/>
+                            </page>
+                        </notebook>
+                        <field name="notes"/>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="mcp_server_tool_architecture_view_list" model="ir.ui.view">
+            <field name="name">mcp.server.tool.architecture.list</field>
+            <field name="model">mcp.server.tool</field>
+            <field name="arch" type="xml">
+                <list string="MCP Tools">
+                    <field name="name"/>
+                    <field name="server_id"/>
+                    <field name="tool_type"/>
+                    <field name="approval_required"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+        <record id="mcp_server_tool_architecture_view_form" model="ir.ui.view">
+            <field name="name">mcp.server.tool.architecture.form</field>
+            <field name="model">mcp.server.tool</field>
+            <field name="arch" type="xml">
+                <form string="MCP Tool">
+                    <sheet>
+                        <div class="oe_title"><h1><field name="name"/></h1></div>
+                        <group>
+                            <field name="server_id"/>
+                            <field name="tool_type"/>
+                            <field name="approval_required"/>
+                            <field name="active"/>
+                        </group>
+                        <field name="description"/>
+                        <field name="target_it_inventory_ids" widget="many2many_tags"/>
+                        <field name="business_process_ids" widget="many2many_tags"/>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="ai_system_action" model="ir.actions.act_window">
+            <field name="name">AI Systems</field>
+            <field name="res_model">ai.system</field>
+            <field name="view_mode">list,form</field>
+            <field name="group_ids" eval="[(4, ref('group_ai'))]"/>
+        </record>
+        <record id="ai_application_action" model="ir.actions.act_window">
+            <field name="name">AI Applications</field>
+            <field name="res_model">ai.application</field>
+            <field name="view_mode">list,form</field>
+            <field name="group_ids" eval="[(4, ref('group_ai'))]"/>
+        </record>
+        <record id="ai_agent_action" model="ir.actions.act_window">
+            <field name="name">AI Agents</field>
+            <field name="res_model">ai.agent</field>
+            <field name="view_mode">list,form</field>
+            <field name="group_ids" eval="[(4, ref('group_ai'))]"/>
+        </record>
+        <record id="ai_agent_mcp_connection_action" model="ir.actions.act_window">
+            <field name="name">Agent MCP Assignments</field>
+            <field name="res_model">ai.agent.mcp.connection</field>
+            <field name="view_mode">list,form</field>
+            <field name="group_ids" eval="[(4, ref('group_ai'))]"/>
+        </record>
+        <record id="ai_integration_action" model="ir.actions.act_window">
+            <field name="name">AI Integrations</field>
+            <field name="res_model">ai.integration</field>
+            <field name="view_mode">list,form</field>
+            <field name="group_ids" eval="[(4, ref('group_ai'))]"/>
+        </record>
+        <record id="ai_knowledge_source_action" model="ir.actions.act_window">
+            <field name="name">AI Knowledge Sources</field>
+            <field name="res_model">ai.knowledge.source</field>
+            <field name="view_mode">list,form</field>
+            <field name="group_ids" eval="[(4, ref('group_ai'))]"/>
+        </record>
+        <record id="mcp_server_tool_architecture_action" model="ir.actions.act_window">
+            <field name="name">MCP Tools</field>
+            <field name="res_model">mcp.server.tool</field>
+            <field name="view_mode">list,form</field>
+            <field name="group_ids" eval="[(4, ref('group_ai'))]"/>
+        </record>
+
+        <menuitem id="ai_system_menu" name="AI Systems" parent="mcp_server_menu_root"
+                  action="ai_system_action" sequence="5" groups="grcbit_ai.group_ai"/>
+        <menuitem id="ai_application_menu" name="AI Applications" parent="mcp_server_menu_root"
+                  action="ai_application_action" sequence="6" groups="grcbit_ai.group_ai"/>
+        <menuitem id="ai_agent_menu" name="AI Agents" parent="mcp_server_menu_root"
+                  action="ai_agent_action" sequence="7" groups="grcbit_ai.group_ai"/>
+        <menuitem id="ai_agent_mcp_connection_menu" name="Agent MCP Assignments" parent="mcp_server_menu_root"
+                  action="ai_agent_mcp_connection_action" sequence="8" groups="grcbit_ai.group_ai"/>
+        <menuitem id="ai_integration_menu" name="Integrations" parent="mcp_server_menu_root"
+                  action="ai_integration_action" sequence="9" groups="grcbit_ai.group_ai"/>
+        <menuitem id="ai_knowledge_source_menu" name="Knowledge Sources" parent="mcp_server_menu_root"
+                  action="ai_knowledge_source_action" sequence="10" groups="grcbit_ai.group_ai"/>
+        <menuitem id="mcp_server_tool_architecture_menu" name="MCP Tools" parent="mcp_server_menu_root"
+                  action="mcp_server_tool_architecture_action" sequence="11" groups="grcbit_ai.group_ai"/>
+    </data>
+</odoo>
