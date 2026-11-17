@@ -2136,3 +2136,91 @@ msgstr "Semanal"
 #: code:addons/grcbit_ai/models/mcp_scan.py:0
 msgid "scan_id"
 msgstr "Análisis"
+
+#. module: grcbit_ai
+msgid "AI System"
+msgstr "Sistema de IA"
+
+#. module: grcbit_ai
+msgid "AI Systems"
+msgstr "Sistemas de IA"
+
+#. module: grcbit_ai
+msgid "AI Agent"
+msgstr "Agente de IA"
+
+#. module: grcbit_ai
+msgid "AI Agents"
+msgstr "Agentes de IA"
+
+#. module: grcbit_ai
+msgid "Agent MCP Assignment"
+msgstr "Asignación MCP de agente"
+
+#. module: grcbit_ai
+msgid "Agent MCP Assignments"
+msgstr "Asignaciones MCP de agentes"
+
+#. module: grcbit_ai
+msgid "AI Integration"
+msgstr "Integración de IA"
+
+#. module: grcbit_ai
+msgid "AI Integrations"
+msgstr "Integraciones de IA"
+
+#. module: grcbit_ai
+msgid "Integrations"
+msgstr "Integraciones"
+
+#. module: grcbit_ai
+msgid "AI Knowledge Source"
+msgstr "Fuente de conocimiento de IA"
+
+#. module: grcbit_ai
+msgid "AI Knowledge Sources"
+msgstr "Fuentes de conocimiento de IA"
+
+#. module: grcbit_ai
+msgid "Knowledge Sources"
+msgstr "Fuentes de conocimiento"
+
+#. module: grcbit_ai
+msgid "Applications and Agents"
+msgstr "Aplicaciones y agentes"
+
+#. module: grcbit_ai
+msgid "Applications"
+msgstr "Aplicaciones"
+
+#. module: grcbit_ai
+msgid "Agents"
+msgstr "Agentes"
+
+#. module: grcbit_ai
+msgid "Data and Retention"
+msgstr "Datos y retención"
+
+#. module: grcbit_ai
+msgid "IT Components"
+msgstr "Componentes de TI"
+
+#. module: grcbit_ai
+msgid "TCP Ports"
+msgstr "Puertos TCP"
+
+#. module: grcbit_ai
+msgid "Internet Exposed"
+msgstr "Expuesto a Internet"
+
+#. module: grcbit_ai
+msgid "Business Justification"
+msgstr "Justificación de negocio"
+
+#. module: grcbit_ai
+msgid "MCP Tool"
+msgstr "Herramienta MCP"
+
+#. module: grcbit_ai
+msgid "MCP Tools"
+msgstr "Herramientas MCP"

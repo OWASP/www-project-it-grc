@@ -12,7 +12,6 @@
                     <field name="hosting_type" optional="hide"/>
                     <field name="approved_for_use" widget="boolean_toggle"/>
                     <field name="description"/>
-                    <field name="active" optional="hide"/>
                 </list>
             </field>
         </record>
@@ -23,13 +22,13 @@
             <field name="arch" type="xml">
                 <form string="LLM Model">
                     <sheet>
+                        <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                         <field name="active" invisible="1"/>
                         <group>
                             <field name="name"/>
                             <field name="provider"/>
                             <field name="version"/>
                             <field name="hosting_type"/>
-                            <field name="base_model_id"/>
                             <field name="approved_for_use"/>
                             <field name="contract_reference"/>
                             <field name="data_used_for_training"/>

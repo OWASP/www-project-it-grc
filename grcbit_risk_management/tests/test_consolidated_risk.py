@@ -13,7 +13,7 @@ class TestConsolidatedRisk(TransactionCase):
             'probability_level_id': self.env['probability.level'].search([], limit=1).id,
             'responsible': self.env['hr.employee'].create({'name': 'Test owner'}).id,
             'quantification': 1,
-            'risk_assessment_type': 'it',
+            'risk_assessment_type': 'it_system',
             'taxonomy_threat_ids': source.id,
             'threat_source_type': 'adversarial',
         })

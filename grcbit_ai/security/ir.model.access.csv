@@ -33,3 +33,9 @@ access_ai_read_data_inventory,AI read data inventory,grcbit_base.model_data_inve
 access_ai_read_it_inventory,AI read IT inventory,grcbit_base.model_it_inventory,grcbit_ai.group_ai,1,0,0,0
 access_ai_read_it_environment,AI read IT environments,grcbit_base.model_it_environment,grcbit_ai.group_ai,1,0,0,0
 access_ai_read_data_classification,AI read data classifications,grcbit_base.model_data_classification,grcbit_ai.group_ai,1,0,0,0
+access_ai_system_it_component_user,ai.system.it.component.user,model_ai_system_it_component,grcbit_ai.group_ai,1,1,1,1
+access_ai_system_it_component_admin,ai.system.it.component.admin,model_ai_system_it_component,grcbit_ai.group_ai_admin,1,1,1,1
+access_ai_system_tcp_port_user,ai.system.tcp.port.user,model_ai_system_tcp_port,grcbit_ai.group_ai,1,1,1,1
+access_ai_system_tcp_port_admin,ai.system.tcp.port.admin,model_ai_system_tcp_port,grcbit_ai.group_ai_admin,1,1,1,1
+access_ai_read_it_components,AI read IT components,grcbit_base.model_it_components,grcbit_ai.group_ai,1,0,0,0
+access_ai_read_tcp_ports,AI read TCP ports,grcbit_base.model_tcp_ports,grcbit_ai.group_ai,1,0,0,0

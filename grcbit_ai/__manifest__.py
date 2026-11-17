@@ -6,8 +6,8 @@
     'author': 'grc4ciso',
     'website': 'https://grc4ciso.com/',
     'category': 'grc4ciso',
-    'version': '19.0.1.2.0',
-    'depends': ['base', 'mail', 'hr', 'grcbit_base'],
+    'version': '19.0.1.3.0',
+    'depends': ['base', 'mail', 'hr', 'grcbit_base', 'grcbit_risk_management'],
     'external_dependencies': {'python': ['requests']},
     'data': [
         'security/res_groups.xml',
@@ -22,8 +22,8 @@
         'views/ai_host_mcp_connection_views.xml',
         'views/llm_model_views.xml',
         'views/ai_host_views.xml',
-        'views/it_inventory_views.xml',
         'views/ai_architecture_views.xml',
+        'views/risk_factor_views.xml',
     ],
     'assets': {
         'web.assets_backend': [

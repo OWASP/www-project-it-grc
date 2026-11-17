@@ -16,7 +16,7 @@ class TestThirdPartyRisk(TransactionCase):
         self.assertEqual(action['domain'], [('it_inventory_id', '=', inventory.id)])
         self.assertEqual(action['context'], {
             'default_it_inventory_id': inventory.id,
-            'default_risk_assessment_type': 'it',
+            'default_risk_assessment_type': 'it_system',
         })
 
     def test_business_process_risk_action_filters_and_defaults_business_process(self):

@@ -62,7 +62,7 @@ class TestRiskDashboard(TransactionCase):
             'probability_level_id': cls.env.ref('grcbit_risk_management.probability_level_5').id,
         }
         cls.risks = cls.env['risk.factor'].create([
-            dict(values, name='Dashboard IT', risk_assessment_type='it',
+            dict(values, name='Dashboard IT', risk_assessment_type='it_system',
                  company_risk_ids=[Command.link(cls.company_risk.id)]),
             dict(values, name='Dashboard process', risk_assessment_type='process',
                  risk_factor_company_risk_ids=[Command.create({'company_risk_id': cls.company_risk.id})]),

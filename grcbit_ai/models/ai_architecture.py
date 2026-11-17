@@ -32,38 +32,32 @@ class AiSystem(models.Model):
     agent_ids = fields.One2many("ai.agent", "ai_system_id")
     host_ids = fields.One2many("ai.host", "ai_system_id")
     integration_ids = fields.One2many("ai.integration", "ai_system_id")
-    knowledge_source_ids = fields.One2many("ai.knowledge.source", "ai_system_id")
+    it_component_ids = fields.One2many("ai.system.it.component", "ai_system_id", string="IT Components")
     mcp_connection_ids = fields.One2many("ai.agent.mcp.connection", "ai_system_id")
-    business_process_ids = fields.Many2many(
-        "business.process", "ai_system_business_process_rel", "ai_system_id",
-        "business_process_id", string="Business Processes",
-    )
-    it_inventory_ids = fields.Many2many(
-        "it.inventory", "ai_system_it_inventory_rel", "ai_system_id",
-        "it_inventory_id", string="IT Inventory",
-    )
-    llm_model_ids = fields.Many2many(
-        "llm.model", compute="_compute_connected_assets", string="LLM Models",
+    knowledge_source_ids = fields.Many2many(
+        "ai.knowledge.source", compute="_compute_connected_assets", string="Knowledge Sources",
     )
     mcp_server_ids = fields.Many2many(
         "mcp.server", compute="_compute_connected_assets", string="MCP Servers",
     )
 
     @api.depends(
-        "application_ids.llm_model_ids", "agent_ids.llm_model_ids",
+        "application_ids.knowledge_source_ids", "agent_ids.knowledge_source_ids",
         "mcp_connection_ids.active", "mcp_connection_ids.host_connection_id.active",
         "mcp_connection_ids.host_connection_id.enabled",
         "mcp_connection_ids.host_connection_id.mcp_server_id",
     )
     def _compute_connected_assets(self):
         for system in self:
-            models_used = system.application_ids.mapped("llm_model_ids") | system.agent_ids.mapped("llm_model_ids")
             assignments = system.mcp_connection_ids.filtered(
                 lambda assignment: assignment.active
                 and assignment.host_connection_id.active
                 and assignment.host_connection_id.enabled
             )
-            system.llm_model_ids = models_used
+            system.knowledge_source_ids = (
+                system.application_ids.mapped("knowledge_source_ids")
+                | system.agent_ids.mapped("knowledge_source_ids")
+            )
             system.mcp_server_ids = assignments.mapped("host_connection_id.mcp_server_id")
 
     def _action_open_related(self, model_name, domain, title):
@@ -88,10 +82,6 @@ class AiSystem(models.Model):
         self.ensure_one()
         return self._action_open_related("ai.host", [("ai_system_id", "=", self.id)], _("AI Hosts"))
 
-    def action_open_llm_models(self):
-        self.ensure_one()
-        return self._action_open_related("llm.model", [("id", "in", self.llm_model_ids.ids)], _("LLM Models"))
-
     def action_open_mcp_servers(self):
         self.ensure_one()
         return self._action_open_related("mcp.server", [("id", "in", self.mcp_server_ids.ids)], _("MCP Servers"))
@@ -108,11 +98,33 @@ class AiSystem(models.Model):
             "ai.integration", [("ai_system_id", "=", self.id)], _("Integrations"),
         )
 
-    def action_open_knowledge_sources(self):
-        self.ensure_one()
-        return self._action_open_related(
-            "ai.knowledge.source", [("ai_system_id", "=", self.id)], _("Knowledge Sources"),
-        )
+
+class AiSystemItComponent(models.Model):
+    _name = "ai.system.it.component"
+    _description = "AI System IT Component"
+    _rec_name = "it_component_id"
+
+    ai_system_id = fields.Many2one("ai.system", string="AI System", required=True, ondelete="cascade", index=True)
+    company_id = fields.Many2one(related="ai_system_id.company_id", store=True, readonly=True, index=True)
+    it_component_id = fields.Many2one("it.components", string="IT Component", required=True, ondelete="restrict")
+    ip = fields.Char(string="IP")
+    url = fields.Char(string="URL")
+    is_cloud = fields.Boolean(string="Cloud Hosted?", default=False)
+    description = fields.Text()
+    responsible = fields.Many2one("hr.employee", string="Responsible")
+    tcp_port_ids = fields.One2many("ai.system.tcp.port", "component_id", string="TCP Ports")
+
+
+class AiSystemTcpPort(models.Model):
+    _name = "ai.system.tcp.port"
+    _description = "AI System TCP Port"
+    _rec_name = "tcp_ports_id"
+
+    component_id = fields.Many2one("ai.system.it.component", required=True, ondelete="cascade", index=True)
+    tcp_ports_id = fields.Many2one("tcp.ports", string="TCP Port", required=True, ondelete="restrict")
+    tcp_port_description = fields.Text(related="tcp_ports_id.description", string="Description")
+    business_justification = fields.Text()
+    is_open = fields.Boolean(string="Internet Exposed", default=True)
 
 
 class AiApplication(models.Model):
@@ -350,19 +362,16 @@ class AiKnowledgeSource(models.Model):
     name = fields.Char(required=True, index=True, tracking=True)
     description = fields.Text()
     active = fields.Boolean(default=True, tracking=True)
-    ai_system_id = fields.Many2one(
-        "ai.system", required=True, ondelete="cascade", check_company=True, index=True,
-    )
     company_id = fields.Many2one(
-        related="ai_system_id.company_id", store=True, readonly=True, index=True,
+        "res.company", required=True, default=lambda self: self.env.company, index=True,
     )
     application_ids = fields.Many2many(
         "ai.application", "ai_application_knowledge_source_rel",
-        "knowledge_source_id", "application_id", string="Applications",
+        "knowledge_source_id", "application_id", string="Applications", check_company=True,
     )
     agent_ids = fields.Many2many(
         "ai.agent", "ai_agent_knowledge_source_rel",
-        "knowledge_source_id", "agent_id", string="AI Agents",
+        "knowledge_source_id", "agent_id", string="AI Agents", check_company=True,
     )
     source_type = fields.Selection(
         [("database", "Database"), ("document_store", "Document Store"),
@@ -384,16 +393,6 @@ class AiKnowledgeSource(models.Model):
     data_classification_id = fields.Many2one("data.classification", ondelete="set null", tracking=True)
     notes = fields.Text()
 
-    @api.constrains("ai_system_id", "application_ids", "agent_ids")
-    def _check_related_system(self):
-        for record in self:
-            if not record.application_ids and not record.agent_ids:
-                raise ValidationError(_("A Knowledge Source must be linked to an Application or an Agent."))
-            if any(application.ai_system_id != record.ai_system_id for application in record.application_ids):
-                raise ValidationError(_("Applications must belong to the selected AI System."))
-            if any(agent.ai_system_id != record.ai_system_id for agent in record.agent_ids):
-                raise ValidationError(_("Agents must belong to the selected AI System."))
-
 
 class LlmModelArchitecture(models.Model):
     _inherit = "llm.model"
@@ -405,7 +404,6 @@ class LlmModelArchitecture(models.Model):
          ("on_premise", "On-Premises"), ("open_source", "Open Source"), ("other", "Other")],
         tracking=True,
     )
-    base_model_id = fields.Many2one("llm.model", ondelete="restrict")
     approved_for_use = fields.Boolean(default=False, tracking=True)
     contract_reference = fields.Char()
     data_used_for_training = fields.Boolean(default=False, tracking=True)
@@ -443,3 +441,15 @@ class McpServerToolGovernance(models.Model):
         "business_process_id", string="Business Processes",
     )
     approval_required = fields.Boolean(default=False, tracking=True)
+
+
+class RiskFactorAiSystem(models.Model):
+    _inherit = "risk.factor"
+
+    risk_assessment_type = fields.Selection(
+        selection_add=[("ai_system", "AI System")],
+        ondelete={"ai_system": "set null"},
+    )
+    ai_system_id = fields.Many2one(
+        "ai.system", string="AI System", tracking=True, groups="grcbit_ai.group_ai",
+    )

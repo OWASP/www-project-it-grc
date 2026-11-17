@@ -117,3 +117,52 @@ class TestAiArchitecture(TransactionCase):
         self.assertEqual(tool.description, "Discovered description")
         self.assertEqual(tool.tool_type, "administrative")
         self.assertTrue(tool.approval_required)
+
+    def test_system_has_it_components_and_no_inventory_or_process_links(self):
+        fields = self.system_model.fields_get()
+        for name in ("it_inventory_ids", "business_process_ids", "llm_model_ids"):
+            self.assertNotIn(name, fields)
+        component = self.env["it.components"].create({"name": "AI test component"})
+        port = self.env["tcp.ports"].create({"name": "AI test 8443"})
+        line = self.env["ai.system.it.component"].create({
+            "ai_system_id": self.system.id,
+            "it_component_id": component.id,
+            "tcp_port_ids": [(0, 0, {"tcp_ports_id": port.id})],
+        })
+        self.assertEqual(self.system.it_component_ids, line)
+        self.assertEqual(line.tcp_port_ids.tcp_ports_id, port)
+
+    def test_knowledge_source_is_linked_from_the_system_side(self):
+        self.assertNotIn("ai_system_id", self.env["ai.knowledge.source"]._fields)
+        application = self.env["ai.application"].create({
+            "name": "RAG Application", "ai_system_id": self.system.id,
+        })
+        source = self.env["ai.knowledge.source"].create({
+            "name": "Policies", "application_ids": [(4, application.id)],
+        })
+        self.assertEqual(self.system.knowledge_source_ids, source)
+
+    def test_llm_model_has_no_self_reference_and_records_archive_natively(self):
+        self.assertNotIn("base_model_id", self.env["llm.model"]._fields)
+        for xml_id in ("ai_system_view_form", "ai_agent_view_form", "llm_model_view_form"):
+            arch = self.env.ref("grcbit_ai.%s" % xml_id).arch_db
+            self.assertNotIn('<field name="active"/>', arch)
+
+    def test_risk_factor_supports_ai_system_assessments(self):
+        field = self.env["risk.factor"]._fields["risk_assessment_type"]
+        selection = dict(field.selection)
+        self.assertEqual(selection["it_system"], "IT System")
+        self.assertEqual(selection["ai_system"], "AI System")
+        self.assertNotIn("it", selection)
+        risk = self.env["risk.factor"].create({
+            "name": "AI system risk",
+            "risk_assessment_type": "ai_system",
+            "ai_system_id": self.system.id,
+        })
+        self.assertEqual(risk.ai_system_id, self.system)
+
+    def test_mcp_server_menu_and_scan_button_are_available(self):
+        menu = self.env.ref("grcbit_ai.mcp_server_menu")
+        self.assertEqual(menu.action.res_model, "mcp.server")
+        arch = self.env.ref("grcbit_ai.mcp_server_view_form").arch_db
+        self.assertIn('name="action_scan_mcp_server"', arch)

@@ -21,7 +21,7 @@ class RiskFactorInh(models.Model):
 
     risk_assessment_type = fields.Selection(
         [
-            ('it', 'IT'),
+            ('it_system', 'IT System'),
             ('process', 'Process'),
             ('vendor', 'Vendor'),
         ],
@@ -54,7 +54,7 @@ class ItInventory(models.Model):
     _inherit = 'it.inventory'
 
     def action_open_risk_factors(self):
-        return _action_open_risk_factors(self, 'it_inventory_id', 'it')
+        return _action_open_risk_factors(self, 'it_inventory_id', 'it_system')
 
 
 class BusinessProcess(models.Model):

@@ -1,10 +1,8 @@
 # -*- coding: utf-8 -*-
 from psycopg2 import IntegrityError
-from lxml import etree
 
-from odoo import Command
 from odoo.exceptions import ValidationError
-from odoo.tests import Form, tagged
+from odoo.tests import tagged
 from odoo.tests.common import TransactionCase, new_test_user
 
 
@@ -48,78 +46,10 @@ class TestAiHostInventory(TransactionCase):
         self.assertEqual(self.host.environment, "production")
         self.assertEqual(self.host.mcp_server_count, 0)
 
-    def test_it_system_can_link_and_unlink_ai_inventory(self):
-        system = self.env["it.inventory"].create({
-            "name": "AI inventory system",
-            "description": "System hosting AI services",
-            "environment": self.env.ref("grcbit_base.it_environment_production").id,
-        })
-        server = self._create_mcp_server()
-        ai_system = self.env["ai.system"].create({"name": "Linked AI System"})
-        user = new_test_user(
-            self.env, login="it_inventory_link_user",
-            groups="base.group_user,grcbit_base.group_asset_management,grcbit_ai.group_ai",
-        )
-        with Form(system.with_user(user), view="grcbit_base.it_inventory_form") as form:
-            form.mcp_server_ids.add(server.with_user(user))
-            form.ai_host_ids.add(self.host.with_user(user))
-            form.ai_system_ids.add(ai_system.with_user(user))
-        self.assertEqual(system.mcp_server_ids, server)
-        self.assertEqual(system.ai_host_ids, self.host)
-        self.assertEqual(system.ai_system_ids, ai_system)
-        system.write({
-            "mcp_server_ids": [Command.unlink(server.id)],
-            "ai_host_ids": [Command.unlink(self.host.id)],
-            "ai_system_ids": [Command.unlink(ai_system.id)],
-        })
-        self.assertFalse(system.mcp_server_ids)
-        self.assertFalse(system.ai_host_ids)
-        self.assertFalse(system.ai_system_ids)
-        self.assertTrue(server.exists())
-        self.assertTrue(self.host.exists())
-        self.assertTrue(ai_system.exists())
-
-    def test_it_system_ai_fields_are_limited_to_ai_users(self):
-        asset_user = new_test_user(
-            self.env, login="it_inventory_asset_user",
-            groups="base.group_user,grcbit_base.group_asset_management",
-        )
-        ai_user = new_test_user(
-            self.env, login="it_inventory_ai_user",
-            groups="base.group_user,grcbit_base.group_asset_management,grcbit_ai.group_ai",
-        )
-        model = self.env["it.inventory"]
-        for name in ("mcp_server_ids", "ai_host_ids", "ai_system_ids"):
-            self.assertNotIn(name, model.with_user(asset_user).fields_get())
-            self.assertIn(name, model.with_user(ai_user).fields_get())
-        view_id = self.env.ref("grcbit_base.it_inventory_form").id
-        for user, visible in ((asset_user, False), (ai_user, True)):
-            arch = etree.fromstring(model.with_user(user).get_view(view_id, "form")["arch"])
-            for name in ("mcp_server_ids", "ai_host_ids", "ai_system_ids", "mcp_tool_ids"):
-                self.assertEqual(bool(arch.xpath("//field[@name='%s']" % name)), visible)
-
-    def test_it_system_ai_records_have_open_form_controls(self):
-        arch = etree.fromstring(self.env.ref("grcbit_ai.it_inventory_form_inherit_ai").arch_db)
-        for name in ("mcp_server_ids", "ai_host_ids", "ai_system_ids"):
-            with self.subTest(field=name):
-                lists = arch.xpath("//field[@name='%s']/list" % name)
-                self.assertEqual(len(lists), 1)
-                self.assertEqual(lists[0].get("editable"), "bottom")
-                self.assertEqual(lists[0].get("open_form_view"), "1")
-                self.assertTrue(all(field.get("readonly") == "1" for field in lists[0].xpath("./field")))
-
-    def test_inventory_links_and_exposes_mcp_tools(self):
-        inventory = self.env["it.inventory"].create({
-            "name": "Tool Target Asset",
-            "description": "Asset targeted by an MCP tool",
-            "environment": self.env.ref("grcbit_base.it_environment_production").id,
-        })
-        tool = self.env["mcp.server.tool"].create({
-            "name": "inspect_asset",
-            "server_id": self._create_mcp_server().id,
-        })
-        inventory.mcp_tool_ids = [Command.link(tool.id)]
-        self.assertIn(tool, inventory.ai_mcp_tool_ids)
+    def test_it_inventory_has_no_ai_relations(self):
+        fields = self.env["it.inventory"].fields_get()
+        for name in ("mcp_server_ids", "ai_host_ids", "ai_system_ids", "mcp_tool_ids", "ai_application_ids"):
+            self.assertNotIn(name, fields)
 
     def test_nonnegative_values(self):
         with self.assertRaises(ValidationError):
