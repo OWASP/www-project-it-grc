@@ -37,8 +37,17 @@ test("heat map colors remain visible and compliance gauges reflect their scores"
 
     expect(".o_grc_heatmap tbody tr").toHaveCount(3);
     const heatmap = queryOne(".o_grc_heatmap");
+    const riskTitle = queryOne(".o_grc_dashboard h2");
     const classificationFilter = queryOne("select[name='classification']");
-    expect(Boolean(heatmap.compareDocumentPosition(classificationFilter) & Node.DOCUMENT_POSITION_FOLLOWING))
+    const riskExplanation = [...queryAll(".o_grc_dashboard > p")]
+        .find((paragraph) => paragraph.textContent.includes("Number of active risk factors"));
+    expect(queryAll(".o_grc_dashboard h1")).toHaveCount(0);
+    expect(riskTitle.textContent).toBe("Risk Management");
+    expect(Boolean(riskTitle.compareDocumentPosition(classificationFilter) & Node.DOCUMENT_POSITION_FOLLOWING))
+        .toBe(true);
+    expect(Boolean(classificationFilter.compareDocumentPosition(heatmap) & Node.DOCUMENT_POSITION_FOLLOWING))
+        .toBe(true);
+    expect(Boolean(heatmap.compareDocumentPosition(riskExplanation) & Node.DOCUMENT_POSITION_FOLLOWING))
         .toBe(true);
     const heatCell = queryOne(".o_grc_heatmap tbody tr:first-child td:nth-child(2)");
     expect(heatCell.textContent).toBe("3");
@@ -71,6 +80,19 @@ test("heat map colors remain visible and compliance gauges reflect their scores"
     expect(scroll.scrollLeft > 0).toBe(true);
     const chart = queryOne(".o_grc_compliance_chart");
     expect(chart.scrollWidth <= chart.clientWidth).toBe(true);
+
+    const complianceSection = queryOne(".o_grc_dashboard section");
+    const complianceTitle = queryOne(".o_grc_dashboard section h2");
+    const versionFilter = queryOne("select[name='version']");
+    const complianceExplanation = [...complianceSection.querySelectorAll("p")]
+        .find((paragraph) => paragraph.textContent.includes("Active requirements are scored"));
+    expect(complianceTitle.textContent).toBe("Compliance");
+    expect(Boolean(complianceTitle.compareDocumentPosition(versionFilter) & Node.DOCUMENT_POSITION_FOLLOWING))
+        .toBe(true);
+    expect(Boolean(versionFilter.compareDocumentPosition(chart) & Node.DOCUMENT_POSITION_FOLLOWING))
+        .toBe(true);
+    expect(Boolean(chart.compareDocumentPosition(complianceExplanation) & Node.DOCUMENT_POSITION_FOLLOWING))
+        .toBe(true);
 });
 
 test("the five-level heat map fits in a short desktop viewport before its filters", async () => {

@@ -2,35 +2,8 @@
 <templates xml:space="preserve">
   <t t-name="grcbit_dashboard.ExecutiveDashboard">
     <div class="o_grc_dashboard o_action overflow-auto p-4">
-      <h1>Executive Dashboard</h1>
-      <h2 class="h4 mt-4">Risk heat map</h2>
-      <p>Number of active risk factors by inherent and residual risk level.</p>
+      <h2 class="h4">Risk Management</h2>
       <t t-if="state.data">
-        <p><strong>Total risk factors: <t t-esc="state.data.total"/></strong></p>
-        <div class="table-responsive" tabindex="0" role="region" aria-label="Risk heat map">
-          <table class="table table-bordered o_grc_heatmap">
-            <caption>Rows: residual risk. Columns: inherent risk. Colors indicate residual severity.</caption>
-            <thead>
-              <tr>
-                <th scope="col">Residual / Inherent</th>
-                <t t-foreach="state.data.levels" t-as="level" t-key="level.id">
-                  <th scope="col" t-esc="level.name"/>
-                </t>
-                <th scope="col">Unknown</th>
-              </tr>
-            </thead>
-            <tbody>
-              <t t-foreach="rows" t-as="row" t-key="row.id || 0">
-                <tr>
-                  <th scope="row" t-esc="row.name"/>
-                  <t t-foreach="row.cells" t-as="cell" t-key="cell.id">
-                    <td t-att-style="'background-color: ' + cell.color" t-esc="cell.count"/>
-                  </t>
-                </tr>
-              </t>
-            </tbody>
-          </table>
-        </div>
         <div class="d-flex flex-wrap gap-3 mb-4">
           <label>Risk classification
             <select class="form-select" name="classification" t-att-value="state.filters.classification" t-on-change="onFilterChange">
@@ -57,16 +30,40 @@
             </select>
           </label>
         </div>
+        <p><strong>Total risk factors: <t t-esc="state.data.total"/></strong></p>
+        <div class="table-responsive" tabindex="0" role="region" aria-label="Risk heat map">
+          <table class="table table-bordered o_grc_heatmap">
+            <caption>Rows: residual risk. Columns: inherent risk. Colors indicate residual severity.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Residual / Inherent</th>
+                <t t-foreach="state.data.levels" t-as="level" t-key="level.id">
+                  <th scope="col" t-esc="level.name"/>
+                </t>
+                <th scope="col">Unknown</th>
+              </tr>
+            </thead>
+            <tbody>
+              <t t-foreach="rows" t-as="row" t-key="row.id || 0">
+                <tr>
+                  <th scope="row" t-esc="row.name"/>
+                  <t t-foreach="row.cells" t-as="cell" t-key="cell.id">
+                    <td t-att-style="'background-color: ' + cell.color" t-esc="cell.count"/>
+                  </t>
+                </tr>
+              </t>
+            </tbody>
+          </table>
+        </div>
       </t>
+      <p>Number of active risk factors by inherent and residual risk level.</p>
       <p t-if="state.loading" role="status">Loading dashboard...</p>
       <div t-if="state.error" role="alert">
         <p>Unable to load the risk dashboard.</p>
         <button class="btn btn-primary" t-on-click="load">Retry</button>
       </div>
       <section class="mt-5" t-att-aria-busy="state.complianceLoading ? 'true' : 'false'">
-        <h2 class="h4">Compliance by version</h2>
-        <p>Active requirements are scored using the highest status of their linked active controls: Draft 25%, Designed 50%, Implemented 75%, Approved 100%. Unlinked requirements score 0%.</p>
-        <p>The percentage is the average across all active requirements under active objectives.</p>
+        <h2 class="h4">Compliance</h2>
         <t t-if="state.complianceData">
           <div class="d-flex flex-wrap gap-3 mb-4">
             <label>Compliance version
@@ -114,6 +111,8 @@
             </div>
           </div>
         </t>
+        <p>Active requirements are scored using the highest status of their linked active controls: Draft 25%, Designed 50%, Implemented 75%, Approved 100%. Unlinked requirements score 0%.</p>
+        <p>The percentage is the average across all active requirements under active objectives.</p>
         <p t-if="state.complianceLoading" role="status">Loading compliance...</p>
         <div t-if="state.complianceError" role="alert">
           <p>Unable to load the compliance dashboard.</p>

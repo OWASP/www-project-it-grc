@@ -19,8 +19,8 @@ msgstr "Tablero ejecutivo"
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
-msgid "Risk heat map"
-msgstr "Mapa de calor de riesgos"
+msgid "Risk Management"
+msgstr "Gestión de riesgos"
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
@@ -96,8 +96,8 @@ msgstr "El filtro seleccionado del tablero no está disponible."
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
-msgid "Compliance by version"
-msgstr "Cumplimiento por versión"
+msgid "Compliance"
+msgstr "Cumplimiento"
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
