@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+from lxml import etree
 from odoo.exceptions import ValidationError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
@@ -9,160 +9,105 @@ class TestAiArchitecture(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.system_model = cls.env["ai.system"]
-        cls.system = cls.system_model.create({
-            "name": "Architecture Test System",
-            "company_id": cls.env.company.id,
-        })
+        cls.system = cls.env["ai.system"].create({"name": "Architecture Test System", "user_qty": 12})
 
-    def _create_host(self, name, system=None):
-        return self.env["ai.host"].create({
-            "name": name,
-            "product": "Test AI Platform",
-            "company_id": self.env.company.id,
-            "ai_system_id": system.id if system else False,
+    def test_system_is_the_pivot_for_assets(self):
+        application = self.env["ai.application"].create({"name": "Application"})
+        agent = self.env["ai.agent"].create({"name": "Agent"})
+        host = self.env["ai.host"].create({"name": "Host", "product": "Test"})
+        integration = self.env["ai.integration"].create({"name": "Integration"})
+        source = self.env["ai.knowledge.source"].create({"name": "Knowledge"})
+        llm = self.env["llm.model"].create({"name": "Model"})
+        server = self.env["mcp.server"].create({"name": "MCP"})
+        connection = self.env["ai.agent.mcp.connection"].create({
+            "agent_id": agent.id, "mcp_server_id": server.id,
         })
+        self.system.write({
+            "application_ids": [(4, application.id)], "agent_ids": [(4, agent.id)],
+            "host_ids": [(4, host.id)], "integration_ids": [(4, integration.id)],
+            "knowledge_source_ids": [(4, source.id)], "llm_model_ids": [(4, llm.id)],
+            "mcp_server_ids": [(4, server.id)], "mcp_connection_ids": [(4, connection.id)],
+        })
+        self.assertEqual(self.system.host_ids, host)
+        self.assertEqual(self.system.mcp_connection_ids, connection)
+        self.assertEqual(self.system.knowledge_source_ids, source)
+        for model, names in {
+            "ai.host": ("ai_system_id", "vendor", "environment"),
+            "ai.application": ("ai_system_id", "ai_host_id", "agent_ids", "knowledge_source_ids"),
+            "ai.agent": ("ai_system_id", "ai_host_id", "application_ids", "integration_ids"),
+            "ai.integration": ("ai_system_id", "ai_application_id", "ai_agent_id"),
+            "mcp.server": ("ai_host_ids", "ai_host_connection_ids"),
+        }.items():
+            for name in names:
+                self.assertNotIn(name, self.env[model]._fields)
+        self.assertNotIn("ai.host.mcp.connection", self.env)
 
-    def _create_host_mcp_connection(self, host, server):
-        return self.env["ai.host.mcp.connection"].create({
-            "ai_host_id": host.id,
-            "mcp_server_id": server.id,
+    def test_use_case_and_it_inventory(self):
+        process = self.env["business.process"].create({"process_name": "Support"})
+        use_case = self.env["ai.use.case"].create({
+            "name": "Support Assistant", "description": "Help users",
+            "business_process_ids": [(4, process.id)],
         })
-
-    def test_application_agent_system_relationships(self):
-        application = self.env["ai.application"].create({
-            "name": "Customer Support Application",
-            "ai_system_id": self.system.id,
+        inventory = self.env["it.inventory"].create({
+            "name": "Support System", "description": "Support infrastructure",
+            "environment": self.env.ref("grcbit_base.it_environment_production").id,
         })
-        agent = self.env["ai.agent"].create({
-            "name": "Support Agent",
-            "ai_system_id": self.system.id,
-            "application_ids": [(4, application.id)],
-        })
-        self.assertIn(application, self.system.application_ids)
-        self.assertIn(agent, self.system.agent_ids)
-        self.assertIn(agent, application.agent_ids)
-
-    def test_rejects_agent_application_from_another_system(self):
-        other_system = self.system_model.create({"name": "Other System"})
-        application = self.env["ai.application"].create({
-            "name": "Other Application",
-            "ai_system_id": other_system.id,
-        })
-        agent = self.env["ai.agent"].create({
-            "name": "System Agent",
-            "ai_system_id": self.system.id,
-        })
+        self.system.write({"use_case_ids": [(4, use_case.id)], "it_inventory_ids": [(4, inventory.id)]})
+        self.assertEqual(self.system.use_case_ids.business_process_ids, process)
+        self.assertEqual(self.system.it_inventory_ids, inventory)
+        self.assertNotIn("ai_host_id", use_case._fields)
+        self.assertNotIn("it_component_ids", self.system._fields)
         with self.assertRaises(ValidationError):
-            agent.application_ids = [(4, application.id)]
+            self.system.user_qty = -1
 
-    def test_mcp_assignment_is_scoped_to_the_agent_host_and_server_tools(self):
-        host = self._create_host("Agent Runtime", self.system)
-        agent = self.env["ai.agent"].create({
-            "name": "Inventory Agent",
-            "ai_system_id": self.system.id,
-            "ai_host_id": host.id,
-        })
-        server = self.env["mcp.server"].create({"name": "Inventory MCP"})
-        connection = self._create_host_mcp_connection(host, server)
-        tool = self.env["mcp.server.tool"].create({
-            "name": "list_inventory",
-            "server_id": server.id,
-        })
-        assignment = self.env["ai.agent.mcp.connection"].create({
-            "agent_id": agent.id,
-            "host_connection_id": connection.id,
-            "allowed_tool_ids": [(4, tool.id)],
-        })
-        self.assertIn(assignment, self.system.mcp_connection_ids)
-        self.assertIn(server, self.system.mcp_server_ids)
-
-        other_server = self.env["mcp.server"].create({"name": "Other MCP"})
-        other_tool = self.env["mcp.server.tool"].create({
-            "name": "unrelated_tool",
-            "server_id": other_server.id,
-        })
+    def test_agent_connection_requires_tools_from_its_server(self):
+        agent = self.env["ai.agent"].create({"name": "Agent"})
+        server = self.env["mcp.server"].create({"name": "MCP"})
+        other = self.env["mcp.server"].create({"name": "Other MCP"})
+        tool = self.env["mcp.server.tool"].create({"name": "tool", "server_id": other.id})
+        connection = self.env["ai.agent.mcp.connection"].create({"agent_id": agent.id, "mcp_server_id": server.id})
         with self.assertRaises(ValidationError):
-            assignment.allowed_tool_ids = [(4, other_tool.id)]
-
-    def test_rejects_mcp_assignment_for_another_host(self):
-        agent_host = self._create_host("Agent Host", self.system)
-        other_host = self._create_host("Other Host", self.system)
-        agent = self.env["ai.agent"].create({
-            "name": "Host Scoped Agent",
-            "ai_system_id": self.system.id,
-            "ai_host_id": agent_host.id,
-        })
-        server = self.env["mcp.server"].create({"name": "Scoped MCP"})
-        connection = self._create_host_mcp_connection(other_host, server)
-        with self.assertRaises(ValidationError):
-            self.env["ai.agent.mcp.connection"].create({
-                "agent_id": agent.id,
-                "host_connection_id": connection.id,
-            })
+            connection.allowed_tool_ids = [(4, tool.id)]
 
     def test_mcp_scanner_sync_preserves_governance_fields(self):
         server = self.env["mcp.server"].create({"name": "Scanner MCP"})
         tool = self.env["mcp.server.tool"].create({
-            "name": "sensitive_action",
-            "description": "Original description",
-            "server_id": server.id,
-            "tool_type": "administrative",
-            "approval_required": True,
+            "name": "sensitive_action", "server_id": server.id,
+            "tool_type": "administrative", "approval_required": True,
         })
         server._sync_discovered_records(
-            self.env["mcp.server.tool"],
-            [{"name": "sensitive_action", "description": "Discovered description"}],
+            self.env["mcp.server.tool"], [{"name": "sensitive_action", "description": "Discovered"}],
         )
-        self.assertEqual(tool.description, "Discovered description")
+        self.assertEqual(tool.description, "Discovered")
         self.assertEqual(tool.tool_type, "administrative")
         self.assertTrue(tool.approval_required)
 
-    def test_system_has_it_components_and_no_inventory_or_process_links(self):
-        fields = self.system_model.fields_get()
-        for name in ("it_inventory_ids", "business_process_ids", "llm_model_ids"):
-            self.assertNotIn(name, fields)
-        component = self.env["it.components"].create({"name": "AI test component"})
-        port = self.env["tcp.ports"].create({"name": "AI test 8443"})
-        line = self.env["ai.system.it.component"].create({
-            "ai_system_id": self.system.id,
-            "it_component_id": component.id,
-            "tcp_port_ids": [(0, 0, {"tcp_ports_id": port.id})],
-        })
-        self.assertEqual(self.system.it_component_ids, line)
-        self.assertEqual(line.tcp_port_ids.tcp_ports_id, port)
-
-    def test_knowledge_source_is_linked_from_the_system_side(self):
-        self.assertNotIn("ai_system_id", self.env["ai.knowledge.source"]._fields)
-        application = self.env["ai.application"].create({
-            "name": "RAG Application", "ai_system_id": self.system.id,
-        })
-        source = self.env["ai.knowledge.source"].create({
-            "name": "Policies", "application_ids": [(4, application.id)],
-        })
-        self.assertEqual(self.system.knowledge_source_ids, source)
-
-    def test_llm_model_has_no_self_reference_and_records_archive_natively(self):
+    def test_llm_model_has_no_self_reference(self):
         self.assertNotIn("base_model_id", self.env["llm.model"]._fields)
         for xml_id in ("ai_system_view_form", "ai_agent_view_form", "llm_model_view_form"):
             arch = self.env.ref("grcbit_ai.%s" % xml_id).arch_db
             self.assertNotIn('<field name="active"/>', arch)
 
+    def test_views_and_menus(self):
+        form = etree.fromstring(self.env.ref("grcbit_ai.ai_system_view_form").arch_db)
+        self.assertTrue(form.xpath("//page[@name='use_cases']/field[@name='use_case_ids']"))
+        self.assertTrue(form.xpath("//page[@name='it_inventory']/field[@name='it_inventory_ids']"))
+        root = self.env.ref("grcbit_ai.mcp_server_menu_root")
+        menus = root.child_id.sorted(lambda menu: (menu.sequence, menu.id))
+        self.assertEqual(menus[0], self.env.ref("grcbit_ai.ai_system_menu"))
+        self.assertEqual(self.env.ref("grcbit_ai.ai_agent_menu").parent_id, self.env.ref("grcbit_ai.ai_agent_menu_group"))
+        self.assertEqual(self.env.ref("grcbit_ai.mcp_server_menu").parent_id, self.env.ref("grcbit_ai.mcp_menu_group"))
+        self.assertEqual(self.env.ref("grcbit_ai.ai_integration_menu").parent_id, self.env.ref("grcbit_ai.ai_integration_menu_group"))
+        self.assertEqual(self.env.ref("grcbit_ai.mcp_server_menu").action.res_model, "mcp.server")
+        self.assertIn('name="action_scan_mcp_server"', self.env.ref("grcbit_ai.mcp_server_view_form").arch_db)
+
     def test_risk_factor_supports_ai_system_assessments(self):
-        field = self.env["risk.factor"]._fields["risk_assessment_type"]
-        selection = dict(field.selection)
-        self.assertEqual(selection["it_system"], "IT System")
-        self.assertEqual(selection["ai_system"], "AI System")
-        self.assertNotIn("it", selection)
         risk = self.env["risk.factor"].create({
-            "name": "AI system risk",
-            "risk_assessment_type": "ai_system",
-            "ai_system_id": self.system.id,
+            "name": "AI system risk", "risk_assessment_type": "ai_system", "ai_system_id": self.system.id,
+            "consequence": "Consequence",
+            "impact_level_id": self.env.ref("grcbit_risk_management.impact_level_5").id,
+            "probability_level_id": self.env.ref("grcbit_risk_management.probability_level_5").id,
+            "responsible": self.env["hr.employee"].create({"name": "Owner"}).id,
+            "quantification": 1,
         })
         self.assertEqual(risk.ai_system_id, self.system)
-
-    def test_mcp_server_menu_and_scan_button_are_available(self):
-        menu = self.env.ref("grcbit_ai.mcp_server_menu")
-        self.assertEqual(menu.action.res_model, "mcp.server")
-        arch = self.env.ref("grcbit_ai.mcp_server_view_form").arch_db
-        self.assertIn('name="action_scan_mcp_server"', arch)

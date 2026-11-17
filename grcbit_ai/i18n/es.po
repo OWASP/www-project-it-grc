@@ -87,7 +87,8 @@ msgid "AI Use Case"
 msgstr "Caso de uso de IA"
 
 #. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__ai_use_case_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__use_case_ids
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_system_view_form
 msgid "AI Use Cases"
 msgstr "Casos de uso de IA"
 
@@ -616,7 +617,7 @@ msgid "Entire Organization"
 msgstr "Toda la organización"
 
 #. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__environment model:ir.model.fields,field_description:grcbit_ai.field_ai_host_mcp_connection__environment model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__environment
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__it_environment_id model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__environment
 msgid "Environment"
 msgstr "Entorno"
 
@@ -790,6 +791,8 @@ msgstr "IDE o herramienta de desarrollo"
 
 #. module: grcbit_ai
 #: model:ir.model,name:grcbit_ai.model_it_inventory
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__it_inventory_ids
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_system_view_form
 msgid "IT Inventory"
 msgstr "Inventario TI"
 
@@ -2097,7 +2100,7 @@ msgid "VPN or Private Access"
 msgstr "VPN o acceso privado"
 
 #. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__vendor model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__third_party_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__third_party_id model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__third_party_id
 msgid "Vendor"
 msgstr "Proveedor"
 
@@ -2170,6 +2173,7 @@ msgid "AI Integrations"
 msgstr "Integraciones de IA"
 
 #. module: grcbit_ai
+#: model:ir.ui.menu,name:grcbit_ai.ai_integration_menu_group
 msgid "Integrations"
 msgstr "Integraciones"
 
@@ -2194,6 +2198,7 @@ msgid "Applications"
 msgstr "Aplicaciones"
 
 #. module: grcbit_ai
+#: model:ir.ui.menu,name:grcbit_ai.ai_agent_menu_group
 msgid "Agents"
 msgstr "Agentes"
 
@@ -2216,6 +2221,37 @@ msgstr "Expuesto a Internet"
 #. module: grcbit_ai
 msgid "Business Justification"
 msgstr "Justificación de negocio"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__user_qty
+msgid "User Quantity"
+msgstr "Cantidad de usuarios"
+
+#. module: grcbit_ai
+#: code:addons/grcbit_ai/models/ai_architecture.py:0
+msgid "User Quantity cannot be negative."
+msgstr "La cantidad de usuarios no puede ser negativa."
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__business_process_ids
+msgid "Business Processes"
+msgstr "Procesos de negocio"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__mcp_connection_ids
+msgid "Agent MCP Connections"
+msgstr "Conexiones MCP de agentes"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__ai_app_ids
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_system_view_form
+msgid "Legacy AI Applications"
+msgstr "Aplicaciones de IA anteriores"
+
+#. module: grcbit_ai
+#: model:ir.model,name:grcbit_ai.model_ai_agent_mcp_connection
+msgid "AI Agent MCP Connection"
+msgstr "Conexión MCP de agente de IA"
 
 #. module: grcbit_ai
 msgid "MCP Tool"

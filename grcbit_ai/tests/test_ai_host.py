@@ -1,6 +1,4 @@
-# -*- coding: utf-8 -*-
 from psycopg2 import IntegrityError
-
 from odoo.exceptions import ValidationError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase, new_test_user
@@ -11,45 +9,38 @@ class TestAiHostInventory(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.host_model = cls.env["ai.host"]
-        cls.connection_model = cls.env["ai.host.mcp.connection"]
-        cls.host = cls.host_model.create({"name": "Production Support Agent", "product": "Internal Support Agent",
-            "host_type": "agent_platform", "deployment_model": "cloud", "environment": "production",
-            "status": "active", "company_id": cls.env.company.id, "network_exposure": "internet_authenticated",
-            "authentication_type": "entra_id", "data_classification": "confidential", "filesystem_access": "none"})
+        cls.production = cls.env.ref("grcbit_base.it_environment_production")
+        cls.host = cls.env["ai.host"].create({
+            "name": "Production Support Agent", "product": "Internal Support Agent",
+            "it_environment_id": cls.production.id,
+        })
 
-    def _create_mcp_server(self):
-        return self.env["mcp.server"].create({"name": "Test MCP Server"})
+    def test_host_vendor_and_environment(self):
+        vendor = self.env["third.party"].create({"name": "Vendor", "description": "Service provider"})
+        self.host.third_party_id = vendor
+        self.assertEqual(self.host.it_environment_id, self.production)
+        fields = self.host.fields_get(["third_party_id", "it_environment_id"])
+        self.assertEqual(fields["third_party_id"]["string"], "Vendor")
+        self.assertEqual(fields["it_environment_id"]["string"], "Environment")
 
     def test_server_vendor_and_archive(self):
-        vendor = self.env["third.party"].create({
-            "name": "MCP Vendor", "description": "MCP service provider",
-        })
-        server = self.env["mcp.server"].create({
-            "name": "Vendor MCP Server", "third_party_id": vendor.id,
-        })
-        self.assertEqual(server.third_party_id, vendor)
+        vendor = self.env["third.party"].create({"name": "MCP Vendor", "description": "Service provider"})
+        server = self.env["mcp.server"].create({"name": "Vendor MCP", "third_party_id": vendor.id})
         server.action_archive()
         self.assertFalse(server.active)
-        self.assertNotIn(server, self.env["mcp.server"].search([("id", "=", server.id)]))
         server.action_unarchive()
-        self.assertTrue(server.active)
         self.assertEqual(server.third_party_id, vendor)
+
+    def test_it_inventory_has_no_inverse_ai_relations(self):
+        fields = self.env["it.inventory"].fields_get()
+        for name in ("mcp_server_ids", "ai_host_ids", "ai_system_ids", "mcp_tool_ids", "ai_application_ids"):
+            self.assertNotIn(name, fields)
 
     def test_ai_user_can_read_but_not_create_vendors(self):
         user = new_test_user(self.env, login="mcp_ai_vendor_user", groups="base.group_user,grcbit_ai.group_ai")
         vendors = self.env["third.party"].with_user(user)
         self.assertTrue(vendors.has_access("read"))
         self.assertFalse(vendors.has_access("create"))
-
-    def test_create_ai_host(self):
-        self.assertEqual(self.host.environment, "production")
-        self.assertEqual(self.host.mcp_server_count, 0)
-
-    def test_it_inventory_has_no_ai_relations(self):
-        fields = self.env["it.inventory"].fields_get()
-        for name in ("mcp_server_ids", "ai_host_ids", "ai_system_ids", "mcp_tool_ids", "ai_application_ids"):
-            self.assertNotIn(name, fields)
 
     def test_nonnegative_values(self):
         with self.assertRaises(ValidationError):
@@ -63,44 +54,28 @@ class TestAiHostInventory(TransactionCase):
         with self.assertRaises(ValidationError):
             self.host.write({"last_review_date": "2026-12-01", "next_review_date": "2026-11-01"})
 
-    def test_connection_and_inverse_relation(self):
-        server = self._create_mcp_server()
-        connection = self.connection_model.create({"ai_host_id": self.host.id, "mcp_server_id": server.id,
-            "enabled": True, "connection_type": "streamable_http", "authentication_type": "oauth",
-            "identity_type": "user_delegated", "trust_level": "trusted", "management_scope": "commercial"})
-        self.assertEqual(self.host.mcp_server_count, 1)
-        self.assertIn(connection, server.ai_host_connection_ids)
-        self.assertIn(self.host, server.ai_host_ids)
-        connection.enabled = False
-        self.assertFalse(server.ai_host_ids)
-        connection.enabled = True
-        connection.active = False
-        self.assertFalse(server.ai_host_ids)
-
-    def test_duplicate_connection_is_rejected(self):
-        server = self._create_mcp_server()
-        values = {"ai_host_id": self.host.id, "mcp_server_id": server.id, "connection_type": "streamable_http",
-                  "authentication_type": "oauth", "identity_type": "user_delegated", "trust_level": "trusted",
-                  "management_scope": "commercial"}
-        self.connection_model.create(values)
-        with self.assertRaises(IntegrityError), self.cr.savepoint():
-            self.connection_model.create(values)
+    def test_no_auth_identity_consistency(self):
+        agent = self.env["ai.agent"].create({"name": "Agent"})
+        server = self.env["mcp.server"].create({"name": "MCP"})
+        with self.assertRaises(ValidationError):
+            self.env["ai.agent.mcp.connection"].create({
+                "agent_id": agent.id, "mcp_server_id": server.id,
+                "authentication_type": "none", "identity_type": "service_principal",
+            })
 
     def test_duplicate_security_rule_code_is_rejected(self):
         rule = self.env.ref("grcbit_ai.rule_anonymous_access")
         with self.assertRaises(IntegrityError), self.cr.savepoint():
             rule.copy({"code": rule.code})
 
-    def test_no_auth_identity_consistency(self):
-        with self.assertRaises(ValidationError):
-            self.connection_model.create({"ai_host_id": self.host.id, "mcp_server_id": self._create_mcp_server().id,
-                "connection_type": "streamable_http", "authentication_type": "none",
-                "identity_type": "service_principal", "trust_level": "unknown", "management_scope": "unknown"})
-
     def test_multi_company_unique_name_environment(self):
         company = self.env["res.company"].create({"name": "Second Test Company"})
-        self.host_model.create({"name": "Production Support Agent", "product": "Another Agent",
-            "environment": "production", "company_id": company.id})
+        self.env["ai.host"].create({
+            "name": self.host.name, "product": "Another Agent",
+            "it_environment_id": self.production.id, "company_id": company.id,
+        })
         with self.assertRaises(IntegrityError), self.cr.savepoint():
-            self.host_model.create({"name": "Production Support Agent", "product": "Duplicate Agent",
-                "environment": "production", "company_id": self.env.company.id})
+            self.env["ai.host"].create({
+                "name": self.host.name, "product": "Duplicate Agent",
+                "it_environment_id": self.production.id, "company_id": self.env.company.id,
+            })

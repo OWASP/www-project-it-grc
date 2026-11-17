@@ -11,7 +11,7 @@ class AiHost(models.Model):
     _rec_name = "name"
     _check_company_auto = True
     _name_environment_unique = models.Constraint(
-        "UNIQUE(name, environment, company_id)",
+        "UNIQUE(name, it_environment_id, company_id)",
         "An AI Host with the same name and environment already exists in this company.",
     )
 
@@ -24,14 +24,16 @@ class AiHost(models.Model):
         ("web", "Web AI Application"), ("mobile", "Mobile AI Application"),
         ("server", "Server-Side AI Application"), ("agent_platform", "AI Agent Platform"),
         ("custom", "Custom AI Application"), ("other", "Other")]], required=True, default="custom", tracking=True)
-    vendor = fields.Char(index=True)
+    third_party_id = fields.Many2one("third.party", string="Vendor", ondelete="set null", tracking=True)
     product = fields.Char(required=True, index=True)
     version = fields.Char()
     deployment_model = fields.Selection([("saas", "SaaS"), ("cloud", "Private Cloud"),
         ("on_premise", "On-Premises"), ("desktop_local", "Local Desktop"),
         ("hybrid", "Hybrid"), ("other", "Other")], required=True, default="saas", tracking=True)
-    environment = fields.Selection([("development", "Development"), ("test", "Test"),
-        ("staging", "Staging"), ("production", "Production")], required=True, default="development", tracking=True)
+    it_environment_id = fields.Many2one(
+        "it.environment", string="Environment", ondelete="restrict", required=True, tracking=True,
+        default=lambda self: self.env.ref("grcbit_base.it_environment_development", raise_if_not_found=False),
+    )
     status = fields.Selection([("draft", "Draft"), ("active", "Active"), ("restricted", "Restricted"),
         ("suspended", "Suspended"), ("retired", "Retired")], required=True, default="draft", tracking=True)
     owner_id = fields.Many2one("hr.employee", string="Business Owner", tracking=True)
@@ -86,40 +88,10 @@ class AiHost(models.Model):
     incident_response_defined = fields.Boolean()
     last_review_date = fields.Date()
     next_review_date = fields.Date()
-    mcp_connection_ids = fields.One2many("ai.host.mcp.connection", "ai_host_id", string="MCP Connections")
-    mcp_server_count = fields.Integer(compute="_compute_mcp_metrics", store=True)
-    enabled_mcp_server_count = fields.Integer(compute="_compute_mcp_metrics", store=True)
-    critical_mcp_server_count = fields.Integer(compute="_compute_mcp_metrics", store=True)
-    high_mcp_server_count = fields.Integer(compute="_compute_mcp_metrics", store=True)
     risk_score = fields.Float(readonly=True, default=0.0, tracking=True)
     risk_level = fields.Selection([("unknown", "Unknown"), ("low", "Low"), ("medium", "Medium"),
         ("high", "High"), ("critical", "Critical")], default="unknown", readonly=True, tracking=True)
     attack_surface_summary = fields.Text(readonly=True)
-    # Existing module relationships retained.
-    llm_model_ids = fields.Many2many("llm.model", string="LLM Models")
-    mcp_client_capability_ids = fields.One2many("mcp.client.capability", "ai_host_id", string="MCP Client Capabilities")
-    ai_app_ids = fields.One2many("ai.app", "ai_host_id", string="AI Applications")
-    ai_use_case_ids = fields.One2many("ai.use.case", "ai_host_id", string="AI Use Cases")
-
-    @api.depends("mcp_connection_ids.active", "mcp_connection_ids.enabled", "mcp_connection_ids.mcp_server_id",
-                 "mcp_connection_ids.mcp_server_id.risk_level")
-    def _compute_mcp_metrics(self):
-        for host in self:
-            active = host.mcp_connection_ids.filtered("active")
-            servers = active.mapped("mcp_server_id")
-            enabled = active.filtered("enabled").mapped("mcp_server_id")
-            host.mcp_server_count = len(servers)
-            host.enabled_mcp_server_count = len(enabled)
-            host.critical_mcp_server_count = len(enabled.filtered(lambda server: server.risk_level == "critical"))
-            host.high_mcp_server_count = len(enabled.filtered(lambda server: server.risk_level == "high"))
-
-    def action_open_mcp_connections(self):
-        self.ensure_one()
-        action = self.env["ir.actions.actions"]._for_xml_id("grcbit_ai.action_ai_host_mcp_connection")
-        action["domain"] = [("ai_host_id", "=", self.id)]
-        action["context"] = {"default_ai_host_id": self.id, "search_default_enabled": 1}
-        return action
-
     @api.constrains("estimated_users", "retention_days", "agent_count")
     def _check_nonnegative_values(self):
         for record in self:
@@ -163,7 +135,6 @@ class McpClientCapability(models.Model):
     name = fields.Char(required=True)
     description = fields.Text()
     active = fields.Boolean(default=True)
-    ai_host_id = fields.Many2one('ai.host', required=True, ondelete='cascade')
 
 
 class AiApp(models.Model):
@@ -174,7 +145,6 @@ class AiApp(models.Model):
     name = fields.Char(required=True)
     description = fields.Text()
     active = fields.Boolean(default=True)
-    ai_host_id = fields.Many2one('ai.host', required=True, ondelete='cascade')
 
 
 class AiUseCase(models.Model):
@@ -184,4 +154,7 @@ class AiUseCase(models.Model):
     _inherit = ['mail.thread', 'mail.activity.mixin']
     name = fields.Char(required=True)
     description = fields.Text()
-    ai_host_id = fields.Many2one('ai.host', required=True, ondelete='cascade')
+    business_process_ids = fields.Many2many(
+        'business.process', 'ai_use_case_business_process_rel', 'use_case_id',
+        'business_process_id', string='Business Processes',
+    )

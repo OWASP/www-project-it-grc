@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo><data>
     <record id="rule_ai_host_company" model="ir.rule"><field name="name">AI Host: company isolation</field><field name="model_id" ref="model_ai_host"/><field name="domain_force">[("company_id", "in", company_ids)]</field><field name="groups" eval="[(4, ref('group_ai')), (4, ref('group_ai_admin'))]"/></record>
-    <record id="rule_ai_host_mcp_connection_company" model="ir.rule"><field name="name">AI Host MCP Connection: company isolation</field><field name="model_id" ref="model_ai_host_mcp_connection"/><field name="domain_force">[("company_id", "in", company_ids)]</field><field name="groups" eval="[(4, ref('group_ai')), (4, ref('group_ai_admin'))]"/></record>
 </data></odoo>
