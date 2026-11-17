@@ -105,3 +105,39 @@ test("the five-level heat map fits in a short desktop viewport before its filter
     expect(table.getBoundingClientRect().bottom <= dashboard.getBoundingClientRect().bottom).toBe(true);
     expect(queryOne("select[name='company']").options.length).toBe(2);
 });
+
+test("risk heat map does not collapse in an Odoo action with many compliance versions", async () => {
+    allowTranslations();
+    const orm = {
+        async call(model) {
+            if (model === "risk.factor") {
+                return {
+                    options: { classifications: [], assessment_types: [], company_risks: [] },
+                    levels: Array.from({ length: 5 }, (_, i) => ({ id: i + 1, name: `Level ${i + 1}` })),
+                    counts: [],
+                    total: 0,
+                };
+            }
+            return {
+                options: [],
+                rows: Array.from({ length: 12 }, (_, i) => ({
+                    id: i + 1, name: `Version ${i + 1}`, percentage: 50, covered: 1, total: 2,
+                })),
+            };
+        },
+    };
+    await mountWithCleanup(ExecutiveDashboard, {
+        env: { services: { orm, notification: { add() {} } } },
+        noMainContainer: true,
+    });
+
+    const dashboard = queryOne(".o_grc_dashboard");
+    dashboard.style.cssText = "display: flex; flex-direction: column; width: 811px; height: 595px";
+    const scroll = queryOne(".table-responsive");
+    const table = queryOne(".o_grc_heatmap");
+    expect(scroll.getBoundingClientRect().height >= table.getBoundingClientRect().height).toBe(true);
+    expect(scroll.getBoundingClientRect().height > 0).toBe(true);
+    expect(dashboard.scrollHeight > dashboard.clientHeight).toBe(true);
+    dashboard.scrollTop = dashboard.scrollHeight;
+    expect(dashboard.scrollTop > 0).toBe(true);
+});
