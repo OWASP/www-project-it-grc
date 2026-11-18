@@ -33,6 +33,7 @@ class TestAiArchitecture(TransactionCase):
         })
         self.assertEqual(self.system.host_ids, host)
         self.assertIn(mcp_integration, self.system.integration_ids)
+        self.assertFalse(self.env["ai.system"]._fields["integration_ids"].check_company)
         self.assertEqual(self.system.knowledge_source_ids, source)
         agent.write({
             "llm_model_line_ids": [(0, 0, {

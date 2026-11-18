@@ -43,7 +43,7 @@ class AiSystem(models.Model):
     )
     integration_ids = fields.Many2many(
         "ai.integration", "ai_system_integration_rel", "system_id", "integration_id",
-        string="Integrations", check_company=True,
+        string="Integrations",
     )
     use_case_ids = fields.Many2many(
         "ai.use.case", "ai_system_use_case_rel", "system_id", "use_case_id",
