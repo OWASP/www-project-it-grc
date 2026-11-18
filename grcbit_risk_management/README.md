@@ -20,6 +20,9 @@ constraints while legacy records are incomplete; update the module again after
 completing them. New records and changes to either required field are validated
 even before the database constraints can be applied.
 
+Risk factors link directly to CVE records in the **CVE** tab. Use **Open CVE**
+to view a related vulnerability's details.
+
 Organizational profiles centralize context, issues, stakeholders, requirements,
 objectives, products/services, strategic risks and links to existing asset
 catalogs. Submit a profile for review and approve it from its form; reopening a

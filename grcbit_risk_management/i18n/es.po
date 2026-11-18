@@ -2610,7 +2610,6 @@ msgstr "Relevancia de eventos de amenaza"
 #. module: grcbit_risk_management
 #: model:ir.actions.act_window,name:grcbit_risk_management.cve_action
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_common_vulnerability_exposure__cveId
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor_vulnerability_management__cve_id
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_cve
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.cve_formview_inh
 msgid "CVE"
@@ -2633,39 +2632,14 @@ msgid "CVE Search Wizard"
 msgstr "Asistente de búsqueda de CVE"
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor_vulnerability_management__cvss_score_3
-msgid "CVSS-3 Score"
-msgstr "Puntaje CVSS-3"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor_vulnerability_management__cvss_string_3
-msgid "CVSS-3 Vector"
-msgstr "Vector CVSS-3"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor_vulnerability_management__vulnerability_status__closed
-msgid "Closed"
-msgstr "Cerrado"
-
-#. module: grcbit_risk_management
 #: model:ir.model,name:grcbit_risk_management.model_common_vulnerability_exposure
 msgid "Common Vulnerability Exposure"
 msgstr "Exposición de vulnerabilidad común"
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor_vulnerability_management__vulnerability_status__confirmed
-msgid "Confirmed"
-msgstr "Confirmado"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor_vulnerability_management__detection_date
-msgid "Detection Date"
-msgstr "Fecha de detección"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor_vulnerability_management__detection_source
-msgid "Detection Source"
-msgstr "Fuente de detección"
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__common_vulnerability_exposure_ids
+msgid "CVEs"
+msgstr "CVEs"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_common_vulnerability_exposure__date_download
@@ -2693,79 +2667,9 @@ msgid "IT Component"
 msgstr "Componente de TI"
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor_vulnerability_management__detection_source__internal_audit
-msgid "Internal Audit"
-msgstr "Auditoría interna"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor_vulnerability_management__vulnerability_status__in_progress
-msgid "Mitigation in Progress"
-msgstr "Mitigación en curso"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor_vulnerability_management__vulnerability_status__new
-msgid "New/Identified"
-msgstr "Nuevo/Identificado"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor_vulnerability_management__vulnerability_status__patch_available
-msgid "Patch Available"
-msgstr "Parche disponible"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor_vulnerability_management__detection_source__pentest
-msgid "Pentest"
-msgstr "Pentest"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor_vulnerability_management__vulnerability_status__remediated
-msgid "Remediated"
-msgstr "Remediado"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor_vulnerability_management__vulnerability_status__reopened
-msgid "Reopened"
-msgstr "Reabierto"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor_vulnerability_management__vulnerability_status__risk_assessed
-msgid "Risk Assessed"
-msgstr "Riesgo evaluado"
-
-#. module: grcbit_risk_management
-#: model:ir.model,name:grcbit_risk_management.model_risk_factor_vulnerability_management
-msgid "Risk Factor Vulnerability Management"
-msgstr "Gestión de vulnerabilidades del factor de riesgo"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor_vulnerability_management__detection_source__scanning
-msgid "Scanning"
-msgstr "Escaneo"
-
-#. module: grcbit_risk_management
 #: model:ir.model.constraint,message:grcbit_risk_management.constraint_common_vulnerability_exposure_unique_cveId
 msgid "The CVE already exists."
 msgstr "El CVE ya existe."
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor_vulnerability_management__vulnerability_status__under_review
-msgid "Under Review"
-msgstr "En revisión"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor_vulnerability_management__detection_source__user_report
-msgid "User Report"
-msgstr "Reporte de usuario"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor_vulnerability_management__vulnerability_name
-msgid "Vulnerability Name"
-msgstr "Nombre de la vulnerabilidad"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor_vulnerability_management__vulnerability_status
-msgid "Vulnerability Status"
-msgstr "Estado de la vulnerabilidad"
 
 #. module: grcbit_risk_management
 #: model:impact.level,name:grcbit_risk_management.impact_level_1
@@ -3334,3 +3238,13 @@ msgstr "Seleccione un componente del inventario TI."
 #: code:addons/grcbit_risk_management/models/vulnerability.py:0
 msgid "The CVE service returned a record without a CVE ID."
 msgstr "El servicio CVE devolvió un registro sin identificador CVE."
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.cve_formview_inh
+msgid "Open CVE"
+msgstr "Abrir CVE"
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/wizard/cvss_calculator.py:0
+msgid "Open the CVSS calculator from a risk factor."
+msgstr "Abra la calculadora CVSS desde un factor de riesgo."

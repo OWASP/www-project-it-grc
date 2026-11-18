@@ -31,7 +31,13 @@ class RiskFactorInh(models.Model):
     third_party_id = fields.Many2one('third.party', string='Third Party')
     score = fields.Float(string="Score", digits=(1,1))
     vector = fields.Char(string="Vector")
-    common_vulnerability_exposure_ids = fields.One2many('risk.factor.vulnerability.management', 'risk_factor_id', string='Risk Factor')
+    common_vulnerability_exposure_ids = fields.Many2many(
+        'common.vulnerability.exposure',
+        'risk_factor_common_vulnerability_exposure_rel',
+        'risk_factor_id',
+        'vulnerability_id',
+        string='CVEs',
+    )
 
 
 class ThirdParty(models.Model):

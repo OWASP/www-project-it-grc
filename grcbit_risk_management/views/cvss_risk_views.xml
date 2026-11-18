@@ -62,15 +62,5 @@
         </xpath>
       </field>
     </record>
-    <record id="cve_list_cvss_calculator_button" model="ir.ui.view">
-      <field name="name">cve.list.cvss.calculator.button</field>
-      <field name="model">risk.factor</field>
-      <field name="inherit_id" ref="grcbit_risk_management.cve_formview_inh"/>
-      <field name="arch" type="xml">
-        <xpath expr="//field[@name='common_vulnerability_exposure_ids']/list/field[@name='cve_id']" position="before">
-          <button type="action" name="%(cvss_calculator_action)d" class="btn-primary" string="CVSS Calculator"/>
-        </xpath>
-      </field>
-    </record>
   </data>
 </odoo>
