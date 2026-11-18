@@ -182,7 +182,7 @@
                                 <field name="technical_owner_id"/>
                             </group>
                             <group>
-                                <field name="active"/>
+                                <field name="active" invisible="1"/>
                                 <field name="description"/>
                             </group>
                         </group>

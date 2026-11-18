@@ -36,6 +36,14 @@ The risk filters are below the heat map so the matrix stays visible on shorter s
 
 ## **Asset Management**
 
+The Risk Register button on a business process, IT inventory item or vendor
+shows risk factors directly linked through the corresponding field. It does not
+infer risks from related assets or strategic risks. New risks opened from the
+button default to that record and assessment type. Existing links remain in
+effect if the assessment type is changed; the risk form displays populated
+links even when they do not match the selected type, so they can be reviewed
+or removed.
+
 Assets that enable the organization to achieve business purposes are identified and managed consistent with their relative importance to organizational objectives and the organization’s risk strategy.
 
 Understanding the organization’s assets (e.g., data, hardware, software, systems, facilities, services, people), suppliers, and related cybersecurity risks enables an organization to prioritize its efforts consistent with its risk management strategy and the mission needs.

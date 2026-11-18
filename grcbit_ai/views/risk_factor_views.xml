@@ -7,7 +7,7 @@
         <field name="priority">99</field>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='it_inventory_id']" position="attributes">
-                <attribute name="invisible">risk_assessment_type in ('process', 'vendor', 'ai_system')</attribute>
+                <attribute name="invisible">risk_assessment_type in ('process', 'vendor', 'ai_system') and not it_inventory_id</attribute>
             </xpath>
             <xpath expr="//field[@name='it_inventory_id']" position="after">
                 <field name="ai_system_id" invisible="risk_assessment_type != 'ai_system'"

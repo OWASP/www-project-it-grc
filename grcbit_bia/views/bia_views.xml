@@ -149,10 +149,10 @@
   </record>
   <record id="action_grc_bia_analysis" model="ir.actions.act_window"><field name="name">Business Impact Analyses</field><field name="res_model">grc.bia.analysis</field><field name="view_mode">list,form</field></record>
   <record id="view_bia_category_list" model="ir.ui.view"><field name="name">bia.category.list</field><field name="model">grc.bia.impact.category</field><field name="arch" type="xml">
-    <list><field name="name"/><field name="code"/><field name="company_id" groups="base.group_multi_company"/><field name="requires_financial_value"/></list>
+    <list><field name="sequence" widget="handle"/><field name="name"/><field name="code"/><field name="company_id" groups="base.group_multi_company"/><field name="requires_financial_value"/></list>
   </field></record>
   <record id="view_bia_category_form" model="ir.ui.view"><field name="name">bia.category.form</field><field name="model">grc.bia.impact.category</field><field name="arch" type="xml">
-    <form><sheet><group><field name="name"/><field name="code"/><field name="company_id" groups="base.group_multi_company"/><field name="description"/><field name="guidance"/><field name="sequence"/><field name="requires_financial_value"/><field name="active"/></group></sheet></form>
+    <form><sheet><group><field name="name"/><field name="code"/><field name="company_id" groups="base.group_multi_company"/><field name="description"/><field name="guidance"/><field name="requires_financial_value"/><field name="active" invisible="1"/></group></sheet></form>
   </field></record>
   <record id="action_bia_categories" model="ir.actions.act_window"><field name="name">Impact Categories</field><field name="res_model">grc.bia.impact.category</field><field name="view_mode">list,form</field></record>
   <record id="view_bia_action_list" model="ir.ui.view"><field name="name">bia.action.list</field><field name="model">grc.bia.action</field><field name="arch" type="xml">
