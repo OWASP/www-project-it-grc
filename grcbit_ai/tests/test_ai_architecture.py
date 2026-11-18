@@ -1,5 +1,5 @@
 from lxml import etree
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
@@ -83,6 +83,24 @@ class TestAiArchitecture(TransactionCase):
         self.assertNotIn("it_component_ids", self.system._fields)
         with self.assertRaises(ValidationError):
             self.system.user_qty = -1
+
+    def test_shared_agent_and_company_specific_assets(self):
+        agent = self.env["ai.agent"].create({"name": "Shared agent"})
+        self.assertNotIn("company_id", agent._fields)
+        self.assertFalse(self.env["ai.system"]._fields["agent_ids"].check_company)
+        other_company = self.env["res.company"].create({"name": "Other AI company"})
+        other_system = self.env["ai.system"].create({
+            "name": "Other company system", "company_id": other_company.id,
+        })
+        self.system.agent_ids = [(4, agent.id)]
+        other_system.agent_ids = [(4, agent.id)]
+        self.assertIn(agent, self.system.agent_ids & other_system.agent_ids)
+
+        application = self.env["ai.application"].create({
+            "name": "Other company application", "company_id": other_company.id,
+        })
+        with self.assertRaises(UserError), self.cr.savepoint():
+            self.system.application_ids = [(4, application.id)]
 
     def test_integration_uses_the_replacement_schema(self):
         agent = self.env["ai.agent"].create({"name": "Agent"})

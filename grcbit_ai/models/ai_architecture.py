@@ -35,7 +35,7 @@ class AiSystem(models.Model):
     )
     agent_ids = fields.Many2many(
         "ai.agent", "ai_system_agent_rel", "system_id", "agent_id",
-        string="AI Agents", check_company=True,
+        string="AI Agents",
     )
     host_ids = fields.Many2many(
         "ai.host", "ai_system_host_rel", "system_id", "host_id",
