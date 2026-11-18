@@ -15,7 +15,7 @@ class TestAiArchitecture(TransactionCase):
         application = self.env["ai.application"].create({"name": "Application"})
         agent = self.env["ai.agent"].create({"name": "Agent"})
         host = self.env["ai.host"].create({"name": "Host", "product": "Test"})
-        integration = self.env["ai.integration"].create({"name": "Integration"})
+        integration = self.env["ai.integration"].create({"name": "Integration", "agent_id": agent.id})
         source = self.env["ai.knowledge.source"].create({"name": "Knowledge"})
         llm = self.env["llm.model"].create({"name": "Model"})
         server = self.env["mcp.server"].create({"name": "MCP"})
@@ -32,11 +32,18 @@ class TestAiArchitecture(TransactionCase):
         self.assertEqual(self.system.host_ids, host)
         self.assertIn(mcp_integration, self.system.integration_ids)
         self.assertEqual(self.system.knowledge_source_ids, source)
+        agent.write({
+            "llm_model_ids": [(4, llm.id)],
+            "llm_model_description": "Used for support responses",
+        })
+        self.assertEqual(agent.llm_model_ids, llm)
+        self.assertEqual(agent.llm_model_description, "Used for support responses")
+        self.assertTrue(self.env["ai.agent"]._fields["llm_model_ids"].type == "many2many")
         for model, names in {
             "ai.host": ("ai_system_id", "vendor", "environment"),
             "ai.application": ("ai_system_id", "ai_host_id", "agent_ids"),
             "ai.agent": ("ai_system_id", "ai_host_id", "application_ids", "integration_ids"),
-            "ai.integration": ("ai_system_id", "ai_application_id", "ai_agent_id"),
+            "ai.integration": ("ai_system_id", "ai_application_id", "ai_agent_id", "business_process_ids", "notes"),
             "mcp.server": ("ai_host_ids", "ai_host_connection_ids"),
         }.items():
             for name in names:
@@ -119,11 +126,21 @@ class TestAiArchitecture(TransactionCase):
         for xml_id in ("ai_agent_view_form", "ai_knowledge_source_view_form"):
             arch = etree.fromstring(self.env.ref("grcbit_ai.%s" % xml_id).arch_db)
             self.assertTrue(arch.xpath("//field[@name='description' and @string='Description']"))
-        self.assertEqual(self.env.ref("grcbit_ai.ai_integration_menu").parent_id,
-                         self.env.ref("grcbit_ai.mcp_menu_group"))
-        self.assertEqual(self.env.ref("grcbit_ai.ai_agent_mcp_connection_menu").parent_id,
-                         self.env.ref("grcbit_ai.mcp_menu_group"))
+        self.assertEqual(self.env.ref("grcbit_ai.ai_integration_menu").name, "Integrations")
+        self.assertFalse(self.env.ref("grcbit_ai.ai_agent_mcp_connection_menu", raise_if_not_found=False))
+        self.assertEqual(self.env.ref("grcbit_ai.llm_model_menu").parent_id,
+                         self.env.ref("grcbit_ai.ai_agent_menu_group"))
         self.assertEqual(self.env.ref("grcbit_ai.mcp_menu_group").name, "MCP & Integration")
+
+    def test_agent_llm_tab_and_integration_agent_requirement(self):
+        arch = etree.fromstring(self.env.ref("grcbit_ai.ai_agent_view_form").arch_db)
+        self.assertTrue(arch.xpath("//page[@name='llm_models']/field[@name='llm_model_ids']"))
+        self.assertTrue(arch.xpath("//page[@name='llm_models']/field[@name='llm_model_description']"))
+        integration_arch = etree.fromstring(self.env.ref("grcbit_ai.ai_integration_view_form").arch_db)
+        agent_field = integration_arch.xpath("//field[@name='agent_id']")[0]
+        self.assertEqual(agent_field.get("required"), "1")
+        self.assertIsNone(agent_field.get("invisible"))
+        self.assertTrue(self.env["ai.integration"]._fields["agent_id"].required)
 
     def test_llm_model_has_no_self_reference(self):
         self.assertNotIn("base_model_id", self.env["llm.model"]._fields)

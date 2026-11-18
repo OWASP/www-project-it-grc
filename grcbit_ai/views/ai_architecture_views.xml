@@ -189,93 +189,17 @@
                             </group>
                         </group>
                         <group><field name="description" string="Description"/></group>
-                        </sheet>
-                    <chatter/>
-                </form>
-            </field>
-        </record>
-
-        <record id="ai_agent_mcp_connection_view_list" model="ir.ui.view">
-            <field name="name">ai.integration.mcp.list</field>
-            <field name="model">ai.integration</field>
-            <field name="arch" type="xml">
-                <list string="Agent MCP Integrations">
-                    <field name="agent_id"/>
-                    <field name="mcp_server_id"/>
-                    <field name="enabled"/>
-                    <field name="connection_type"/>
-                    <field name="authentication_type"/>
-                    <field name="identity_type"/>
-                    <field name="trust_level"/>
-                </list>
-            </field>
-        </record>
-        <record id="ai_agent_mcp_connection_view_form" model="ir.ui.view">
-            <field name="name">ai.integration.mcp.form</field>
-            <field name="model">ai.integration</field>
-            <field name="arch" type="xml">
-                <form string="Agent MCP Integration">
-                    <sheet>
-                        <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
-                        <field name="active" invisible="1"/>
-                        <div class="oe_title">
-                            <h1>
-                                <field name="name"/>
-                            </h1>
-                        </div>
-                        <group>
-                            <group>
-                                <field name="agent_id" required="integration_type == 'mcp'"/>
-                                <field name="mcp_server_id" required="integration_type == 'mcp'"/>
-                                <field name="integration_type" invisible="1"/>
-                                <field name="enabled"/>
-                            </group>
-                            <group>
-                                <field name="company_id" groups="base.group_multi_company"/>
-                            </group>
-                        </group>
-                        <group><field name="description" string="Description"/></group>
                         <notebook>
-                            <page string="Connection &amp; Identity">
-                                <group>
-                                    <field name="connection_type"/>
-                                    <field name="authentication_type"/>
-                                    <field name="identity_type"/>
-                                    <field name="trust_level"/>
-                                    <field name="management_scope"/>
-                                    <field name="credentials_stored_locally"/>
-                                    <field name="secrets_manager_used"/>
-                                </group>
-                            </page>
-                            <page string="Permissions">
-                                <group>
-                                    <field name="allowed_tool_ids" widget="many2many_tags" domain="[('server_id', '=', mcp_server_id)]"/>
-                                    <field name="allow_read"/>
-                                    <field name="allow_write"/>
-                                    <field name="allow_delete"/>
-                                    <field name="allow_execute"/>
-                                    <field name="allow_export"/>
-                                    <field name="tool_allowlist_enforced"/>
-                                    <field name="human_approval_required"/>
-                                    <field name="allowed_tools"/>
-                                    <field name="blocked_tools"/>
-                                </group>
-                            </page>
-                            <page string="Exposure &amp; Data">
-                                <group>
-                                    <field name="sensitive_data_access"/>
-                                    <field name="production_access"/>
-                                    <field name="cross_boundary_access"/>
-                                    <field name="logging_enabled"/>
-                                    <field name="last_review_date"/>
-                                </group>
-                            </page>
-                            <page string="Approval &amp; Notes">
-                                <group>
-                                    <field name="approved_by_id"/>
-                                    <field name="approval_date"/>
-                                </group>
-                                <group><field name="notes" string="Notes"/></group>
+                            <page name="llm_models" string="LLM Models">
+                                <field name="llm_model_ids">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="provider"/>
+                                        <field name="version"/>
+                                        <field name="hosting_type"/>
+                                    </list>
+                                </field>
+                                <field name="llm_model_description" string="LLM Model Description"/>
                             </page>
                         </notebook>
                     </sheet>
@@ -310,14 +234,14 @@
                         <group>
                             <group>
                                 <field name="integration_type"/>
+                                <field name="agent_id"/>
                                 <field name="third_party_id"/>
                                 <field name="target_it_inventory_id"/>
                                 <field name="data_classification_id"/>
                                 <field name="human_approval_required"/>
                             </group>
                             <group>
-                                <field name="agent_id" invisible="integration_type != 'mcp'"
-                                       required="integration_type == 'mcp'"/>
+                                <field name="agent_id" required="1"/>
                                 <field name="mcp_server_id" invisible="integration_type != 'mcp'"
                                        required="integration_type == 'mcp'"/>
                                 <field name="enabled" invisible="integration_type != 'mcp'"/>
@@ -358,11 +282,7 @@
                                     <field name="approval_date"/>
                                 </group>
                             </page>
-                            <page string="Business Processes" invisible="integration_type == 'mcp'">
-                                <field name="business_process_ids" widget="many2many_tags"/>
-                            </page>
                         </notebook>
-                        <group><field name="notes" string="Notes"/></group>
                     </sheet>
                     <chatter/>
                 </form>
@@ -467,14 +387,6 @@
             <field name="view_mode">list,form</field>
             <field name="group_ids" eval="[(4, ref('group_ai'))]"/>
         </record>
-        <record id="ai_agent_mcp_connection_action" model="ir.actions.act_window">
-            <field name="name">Agent MCP Assignments</field>
-            <field name="res_model">ai.integration</field>
-            <field name="view_mode">list,form</field>
-            <field name="domain">[('integration_type', '=', 'mcp')]</field>
-            <field name="context">{'default_integration_type': 'mcp'}</field>
-            <field name="group_ids" eval="[(4, ref('group_ai'))]"/>
-        </record>
         <record id="ai_integration_action" model="ir.actions.act_window">
             <field name="name">AI Integrations</field>
             <field name="res_model">ai.integration</field>
@@ -500,8 +412,6 @@
                   action="ai_application_action" sequence="6" groups="grcbit_ai.group_ai"/>
         <menuitem id="ai_agent_menu" name="AI Agents" parent="ai_agent_menu_group"
                   action="ai_agent_action" sequence="7" groups="grcbit_ai.group_ai"/>
-        <menuitem id="ai_agent_mcp_connection_menu" name="Agent MCP Assignments" parent="mcp_menu_group"
-                  action="ai_agent_mcp_connection_action" sequence="8" groups="grcbit_ai.group_ai"/>
         <menuitem id="ai_integration_menu" name="Integrations" parent="mcp_menu_group"
                   action="ai_integration_action" sequence="9" groups="grcbit_ai.group_ai"/>
         <menuitem id="ai_knowledge_source_menu" name="Knowledge Sources" parent="mcp_server_menu_root"

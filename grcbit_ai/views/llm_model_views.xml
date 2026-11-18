@@ -49,7 +49,7 @@
         </record>
 
         <menuitem id="llm_model_menu" name="LLM Models"
-                  parent="mcp_server_menu_root" action="llm_model_action"
+                  parent="ai_agent_menu_group" action="llm_model_action"
                   sequence="30" groups="grcbit_ai.group_ai"/>
     </data>
 </odoo>

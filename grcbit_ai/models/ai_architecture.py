@@ -156,6 +156,11 @@ class AiAgent(models.Model):
         required=True, default="supervised", tracking=True,
     )
     human_approval_required = fields.Boolean(default=True, tracking=True)
+    llm_model_ids = fields.Many2many(
+        "llm.model", "ai_agent_llm_model_rel", "agent_id", "llm_model_id",
+        string="LLM Models",
+    )
+    llm_model_description = fields.Text(string="LLM Model Description")
 
 
 class AiIntegration(models.Model):
@@ -179,7 +184,9 @@ class AiIntegration(models.Model):
     )
     third_party_id = fields.Many2one("third.party", ondelete="set null", tracking=True)
     target_it_inventory_id = fields.Many2one("it.inventory", ondelete="restrict", index=True, tracking=True)
-    agent_id = fields.Many2one("ai.agent", ondelete="cascade", check_company=True, index=True, tracking=True)
+    agent_id = fields.Many2one(
+        "ai.agent", required=True, ondelete="cascade", check_company=True, index=True, tracking=True,
+    )
     mcp_server_id = fields.Many2one("mcp.server", ondelete="restrict", index=True, tracking=True)
     enabled = fields.Boolean(default=True, tracking=True)
     allowed_tool_ids = fields.Many2many(
@@ -233,10 +240,6 @@ class AiIntegration(models.Model):
     last_review_date = fields.Date()
     approved_by_id = fields.Many2one("hr.employee", string="Approved By", tracking=True)
     approval_date = fields.Date()
-    business_process_ids = fields.Many2many(
-        "business.process", "ai_integration_business_process_rel", "integration_id",
-        "business_process_id", string="Business Processes",
-    )
     data_classification_id = fields.Many2one("data.classification", ondelete="set null", tracking=True)
     authentication_method = fields.Selection(
         [("none", "None"), ("oauth", "OAuth"), ("api_key", "API Key"),
@@ -244,7 +247,6 @@ class AiIntegration(models.Model):
         required=True, default="unknown", tracking=True,
     )
     human_approval_required = fields.Boolean(default=True, tracking=True)
-    notes = fields.Text()
 
     @api.constrains("integration_type", "agent_id", "mcp_server_id", "allowed_tool_ids")
     def _check_mcp_connection(self):
