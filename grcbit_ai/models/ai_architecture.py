@@ -156,114 +156,243 @@ class AiAgent(models.Model):
         required=True, default="supervised", tracking=True,
     )
     human_approval_required = fields.Boolean(default=True, tracking=True)
-    llm_model_ids = fields.Many2many(
-        "llm.model", "ai_agent_llm_model_rel", "agent_id", "llm_model_id",
-        string="LLM Models",
+    llm_model_line_ids = fields.One2many(
+        "ai.agent.llm.model", "agent_id", string="LLM Models",
     )
-    llm_model_description = fields.Text(string="LLM Model Description")
+    integration_ids = fields.One2many(
+        "ai.integration", "agent_id", string="Integrations",
+    )
+
+
+class AiAgentLlmModel(models.Model):
+    _name = "ai.agent.llm.model"
+    _description = "AI Agent LLM Model"
+    _order = "agent_id, llm_model_id"
+
+    agent_id = fields.Many2one(
+        "ai.agent", string="AI Agent", required=True, ondelete="cascade", index=True,
+    )
+    llm_model_id = fields.Many2one(
+        "llm.model", string="LLM Model", required=True, ondelete="restrict", index=True,
+    )
+    description = fields.Text(
+        string="Description",
+        help="Describe how this AI Agent uses the selected LLM model.",
+    )
+
+    _sql_constraints = [
+        (
+            "agent_llm_model_unique",
+            "unique(agent_id, llm_model_id)",
+            "An LLM model can only be linked once to the same AI Agent.",
+        ),
+    ]
 
 
 class AiIntegration(models.Model):
     _name = "ai.integration"
-    _description = "AI Integration"
+    _description = "AI Agent Integration"
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "name"
-    _check_company_auto = True
 
-    name = fields.Char(required=True, index=True, tracking=True)
-    description = fields.Text()
-    active = fields.Boolean(default=True, tracking=True)
-    company_id = fields.Many2one(
-        "res.company", required=True, default=lambda self: self.env.company, index=True,
+    # Identification
+    name = fields.Char(
+        string="Integration Name",
+        required=True,
+        index=True,
+        tracking=True,
+        help=(
+            "Descriptive name used to identify the integration. "
+            "Examples: Odoo MCP Connection, Salesforce REST API, "
+            "or ServiceNow Connector."
+        ),
     )
-    integration_type = fields.Selection(
-        [("api", "API"), ("database", "Database"), ("file", "File System"),
-         ("identity", "Identity Provider"), ("messaging", "Messaging"),
-         ("mcp", "MCP"), ("other", "Other")],
-        required=True, default="api", tracking=True,
+    description = fields.Text(
+        string="Description",
+        help=(
+            "High-level description of how the AI Agent uses this "
+            "integration and the capability it provides."
+        ),
     )
-    third_party_id = fields.Many2one("third.party", ondelete="set null", tracking=True)
-    target_it_inventory_id = fields.Many2one("it.inventory", ondelete="restrict", index=True, tracking=True)
+    active = fields.Boolean(
+        string="Active",
+        default=True,
+        tracking=True,
+        help="Indicates whether this integration is currently active.",
+    )
+
+    # Source
     agent_id = fields.Many2one(
-        "ai.agent", required=True, ondelete="cascade", check_company=True, index=True, tracking=True,
+        "ai.agent",
+        string="AI Agent",
+        required=True,
+        ondelete="cascade",
+        index=True,
+        tracking=True,
+        help=(
+            "AI Agent that uses this integration to access an external "
+            "system, service, tool, data source, or other capability."
+        ),
     )
-    mcp_server_id = fields.Many2one("mcp.server", ondelete="restrict", index=True, tracking=True)
-    enabled = fields.Boolean(default=True, tracking=True)
-    allowed_tool_ids = fields.Many2many(
-        "mcp.server.tool", "ai_integration_mcp_tool_rel", "integration_id", "tool_id",
-        string="Allowed Tools",
-        help="An explicit allowlist; an empty list grants no tools to this Agent.",
+
+    # Connection Type
+    integration_type = fields.Selection(
+        [
+            ("mcp", "MCP"),
+            ("rest_api", "REST API"),
+            ("graphql", "GraphQL"),
+            ("soap", "SOAP"),
+            ("sdk", "SDK"),
+            ("database", "Database"),
+            ("connector", "Connector"),
+            ("plugin", "Plugin"),
+            ("function_calling", "Function Calling"),
+            ("webhook", "Webhook"),
+            ("message_queue", "Message Queue"),
+            ("a2a", "Agent-to-Agent"),
+            ("file", "File / File System"),
+            ("other", "Other"),
+        ],
+        string="Integration Type",
+        required=True,
+        tracking=True,
+        help=(
+            "Technology or mechanism used by the AI Agent to communicate "
+            "with the external component."
+        ),
     )
-    connection_type = fields.Selection(
-        [("streamable_http", "Streamable HTTP"), ("stdio", "STDIO"),
-         ("legacy_sse", "Legacy HTTP + SSE"), ("other", "Other")],
-        required=True, default="streamable_http", tracking=True,
+
+    # Destination
+    mcp_server_id = fields.Many2one(
+        "mcp.server",
+        string="MCP Server",
+        ondelete="restrict",
+        tracking=True,
+        help=(
+            "MCP Server used by this integration. Select this field only "
+            "for MCP integrations. Endpoint, transport, protocol, tools, "
+            "resources, prompts and scan results are maintained in the "
+            "MCP Server record and must not be duplicated here."
+        ),
+    )
+    target_it_inventory_id = fields.Many2one(
+        "it.inventory",
+        string="Target System",
+        ondelete="restrict",
+        tracking=True,
+        help=(
+            "Enterprise application, service, database, platform, or "
+            "technology asset accessed through this integration."
+        ),
+    )
+
+    # Purpose
+    purpose = fields.Text(
+        string="Purpose",
+        help=(
+            "Business or operational purpose of the integration. "
+            "Describe what the AI Agent uses this connection for."
+        ),
+    )
+
+    # Access
+    access_level = fields.Selection(
+        [
+            ("read", "Read Only"),
+            ("read_write", "Read and Write"),
+            ("execute", "Execute Actions"),
+            ("privileged", "Privileged"),
+            ("custom", "Custom"),
+            ("unknown", "Unknown"),
+        ],
+        string="Access Level",
+        required=True,
+        default="unknown",
+        tracking=True,
+        help=(
+            "Highest level of access available to the AI Agent through "
+            "this integration. This is a high-level classification and "
+            "does not replace detailed permissions maintained by the "
+            "target system or MCP Server."
+        ),
+    )
+    custom_access_description = fields.Text(
+        string="Custom Access Description",
+        help=(
+            "Describe the effective access when the predefined access "
+            "levels do not adequately represent this integration."
+        ),
+    )
+
+    # Identity and Authentication
+    identity_type = fields.Selection(
+        [
+            ("user_delegated", "User Delegated"),
+            ("agent_identity", "Agent Identity"),
+            ("service_account", "Service Account"),
+            ("application_identity", "Application Identity"),
+            ("shared_identity", "Shared Identity"),
+            ("anonymous", "Anonymous"),
+            ("unknown", "Unknown"),
+        ],
+        string="Identity Type",
+        required=True,
+        default="unknown",
+        tracking=True,
+        help=(
+            "Type of identity used when the AI Agent accesses the target. "
+            "This identifies whether actions run with the user's permissions "
+            "or with an independent technical identity."
+        ),
     )
     authentication_type = fields.Selection(
-        [("none", "None"), ("oauth", "OAuth"), ("bearer", "Bearer Token"),
-         ("api_key", "API Key"), ("client_certificate", "Client Certificate"),
-         ("environment_secret", "Environment Secret"), ("service_account", "Service Account"),
-         ("other", "Other"), ("unknown", "Unknown")],
-        required=True, default="unknown", tracking=True,
+        [
+            ("oauth", "OAuth / OIDC"),
+            ("api_key", "API Key"),
+            ("certificate", "Certificate"),
+            ("managed_identity", "Managed Identity"),
+            ("service_account", "Service Account Credentials"),
+            ("basic", "Basic Authentication"),
+            ("none", "None"),
+            ("other", "Other"),
+            ("unknown", "Unknown"),
+        ],
+        string="Authentication Type",
+        default="unknown",
+        tracking=True,
+        help=(
+            "Authentication mechanism used by the integration. "
+            "Do not store credentials, passwords, API keys, tokens, "
+            "private certificates, or other secrets in this record."
+        ),
     )
-    identity_type = fields.Selection(
-        [("user_delegated", "Delegated User Identity"), ("shared_account", "Shared Account"),
-         ("service_principal", "Service Principal"), ("application_identity", "Application Identity"),
-         ("local_user", "Local Operating System User"), ("anonymous", "Anonymous"), ("unknown", "Unknown")],
-        required=True, default="unknown", tracking=True,
-    )
-    trust_level = fields.Selection(
-        [("untrusted", "Untrusted"), ("limited", "Limited Trust"), ("trusted", "Trusted"),
-         ("internal", "Internally Managed"), ("unknown", "Unknown")],
-        required=True, default="unknown", tracking=True,
-    )
-    management_scope = fields.Selection(
-        [("internal", "Internally Developed"), ("managed_service", "Managed Service"),
-         ("commercial", "Commercial Third Party"), ("open_source", "Open Source"),
-         ("community", "Community Maintained"), ("unknown", "Unknown")],
-        required=True, default="unknown",
-    )
-    allow_read = fields.Boolean(default=True)
-    allow_write = fields.Boolean(default=False, tracking=True)
-    allow_delete = fields.Boolean(default=False, tracking=True)
-    allow_execute = fields.Boolean(default=False, tracking=True)
-    allow_export = fields.Boolean(default=False, tracking=True)
-    allowed_tools = fields.Text()
-    blocked_tools = fields.Text()
-    tool_allowlist_enforced = fields.Boolean(default=False, tracking=True)
-    sensitive_data_access = fields.Boolean(default=False, tracking=True)
-    production_access = fields.Boolean(default=False, tracking=True)
-    cross_boundary_access = fields.Boolean(default=False, tracking=True)
-    credentials_stored_locally = fields.Boolean(default=False, tracking=True)
-    secrets_manager_used = fields.Boolean(default=False)
-    logging_enabled = fields.Boolean(default=False, tracking=True)
-    last_review_date = fields.Date()
-    approved_by_id = fields.Many2one("hr.employee", string="Approved By", tracking=True)
-    approval_date = fields.Date()
-    data_classification_id = fields.Many2one("data.classification", ondelete="set null", tracking=True)
-    authentication_method = fields.Selection(
-        [("none", "None"), ("oauth", "OAuth"), ("api_key", "API Key"),
-         ("service_account", "Service Account"), ("other", "Other"), ("unknown", "Unknown")],
-        required=True, default="unknown", tracking=True,
-    )
-    human_approval_required = fields.Boolean(default=True, tracking=True)
 
-    @api.constrains("integration_type", "agent_id", "mcp_server_id", "allowed_tool_ids")
-    def _check_mcp_connection(self):
-        for record in self:
-            if record.integration_type == "mcp" and (not record.agent_id or not record.mcp_server_id):
-                raise ValidationError(_("MCP integrations require an AI Agent and an MCP Server."))
-            if any(tool.server_id != record.mcp_server_id for tool in record.allowed_tool_ids):
-                raise ValidationError(_("Allowed tools must belong to the MCP Server selected by this integration."))
-
-    @api.constrains("integration_type", "authentication_type", "identity_type")
-    def _check_anonymous_identity(self):
-        for record in self:
-            if (
-                record.integration_type == "mcp" and record.authentication_type == "none"
-                and record.identity_type not in ("anonymous", "unknown")
-            ):
-                raise ValidationError(_("A connection without authentication should use Anonymous or Unknown as its execution identity."))
+    # Execution Context
+    production_access = fields.Boolean(
+        string="Production Access",
+        default=False,
+        tracking=True,
+        help=(
+            "Indicates whether the AI Agent can access or perform actions "
+            "against production systems through this integration."
+        ),
+    )
+    human_approval_required = fields.Boolean(
+        string="Human Approval Required",
+        default=False,
+        tracking=True,
+        help=(
+            "Indicates whether human approval is required before the "
+            "AI Agent can perform actions through this integration."
+        ),
+    )
+    notes = fields.Text(
+        string="Notes",
+        help=(
+            "Additional information about the integration that is not "
+            "captured by the structured fields."
+        ),
+    )
 
 
 class AiKnowledgeSource(models.Model):

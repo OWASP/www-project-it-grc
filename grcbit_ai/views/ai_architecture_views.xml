@@ -191,15 +191,62 @@
                         <group><field name="description" string="Description"/></group>
                         <notebook>
                             <page name="llm_models" string="LLM Models">
-                                <field name="llm_model_ids">
-                                    <list>
-                                        <field name="name"/>
-                                        <field name="provider"/>
-                                        <field name="version"/>
-                                        <field name="hosting_type"/>
+                                <field name="llm_model_line_ids">
+                                    <list editable="bottom">
+                                        <field name="llm_model_id"/>
+                                        <field name="description"/>
                                     </list>
+                                    <form>
+                                        <group>
+                                            <field name="llm_model_id"/>
+                                            <field name="description"/>
+                                        </group>
+                                    </form>
                                 </field>
-                                <field name="llm_model_description" string="LLM Model Description"/>
+                            </page>
+                            <page name="integrations" string="Integrations">
+                                <field name="integration_ids" context="{'default_agent_id': id}">
+                                    <list editable="bottom">
+                                        <field name="name"/>
+                                        <field name="integration_type"/>
+                                        <field name="access_level"/>
+                                        <field name="identity_type"/>
+                                        <field name="production_access"/>
+                                        <field name="human_approval_required"/>
+                                    </list>
+                                    <form string="AI Agent Integration">
+                                        <sheet>
+                                            <widget name="web_ribbon" title="Archived"
+                                                    bg_color="text-bg-danger" invisible="active"/>
+                                            <field name="active" invisible="1"/>
+                                            <div class="oe_title">
+                                                <h1><field name="name"/></h1>
+                                            </div>
+                                            <group>
+                                                <group>
+                                                    <field name="agent_id" readonly="1"/>
+                                                    <field name="integration_type"/>
+                                                    <field name="mcp_server_id"
+                                                           invisible="integration_type != 'mcp'"/>
+                                                    <field name="target_it_inventory_id"/>
+                                                    <field name="purpose"/>
+                                                </group>
+                                                <group>
+                                                    <field name="access_level"/>
+                                                    <field name="custom_access_description"/>
+                                                    <field name="identity_type"/>
+                                                    <field name="authentication_type"/>
+                                                    <field name="production_access"/>
+                                                    <field name="human_approval_required"/>
+                                                </group>
+                                            </group>
+                                            <group>
+                                                <field name="description"/>
+                                                <field name="notes"/>
+                                            </group>
+                                        </sheet>
+                                    </form>
+                                </field>
                             </page>
                         </notebook>
                     </sheet>
@@ -216,9 +263,10 @@
                     <field name="name"/>
                     <field name="integration_type"/>
                     <field name="agent_id" optional="hide"/>
-                    <field name="mcp_server_id" optional="hide"/>
-                    <field name="third_party_id"/>
-                    <field name="data_classification_id"/>
+                    <field name="target_it_inventory_id"/>
+                    <field name="access_level"/>
+                    <field name="identity_type"/>
+                    <field name="production_access"/>
                 </list>
             </field>
         </record>
@@ -228,61 +276,30 @@
             <field name="arch" type="xml">
                 <form string="AI Integration">
                     <sheet>
-                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
-                    <field name="active" invisible="1"/>
+                        <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                        <field name="active" invisible="1"/>
                         <div class="oe_title"><h1><field name="name"/></h1></div>
                         <group>
                             <group>
                                 <field name="integration_type"/>
-                                <field name="agent_id"/>
-                                <field name="third_party_id"/>
+                                <field name="agent_id" required="1"/>
+                                <field name="mcp_server_id"
+                                       invisible="integration_type != 'mcp'"/>
                                 <field name="target_it_inventory_id"/>
-                                <field name="data_classification_id"/>
-                                <field name="human_approval_required"/>
+                                <field name="purpose"/>
                             </group>
                             <group>
-                                <field name="agent_id" required="1"/>
-                                <field name="mcp_server_id" invisible="integration_type != 'mcp'"
-                                       required="integration_type == 'mcp'"/>
-                                <field name="enabled" invisible="integration_type != 'mcp'"/>
-                                <field name="connection_type" invisible="integration_type != 'mcp'"/>
-                                <field name="authentication_type" invisible="integration_type != 'mcp'"/>
-                                <field name="identity_type" invisible="integration_type != 'mcp'"/>
-                                <field name="trust_level" invisible="integration_type != 'mcp'"/>
-                                <field name="management_scope" invisible="integration_type != 'mcp'"/>
-                                <field name="authentication_method" invisible="integration_type == 'mcp'"/>
+                                <field name="access_level"/>
+                                <field name="custom_access_description"
+                                       invisible="access_level != 'custom'"/>
+                                <field name="identity_type"/>
+                                <field name="authentication_type"/>
+                                <field name="production_access"/>
+                                <field name="human_approval_required"/>
                             </group>
                         </group>
-                        <group><field name="description" string="Description"/></group>
-                        <notebook>
-                            <page string="MCP Permissions" invisible="integration_type != 'mcp'">
-                                <group>
-                                    <field name="allowed_tool_ids" widget="many2many_tags"
-                                           domain="[('server_id', '=', mcp_server_id)]"/>
-                                    <field name="allow_read"/>
-                                    <field name="allow_write"/>
-                                    <field name="allow_delete"/>
-                                    <field name="allow_execute"/>
-                                    <field name="allow_export"/>
-                                    <field name="tool_allowlist_enforced"/>
-                                    <field name="allowed_tools"/>
-                                    <field name="blocked_tools"/>
-                                </group>
-                            </page>
-                            <page string="MCP Exposure &amp; Data" invisible="integration_type != 'mcp'">
-                                <group>
-                                    <field name="sensitive_data_access"/>
-                                    <field name="production_access"/>
-                                    <field name="cross_boundary_access"/>
-                                    <field name="credentials_stored_locally"/>
-                                    <field name="secrets_manager_used"/>
-                                    <field name="logging_enabled"/>
-                                    <field name="last_review_date"/>
-                                    <field name="approved_by_id"/>
-                                    <field name="approval_date"/>
-                                </group>
-                            </page>
-                        </notebook>
+                        <group><field name="description"/></group>
+                        <group><field name="notes"/></group>
                     </sheet>
                     <chatter/>
                 </form>
@@ -412,7 +429,7 @@
                   action="ai_application_action" sequence="6" groups="grcbit_ai.group_ai"/>
         <menuitem id="ai_agent_menu" name="AI Agents" parent="ai_agent_menu_group"
                   action="ai_agent_action" sequence="7" groups="grcbit_ai.group_ai"/>
-        <menuitem id="ai_integration_menu" name="Integrations" parent="mcp_menu_group"
+        <menuitem id="ai_integration_menu" name="Integrations" parent="ai_agent_menu_group"
                   action="ai_integration_action" sequence="9" groups="grcbit_ai.group_ai"/>
         <menuitem id="ai_knowledge_source_menu" name="Knowledge Sources" parent="mcp_server_menu_root"
                   action="ai_knowledge_source_action" sequence="10" groups="grcbit_ai.group_ai"/>

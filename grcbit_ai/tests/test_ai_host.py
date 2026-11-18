@@ -54,15 +54,15 @@ class TestAiHostInventory(TransactionCase):
         with self.assertRaises(ValidationError):
             self.host.write({"last_review_date": "2026-12-01", "next_review_date": "2026-11-01"})
 
-    def test_no_auth_identity_consistency(self):
+    def test_integration_can_use_the_new_authentication_fields(self):
         agent = self.env["ai.agent"].create({"name": "Agent"})
         server = self.env["mcp.server"].create({"name": "MCP"})
-        with self.assertRaises(ValidationError):
-            self.env["ai.integration"].create({
-                "name": "Invalid MCP", "integration_type": "mcp",
-                "agent_id": agent.id, "mcp_server_id": server.id,
-                "authentication_type": "none", "identity_type": "service_principal",
-            })
+        integration = self.env["ai.integration"].create({
+            "name": "MCP integration", "integration_type": "mcp",
+            "agent_id": agent.id, "mcp_server_id": server.id,
+            "authentication_type": "none", "identity_type": "service_account",
+        })
+        self.assertEqual(integration.identity_type, "service_account")
 
     def test_duplicate_security_rule_code_is_rejected(self):
         rule = self.env.ref("grcbit_ai.rule_anonymous_access")
