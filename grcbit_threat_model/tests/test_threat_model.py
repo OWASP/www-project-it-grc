@@ -1,10 +1,146 @@
 # -*- coding: utf-8 -*-
+from odoo.exceptions import ValidationError
 from odoo.tests import TransactionCase
 from odoo.tools import file_open
 from odoo.tools.translate import PoFileReader
 
 
+CATALOG_MODELS = (
+    "grcbit.threat.applicability",
+    "grcbit.threat.framework",
+    "grcbit.threat.reference",
+    "grcbit.threat.component",
+    "grcbit.threat.source",
+    "grcbit.threat.event",
+    "grcbit.threat.scenario",
+    "grcbit.threat.scenario.step",
+)
+
+
 class TestThreatModel(TransactionCase):
+    def test_seed_catalog_and_internal_relations(self):
+        expected_counts = (4, 10, 99, 18, 7, 107, 24, 97)
+        for model_name, expected_count in zip(CATALOG_MODELS, expected_counts):
+            model = self.env[model_name]
+            self.assertEqual(model.search_count([]), expected_count)
+            for field in model._fields.values():
+                if field.name in {
+                    "id",
+                    "display_name",
+                    "__last_update",
+                    "create_uid",
+                    "create_date",
+                    "write_uid",
+                    "write_date",
+                }:
+                    continue
+                if field.type in ("many2one", "one2many", "many2many", "reference"):
+                    self.assertTrue(
+                        field.comodel_name.startswith("grcbit.threat."),
+                        "%s.%s has an external relation" % (model_name, field.name),
+                    )
+
+    def test_risk_factor_integration_is_limited_and_maps_process(self):
+        model = self.env["risk.factor"]
+        self.assertEqual(
+            model._fields["threat_event_ids"].comodel_name, "grcbit.threat.event"
+        )
+        self.assertEqual(
+            model._fields["threat_scenario_ids"].comodel_name,
+            "grcbit.threat.scenario",
+        )
+        self.assertEqual(
+            model._fields["risk_assessment_type"].selection,
+            [
+                ("it_system", "IT System"),
+                ("process", "Process"),
+                ("vendor", "Vendor"),
+                ("ai_system", "AI System"),
+            ],
+        )
+
+        risk = model.new({"risk_assessment_type": "process"})
+        self.assertEqual(risk.threat_applicability_code, "processes")
+        risk.risk_assessment_type = "ai_system"
+        self.assertEqual(risk.threat_applicability_code, "ai_system")
+
+    def test_risk_factor_rejects_non_applicable_catalog_entries(self):
+        event = self.env.ref("grcbit_threat_model.event_ai_adv_001")
+        risk = self.env["risk.factor"].new({
+            "risk_assessment_type": "process",
+            "threat_event_ids": [(6, 0, event.ids)],
+        })
+        with self.assertRaises(ValidationError):
+            risk._check_threat_catalog_applicability()
+
+    def test_only_the_two_internal_catalog_relations_are_added(self):
+        risk_fields = self.env["risk.factor"]._fields
+        self.assertEqual(
+            risk_fields["threat_event_ids"].comodel_name, "grcbit.threat.event"
+        )
+        self.assertEqual(
+            risk_fields["threat_scenario_ids"].comodel_name,
+            "grcbit.threat.scenario",
+        )
+        self.assertTrue(risk_fields["threat_event_ids"].help)
+        self.assertTrue(risk_fields["threat_scenario_ids"].help)
+        self.assertTrue(risk_fields["threat_applicability_code"].help)
+        self.assertTrue(risk_fields["risk_assessment_type"].help)
+
+    def test_every_catalog_field_has_help(self):
+        for model_name in CATALOG_MODELS:
+            for field_name, field in self.env[model_name]._fields.items():
+                if field_name in {
+                    "id",
+                    "display_name",
+                    "__last_update",
+                    "create_uid",
+                    "create_date",
+                    "write_uid",
+                    "write_date",
+                }:
+                    continue
+                self.assertTrue(
+                    field.help,
+                    "%s.%s is missing field help" % (model_name, field_name),
+                )
+
+    def test_catalog_access_is_read_only(self):
+        for model_name in CATALOG_MODELS:
+            access = self.env["ir.model.access"].search([
+                ("model_id.model", "=", model_name),
+                ("group_id", "=", self.env.ref("base.group_user").id),
+            ])
+            self.assertTrue(access)
+            self.assertTrue(all(record.perm_read for record in access))
+            self.assertFalse(any(
+                record.perm_write or record.perm_create or record.perm_unlink
+                for record in access
+            ))
+
+    def test_views_and_actions_are_internal_and_read_only(self):
+        for model_name in CATALOG_MODELS:
+            views = self.env["ir.ui.view"].search([
+                ("model", "=", model_name),
+                ("type", "in", ("list", "form")),
+            ])
+            self.assertEqual(set(views.mapped("type")), {"list", "form"})
+            for view in views:
+                self.assertIn('create="0"', view.arch_db)
+                self.assertIn('edit="0"', view.arch_db)
+                self.assertIn('delete="0"', view.arch_db)
+
+        actions = self.env["ir.actions.act_window"].search([
+            ("id", "in", self.env["ir.model.data"].search([
+                ("module", "=", "grcbit_threat_model"),
+                ("model", "=", "ir.actions.act_window"),
+            ]).mapped("res_id")),
+        ])
+        self.assertTrue(actions)
+        self.assertTrue(all(
+            action.res_model.startswith("grcbit.threat.") for action in actions
+        ))
+
     def test_spanish_translations_are_importable(self):
         with file_open("grcbit_threat_model/i18n/es.po", "rb") as source:
             rows = list(PoFileReader(source))
@@ -15,37 +151,3 @@ class TestThreatModel(TransactionCase):
             and row["value"] == "Modelo de amenazas"
             for row in rows
         ))
-
-    def test_legacy_threat_access_loaded(self):
-        access = self.env.ref(
-            "grcbit_threat_model.access_taxonomy_threat_resource_group_risk_management"
-        )
-        self.assertEqual(access.model_id.model, "taxonomy.threat.resource")
-        self.assertEqual(access.group_id, self.env.ref("grcbit_base.group_risk_management"))
-        self.assertTrue(access.perm_read and access.perm_write and access.perm_create)
-
-    def test_seed_catalog_and_risk_factor_compatibility(self):
-        self.assertEqual(self.env["grcbit.threat.applicability"].search_count([]), 4)
-        self.assertEqual(self.env["grcbit.threat.component"].search_count([]), 18)
-        self.assertEqual(self.env["grcbit.threat.framework"].search_count([]), 10)
-        self.assertEqual(self.env["grcbit.threat.reference"].search_count([]), 99)
-        self.assertEqual(self.env["grcbit.threat.source"].search_count([]), 7)
-        self.assertEqual(self.env["grcbit.threat.event"].search_count([]), 107)
-        self.assertEqual(self.env["grcbit.threat.scenario"].search_count([]), 24)
-        self.assertEqual(self.env["grcbit.threat.scenario.step"].search_count([]), 97)
-
-        source = self.env["taxonomy.threat.resource"].create(
-            {"type_threat_source": "Test source"}
-        )
-        risk = self.env["risk.factor"].create({
-            "name": "Threat model compatibility test",
-            "consequence": "Test consequence",
-            "impact_level_id": self.env["impact.level"].search([], limit=1).id,
-            "probability_level_id": self.env["probability.level"].search([], limit=1).id,
-            "responsible": self.env["hr.employee"].create({"name": "Test owner"}).id,
-            "quantification": 1,
-            "risk_assessment_type": "process",
-            "taxonomy_threat_ids": source.id,
-        })
-        self.assertEqual(risk.threat_applicability_code, "processes")
-        self.assertEqual(risk.taxonomy_threat_ids, source)

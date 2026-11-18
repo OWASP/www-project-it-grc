@@ -1,5 +1,5 @@
 id,name,code,description,sequence,active
-applicability_it_system,IT System,it_system,"Threat events and scenarios applicable to information systems, applications, infrastructure, identities, interfaces, and data flows.",10,1
-applicability_processes,Processes,processes,"Threat events and scenarios applicable to business processes, operational workflows, human oversight, governance, and decision making.",20,1
-applicability_vendor,Vendor,vendor,"Threat events and scenarios applicable to suppliers, managed services, acquired models, dependencies, external platforms, and supply chains.",30,1
-applicability_ai_system,AI System,ai_system,"Threat events and scenarios applicable to AI, machine learning, generative AI, RAG, agentic systems, models, data, tools, and AI operations.",40,1
+applicability_it_system,IT System,it_system,"Internal applicability label for threat events and scenarios concerning information systems, applications, infrastructure, identities, interfaces, and data flows. This code does not link to an IT-system record.",10,1
+applicability_processes,Processes,processes,"Internal applicability label for threat events and scenarios concerning operational workflows, human oversight, governance, and decision making. The real risk-assessment value process maps to this label only for catalog filtering; no process record is linked.",20,1
+applicability_vendor,Vendor,vendor,"Internal applicability label for threat events and scenarios concerning supplier dependencies, managed services, external platforms, and supply chains. This code does not link to a supplier record.",30,1
+applicability_ai_system,AI System,ai_system,"Internal applicability label for threat events and scenarios concerning AI, machine learning, generative AI, RAG, agentic systems, models, data, tools, and AI operations. This code does not link to an AI-system record.",40,1

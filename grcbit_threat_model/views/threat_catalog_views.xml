@@ -4,106 +4,264 @@
     <field name="name">grcbit.threat.applicability.list</field>
     <field name="model">grcbit.threat.applicability</field>
     <field name="arch" type="xml">
-      <list><field name="sequence"/><field name="name"/><field name="code"/><field name="active"/></list>
+      <list create="0" edit="0" delete="0">
+        <field name="sequence"/><field name="name"/><field name="code"/><field name="active"/>
+      </list>
     </field>
   </record>
-  <record id="threat_component_list" model="ir.ui.view">
-    <field name="name">grcbit.threat.component.list</field>
-    <field name="model">grcbit.threat.component</field>
+  <record id="threat_applicability_form" model="ir.ui.view">
+    <field name="name">grcbit.threat.applicability.form</field>
+    <field name="model">grcbit.threat.applicability</field>
     <field name="arch" type="xml">
-      <list><field name="name"/><field name="code"/><field name="layer"/><field name="active"/></list>
+      <form create="0" edit="0" delete="0"><sheet><group>
+        <field name="name"/><field name="code"/><field name="sequence"/><field name="active"/>
+        <field name="description"/>
+      </group></sheet></form>
     </field>
   </record>
+
   <record id="threat_framework_list" model="ir.ui.view">
     <field name="name">grcbit.threat.framework.list</field>
     <field name="model">grcbit.threat.framework</field>
     <field name="arch" type="xml">
-      <list><field name="name"/><field name="code"/><field name="publisher"/><field name="version"/></list>
+      <list create="0" edit="0" delete="0">
+        <field name="name"/><field name="code"/><field name="publisher"/>
+        <field name="version"/><field name="publication_date"/><field name="active"/>
+      </list>
     </field>
   </record>
+  <record id="threat_framework_form" model="ir.ui.view">
+    <field name="name">grcbit.threat.framework.form</field>
+    <field name="model">grcbit.threat.framework</field>
+    <field name="arch" type="xml">
+      <form create="0" edit="0" delete="0"><sheet><group>
+        <group>
+          <field name="name"/><field name="code"/><field name="publisher"/>
+          <field name="version"/><field name="publication_date"/><field name="url"/>
+          <field name="active"/>
+        </group>
+        <field name="scope"/>
+      </group><notebook><page string="References">
+        <field name="reference_ids" readonly="1"><list create="0" edit="0" delete="0">
+          <field name="name"/><field name="code"/><field name="reference_type"/><field name="active"/>
+        </list></field>
+      </page></notebook></sheet></form>
+    </field>
+  </record>
+
   <record id="threat_reference_list" model="ir.ui.view">
     <field name="name">grcbit.threat.reference.list</field>
     <field name="model">grcbit.threat.reference</field>
     <field name="arch" type="xml">
-      <list><field name="name"/><field name="framework_id"/><field name="code"/><field name="reference_type"/></list>
+      <list create="0" edit="0" delete="0">
+        <field name="framework_id"/><field name="code"/><field name="name"/>
+        <field name="reference_type"/><field name="active"/>
+      </list>
     </field>
   </record>
+  <record id="threat_reference_form" model="ir.ui.view">
+    <field name="name">grcbit.threat.reference.form</field>
+    <field name="model">grcbit.threat.reference</field>
+    <field name="arch" type="xml">
+      <form create="0" edit="0" delete="0"><sheet><group>
+        <group>
+          <field name="name"/><field name="framework_id"/><field name="code"/>
+          <field name="reference_type"/><field name="url"/><field name="active"/>
+        </group>
+        <field name="description"/>
+      </group></sheet></form>
+    </field>
+  </record>
+
+  <record id="threat_component_list" model="ir.ui.view">
+    <field name="name">grcbit.threat.component.list</field>
+    <field name="model">grcbit.threat.component</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0">
+        <field name="name"/><field name="code"/><field name="layer"/><field name="active"/>
+      </list>
+    </field>
+  </record>
+  <record id="threat_component_form" model="ir.ui.view">
+    <field name="name">grcbit.threat.component.form</field>
+    <field name="model">grcbit.threat.component</field>
+    <field name="arch" type="xml">
+      <form create="0" edit="0" delete="0"><sheet><group>
+        <group>
+          <field name="name"/><field name="code"/><field name="layer"/>
+          <field name="active"/>
+        </group>
+        <field name="description"/>
+      </group></sheet></form>
+    </field>
+  </record>
+
   <record id="threat_source_list" model="ir.ui.view">
     <field name="name">grcbit.threat.source.list</field>
     <field name="model">grcbit.threat.source</field>
     <field name="arch" type="xml">
-      <list><field name="name"/><field name="code"/><field name="source_kind"/><field name="actor_type"/></list>
+      <list create="0" edit="0" delete="0">
+        <field name="name"/><field name="code"/><field name="source_kind"/><field name="actor_type"/>
+        <field name="default_capability_score"/><field name="default_intent_score"/>
+        <field name="default_targeting_score"/><field name="default_range_of_effect_score"/>
+        <field name="active"/>
+      </list>
     </field>
   </record>
+  <record id="threat_source_form" model="ir.ui.view">
+    <field name="name">grcbit.threat.source.form</field>
+    <field name="model">grcbit.threat.source</field>
+    <field name="arch" type="xml">
+      <form create="0" edit="0" delete="0"><sheet><group>
+        <group>
+          <field name="name"/><field name="code"/><field name="source_kind"/>
+          <field name="actor_type"/><field name="default_capability_score"/>
+          <field name="default_intent_score"/><field name="default_targeting_score"/>
+          <field name="default_range_of_effect_score"/><field name="active"/>
+        </group>
+        <field name="description"/>
+      </group></sheet></form>
+    </field>
+  </record>
+
   <record id="threat_event_list" model="ir.ui.view">
     <field name="name">grcbit.threat.event.list</field>
     <field name="model">grcbit.threat.event</field>
     <field name="arch" type="xml">
-      <list><field name="code"/><field name="name"/><field name="event_type"/><field name="tactic"/><field name="lifecycle_stage"/></list>
+      <list create="0" edit="0" delete="0">
+        <field name="code"/><field name="name"/><field name="event_type"/>
+        <field name="tactic"/><field name="lifecycle_stage"/><field name="relevance_default"/>
+        <field name="evidence_maturity"/><field name="active"/>
+      </list>
     </field>
   </record>
   <record id="threat_event_form" model="ir.ui.view">
     <field name="name">grcbit.threat.event.form</field>
     <field name="model">grcbit.threat.event</field>
     <field name="arch" type="xml">
-      <form><sheet><group>
-        <group><field name="name"/><field name="code"/><field name="event_type"/><field name="tactic"/><field name="lifecycle_stage"/></group>
-        <group><field name="applicability_ids" widget="many2many_tags"/><field name="component_ids" widget="many2many_tags"/><field name="reference_ids" widget="many2many_tags"/><field name="active"/></group>
-        <field name="description"/><field name="threat_action"/><field name="target"/><field name="preconditions"/>
-        <field name="immediate_consequence"/><field name="potential_impacts"/><field name="detection_signals"/><field name="recommended_controls"/>
-        <field name="relevance_default"/><field name="evidence_maturity"/>
+      <form create="0" edit="0" delete="0"><sheet><group>
+        <group>
+          <field name="name"/><field name="code"/><field name="event_type"/>
+          <field name="tactic"/><field name="lifecycle_stage"/>
+          <field name="relevance_default"/><field name="evidence_maturity"/><field name="active"/>
+        </group>
+        <group>
+          <field name="applicability_ids" widget="many2many_tags"/>
+          <field name="component_ids" widget="many2many_tags"/>
+          <field name="reference_ids" widget="many2many_tags"/>
+        </group>
+        <field name="description"/><field name="threat_action"/><field name="target"/>
+        <field name="preconditions"/><field name="immediate_consequence"/>
+        <field name="potential_impacts"/><field name="detection_signals"/>
+        <field name="recommended_controls"/>
       </group></sheet></form>
     </field>
   </record>
+
   <record id="threat_scenario_list" model="ir.ui.view">
     <field name="name">grcbit.threat.scenario.list</field>
     <field name="model">grcbit.threat.scenario</field>
     <field name="arch" type="xml">
-      <list><field name="code"/><field name="name"/><field name="scenario_type"/><field name="active"/></list>
+      <list create="0" edit="0" delete="0">
+        <field name="code"/><field name="name"/><field name="scenario_type"/>
+        <field name="active"/>
+      </list>
     </field>
   </record>
   <record id="threat_scenario_form" model="ir.ui.view">
     <field name="name">grcbit.threat.scenario.form</field>
     <field name="model">grcbit.threat.scenario</field>
     <field name="arch" type="xml">
-      <form><sheet><group>
-        <group><field name="name"/><field name="code"/><field name="scenario_type"/><field name="applicability_ids" widget="many2many_tags"/></group>
-        <group><field name="component_ids" widget="many2many_tags"/><field name="reference_ids" widget="many2many_tags"/><field name="active"/></group>
-        <field name="description"/><field name="entry_condition"/><field name="assumptions"/><field name="trust_boundaries"/>
-        <field name="expected_outcome"/><field name="business_impacts"/><field name="detection_strategy"/><field name="response_strategy"/>
-        <field name="step_ids"><list editable="bottom"><field name="sequence"/><field name="name"/><field name="event_id"/><field name="description"/><field name="transition_condition"/><field name="trust_boundary"/><field name="expected_evidence"/></list></field>
+      <form create="0" edit="0" delete="0"><sheet><group>
+        <group>
+          <field name="name"/><field name="code"/><field name="scenario_type"/>
+          <field name="applicability_ids" widget="many2many_tags"/>
+          <field name="component_ids" widget="many2many_tags"/>
+          <field name="reference_ids" widget="many2many_tags"/><field name="active"/>
+        </group>
+        <field name="description"/><field name="entry_condition"/><field name="assumptions"/>
+        <field name="trust_boundaries"/><field name="expected_outcome"/>
+        <field name="business_impacts"/><field name="detection_strategy"/>
+        <field name="response_strategy"/>
+        <field name="step_ids" readonly="1"><list create="0" edit="0" delete="0">
+          <field name="sequence"/><field name="name"/><field name="event_id"/>
+          <field name="description"/><field name="transition_condition"/>
+          <field name="trust_boundary"/><field name="expected_evidence"/>
+        </list></field>
       </group></sheet></form>
     </field>
   </record>
 
-  <record id="threat_event_action" model="ir.actions.act_window">
-    <field name="name">Threat Events</field><field name="res_model">grcbit.threat.event</field><field name="view_mode">list,form</field>
+  <record id="threat_scenario_step_list" model="ir.ui.view">
+    <field name="name">grcbit.threat.scenario.step.list</field>
+    <field name="model">grcbit.threat.scenario.step</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0">
+        <field name="scenario_id"/><field name="sequence"/><field name="name"/>
+        <field name="event_id"/>
+      </list>
+    </field>
   </record>
-  <record id="threat_scenario_action" model="ir.actions.act_window">
-    <field name="name">Threat Scenarios</field><field name="res_model">grcbit.threat.scenario</field><field name="view_mode">list,form</field>
-  </record>
-  <record id="threat_source_action" model="ir.actions.act_window">
-    <field name="name">Threat Sources</field><field name="res_model">grcbit.threat.source</field><field name="view_mode">list,form</field>
-  </record>
-  <record id="threat_component_action" model="ir.actions.act_window">
-    <field name="name">Threat Components</field><field name="res_model">grcbit.threat.component</field><field name="view_mode">list,form</field>
-  </record>
-  <record id="threat_framework_action" model="ir.actions.act_window">
-    <field name="name">Threat Frameworks</field><field name="res_model">grcbit.threat.framework</field><field name="view_mode">list,form</field>
-  </record>
-  <record id="threat_reference_action" model="ir.actions.act_window">
-    <field name="name">Threat References</field><field name="res_model">grcbit.threat.reference</field><field name="view_mode">list,form</field>
-  </record>
-  <record id="threat_applicability_action" model="ir.actions.act_window">
-    <field name="name">Threat Applicabilities</field><field name="res_model">grcbit.threat.applicability</field><field name="view_mode">list,form</field>
+  <record id="threat_scenario_step_form" model="ir.ui.view">
+    <field name="name">grcbit.threat.scenario.step.form</field>
+    <field name="model">grcbit.threat.scenario.step</field>
+    <field name="arch" type="xml">
+      <form create="0" edit="0" delete="0"><sheet><group>
+        <field name="scenario_id"/><field name="sequence"/><field name="name"/>
+        <field name="event_id"/><field name="description"/><field name="transition_condition"/>
+        <field name="trust_boundary"/><field name="expected_evidence"/>
+      </group></sheet></form>
+    </field>
   </record>
 
-  <menuitem id="menu_threat_model_catalog" name="Threat Model Catalog" parent="grcbit_risk_management.menu_risk_metric" sequence="22"/>
-  <menuitem id="menu_threat_events" name="Threat Events" parent="menu_threat_model_catalog" action="threat_event_action" sequence="10"/>
-  <menuitem id="menu_threat_scenarios" name="Threat Scenarios" parent="menu_threat_model_catalog" action="threat_scenario_action" sequence="20"/>
-  <menuitem id="menu_threat_sources" name="Threat Sources" parent="menu_threat_model_catalog" action="threat_source_action" sequence="30"/>
-  <menuitem id="menu_threat_components" name="Threat Components" parent="menu_threat_model_catalog" action="threat_component_action" sequence="40"/>
-  <menuitem id="menu_threat_frameworks" name="Threat Frameworks" parent="menu_threat_model_catalog" action="threat_framework_action" sequence="50"/>
-  <menuitem id="menu_threat_references" name="Threat References" parent="menu_threat_model_catalog" action="threat_reference_action" sequence="60"/>
-  <menuitem id="menu_threat_applicabilities" name="Threat Applicabilities" parent="menu_threat_model_catalog" action="threat_applicability_action" sequence="70"/>
+  <record id="threat_applicability_action" model="ir.actions.act_window">
+    <field name="name">Threat Applicabilities</field>
+    <field name="res_model">grcbit.threat.applicability</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <record id="threat_framework_action" model="ir.actions.act_window">
+    <field name="name">Threat Frameworks</field>
+    <field name="res_model">grcbit.threat.framework</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <record id="threat_reference_action" model="ir.actions.act_window">
+    <field name="name">Threat References</field>
+    <field name="res_model">grcbit.threat.reference</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <record id="threat_component_action" model="ir.actions.act_window">
+    <field name="name">Threat Components</field>
+    <field name="res_model">grcbit.threat.component</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <record id="threat_source_action" model="ir.actions.act_window">
+    <field name="name">Threat Sources</field>
+    <field name="res_model">grcbit.threat.source</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <record id="threat_event_action" model="ir.actions.act_window">
+    <field name="name">Threat Events</field>
+    <field name="res_model">grcbit.threat.event</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <record id="threat_scenario_action" model="ir.actions.act_window">
+    <field name="name">Threat Scenarios</field>
+    <field name="res_model">grcbit.threat.scenario</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <record id="threat_scenario_step_action" model="ir.actions.act_window">
+    <field name="name">Threat Scenario Steps</field>
+    <field name="res_model">grcbit.threat.scenario.step</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <menuitem id="menu_threat_model_catalog" name="Threat Model Catalog" sequence="20"/>
+  <menuitem id="menu_threat_applicabilities" name="Applicabilities" parent="menu_threat_model_catalog" action="threat_applicability_action" sequence="10"/>
+  <menuitem id="menu_threat_frameworks" name="Frameworks" parent="menu_threat_model_catalog" action="threat_framework_action" sequence="20"/>
+  <menuitem id="menu_threat_references" name="References" parent="menu_threat_model_catalog" action="threat_reference_action" sequence="30"/>
+  <menuitem id="menu_threat_components" name="Components" parent="menu_threat_model_catalog" action="threat_component_action" sequence="40"/>
+  <menuitem id="menu_threat_sources" name="Threat Sources" parent="menu_threat_model_catalog" action="threat_source_action" sequence="50"/>
+  <menuitem id="menu_threat_events" name="Threat Events" parent="menu_threat_model_catalog" action="threat_event_action" sequence="60"/>
+  <menuitem id="menu_threat_scenarios" name="Threat Scenarios" parent="menu_threat_model_catalog" action="threat_scenario_action" sequence="70"/>
+  <menuitem id="menu_threat_scenario_steps" name="Scenario Steps" parent="menu_threat_model_catalog" action="threat_scenario_step_action" sequence="80"/>
 </odoo>

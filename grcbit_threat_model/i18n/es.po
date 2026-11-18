@@ -10,48 +10,15 @@ msgid "Threat Model"
 msgstr "Modelo de amenazas"
 
 #. module: grcbit_threat_model
-#: model_terms:ir.ui.view,arch_db:grcbit_threat_model.threat_risk_factor_formview_inh
-msgid "Threat Catalog"
-msgstr "Catálogo de amenazas"
+#: model_terms:ir.ui.view,arch_db:grcbit_threat_model.threat_catalog_views
+msgid "Threat Model Catalog"
+msgstr "Catálogo de modelos de amenazas"
 
 #. module: grcbit_threat_model
-#: model_terms:ir.ui.view,arch_db:grcbit_threat_model.threat_risk_factor_formview_inh
-msgid "Legacy NIST Threat Inputs"
-msgstr "Entradas de amenazas NIST heredadas"
-
-#. module: grcbit_threat_model
-#: model:ir.model.fields,field_description:grcbit_threat_model.field_risk_factor__threat_event_ids
-msgid "Applicable Threat Events"
-msgstr "Eventos de amenaza aplicables"
-
-#. module: grcbit_threat_model
-#: model:ir.model.fields,field_description:grcbit_threat_model.field_risk_factor__threat_scenario_ids
-msgid "Applicable Threat Scenarios"
-msgstr "Escenarios de amenaza aplicables"
-
-#. module: grcbit_threat_model
-#: model:ir.actions.act_window,name:grcbit_threat_model.threat_event_action
-#: model:ir.ui.menu,name:grcbit_threat_model.menu_threat_events
-msgid "Threat Events"
-msgstr "Eventos de amenaza"
-
-#. module: grcbit_threat_model
-#: model:ir.actions.act_window,name:grcbit_threat_model.threat_scenario_action
-#: model:ir.ui.menu,name:grcbit_threat_model.menu_threat_scenarios
-msgid "Threat Scenarios"
-msgstr "Escenarios de amenaza"
-
-#. module: grcbit_threat_model
-#: model:ir.actions.act_window,name:grcbit_threat_model.threat_source_action
-#: model:ir.ui.menu,name:grcbit_threat_model.menu_threat_sources
-msgid "Threat Sources"
-msgstr "Fuentes de amenaza"
-
-#. module: grcbit_threat_model
-#: model:ir.actions.act_window,name:grcbit_threat_model.threat_component_action
-#: model:ir.ui.menu,name:grcbit_threat_model.menu_threat_components
-msgid "Threat Components"
-msgstr "Componentes de amenaza"
+#: model:ir.actions.act_window,name:grcbit_threat_model.threat_applicability_action
+#: model:ir.ui.menu,name:grcbit_threat_model.menu_threat_applicabilities
+msgid "Threat Applicabilities"
+msgstr "Aplicabilidades de amenazas"
 
 #. module: grcbit_threat_model
 #: model:ir.actions.act_window,name:grcbit_threat_model.threat_framework_action
@@ -66,17 +33,51 @@ msgid "Threat References"
 msgstr "Referencias de amenazas"
 
 #. module: grcbit_threat_model
-#: model:ir.actions.act_window,name:grcbit_threat_model.threat_applicability_action
-#: model:ir.ui.menu,name:grcbit_threat_model.menu_threat_applicabilities
-msgid "Threat Applicabilities"
-msgstr "Aplicabilidades de amenazas"
+#: model:ir.actions.act_window,name:grcbit_threat_model.threat_component_action
+#: model:ir.ui.menu,name:grcbit_threat_model.menu_threat_components
+msgid "Threat Components"
+msgstr "Componentes de amenazas"
+
+#. module: grcbit_threat_model
+#: model:ir.actions.act_window,name:grcbit_threat_model.threat_source_action
+#: model:ir.ui.menu,name:grcbit_threat_model.menu_threat_sources
+msgid "Threat Sources"
+msgstr "Fuentes de amenazas"
+
+#. module: grcbit_threat_model
+#: model:ir.actions.act_window,name:grcbit_threat_model.threat_event_action
+#: model:ir.ui.menu,name:grcbit_threat_model.menu_threat_events
+msgid "Threat Events"
+msgstr "Eventos de amenazas"
+
+#. module: grcbit_threat_model
+#: model:ir.actions.act_window,name:grcbit_threat_model.threat_scenario_action
+#: model:ir.ui.menu,name:grcbit_threat_model.menu_threat_scenarios
+msgid "Threat Scenarios"
+msgstr "Escenarios de amenazas"
+
+#. module: grcbit_threat_model
+#: model:ir.actions.act_window,name:grcbit_threat_model.threat_scenario_step_action
+#: model:ir.ui.menu,name:grcbit_threat_model.menu_threat_scenario_steps
+msgid "Threat Scenario Steps"
+msgstr "Pasos de escenarios de amenazas"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_risk_factor__threat_event_ids
+msgid "Applicable Threat Events"
+msgstr "Eventos de amenaza aplicables"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_risk_factor__threat_scenario_ids
+msgid "Applicable Threat Scenarios"
+msgstr "Escenarios de amenaza aplicables"
 
 #. module: grcbit_threat_model
 #: model:ir.model.fields,help:grcbit_threat_model.field_risk_factor__threat_event_ids
-msgid "Only events applicable to the selected risk assessment type are available."
-msgstr "Solo están disponibles los eventos aplicables al tipo de evaluación de riesgos seleccionado."
+msgid "Internal catalog threat events selected for this risk factor. Choose active events whose internal applicability label matches the assessment type; use them to assess threat relevance, likelihood, and impact under NIST SP 800-30."
+msgstr "Eventos del catálogo interno seleccionados para este factor de riesgo. Elija eventos activos cuya etiqueta interna de aplicabilidad coincida con el tipo de evaluación; utilícelos para analizar la pertinencia, probabilidad e impacto de amenazas según NIST SP 800-30."
 
 #. module: grcbit_threat_model
 #: model:ir.model.fields,help:grcbit_threat_model.field_risk_factor__threat_scenario_ids
-msgid "Only scenarios applicable to the selected risk assessment type are available."
-msgstr "Solo están disponibles los escenarios aplicables al tipo de evaluación de riesgos seleccionado."
+msgid "Internal catalog threat scenarios selected for this risk factor. Choose active scenarios whose internal applicability label matches the assessment type; use their event sequences to analyze likelihood, impact, and treatment."
+msgstr "Escenarios de amenazas del catálogo interno seleccionados para este factor de riesgo. Elija escenarios activos cuya etiqueta interna de aplicabilidad coincida con el tipo de evaluación; use sus secuencias de eventos para analizar probabilidad, impacto y tratamiento."
