@@ -1,5 +1,3 @@
-from unittest.mock import patch
-
 from odoo.tests import TransactionCase
 
 
@@ -17,8 +15,7 @@ class TestConsolidatedRisk(TransactionCase):
             'taxonomy_threat_ids': source.id,
             'threat_source_type': 'adversarial',
         })
-        with patch.object(type(self.env['common.vulnerability.exposure']), 'search_cve', return_value=True):
-            cve = self.env['common.vulnerability.exposure'].create({'cveId': 'CVE-2026-0001'})
+        cve = self.env['common.vulnerability.exposure'].create({'cveId': 'CVE-2026-0001'})
         vulnerability = self.env['risk.factor.vulnerability.management'].create({
             'risk_factor_id': risk.id,
             'cve_id': cve.id,
