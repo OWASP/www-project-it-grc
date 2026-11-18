@@ -1,0 +1,8 @@
+id,name,code,source_kind,actor_type,description,default_capability_score,default_intent_score,default_targeting_score,default_range_of_effect_score,active
+source_src_ext,External Adversary,SRC-EXT,adversarial,external,"An unauthorized external actor that exploits interfaces, inputs, APIs, integrations, or exposed infrastructure.",80,80,65,0,1
+source_src_ins,Malicious Insider,SRC-INS,adversarial,insider,"A person with legitimate access who intentionally abuses data, models, tools, identities, or pipelines.",80,80,80,0,1
+source_src_sup,Compromised Supplier,SRC-SUP,adversarial,supplier,"A supplier, dependency, model provider, plugin, service, or supply-chain participant that has been compromised.",80,65,50,0,1
+source_src_user,Abusive Authorized User,SRC-USER,adversarial,user,An authorized user who attempts to evade policy or induce unapproved model or agent behavior.,50,65,50,0,1
+source_src_err,Human or Process Error,SRC-ERR,non_adversarial,process,"A non-malicious configuration, review, deployment, governance, or operational error.",0,0,0,50,1
+source_src_tech,Technology Failure,SRC-TECH,non_adversarial,technology,"A non-malicious failure, degradation, regression, or change in models, data, APIs, software, or infrastructure.",0,0,0,65,1
+source_src_env,External Condition,SRC-ENV,non_adversarial,environment,"A legal, market, data, environmental, or ecosystem change that degrades the assessed system or process.",0,0,0,50,1

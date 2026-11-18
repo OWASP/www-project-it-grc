@@ -1,0 +1,17 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_threat_applicability_user,threat.applicability user,model_grcbit_threat_applicability,base.group_user,1,0,0,0
+access_threat_applicability_admin,threat.applicability admin,model_grcbit_threat_applicability,grcbit_base.group_grc_admin,1,1,1,1
+access_threat_framework_user,threat.framework user,model_grcbit_threat_framework,base.group_user,1,0,0,0
+access_threat_framework_admin,threat.framework admin,model_grcbit_threat_framework,grcbit_base.group_grc_admin,1,1,1,1
+access_threat_reference_user,threat.reference user,model_grcbit_threat_reference,base.group_user,1,0,0,0
+access_threat_reference_admin,threat.reference admin,model_grcbit_threat_reference,grcbit_base.group_grc_admin,1,1,1,1
+access_threat_component_user,threat.component user,model_grcbit_threat_component,base.group_user,1,0,0,0
+access_threat_component_admin,threat.component admin,model_grcbit_threat_component,grcbit_base.group_grc_admin,1,1,1,1
+access_threat_source_user,threat.source user,model_grcbit_threat_source,base.group_user,1,0,0,0
+access_threat_source_admin,threat.source admin,model_grcbit_threat_source,grcbit_base.group_grc_admin,1,1,1,1
+access_threat_event_user,threat.event user,model_grcbit_threat_event,base.group_user,1,0,0,0
+access_threat_event_admin,threat.event admin,model_grcbit_threat_event,grcbit_base.group_grc_admin,1,1,1,1
+access_threat_scenario_user,threat.scenario user,model_grcbit_threat_scenario,base.group_user,1,0,0,0
+access_threat_scenario_admin,threat.scenario admin,model_grcbit_threat_scenario,grcbit_base.group_grc_admin,1,1,1,1
+access_threat_scenario_step_user,threat.scenario.step user,model_grcbit_threat_scenario_step,base.group_user,1,0,0,0
+access_threat_scenario_step_admin,threat.scenario.step admin,model_grcbit_threat_scenario_step,grcbit_base.group_grc_admin,1,1,1,1

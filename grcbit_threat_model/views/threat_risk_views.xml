@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="threat_risk_factor_formview_inh" model="ir.ui.view">
+    <field name="name">risk.factor.threat.model.form</field>
+    <field name="model">risk.factor</field>
+    <field name="inherit_id" ref="grcbit_risk_management.risk_factor_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet/notebook" position="inside">
+        <page name="threat_model" string="Threat Model">
+          <field name="threat_applicability_code" invisible="1"/>
+          <group>
+            <group string="Threat Catalog">
+              <field name="threat_event_ids" widget="many2many_tags"
+                     domain="[('active', '=', True), ('applicability_ids.code', '=', threat_applicability_code)]"
+                     options="{'no_create': True, 'no_create_edit': True}"/>
+              <field name="threat_scenario_ids" widget="many2many_tags"
+                     domain="[('active', '=', True), ('applicability_ids.code', '=', threat_applicability_code)]"
+                     options="{'no_create': True, 'no_create_edit': True}"/>
+            </group>
+            <group string="Legacy NIST Threat Inputs">
+              <field name="taxonomy_threat_ids" options="{'no_create': True, 'no_create_edit': True}"/>
+              <field name="threat_source_type"/>
+              <field name="adversary_cap_ids" invisible="threat_source_type == 'non_adversarial'"
+                     options="{'no_create': True, 'no_create_edit': True}"/>
+              <field name="adversary_intent_ids" invisible="threat_source_type == 'non_adversarial'"
+                     options="{'no_create': True, 'no_create_edit': True}"/>
+              <field name="adversary_target_ids" invisible="threat_source_type == 'non_adversarial'"
+                     options="{'no_create': True, 'no_create_edit': True}"/>
+              <field name="adversial_theat_ids" invisible="threat_source_type == 'non_adversarial'"
+                     options="{'no_create': True, 'no_create_edit': True}"/>
+              <field name="range_effect_ids" invisible="threat_source_type == 'adversarial'"
+                     options="{'no_create': True, 'no_create_edit': True}"/>
+              <field name="non_adversarial_ids" invisible="threat_source_type == 'adversarial'"
+                     options="{'no_create': True, 'no_create_edit': True}"/>
+              <field name="relevenace_event_ids" options="{'no_create': True, 'no_create_edit': True}"/>
+            </group>
+          </group>
+        </page>
+      </xpath>
+    </field>
+  </record>
+</odoo>

@@ -1,0 +1,47 @@
+msgid ""
+msgstr ""
+"Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Threat Model"
+msgstr "Modelo de amenazas"
+
+msgid "Threat Catalog"
+msgstr "Catálogo de amenazas"
+
+msgid "Legacy NIST Threat Inputs"
+msgstr "Entradas de amenazas NIST heredadas"
+
+msgid "Applicable Threat Events"
+msgstr "Eventos de amenaza aplicables"
+
+msgid "Applicable Threat Scenarios"
+msgstr "Escenarios de amenaza aplicables"
+
+msgid "Threat Events"
+msgstr "Eventos de amenaza"
+
+msgid "Threat Scenarios"
+msgstr "Escenarios de amenaza"
+
+msgid "Threat Sources"
+msgstr "Fuentes de amenaza"
+
+msgid "Threat Components"
+msgstr "Componentes de amenaza"
+
+msgid "Threat Frameworks"
+msgstr "Marcos de referencia de amenazas"
+
+msgid "Threat References"
+msgstr "Referencias de amenazas"
+
+msgid "Threat Applicabilities"
+msgstr "Aplicabilidades de amenazas"
+
+msgid "Only events applicable to the selected risk assessment type are available."
+msgstr "Solo están disponibles los eventos aplicables al tipo de evaluación de riesgos seleccionado."
+
+msgid "Only scenarios applicable to the selected risk assessment type are available."
+msgstr "Solo están disponibles los escenarios aplicables al tipo de evaluación de riesgos seleccionado."

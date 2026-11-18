@@ -31,15 +31,6 @@ class RiskFactorInh(models.Model):
     third_party_id = fields.Many2one('third.party', string='Third Party')
     score = fields.Float(string="Score", digits=(1,1))
     vector = fields.Char(string="Vector")
-    taxonomy_threat_ids = fields.Many2one('taxonomy.threat.resource', string="Taxonomy Threat Sources", help="Threat sources that can be considered by organizations in identifying assumptions for risk assessments")
-    adversary_cap_ids = fields.Many2one('characteristics.adversary.capability', string="Characteristics Adversary Capability")
-    adversary_intent_ids = fields.Many2one('characteristics.adversary.intent', string="Characteristics Adversary Intent")
-    adversary_target_ids = fields.Many2one('characteristics.adversary.targeting', string="Characteristics Adversary Targeting")
-    range_effect_ids = fields.Many2one('range.effect.non.adversarial', string="Range Effect non Adversarial")
-    adversial_theat_ids = fields.Many2one('adversarial.threat.events', string="Adversarial Threat Events")
-    non_adversarial_ids = fields.Many2one('non.adversarial.threat.events', string="Non Adversarial Threat Events")
-    relevenace_event_ids = fields.Many2one('relevance.threat.events', string="Relevance Threat Events")
-    threat_source_type = fields.Selection([('adversarial','Adversarial'),('non_adversarial','Non-Adversarial')])
     common_vulnerability_exposure_ids = fields.One2many('risk.factor.vulnerability.management', 'risk_factor_id', string='Risk Factor')
 
 

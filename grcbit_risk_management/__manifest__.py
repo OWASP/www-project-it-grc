@@ -20,7 +20,6 @@
         #security
         'security/res_groups.xml',
         'security/ir.model.access.csv',
-        'security/threat/ir.model.access.csv',
         'security/vulnerability/ir.model.access.csv',
         'security/cvss/ir.model.access.csv',
 
@@ -45,9 +44,6 @@
 
         #reports
         'reports/report_risk_factor.xml',
-        'views/threat_views.xml',
-        'views/threat_risk_views.xml',
-        'views/threat_menuitems.xml',
         'views/vulnerability_views.xml',
         'views/vulnerability_risk_views.xml',
         'views/vulnerability_templates.xml',
