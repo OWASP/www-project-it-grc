@@ -1,3 +1,4 @@
+from lxml import etree
 from odoo.tests import TransactionCase
 
 
@@ -21,12 +22,16 @@ class TestConsolidatedRisk(TransactionCase):
             'cveId': 'CVE-2026-0001',
             'it_inventory_id': inventory.id,
         })
-        vulnerability = self.env['risk.factor.vulnerability.management'].create({
-            'risk_factor_id': risk.id,
-            'cve_id': cve.id,
-            'vulnerability_name': 'Test vulnerability',
-        })
-        self.assertIn(vulnerability, risk.common_vulnerability_exposure_ids)
+        risk.common_vulnerability_exposure_ids = [(4, cve.id)]
+        self.assertIn(cve, risk.common_vulnerability_exposure_ids)
+        self.assertEqual(
+            self.env['risk.factor']._fields['common_vulnerability_exposure_ids'].type,
+            'many2many',
+        )
+        self.assertNotIn('risk.factor.vulnerability.management', self.env)
+        action = cve.action_open_cve()
+        self.assertEqual(action['res_model'], 'common.vulnerability.exposure')
+        self.assertEqual(action['res_id'], cve.id)
         wizard = self.env['cvss.calculator'].with_context(
             active_model='risk.factor', active_id=risk.id,
         ).create({'confidentiality': 'high', 'integrity': 'high', 'availability': 'high'})
@@ -34,4 +39,10 @@ class TestConsolidatedRisk(TransactionCase):
         self.assertGreater(risk.score, 0)
         self.assertEqual(risk.vector, wizard.vector)
         self.assertTrue(self.env.ref('grcbit_risk_management.cvss_calculator_action'))
-        self.assertTrue(self.env.ref('grcbit_risk_management.cve_formview_inh'))
+        risk_view = etree.fromstring(
+            self.env.ref('grcbit_risk_management.cve_formview_inh').arch_db
+        )
+        self.assertTrue(risk_view.xpath(
+            "//field[@name='common_vulnerability_exposure_ids']/list/"
+            "button[@name='action_open_cve' and @type='object']"
+        ))

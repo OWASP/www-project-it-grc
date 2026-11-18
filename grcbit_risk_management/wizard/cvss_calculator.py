@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 import logging
 from odoo import api, fields, models, _
+from odoo.exceptions import UserError
 from cvss import CVSS2, CVSS3
 
 _logger = logging.getLogger(__name__)
@@ -51,14 +52,6 @@ class CVSSCalculator(models.TransientModel):
     vector = fields.Char(string="Vector", compute="get_vector", store=True)
 
     risk_factor_id = fields.Many2one('risk.factor', string="Risk Factor", default=lambda x: x.env.context.get('active_id'))
-    #cve_id = fields.Many2one('risk.factor.vulnerability.management', string="Vulnerability", default=lambda x: x.env.context.get('active_id'))
-    cve_id = fields.Many2one(
-        'risk.factor.vulnerability.management',
-        string="Vulnerability",
-        default=lambda self: self.env.context.get('active_id')
-        if self.env.context.get('active_model') == 'risk.factor.vulnerability.management'
-        else False
-    )
 
     @api.depends('attack_vector','attack_complexity','privileges_required','user_interaction','scope','confidentiality','integrity','availability')
     def get_vector(self):
@@ -134,9 +127,7 @@ class CVSSCalculator(models.TransientModel):
         for rec in self:
             is_risk_factor = rec.env.context.get('active_model')
             _logger.info('is_risk_factor: '+ str(is_risk_factor))
-            if is_risk_factor == 'risk.factor':
-                rec.risk_factor_id.vector = rec.vector
-                rec.risk_factor_id.score = rec.score
-            else:
-                rec.cve_id.cvss_score_3 = rec.score
-                rec.cve_id.cvss_string_3 = rec.vector
+            if is_risk_factor != 'risk.factor' or not rec.risk_factor_id:
+                raise UserError(_('Open the CVSS calculator from a risk factor.'))
+            rec.risk_factor_id.vector = rec.vector
+            rec.risk_factor_id.score = rec.score
