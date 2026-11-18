@@ -10,12 +10,15 @@ CVE information** on the form to retrieve or refresh the description from
 response. The download date records the last successful retrieval. Existing
 download dates are retained on upgrade.
 
-CVE records require an IT component and a CVE ID. On upgrade, existing records
-are kept without guessing a component; assign the appropriate component and
-complete any missing CVE IDs in the CVE form. Odoo may be unable to add the
-database NOT NULL constraints while legacy records are incomplete; update the
-module again after completing them. New records and changes to either field
-are validated even before the database constraints can be applied.
+CVE records require an IT inventory and a CVE ID. From 19.0.2.14.0 the
+previous IT component is no longer a field on the CVE. A component can belong
+to multiple inventories, so the former component ID is preserved in the
+`common_vulnerability_exposure.legacy_it_component_id` database column and
+inventories are not guessed. Assign an IT inventory to each existing CVE and
+complete any missing CVE IDs. Odoo may be unable to add database NOT NULL
+constraints while legacy records are incomplete; update the module again after
+completing them. New records and changes to either required field are validated
+even before the database constraints can be applied.
 
 Organizational profiles centralize context, issues, stakeholders, requirements,
 objectives, products/services, strategic risks and links to existing asset

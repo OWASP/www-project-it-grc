@@ -973,6 +973,8 @@ msgstr "ID"
 #. odoo-python
 #: code:addons/grcbit_risk_management/models/risk_management.py:0
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__it_inventory_id
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_common_vulnerability_exposure__it_inventory_id
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_vulnerability_search_wizard__it_inventory_id
 msgid "IT Inventory"
 msgstr "Inventario TI"
 
@@ -2687,7 +2689,6 @@ msgstr "Obtener CVE por proveedor y producto"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_vulnerability_search_wizard__it_inventory_it_component_id
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_common_vulnerability_exposure__it_component_id
 msgid "IT Component"
 msgstr "Componente de TI"
 
@@ -3316,13 +3317,18 @@ msgstr "Hasta e incluyendo"
 
 #. module: grcbit_risk_management
 #: code:addons/grcbit_risk_management/models/vulnerability.py:0
-msgid "A CVE and an IT component are required."
-msgstr "Se requieren un CVE y un componente de TI."
+msgid "A CVE and an IT inventory are required."
+msgstr "Se requieren un CVE y un inventario TI."
 
 #. module: grcbit_risk_management
 #: code:addons/grcbit_risk_management/models/vulnerability.py:0
-msgid "Select an IT component before creating CVE records."
-msgstr "Seleccione un componente de TI antes de crear registros CVE."
+msgid "Select an IT inventory before creating CVE records."
+msgstr "Seleccione un inventario TI antes de crear registros CVE."
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/vulnerability.py:0
+msgid "Select a component belonging to the IT inventory."
+msgstr "Seleccione un componente del inventario TI."
 
 #. module: grcbit_risk_management
 #: code:addons/grcbit_risk_management/models/vulnerability.py:0

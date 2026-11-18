@@ -6,12 +6,13 @@ from odoo.tests import TransactionCase
 
 
 class TestRiskViews(TransactionCase):
-    def test_cve_views_show_it_component(self):
+    def test_cve_views_show_it_inventory(self):
         for view_id in ('cve_view', 'cve_form'):
             arch = etree.fromstring(self.env.ref(f'grcbit_risk_management.{view_id}').arch_db.encode())
-            component = arch.xpath(".//field[@name='it_component_id']")
-            self.assertEqual(len(component), 1)
-            self.assertNotIn(component[0].get('invisible'), ('1', 'True'))
+            inventory = arch.xpath(".//field[@name='it_inventory_id']")
+            self.assertEqual(len(inventory), 1)
+            self.assertNotIn(inventory[0].get('invisible'), ('1', 'True'))
+            self.assertFalse(arch.xpath(".//field[@name='it_component_id']"))
 
     def test_risk_level_styles_are_in_web_client_bundle(self):
         assets = self.env['ir.asset']
