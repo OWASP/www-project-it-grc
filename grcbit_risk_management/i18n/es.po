@@ -689,8 +689,22 @@ msgstr "Define un tipo de consecuencia de negocio que puede resultar de la inter
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_security_domain__description
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_security_property__description
 #: code:addons/grcbit_risk_management/models/vulnerability.py:0
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.company_risk_form
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.organizational_profile_form
 msgid "Description"
 msgstr "Descripción"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.company_risk_form
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.organizational_profile_form
+msgid "Identification"
+msgstr "Identificación"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.company_risk_form
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.organizational_profile_form
+msgid "Assessment"
+msgstr "Evaluación"
 
 #. module: grcbit_risk_management
 #: model:res.groups,name:grcbit_risk_management.group_control_design

@@ -6,6 +6,26 @@ from odoo.tests.common import new_test_user
 
 
 class TestOrganizationalContext(TransactionCase):
+    def test_context_forms_hide_technical_fields(self):
+        for model in ('issue', 'stakeholder', 'requirement'):
+            with self.subTest(model=model):
+                view = self.env.ref('grcbit_risk_management.organizational_%s_form' % model)
+                arch = etree.fromstring(view.arch_db)
+                self.assertFalse(arch.xpath("//field[@name='sequence']"))
+                self.assertEqual(arch.xpath("//field[@name='active']")[0].get('invisible'), '1')
+                self.assertTrue(arch.xpath("//field[@name='profile_id']"))
+                self.assertGreaterEqual(len(arch.xpath('/form/sheet/group/group')), 2)
+        arch = etree.fromstring(self.env.ref('grcbit_risk_management.organizational_profile_form').arch_db)
+        for field in ('issue_ids', 'stakeholder_ids', 'requirement_ids',
+                      'objective_ids', 'product_service_ids', 'risk_ids'):
+            self.assertFalse(arch.xpath(
+                "//field[@name='%s']/form//field[@name='active' or @name='sequence']" % field
+            ))
+        for view in ('organizational_profile_form', 'company_risk_form'):
+            arch = etree.fromstring(self.env.ref('grcbit_risk_management.' + view).arch_db)
+            self.assertTrue(arch.xpath("//group[@string='Identification']"))
+            self.assertTrue(arch.xpath("//group[@string='Assessment']"))
+
     def test_profile_html_description_can_be_saved_with_chatter_tracking(self):
         profile = self.env['organizational.profile'].create({
             'name': 'Original profile', 'description': '<p>Original <strong>text</strong></p>',

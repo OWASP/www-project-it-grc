@@ -703,16 +703,16 @@
         <form>
           <sheet>
             <group>
+              <group string="Identification">
                 <field name="risk_name"/>
                 <field name="profile_id"/>
                 <field name="owner_id"/>
                 <field name="legacy_owner_login" invisible="not legacy_owner_login"/>
                 <field name="company_objective_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}"/>
                 <field name="risk_classification" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}"/>
-                <field name="risk_description"/>
-                <field name="risk_consequence"/>
                 <field name="source"/>
-                <field name="existing_controls"/>
+              </group>
+              <group string="Assessment">
                 <field name="likelihood_value" invisible="1"/>
                 <field name="impact_value" invisible="1"/>
                 <field name="risk_level_value" invisible="1"/>
@@ -721,10 +721,11 @@
                 <field name="risk_level" readonly="1" widget="badge" class="risk_level_badge" decoration-success="risk_level_value == 1" decoration-primary="risk_level_value == 2" decoration-info="risk_level_value == 3" decoration-warning="risk_level_value == 4" decoration-danger="risk_level_value == 5"/>
                 <div class="alert alert-warning" invisible="not likelihood or not impact or risk_level">No existe una combinación activa en la matriz de riesgo inherente.</div>
                 <field name="treatment_option"/>
-                <field name="treatment_plan"/>
                 <field name="acceptance_justification" invisible="treatment_option != 'accept'" required="treatment_option == 'accept'"/>
                 <field name="review_date"/>
+              </group>
             </group>
+            <group string="Description"><field name="risk_description"/><field name="risk_consequence"/><field name="existing_controls"/><field name="treatment_plan"/></group>
             <chatter/>
           </sheet>
         </form>
@@ -774,6 +775,44 @@
           <field options="{'no_create': True, 'no_create_edit': True}" name="company_objective_id"/>
           <field options="{'no_create': True, 'no_create_edit': True}" name="risk_classification"/>
 	      </search>
+      </field>
+    </record>
+
+    <record id="organizational_issue_form" model="ir.ui.view">
+      <field name="name">organizational.issue.form</field>
+      <field name="model">organizational.issue</field>
+      <field name="arch" type="xml">
+        <form><sheet>
+          <field name="active" invisible="1"/>
+          <group><group><field name="name"/><field name="profile_id"/><field name="issue_type"/><field name="category"/></group>
+            <group><field name="relevance"/><field name="evidence"/></group></group>
+          <group><field name="description"/><field name="impact"/></group>
+        </sheet></form>
+      </field>
+    </record>
+    <record id="organizational_stakeholder_form" model="ir.ui.view">
+      <field name="name">organizational.stakeholder.form</field>
+      <field name="model">organizational.stakeholder</field>
+      <field name="arch" type="xml">
+        <form><sheet>
+          <field name="active" invisible="1"/>
+          <group><group><field name="name"/><field name="profile_id"/><field name="stakeholder_type"/></group>
+            <group><field name="influence"/></group></group>
+          <group><field name="needs_expectations"/><field name="communication"/></group>
+        </sheet></form>
+      </field>
+    </record>
+    <record id="organizational_requirement_form" model="ir.ui.view">
+      <field name="name">organizational.requirement.form</field>
+      <field name="model">organizational.requirement</field>
+      <field name="arch" type="xml">
+        <form><sheet>
+          <field name="active" invisible="1"/>
+          <group><group><field name="name"/><field name="profile_id"/><field name="requirement_type"/>
+            <field name="stakeholder_id" domain="[('profile_id', '=', profile_id)]"/></group>
+            <group><field name="status"/><field name="evidence"/></group></group>
+          <group><field name="description"/><field name="justification"/></group>
+        </sheet></form>
       </field>
     </record>
 
@@ -840,11 +879,10 @@
                     <field name="name"/><field name="issue_type"/><field name="category" required="1"/>
                     <field name="relevance"/>
                   </list>
-                  <form><group>
+                  <form><group><group>
                     <field name="name"/><field name="issue_type"/><field name="category" required="1"/>
-                    <field name="description"/><field name="relevance"/><field name="impact"/>
-                    <field name="evidence"/><field name="active"/>
-                  </group></form>
+                  </group><group><field name="relevance"/><field name="evidence"/></group></group>
+                    <group><field name="description"/><field name="impact"/></group></form>
                 </field>
               </page>
               <page name="stakeholders" string="Interested Parties">
@@ -852,10 +890,9 @@
                   <list editable="bottom" open_form_view="1">
                     <field name="name"/><field name="stakeholder_type"/><field name="influence"/>
                   </list>
-                  <form><group>
-                    <field name="name"/><field name="stakeholder_type"/><field name="needs_expectations"/>
-                    <field name="influence"/><field name="communication"/><field name="active"/>
-                  </group></form>
+                  <form><group><group><field name="name"/><field name="stakeholder_type"/></group>
+                    <group><field name="influence"/></group></group>
+                    <group><field name="needs_expectations"/><field name="communication"/></group></form>
                 </field>
               </page>
               <page name="requirements" string="Security Requirements">
@@ -865,12 +902,10 @@
                     <field name="stakeholder_id" domain="[('profile_id', '=', parent.id)]"/>
                     <field name="status"/>
                   </list>
-                  <form><group>
-                    <field name="name"/><field name="requirement_type"/>
+                  <form><group><group><field name="name"/><field name="requirement_type"/>
                     <field name="stakeholder_id" domain="[('profile_id', '=', parent.id)]"/>
-                    <field name="description"/><field name="evidence"/>
-                    <field name="status"/><field name="justification"/><field name="active"/>
-                  </group></form>
+                    </group><group><field name="status"/><field name="evidence"/></group></group>
+                    <group><field name="description"/><field name="justification"/></group></form>
                 </field>
               </page>
               <page name="objectives" string="Objetivos">
@@ -883,7 +918,7 @@
                     <field name="objective_name" required="1"/><field name="objective_description"/>
                     <field name="owner_id"/><field name="legacy_owner_login" invisible="not legacy_owner_login"/>
                     <field name="target"/><field name="target_date"/>
-                    <field name="indicator"/><field name="status"/><field name="active"/>
+                    <field name="indicator"/><field name="status"/>
                   </group></form>
                 </field>
               </page>
@@ -895,7 +930,7 @@
                   </list>
                   <form><group>
                     <field name="name"/><field name="type_product_service"/><field name="description"/>
-                    <field name="criticality"/><field name="dependencies"/><field name="active"/>
+                    <field name="criticality"/><field name="dependencies"/>
                   </group></form>
                 </field>
               </page>
@@ -909,21 +944,22 @@
                     <field name="risk_level" widget="badge" class="risk_level_badge" decoration-success="risk_level_value == 1" decoration-primary="risk_level_value == 2" decoration-info="risk_level_value == 3" decoration-warning="risk_level_value == 4" decoration-danger="risk_level_value == 5"/><field name="treatment_option"/>
                     <field name="acceptance_justification" invisible="treatment_option != 'accept'" required="treatment_option == 'accept'"/>
                   </list>
-                  <form><group>
+                  <form><group><group string="Identification">
                     <field name="risk_name" required="1"/><field name="owner_id"/>
                     <field name="legacy_owner_login" invisible="not legacy_owner_login"/>
                     <field name="company_objective_id" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True}"/>
                     <field name="risk_classification" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True}"/>
-                    <field name="risk_description"/><field name="risk_consequence"/><field name="source"/>
-                    <field name="existing_controls"/>
+                    <field name="source"/>
+                    </group><group string="Assessment">
                     <field name="likelihood_value" invisible="1"/><field name="impact_value" invisible="1"/><field name="risk_level_value" invisible="1"/>
                     <field name="likelihood" widget="risk_level_many2one" class="risk_level_badge" decoration-success="likelihood_value == 1" decoration-primary="likelihood_value == 2" decoration-info="likelihood_value == 3" decoration-warning="likelihood_value == 4" decoration-danger="likelihood_value == 5"/>
                     <field name="impact" widget="risk_level_many2one" class="risk_level_badge" decoration-success="impact_value == 1" decoration-primary="impact_value == 2" decoration-info="impact_value == 3" decoration-warning="impact_value == 4" decoration-danger="impact_value == 5"/>
                     <field name="risk_level" readonly="1" widget="badge" class="risk_level_badge" decoration-success="risk_level_value == 1" decoration-primary="risk_level_value == 2" decoration-info="risk_level_value == 3" decoration-warning="risk_level_value == 4" decoration-danger="risk_level_value == 5"/>
                     <div class="alert alert-warning" invisible="not likelihood or not impact or risk_level">No existe una combinación activa en la matriz de riesgo inherente.</div>
-                    <field name="treatment_option"/><field name="treatment_plan"/>
-                    <field name="acceptance_justification" invisible="treatment_option != 'accept'" required="treatment_option == 'accept'"/><field name="review_date"/><field name="active"/>
-                  </group></form>
+                    <field name="treatment_option"/>
+                    <field name="acceptance_justification" invisible="treatment_option != 'accept'" required="treatment_option == 'accept'"/><field name="review_date"/>
+                  </group></group>
+                    <group string="Description"><field name="risk_description"/><field name="risk_consequence"/><field name="existing_controls"/><field name="treatment_plan"/></group></form>
                 </field>
               </page>
               <page name="related_assets" string="Related Assets">
