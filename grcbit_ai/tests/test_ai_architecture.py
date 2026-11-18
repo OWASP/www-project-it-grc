@@ -172,6 +172,36 @@ class TestAiArchitecture(TransactionCase):
         self.assertTrue(integration_tab)
         self.assertTrue(integration_tab[0].xpath(".//field[@name='notes']"))
 
+    def test_agent_governance_fields_and_form_sections(self):
+        agent = self.env["ai.agent"].create({"name": "Governance Agent"})
+        self.assertEqual(agent.agent_type, "assistant")
+        self.assertEqual(agent.autonomy_level, "assistive")
+        self.assertTrue(agent.human_oversight_required)
+        self.assertEqual(agent.memory_type, "none")
+        self.assertNotIn("company_id", agent._fields)
+        self.assertNotIn("status", agent._fields)
+        self.assertNotIn("human_approval_required", agent._fields)
+
+        arch = etree.fromstring(self.env.ref("grcbit_ai.ai_agent_view_form").arch_db)
+        for field in ("name", "description", "active", "owner_id", "technical_owner_id", "notes"):
+            self.assertTrue(arch.xpath("//sheet/group//field[@name='%s']" % field))
+        for page, field_names in {
+            "agent_function": (
+                "agent_type", "role", "goal", "instructions_summary",
+                "autonomy_level", "human_oversight_required",
+            ),
+            "memory": ("memory_enabled", "memory_type"),
+            "capabilities": (
+                "internet_access_enabled", "code_execution_enabled", "browser_access_enabled",
+            ),
+        }.items():
+            page_arch = arch.xpath("//page[@name='%s']" % page)
+            self.assertTrue(page_arch)
+            for field_name in field_names:
+                self.assertTrue(page_arch[0].xpath(".//field[@name='%s']" % field_name))
+        self.assertTrue(agent._fields["llm_model_line_ids"])
+        self.assertTrue(agent._fields["integration_ids"])
+
     def test_llm_model_has_no_self_reference(self):
         self.assertNotIn("base_model_id", self.env["llm.model"]._fields)
         for xml_id in ("ai_system_view_form", "ai_agent_view_form", "llm_model_view_form"):
