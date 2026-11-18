@@ -3,6 +3,14 @@ from odoo.tests import TransactionCase
 
 
 class TestThreatModel(TransactionCase):
+    def test_legacy_threat_access_loaded(self):
+        access = self.env.ref(
+            "grcbit_threat_model.access_taxonomy_threat_resource_group_risk_management"
+        )
+        self.assertEqual(access.model_id.model, "taxonomy.threat.resource")
+        self.assertEqual(access.group_id, self.env.ref("grcbit_base.group_risk_management"))
+        self.assertTrue(access.perm_read and access.perm_write and access.perm_create)
+
     def test_seed_catalog_and_risk_factor_compatibility(self):
         self.assertEqual(self.env["grcbit.threat.applicability"].search_count([]), 4)
         self.assertEqual(self.env["grcbit.threat.component"].search_count([]), 18)

@@ -10,7 +10,7 @@
     "depends": ["base", "grcbit_base", "grcbit_risk_management"],
     "data": [
         "security/ir.model.access.csv",
-        "security/legacy_ir.model.access.csv",
+        "security/legacy/ir.model.access.csv",
         "data/grcbit.threat.applicability.csv",
         "data/grcbit.threat.component.csv",
         "data/grcbit.threat.framework.csv",
