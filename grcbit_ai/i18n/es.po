@@ -2309,3 +2309,78 @@ msgstr "Herramienta MCP"
 #. module: grcbit_ai
 msgid "MCP Tools"
 msgstr "Herramientas MCP"
+
+#. module: grcbit_ai
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_agent_view_form
+msgid "Agent Function"
+msgstr "Función del agente"
+
+#. module: grcbit_ai
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_agent_view_form
+msgid "Memory"
+msgstr "Memoria"
+
+#. module: grcbit_ai
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_agent_view_form
+msgid "Capabilities"
+msgstr "Capacidades"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__name
+msgid "Agent Name"
+msgstr "Nombre del agente"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__agent_type
+msgid "Agent Type"
+msgstr "Tipo de agente"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__role
+msgid "Agent Role"
+msgstr "Rol del agente"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__goal
+msgid "Agent Goal"
+msgstr "Objetivo del agente"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__instructions_summary
+msgid "Instructions Summary"
+msgstr "Resumen de instrucciones"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__autonomy_level
+msgid "Autonomy Level"
+msgstr "Nivel de autonomía"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__human_oversight_required
+msgid "Human Oversight Required"
+msgstr "Requiere supervisión humana"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__memory_enabled
+msgid "Memory Enabled"
+msgstr "Memoria activada"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__memory_type
+msgid "Memory Type"
+msgstr "Tipo de memoria"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__internet_access_enabled
+msgid "Internet Access"
+msgstr "Acceso a Internet"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__code_execution_enabled
+msgid "Code Execution"
+msgstr "Ejecución de código"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__browser_access_enabled
+msgid "Browser Access"
+msgstr "Acceso al navegador"

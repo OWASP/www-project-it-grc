@@ -136,26 +136,170 @@ class AiAgent(models.Model):
     _description = "AI Agent"
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "name"
-    _check_company_auto = True
 
-    name = fields.Char(required=True, index=True, tracking=True)
-    description = fields.Text()
-    active = fields.Boolean(default=True, tracking=True)
-    company_id = fields.Many2one(
-        "res.company", required=True, default=lambda self: self.env.company, index=True,
+    name = fields.Char(
+        string="Agent Name",
+        required=True,
+        index=True,
+        tracking=True,
+        help=(
+            "Name used to identify the AI Agent. "
+            "Example: Procurement Agent, SOC Analysis Agent, "
+            "or Customer Support Agent."
+        ),
     )
-    owner_id = fields.Many2one("hr.employee", check_company=True, tracking=True)
-    status = fields.Selection(
-        [("design", "Design"), ("testing", "Testing"), ("production", "Production"),
-         ("suspended", "Suspended"), ("retired", "Retired")],
-        required=True, default="design", tracking=True,
+    description = fields.Text(
+        string="Description",
+        help=(
+            "High-level description of the AI Agent and the function "
+            "it performs within the AI System."
+        ),
+    )
+    active = fields.Boolean(
+        string="Active",
+        default=True,
+        tracking=True,
+        help="Indicates whether the AI Agent is currently active.",
+    )
+    agent_type = fields.Selection(
+        [
+            ("assistant", "Assistant"),
+            ("orchestrator", "Orchestrator"),
+            ("specialized", "Specialized Agent"),
+            ("supervisor", "Supervisor Agent"),
+            ("worker", "Worker Agent"),
+            ("autonomous", "Autonomous Agent"),
+            ("other", "Other"),
+        ],
+        string="Agent Type",
+        required=True,
+        default="assistant",
+        tracking=True,
+        help="Functional type of the AI Agent within the architecture.",
+    )
+    role = fields.Char(
+        string="Agent Role",
+        help=(
+            "Specific functional role performed by the AI Agent. "
+            "Example: Contract Reviewer, Procurement Assistant, "
+            "or Security Event Analyst."
+        ),
+    )
+    goal = fields.Text(
+        string="Agent Goal",
+        help="Primary objective the AI Agent is expected to accomplish.",
+    )
+    instructions_summary = fields.Text(
+        string="Instructions Summary",
+        help=(
+            "High-level summary of the instructions governing the "
+            "agent's behavior. Do not store sensitive system prompts, "
+            "credentials, secrets, or confidential prompt content."
+        ),
     )
     autonomy_level = fields.Selection(
-        [("assistive", "Assistive"), ("supervised", "Supervised"),
-         ("semi_autonomous", "Semi-autonomous"), ("autonomous", "Autonomous")],
-        required=True, default="supervised", tracking=True,
+        [
+            ("none", "No Autonomy"),
+            ("assistive", "Assistive"),
+            ("recommendation", "Recommendation"),
+            ("supervised_action", "Supervised Action"),
+            ("conditional_autonomy", "Conditional Autonomy"),
+            ("high_autonomy", "High Autonomy"),
+        ],
+        string="Autonomy Level",
+        required=True,
+        default="assistive",
+        tracking=True,
+        help=(
+            "Level of independence granted to the AI Agent. "
+            "Assistive agents provide support only; Recommendation agents "
+            "recommend actions; Supervised Action agents can act with human "
+            "approval; Conditional Autonomy agents can act independently "
+            "under defined conditions; High Autonomy agents can perform "
+            "significant actions with limited human intervention."
+        ),
     )
-    human_approval_required = fields.Boolean(default=True, tracking=True)
+    human_oversight_required = fields.Boolean(
+        string="Human Oversight Required",
+        default=True,
+        tracking=True,
+        help=(
+            "Indicates whether the AI Agent requires defined human "
+            "supervision during its operation."
+        ),
+    )
+    memory_enabled = fields.Boolean(
+        string="Memory Enabled",
+        default=False,
+        tracking=True,
+        help=(
+            "Indicates whether the AI Agent maintains information from "
+            "previous interactions or activities."
+        ),
+    )
+    memory_type = fields.Selection(
+        [
+            ("none", "None"),
+            ("session", "Session"),
+            ("conversation", "Conversation"),
+            ("persistent", "Persistent"),
+            ("vector", "Vector"),
+            ("external", "External"),
+        ],
+        string="Memory Type",
+        default="none",
+        tracking=True,
+        help=(
+            "Type of memory used by the AI Agent. Persistent and external "
+            "memory may retain information beyond an individual session."
+        ),
+    )
+    internet_access_enabled = fields.Boolean(
+        string="Internet Access",
+        default=False,
+        tracking=True,
+        help=(
+            "Indicates whether the AI Agent can access Internet resources "
+            "as part of its operation."
+        ),
+    )
+    code_execution_enabled = fields.Boolean(
+        string="Code Execution",
+        default=False,
+        tracking=True,
+        help=(
+            "Indicates whether the AI Agent can generate and execute code "
+            "within an execution environment."
+        ),
+    )
+    browser_access_enabled = fields.Boolean(
+        string="Browser Access",
+        default=False,
+        tracking=True,
+        help="Indicates whether the AI Agent can use or control a web browser.",
+    )
+    owner_id = fields.Many2one(
+        "hr.employee",
+        string="Business Owner",
+        tracking=True,
+        help=(
+            "Person accountable for the business purpose and appropriate "
+            "use of the AI Agent."
+        ),
+    )
+    technical_owner_id = fields.Many2one(
+        "hr.employee",
+        string="Technical Owner",
+        tracking=True,
+        help=(
+            "Person responsible for the technical implementation, "
+            "configuration, operation, or maintenance of the AI Agent."
+        ),
+    )
+    notes = fields.Text(
+        string="Notes",
+        help="Additional information about the AI Agent.",
+    )
     llm_model_line_ids = fields.One2many(
         "ai.agent.llm.model", "agent_id", string="LLM Models",
     )

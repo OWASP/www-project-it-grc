@@ -161,10 +161,10 @@
             <field name="arch" type="xml">
                 <list string="AI Agents">
                     <field name="name"/>
-                    <field name="company_id" groups="base.group_multi_company"/>
-                    <field name="status" widget="badge"/>
+                    <field name="agent_type"/>
                     <field name="autonomy_level"/>
-                    <field name="human_approval_required"/>
+                    <field name="human_oversight_required"/>
+                    <field name="owner_id"/>
                 </list>
             </field>
         </record>
@@ -174,22 +174,49 @@
             <field name="arch" type="xml">
                 <form string="AI Agent">
                     <sheet>
-                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
-                    <field name="active" invisible="1"/>
+                        <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                         <div class="oe_title"><h1><field name="name"/></h1></div>
                         <group>
                             <group>
                                 <field name="owner_id"/>
-                                <field name="status"/>
+                                <field name="technical_owner_id"/>
                             </group>
                             <group>
-                                <field name="company_id" groups="base.group_multi_company"/>
-                                <field name="autonomy_level"/>
-                                <field name="human_approval_required"/>
+                                <field name="active"/>
+                                <field name="description"/>
                             </group>
                         </group>
-                        <group><field name="description" string="Description"/></group>
+                        <group><field name="notes"/></group>
                         <notebook>
+                            <page name="agent_function" string="Agent Function">
+                                <group>
+                                    <group>
+                                        <field name="agent_type"/>
+                                        <field name="role"/>
+                                        <field name="goal"/>
+                                    </group>
+                                    <group>
+                                        <field name="autonomy_level"/>
+                                        <field name="human_oversight_required"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <field name="instructions_summary"/>
+                                </group>
+                            </page>
+                            <page name="memory" string="Memory">
+                                <group>
+                                    <field name="memory_enabled"/>
+                                    <field name="memory_type"/>
+                                </group>
+                            </page>
+                            <page name="capabilities" string="Capabilities">
+                                <group>
+                                    <field name="internet_access_enabled"/>
+                                    <field name="code_execution_enabled"/>
+                                    <field name="browser_access_enabled"/>
+                                </group>
+                            </page>
                             <page name="llm_models" string="LLM Models">
                                 <field name="llm_model_line_ids">
                                     <list editable="bottom">
