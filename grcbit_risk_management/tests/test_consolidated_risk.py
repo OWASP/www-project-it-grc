@@ -15,7 +15,11 @@ class TestConsolidatedRisk(TransactionCase):
             'taxonomy_threat_ids': source.id,
             'threat_source_type': 'adversarial',
         })
-        cve = self.env['common.vulnerability.exposure'].create({'cveId': 'CVE-2026-0001'})
+        component = self.env['it.components'].create({'name': 'Risk test component'})
+        cve = self.env['common.vulnerability.exposure'].create({
+            'cveId': 'CVE-2026-0001',
+            'it_component_id': component.id,
+        })
         vulnerability = self.env['risk.factor.vulnerability.management'].create({
             'risk_factor_id': risk.id,
             'cve_id': cve.id,

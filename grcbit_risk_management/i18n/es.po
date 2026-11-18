@@ -2687,6 +2687,7 @@ msgstr "Obtener CVE por proveedor y producto"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_vulnerability_search_wizard__it_inventory_it_component_id
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_common_vulnerability_exposure__it_component_id
 msgid "IT Component"
 msgstr "Componente de TI"
 
@@ -3312,3 +3313,18 @@ msgstr "Anterior a"
 #: code:addons/grcbit_risk_management/models/vulnerability.py:0
 msgid "Up to and including"
 msgstr "Hasta e incluyendo"
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/vulnerability.py:0
+msgid "A CVE and an IT component are required."
+msgstr "Se requieren un CVE y un componente de TI."
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/vulnerability.py:0
+msgid "Select an IT component before creating CVE records."
+msgstr "Seleccione un componente de TI antes de crear registros CVE."
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/vulnerability.py:0
+msgid "The CVE service returned a record without a CVE ID."
+msgstr "El servicio CVE devolvió un registro sin identificador CVE."
