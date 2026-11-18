@@ -4,6 +4,12 @@
 Install the Python dependencies declared in its manifest (`cvss`, `json2table` and
 `requests`) in the Odoo environment before installing or upgrading the module.
 
+CVE records are saved without contacting the external service. Use **Download
+CVE information** on the form to retrieve or refresh the description from
+`cve.circl.lu`; this replaces the previous description only after a successful
+response. The download date records the last successful retrieval. Existing
+download dates are retained on upgrade.
+
 Organizational profiles centralize context, issues, stakeholders, requirements,
 objectives, products/services, strategic risks and links to existing asset
 catalogs. Submit a profile for review and approve it from its form; reopening a

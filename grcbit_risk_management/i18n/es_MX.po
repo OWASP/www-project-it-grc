@@ -688,6 +688,7 @@ msgstr "Define un tipo de consecuencia de negocio que puede resultar de la inter
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_level__description
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_security_domain__description
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_security_property__description
+#: code:addons/grcbit_risk_management/models/vulnerability.py:0
 msgid "Description"
 msgstr "Descripción"
 
@@ -1963,6 +1964,7 @@ msgstr "Nombre corto de control"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__state
+#: code:addons/grcbit_risk_management/models/vulnerability.py:0
 msgid "Status"
 msgstr "Estatus"
 
@@ -3210,3 +3212,103 @@ msgstr ""
 #: model:ir.actions.act_window,name:grcbit_risk_management.organizational_issue_category_action
 msgid "Issue Categories"
 msgstr "Categorías Cuestiones"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.cve_form
+msgid "Download CVE information"
+msgstr "Descargar información CVE"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.cve_form
+msgid "CVE information"
+msgstr "Información CVE"
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/vulnerability.py:0
+msgid "Title"
+msgstr "Título"
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/vulnerability.py:0
+msgid "State"
+msgstr "Estado"
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/vulnerability.py:0
+msgid "Published"
+msgstr "Publicado"
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/vulnerability.py:0
+msgid "Updated"
+msgstr "Actualizado"
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/vulnerability.py:0
+msgid "Details"
+msgstr "Detalles"
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/vulnerability.py:0
+msgid "Affected products"
+msgstr "Productos afectados"
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/vulnerability.py:0
+msgid "CVSS"
+msgstr "CVSS"
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/vulnerability.py:0
+msgid "References"
+msgstr "Referencias"
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/vulnerability.py:0
+msgid "Enter a valid CVE ID, such as CVE-2021-44228."
+msgstr "Introduzca un identificador CVE válido, como CVE-2021-44228."
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/vulnerability.py:0
+msgid "The requested CVE was not found."
+msgstr "No se encontró el CVE solicitado."
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/vulnerability.py:0
+msgid "Could not download the CVE information. Please try again later."
+msgstr "No se pudo descargar la información CVE. Inténtelo de nuevo más tarde."
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/vulnerability.py:0
+msgid "The CVE service returned invalid JSON."
+msgstr "El servicio CVE devolvió un JSON inválido."
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/vulnerability.py:0
+msgid "The CVE service returned an invalid record."
+msgstr "El servicio CVE devolvió un registro inválido."
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/vulnerability.py:0
+msgid "The CVE service returned an invalid or mismatched record."
+msgstr "El servicio CVE devolvió un registro inválido o que no corresponde al CVE solicitado."
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/vulnerability.py:0
+msgid "The CVE service returned no displayable information."
+msgstr "El servicio CVE no devolvió información que se pueda mostrar."
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/vulnerability.py:0
+msgid "Version"
+msgstr "Versión"
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/vulnerability.py:0
+msgid "Before"
+msgstr "Anterior a"
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/vulnerability.py:0
+msgid "Up to and including"
+msgstr "Hasta e incluyendo"
