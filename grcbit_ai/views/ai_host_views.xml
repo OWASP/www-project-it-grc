@@ -31,7 +31,7 @@
                             <group><field name="asset_identifier"/><field name="product"/><field name="third_party_id"/><field name="version"/><field name="host_type"/></group>
                             <group><field name="it_environment_id"/><field name="deployment_model"/><field name="company_id" groups="base.group_multi_company"/><field name="owner_id"/><field name="technical_owner_id"/><field name="active" invisible="1"/></group>
                         </group>
-                        <field name="description"/>
+                        <group><field name="description" string="Description"/></group>
                         <notebook>
                             <page string="Business Context"><group><field name="business_criticality"/><field name="user_scope"/><field name="estimated_users"/><field name="last_review_date"/><field name="next_review_date"/></group></page>
                             <page string="Network &amp; Identity"><group><field name="base_url"/><field name="network_exposure"/><field name="outbound_internet_access"/><field name="inbound_api_enabled"/><field name="webhook_enabled"/><field name="authentication_type"/><field name="sso_enabled"/><field name="mfa_enabled"/><field name="rbac_enabled"/><field name="privileged_access"/><field name="human_approval_required"/></group></page>

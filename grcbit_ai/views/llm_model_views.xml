@@ -7,7 +7,7 @@
             <field name="arch" type="xml">
                 <list string="LLM Models">
                     <field name="name"/>
-                    <field name="provider"/>
+                    <field name="provider" options="{'no_create': True, 'no_create_edit': True}"/>
                     <field name="version" optional="hide"/>
                     <field name="hosting_type" optional="hide"/>
                     <field name="approved_for_use" widget="boolean_toggle"/>
@@ -26,7 +26,7 @@
                         <field name="active" invisible="1"/>
                         <group>
                             <field name="name"/>
-                            <field name="provider"/>
+                            <field name="provider" options="{'no_create': True, 'no_create_edit': True}"/>
                             <field name="version"/>
                             <field name="hosting_type"/>
                             <field name="approved_for_use"/>

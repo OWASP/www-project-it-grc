@@ -13,15 +13,15 @@
             <field name="domain_force">[("company_id", "in", company_ids)]</field>
             <field name="groups" eval="[(4, ref('group_ai')), (4, ref('group_ai_admin'))]"/>
         </record>
-        <record id="rule_ai_agent_company" model="ir.rule">
-            <field name="name">AI Agent: company isolation</field>
-            <field name="model_id" ref="model_ai_agent"/>
+        <record id="rule_ai_application_business_process_company" model="ir.rule">
+            <field name="name">AI Application Business Process: company isolation</field>
+            <field name="model_id" ref="model_ai_application_business_process"/>
             <field name="domain_force">[("company_id", "in", company_ids)]</field>
             <field name="groups" eval="[(4, ref('group_ai')), (4, ref('group_ai_admin'))]"/>
         </record>
-        <record id="rule_ai_agent_mcp_connection_company" model="ir.rule">
-            <field name="name">AI Agent MCP Assignment: company isolation</field>
-            <field name="model_id" ref="model_ai_agent_mcp_connection"/>
+        <record id="rule_ai_agent_company" model="ir.rule">
+            <field name="name">AI Agent: company isolation</field>
+            <field name="model_id" ref="model_ai_agent"/>
             <field name="domain_force">[("company_id", "in", company_ids)]</field>
             <field name="groups" eval="[(4, ref('group_ai')), (4, ref('group_ai_admin'))]"/>
         </record>

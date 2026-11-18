@@ -37,7 +37,10 @@
                                 <field name="user_qty"/>
                             </group>
                         </group>
-                        <field name="description" placeholder="Purpose, scope, and architecture overview..."/>
+                        <group>
+                            <field name="description" string="Description"
+                                   placeholder="Purpose, scope, and architecture overview..."/>
+                        </group>
                         <notebook>
                             <page name="use_cases" string="AI Use Cases">
                                 <field name="use_case_ids">
@@ -79,7 +82,8 @@
                             <page name="mcp" string="MCP">
                                 <group>
                                     <field name="mcp_server_ids" widget="many2many_tags"/>
-                                    <field name="mcp_connection_ids" widget="many2many_tags"/>
+                                    <field name="integration_ids" widget="many2many_tags"
+                                           domain="[('integration_type', '=', 'mcp')]"/>
                                     <field name="mcp_tool_ids" widget="many2many_tags"/>
                                     <field name="mcp_client_capability_ids" widget="many2many_tags"/>
                                 </group>
@@ -124,10 +128,26 @@
                                 <field name="company_id" groups="base.group_multi_company"/>
                             </group>
                         </group>
-                        <field name="description"/>
-                        <field name="purpose"/>
+                        <group><field name="description" string="Description"/></group>
+                        <group><field name="purpose" string="Purpose"/></group>
                         <notebook>
-                            <page name="processes" string="Business Processes"><field name="business_process_ids" widget="many2many_tags"/></page>
+                            <page name="processes" string="Business Processes">
+                                <field name="business_process_line_ids">
+                                    <list editable="bottom" open_form_view="1">
+                                        <field name="business_process_id"/>
+                                        <field name="use_cases"/>
+                                    </list>
+                                    <form>
+                                        <group>
+                                            <field name="business_process_id"/>
+                                            <field name="use_cases" string="Use Cases"/>
+                                        </group>
+                                    </form>
+                                </field>
+                            </page>
+                            <page name="knowledge" string="Knowledge Sources">
+                                <field name="knowledge_source_ids" widget="many2many_tags"/>
+                            </page>
                         </notebook>
                     </sheet>
                     <chatter/>
@@ -168,7 +188,7 @@
                                 <field name="human_approval_required"/>
                             </group>
                         </group>
-                        <field name="description"/>
+                        <group><field name="description" string="Description"/></group>
                         </sheet>
                     <chatter/>
                 </form>
@@ -176,10 +196,10 @@
         </record>
 
         <record id="ai_agent_mcp_connection_view_list" model="ir.ui.view">
-            <field name="name">ai.agent.mcp.connection.list</field>
-            <field name="model">ai.agent.mcp.connection</field>
+            <field name="name">ai.integration.mcp.list</field>
+            <field name="model">ai.integration</field>
             <field name="arch" type="xml">
-                <list string="Agent MCP Assignments">
+                <list string="Agent MCP Integrations">
                     <field name="agent_id"/>
                     <field name="mcp_server_id"/>
                     <field name="enabled"/>
@@ -191,10 +211,10 @@
             </field>
         </record>
         <record id="ai_agent_mcp_connection_view_form" model="ir.ui.view">
-            <field name="name">ai.agent.mcp.connection.form</field>
-            <field name="model">ai.agent.mcp.connection</field>
+            <field name="name">ai.integration.mcp.form</field>
+            <field name="model">ai.integration</field>
             <field name="arch" type="xml">
-                <form string="Agent MCP Assignment">
+                <form string="Agent MCP Integration">
                     <sheet>
                         <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                         <field name="active" invisible="1"/>
@@ -205,14 +225,16 @@
                         </div>
                         <group>
                             <group>
-                                <field name="agent_id"/>
-                                <field name="mcp_server_id"/>
+                                <field name="agent_id" required="integration_type == 'mcp'"/>
+                                <field name="mcp_server_id" required="integration_type == 'mcp'"/>
+                                <field name="integration_type" invisible="1"/>
                                 <field name="enabled"/>
                             </group>
                             <group>
                                 <field name="company_id" groups="base.group_multi_company"/>
                             </group>
                         </group>
+                        <group><field name="description" string="Description"/></group>
                         <notebook>
                             <page string="Connection &amp; Identity">
                                 <group>
@@ -253,7 +275,7 @@
                                     <field name="approved_by_id"/>
                                     <field name="approval_date"/>
                                 </group>
-                                <field name="notes"/>
+                                <group><field name="notes" string="Notes"/></group>
                             </page>
                         </notebook>
                     </sheet>
@@ -269,6 +291,8 @@
                 <list string="AI Integrations">
                     <field name="name"/>
                     <field name="integration_type"/>
+                    <field name="agent_id" optional="hide"/>
+                    <field name="mcp_server_id" optional="hide"/>
                     <field name="third_party_id"/>
                     <field name="data_classification_id"/>
                 </list>
@@ -286,18 +310,59 @@
                         <group>
                             <group>
                                 <field name="integration_type"/>
-                            </group>
-                            <group>
                                 <field name="third_party_id"/>
                                 <field name="target_it_inventory_id"/>
                                 <field name="data_classification_id"/>
-                                <field name="authentication_method"/>
                                 <field name="human_approval_required"/>
                             </group>
+                            <group>
+                                <field name="agent_id" invisible="integration_type != 'mcp'"
+                                       required="integration_type == 'mcp'"/>
+                                <field name="mcp_server_id" invisible="integration_type != 'mcp'"
+                                       required="integration_type == 'mcp'"/>
+                                <field name="enabled" invisible="integration_type != 'mcp'"/>
+                                <field name="connection_type" invisible="integration_type != 'mcp'"/>
+                                <field name="authentication_type" invisible="integration_type != 'mcp'"/>
+                                <field name="identity_type" invisible="integration_type != 'mcp'"/>
+                                <field name="trust_level" invisible="integration_type != 'mcp'"/>
+                                <field name="management_scope" invisible="integration_type != 'mcp'"/>
+                                <field name="authentication_method" invisible="integration_type == 'mcp'"/>
+                            </group>
                         </group>
-                        <field name="description"/>
-                        <field name="business_process_ids" widget="many2many_tags"/>
-                        <field name="notes"/>
+                        <group><field name="description" string="Description"/></group>
+                        <notebook>
+                            <page string="MCP Permissions" invisible="integration_type != 'mcp'">
+                                <group>
+                                    <field name="allowed_tool_ids" widget="many2many_tags"
+                                           domain="[('server_id', '=', mcp_server_id)]"/>
+                                    <field name="allow_read"/>
+                                    <field name="allow_write"/>
+                                    <field name="allow_delete"/>
+                                    <field name="allow_execute"/>
+                                    <field name="allow_export"/>
+                                    <field name="tool_allowlist_enforced"/>
+                                    <field name="allowed_tools"/>
+                                    <field name="blocked_tools"/>
+                                </group>
+                            </page>
+                            <page string="MCP Exposure &amp; Data" invisible="integration_type != 'mcp'">
+                                <group>
+                                    <field name="sensitive_data_access"/>
+                                    <field name="production_access"/>
+                                    <field name="cross_boundary_access"/>
+                                    <field name="credentials_stored_locally"/>
+                                    <field name="secrets_manager_used"/>
+                                    <field name="logging_enabled"/>
+                                    <field name="last_review_date"/>
+                                    <field name="approved_by_id"/>
+                                    <field name="approval_date"/>
+                                </group>
+                            </page>
+                            <page string="Business Processes" invisible="integration_type == 'mcp'">
+                                <field name="business_process_ids" widget="many2many_tags"/>
+                            </page>
+                        </notebook>
+                        <group><field name="notes" string="Notes"/></group>
                     </sheet>
                     <chatter/>
                 </form>
@@ -311,7 +376,6 @@
                 <list string="AI Knowledge Sources">
                     <field name="name"/>
                     <field name="source_type"/>
-                    <field name="data_classification_id"/>
                     <field name="source_it_inventory_id"/>
                     <field name="vector_store_used"/>
                 </list>
@@ -333,18 +397,17 @@
                                 <field name="third_party_id"/>
                             </group>
                             <group>
-                                <field name="data_classification_id"/>
                                 <field name="vector_store_used"/>
                             </group>
                         </group>
-                        <field name="description"/>
+                        <group><field name="description" string="Description"/></group>
                         <notebook>
                             <page name="data" string="Data and Retention">
                                 <field name="data_inventory_ids" widget="many2many_tags"/>
                                 <field name="retention_policy"/>
                             </page>
                         </notebook>
-                        <field name="notes"/>
+                        <group><field name="notes" string="Notes"/></group>
                     </sheet>
                     <chatter/>
                 </form>
@@ -377,7 +440,7 @@
                             <field name="tool_type"/>
                             <field name="approval_required"/>
                         </group>
-                        <field name="description"/>
+                        <group><field name="description" string="Description"/></group>
                         <field name="target_it_inventory_ids" widget="many2many_tags"/>
                         <field name="business_process_ids" widget="many2many_tags"/>
                     </sheet>
@@ -406,8 +469,10 @@
         </record>
         <record id="ai_agent_mcp_connection_action" model="ir.actions.act_window">
             <field name="name">Agent MCP Assignments</field>
-            <field name="res_model">ai.agent.mcp.connection</field>
+            <field name="res_model">ai.integration</field>
             <field name="view_mode">list,form</field>
+            <field name="domain">[('integration_type', '=', 'mcp')]</field>
+            <field name="context">{'default_integration_type': 'mcp'}</field>
             <field name="group_ids" eval="[(4, ref('group_ai'))]"/>
         </record>
         <record id="ai_integration_action" model="ir.actions.act_window">
@@ -435,9 +500,9 @@
                   action="ai_application_action" sequence="6" groups="grcbit_ai.group_ai"/>
         <menuitem id="ai_agent_menu" name="AI Agents" parent="ai_agent_menu_group"
                   action="ai_agent_action" sequence="7" groups="grcbit_ai.group_ai"/>
-        <menuitem id="ai_agent_mcp_connection_menu" name="Agent MCP Assignments" parent="ai_agent_menu_group"
+        <menuitem id="ai_agent_mcp_connection_menu" name="Agent MCP Assignments" parent="mcp_menu_group"
                   action="ai_agent_mcp_connection_action" sequence="8" groups="grcbit_ai.group_ai"/>
-        <menuitem id="ai_integration_menu" name="Integrations" parent="ai_integration_menu_group"
+        <menuitem id="ai_integration_menu" name="Integrations" parent="mcp_menu_group"
                   action="ai_integration_action" sequence="9" groups="grcbit_ai.group_ai"/>
         <menuitem id="ai_knowledge_source_menu" name="Knowledge Sources" parent="mcp_server_menu_root"
                   action="ai_knowledge_source_action" sequence="10" groups="grcbit_ai.group_ai"/>

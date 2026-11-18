@@ -64,10 +64,6 @@ class AiSystem(models.Model):
     mcp_server_ids = fields.Many2many(
         "mcp.server", "ai_system_mcp_server_rel", "system_id", "server_id", string="MCP Servers",
     )
-    mcp_connection_ids = fields.Many2many(
-        "ai.agent.mcp.connection", "ai_system_mcp_connection_rel",
-        "system_id", "connection_id", string="Agent MCP Connections", check_company=True,
-    )
     mcp_tool_ids = fields.Many2many(
         "mcp.server.tool", "ai_system_mcp_tool_rel", "system_id", "tool_id", string="MCP Tools",
     )
@@ -106,10 +102,33 @@ class AiApplication(models.Model):
         required=True, default="development", tracking=True,
     )
     purpose = fields.Text()
-    business_process_ids = fields.Many2many(
-        "business.process", "ai_application_business_process_rel", "application_id",
-        "business_process_id", string="Business Processes",
+    business_process_line_ids = fields.One2many(
+        "ai.application.business.process", "application_id", string="Business Processes",
     )
+    knowledge_source_ids = fields.Many2many(
+        "ai.knowledge.source", "ai_application_knowledge_source_rel",
+        "application_id", "knowledge_source_id", string="Knowledge Sources",
+    )
+
+
+class AiApplicationBusinessProcess(models.Model):
+    _name = "ai.application.business.process"
+    _description = "AI Application Business Process"
+    _order = "application_id, business_process_id"
+
+    name = fields.Char(compute="_compute_name", store=True)
+    application_id = fields.Many2one("ai.application", required=True, ondelete="cascade", index=True)
+    company_id = fields.Many2one(related="application_id.company_id", store=True, readonly=True, index=True)
+    business_process_id = fields.Many2one("business.process", required=True, ondelete="restrict", index=True)
+    use_cases = fields.Text(string="Use Cases")
+
+    @api.depends("application_id.name", "business_process_id.process_name")
+    def _compute_name(self):
+        for record in self:
+            record.name = "%s - %s" % (
+                record.application_id.name or _("New Application"),
+                record.business_process_id.process_name or _("New Business Process"),
+            )
 
 
 class AiAgent(models.Model):
@@ -139,25 +158,32 @@ class AiAgent(models.Model):
     human_approval_required = fields.Boolean(default=True, tracking=True)
 
 
-class AiAgentMcpConnection(models.Model):
-    _name = "ai.agent.mcp.connection"
-    _description = "AI Agent MCP Connection"
+class AiIntegration(models.Model):
+    _name = "ai.integration"
+    _description = "AI Integration"
     _inherit = ["mail.thread", "mail.activity.mixin"]
-    _order = "agent_id, id"
+    _order = "name"
     _check_company_auto = True
 
-    name = fields.Char(compute="_compute_name", store=True)
+    name = fields.Char(required=True, index=True, tracking=True)
+    description = fields.Text()
     active = fields.Boolean(default=True, tracking=True)
-    enabled = fields.Boolean(default=True, tracking=True)
-    agent_id = fields.Many2one(
-        "ai.agent", required=True, ondelete="cascade", check_company=True, index=True,
-    )
     company_id = fields.Many2one(
-        related="agent_id.company_id", store=True, readonly=True, index=True,
+        "res.company", required=True, default=lambda self: self.env.company, index=True,
     )
-    mcp_server_id = fields.Many2one("mcp.server", required=True, ondelete="restrict", index=True)
+    integration_type = fields.Selection(
+        [("api", "API"), ("database", "Database"), ("file", "File System"),
+         ("identity", "Identity Provider"), ("messaging", "Messaging"),
+         ("mcp", "MCP"), ("other", "Other")],
+        required=True, default="api", tracking=True,
+    )
+    third_party_id = fields.Many2one("third.party", ondelete="set null", tracking=True)
+    target_it_inventory_id = fields.Many2one("it.inventory", ondelete="restrict", index=True, tracking=True)
+    agent_id = fields.Many2one("ai.agent", ondelete="cascade", check_company=True, index=True, tracking=True)
+    mcp_server_id = fields.Many2one("mcp.server", ondelete="restrict", index=True, tracking=True)
+    enabled = fields.Boolean(default=True, tracking=True)
     allowed_tool_ids = fields.Many2many(
-        "mcp.server.tool", "ai_agent_mcp_tool_rel", "assignment_id", "tool_id",
+        "mcp.server.tool", "ai_integration_mcp_tool_rel", "integration_id", "tool_id",
         string="Allowed Tools",
         help="An explicit allowlist; an empty list grants no tools to this Agent.",
     )
@@ -198,7 +224,6 @@ class AiAgentMcpConnection(models.Model):
     allowed_tools = fields.Text()
     blocked_tools = fields.Text()
     tool_allowlist_enforced = fields.Boolean(default=False, tracking=True)
-    human_approval_required = fields.Boolean(default=False, tracking=True)
     sensitive_data_access = fields.Boolean(default=False, tracking=True)
     production_access = fields.Boolean(default=False, tracking=True)
     cross_boundary_access = fields.Boolean(default=False, tracking=True)
@@ -208,50 +233,6 @@ class AiAgentMcpConnection(models.Model):
     last_review_date = fields.Date()
     approved_by_id = fields.Many2one("hr.employee", string="Approved By", tracking=True)
     approval_date = fields.Date()
-    notes = fields.Text()
-
-    @api.depends("agent_id.name", "mcp_server_id.display_name")
-    def _compute_name(self):
-        for record in self:
-            record.name = _("%(agent)s → %(server)s") % {
-                "agent": record.agent_id.name or _("New Agent"),
-                "server": record.mcp_server_id.display_name or _("New MCP Server"),
-            }
-
-    @api.constrains("mcp_server_id", "allowed_tool_ids")
-    def _check_connection_scope(self):
-        for record in self:
-            if any(tool.server_id != record.mcp_server_id for tool in record.allowed_tool_ids):
-                raise ValidationError(_("Allowed tools must belong to the MCP Server selected by this connection."))
-
-    @api.constrains("authentication_type", "identity_type")
-    def _check_anonymous_identity(self):
-        for record in self:
-            if record.authentication_type == "none" and record.identity_type not in ("anonymous", "unknown"):
-                raise ValidationError(_("A connection without authentication should use Anonymous or Unknown as its execution identity."))
-
-
-class AiIntegration(models.Model):
-    _name = "ai.integration"
-    _description = "AI Integration"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
-    _order = "name"
-    _check_company_auto = True
-
-    name = fields.Char(required=True, index=True, tracking=True)
-    description = fields.Text()
-    active = fields.Boolean(default=True, tracking=True)
-    company_id = fields.Many2one(
-        "res.company", required=True, default=lambda self: self.env.company, index=True,
-    )
-    integration_type = fields.Selection(
-        [("api", "API"), ("database", "Database"), ("file", "File System"),
-         ("identity", "Identity Provider"), ("messaging", "Messaging"),
-         ("mcp", "MCP"), ("other", "Other")],
-        required=True, default="api", tracking=True,
-    )
-    third_party_id = fields.Many2one("third.party", ondelete="set null", tracking=True)
-    target_it_inventory_id = fields.Many2one("it.inventory", ondelete="restrict", index=True, tracking=True)
     business_process_ids = fields.Many2many(
         "business.process", "ai_integration_business_process_rel", "integration_id",
         "business_process_id", string="Business Processes",
@@ -264,6 +245,23 @@ class AiIntegration(models.Model):
     )
     human_approval_required = fields.Boolean(default=True, tracking=True)
     notes = fields.Text()
+
+    @api.constrains("integration_type", "agent_id", "mcp_server_id", "allowed_tool_ids")
+    def _check_mcp_connection(self):
+        for record in self:
+            if record.integration_type == "mcp" and (not record.agent_id or not record.mcp_server_id):
+                raise ValidationError(_("MCP integrations require an AI Agent and an MCP Server."))
+            if any(tool.server_id != record.mcp_server_id for tool in record.allowed_tool_ids):
+                raise ValidationError(_("Allowed tools must belong to the MCP Server selected by this integration."))
+
+    @api.constrains("integration_type", "authentication_type", "identity_type")
+    def _check_anonymous_identity(self):
+        for record in self:
+            if (
+                record.integration_type == "mcp" and record.authentication_type == "none"
+                and record.identity_type not in ("anonymous", "unknown")
+            ):
+                raise ValidationError(_("A connection without authentication should use Anonymous or Unknown as its execution identity."))
 
 
 class AiKnowledgeSource(models.Model):
@@ -293,19 +291,25 @@ class AiKnowledgeSource(models.Model):
     third_party_id = fields.Many2one("third.party", ondelete="set null")
     vector_store_used = fields.Boolean(default=False, tracking=True)
     retention_policy = fields.Text()
-    data_classification_id = fields.Many2one("data.classification", ondelete="set null", tracking=True)
     notes = fields.Text()
 
 
 class LlmModelArchitecture(models.Model):
     _inherit = "llm.model"
 
-    provider = fields.Char(index=True, tracking=True)
+    provider = fields.Many2one("third.party", string="Provider", ondelete="set null", index=True, tracking=True)
     version = fields.Char()
     hosting_type = fields.Selection(
-        [("provider_hosted", "Provider Hosted"), ("private_cloud", "Private Cloud"),
-         ("on_premise", "On-Premises"), ("open_source", "Open Source"), ("other", "Other")],
+        [("provider_hosted", "Provider Hosted"), ("cloud_hosted", "Cloud Hosted"),
+         ("self_hosted", "Self Hosted"), ("local", "Local"), ("hybrid", "Hybrid")],
         tracking=True,
+        help=_(
+            "Provider Hosted: The provider operates the model and its infrastructure.\n"
+            "Cloud Hosted: Your organization deploys or consumes the model within a contracted cloud service.\n"
+            "Self Hosted: Your organization operates the model on its own infrastructure.\n"
+            "Local: The model runs directly on the device.\n"
+            "Hybrid: Part of the architecture or model is distributed across environments."
+        ),
     )
     approved_for_use = fields.Boolean(default=False, tracking=True)
     contract_reference = fields.Char()

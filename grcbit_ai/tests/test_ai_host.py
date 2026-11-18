@@ -58,7 +58,8 @@ class TestAiHostInventory(TransactionCase):
         agent = self.env["ai.agent"].create({"name": "Agent"})
         server = self.env["mcp.server"].create({"name": "MCP"})
         with self.assertRaises(ValidationError):
-            self.env["ai.agent.mcp.connection"].create({
+            self.env["ai.integration"].create({
+                "name": "Invalid MCP", "integration_type": "mcp",
                 "agent_id": agent.id, "mcp_server_id": server.id,
                 "authentication_type": "none", "identity_type": "service_principal",
             })

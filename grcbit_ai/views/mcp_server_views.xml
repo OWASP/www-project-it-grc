@@ -261,10 +261,8 @@
                   parent="grcbit_base.menu_root" groups="grcbit_ai.group_ai"/>
         <menuitem id="ai_agent_menu_group" name="Agents" parent="mcp_server_menu_root"
                   sequence="20" groups="grcbit_ai.group_ai"/>
-        <menuitem id="mcp_menu_group" name="MCP" parent="mcp_server_menu_root"
+        <menuitem id="mcp_menu_group" name="MCP &amp; Integration" parent="mcp_server_menu_root"
                   sequence="30" groups="grcbit_ai.group_ai"/>
-        <menuitem id="ai_integration_menu_group" name="Integrations" parent="mcp_server_menu_root"
-                  sequence="40" groups="grcbit_ai.group_ai"/>
         <menuitem id="mcp_server_menu" name="MCP Server" parent="mcp_menu_group"
                   action="mcp_server_action" sequence="1" groups="grcbit_ai.group_ai"/>
     </data>
