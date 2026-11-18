@@ -21,7 +21,8 @@ completing them. New records and changes to either required field are validated
 even before the database constraints can be applied.
 
 Risk factors link directly to CVE records in the **CVE** tab. Use **Open CVE**
-to view a related vulnerability's details.
+to view a related vulnerability's details. Version 19.0.2.16.0 fixes upgrades
+from earlier versions that could fail while validating the previous CVE view.
 
 Organizational profiles centralize context, issues, stakeholders, requirements,
 objectives, products/services, strategic risks and links to existing asset
