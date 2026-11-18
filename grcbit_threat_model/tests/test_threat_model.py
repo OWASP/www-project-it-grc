@@ -1,8 +1,21 @@
 # -*- coding: utf-8 -*-
 from odoo.tests import TransactionCase
+from odoo.tools import file_open
+from odoo.tools.translate import PoFileReader
 
 
 class TestThreatModel(TransactionCase):
+    def test_spanish_translations_are_importable(self):
+        with file_open("grcbit_threat_model/i18n/es.po", "rb") as source:
+            rows = list(PoFileReader(source))
+        self.assertTrue(any(
+            row["type"] == "model_terms"
+            and row["imd_name"] == "threat_risk_factor_formview_inh"
+            and row["src"] == "Threat Model"
+            and row["value"] == "Modelo de amenazas"
+            for row in rows
+        ))
+
     def test_legacy_threat_access_loaded(self):
         access = self.env.ref(
             "grcbit_threat_model.access_taxonomy_threat_resource_group_risk_management"
