@@ -6,8 +6,12 @@ class TestThreatModel(TransactionCase):
     def test_seed_catalog_and_risk_factor_compatibility(self):
         self.assertEqual(self.env["grcbit.threat.applicability"].search_count([]), 4)
         self.assertEqual(self.env["grcbit.threat.component"].search_count([]), 18)
-        self.assertTrue(self.env["grcbit.threat.event"].search([("code", "=", "AI-ADV-001")]))
-        self.assertTrue(self.env["grcbit.threat.scenario"].search([("code", "=", "AI-SCN-001")]))
+        self.assertEqual(self.env["grcbit.threat.framework"].search_count([]), 10)
+        self.assertEqual(self.env["grcbit.threat.reference"].search_count([]), 99)
+        self.assertEqual(self.env["grcbit.threat.source"].search_count([]), 7)
+        self.assertEqual(self.env["grcbit.threat.event"].search_count([]), 107)
+        self.assertEqual(self.env["grcbit.threat.scenario"].search_count([]), 24)
+        self.assertEqual(self.env["grcbit.threat.scenario.step"].search_count([]), 97)
 
         source = self.env["taxonomy.threat.resource"].create(
             {"type_threat_source": "Test source"}
