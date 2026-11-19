@@ -166,8 +166,8 @@ class RiskFactor(models.Model):
     data_inventory_id = fields.Many2many('data.inventory',string=_('Data Asset'), tracking=True)
     it_inventory_id = fields.Many2one('it.inventory',string=_('IT Inventory'), tracking=True)
     company_risk_ids = fields.Many2many('company.risk', string=_("Company Risk"), tracking=True)
-    # cause = fields.Html(string=_('Cause'), required=True)
-    consequence = fields.Html(string=_('Consequence'), required=True, help="Effect (change or non-change), usually associated with an event or condition or with the system and usually allowed, facilitated, caused, prevented, changed, or contributed to by the event, condition, or system.")
+    # cause = fields.Text(string=_('Cause'), required=True)
+    consequence = fields.Text(string=_('Consequence'), required=True, help="Effect (change or non-change), usually associated with an event or condition or with the system and usually allowed, facilitated, caused, prevented, changed, or contributed to by the event, condition, or system.")
     impact_level_id = fields.Many2one('impact.level', string=_('Impact Level'), required=True, tracking=True, help="Classification system that categorizes the potential impact of a security breach on the confidentiality, integrity, or availability of information.")
     probability_level_id = fields.Many2one('probability.level', string=_('Probability Level'), required=True, tracking=True, help="Likelihood that a threat will be able to exploit a vulnerability in a given period of time.")
     responsible = fields.Many2one('hr.employee', string=_('Risk Owner'), required=True, tracking=True)
@@ -190,6 +190,20 @@ class RiskFactor(models.Model):
     approved_date = fields.Date(string="Approval Date", readonly=True, tracking=True, copy=False)
     residual_risk_count = fields.Integer(string=_("Residual count"))
     risk_factor_company_risk_ids = fields.One2many('risk.factor.company.risk','risk_factor_id', string='Company Risk')
+
+    @api.model
+    def _get_view(self, view_id=None, view_type='form', **options):
+        arch, view = super()._get_view(view_id=view_id, view_type=view_type, **options)
+        if view_type in ('form', 'list'):
+            if not arch.xpath(".//field[@name='state' and not(ancestor::field)]"):
+                from lxml import etree
+                arch.insert(0, etree.Element('field', name='state', **{
+                    'invisible' if view_type == 'form' else 'column_invisible': '1',
+                }))
+            for field in arch.xpath(".//field[not(ancestor::field) and @name != 'state']"):
+                readonly = field.get('readonly')
+                field.set('readonly', f"({readonly}) or state == 'approved'" if readonly else "state == 'approved'")
+        return arch, view
 
     def action_submit_review(self):
         self.write({'state': 'review', 'approved_by_id': False, 'approved_date': False})

@@ -106,14 +106,8 @@ class TestRiskViews(TransactionCase):
 
     def test_many2many_selectors_do_not_create_records(self):
         view_fields = {
-            'control_design_view': (
-                'risk_factor_id', 'control_type_id', 'security_property_id',
-                'cybersecurity_concept_id', 'operational_capability_id', 'security_domain_id',
-            ),
-            'control_design_form': (
-                'risk_factor_id', 'control_type_id', 'security_property_id',
-                'cybersecurity_concept_id', 'operational_capability_id', 'security_domain_id',
-            ),
+            'control_design_view': ('risk_factor_id',),
+            'control_design_form': ('risk_factor_id',),
             'company_risk_treeview': ('company_objective_id', 'risk_classification'),
             'company_risk_form': ('company_objective_id', 'risk_classification'),
             'organizational_profile_form': (

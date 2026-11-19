@@ -26,7 +26,7 @@ requirements; a version without requirements is shown as not assessed. Results
 reflect the records accessible to the current user, not an audit of effectiveness.
 Circular indicators show each version's percentage, with colors ranging from
 red at 0% through yellow at 50% to green at 100%; unassessed versions are gray.
-The first dashboard counts active risk factors by inherent and residual risk
+The first dashboard counts active, approved risk factors by inherent and residual risk
 level, with filters for risk classification, assessment type and strategic
 risk. Classification follows the strategic risks linked to a risk factor,
 including both existing relationship types. Risks without a known residual

@@ -28,7 +28,7 @@ class RiskFactor(models.Model):
             if value and value not in {item['id'] for item in available}:
                 raise ValidationError(_("The selected dashboard filter is not available."))
 
-        domain = [('active', '=', True)]
+        domain = [('active', '=', True), ('state', '=', 'approved')]
         if assessment_type:
             domain.append(('risk_assessment_type', '=', assessment_type))
         if classification_id or company_risk_id:

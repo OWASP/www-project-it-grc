@@ -22,7 +22,7 @@
                     <header>
                         <field name="status" widget="statusbar" statusbar_visible="draft,active,restricted,retired"/>
                     </header>
-                    <sheet>
+                    <sheet><div class="o_grcbit_ai_full_width"/>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                     <field name="active" invisible="1"/>
                         <div class="oe_title"><h1><field name="name" placeholder="AI System Name"/></h1></div>
@@ -115,7 +115,7 @@
             <field name="model">ai.application</field>
             <field name="arch" type="xml">
                 <form string="AI Application">
-                    <sheet>
+                    <sheet><div class="o_grcbit_ai_full_width"/>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                     <field name="active" invisible="1"/>
                         <div class="oe_title"><h1><field name="name"/></h1></div>
@@ -173,7 +173,7 @@
             <field name="model">ai.agent</field>
             <field name="arch" type="xml">
                 <form string="AI Agent">
-                    <sheet>
+                    <sheet><div class="o_grcbit_ai_full_width"/>
                         <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                         <div class="oe_title"><h1><field name="name"/></h1></div>
                         <group>
@@ -219,7 +219,7 @@
                             </page>
                             <page name="llm_models" string="LLM Models">
                                 <field name="llm_model_line_ids">
-                                    <list editable="bottom">
+                                    <list editable="bottom" open_form_view="1">
                                         <field name="llm_model_id"/>
                                         <field name="description"/>
                                     </list>
@@ -233,7 +233,7 @@
                             </page>
                             <page name="integrations" string="Integrations">
                                 <field name="integration_ids" context="{'default_agent_id': id}">
-                                    <list editable="bottom">
+                                    <list editable="bottom" open_form_view="1">
                                         <field name="name"/>
                                         <field name="integration_type"/>
                                         <field name="access_level"/>
@@ -242,7 +242,7 @@
                                         <field name="human_approval_required"/>
                                     </list>
                                     <form string="AI Agent Integration">
-                                        <sheet>
+                                        <sheet><div class="o_grcbit_ai_full_width"/>
                                             <widget name="web_ribbon" title="Archived"
                                                     bg_color="text-bg-danger" invisible="active"/>
                                             <field name="active" invisible="1"/>
@@ -302,7 +302,7 @@
             <field name="model">ai.integration</field>
             <field name="arch" type="xml">
                 <form string="AI Integration">
-                    <sheet>
+                    <sheet><div class="o_grcbit_ai_full_width"/>
                         <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                         <field name="active" invisible="1"/>
                         <div class="oe_title"><h1><field name="name"/></h1></div>
@@ -350,7 +350,7 @@
             <field name="model">ai.knowledge.source</field>
             <field name="arch" type="xml">
                 <form string="AI Knowledge Source">
-                    <sheet>
+                    <sheet><div class="o_grcbit_ai_full_width"/>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                     <field name="active" invisible="1"/>
                         <div class="oe_title"><h1><field name="name"/></h1></div>
@@ -395,7 +395,7 @@
             <field name="model">mcp.server.tool</field>
             <field name="arch" type="xml">
                 <form string="MCP Tool">
-                    <sheet>
+                    <sheet><div class="o_grcbit_ai_full_width"/>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                     <field name="active" invisible="1"/>
                         <div class="oe_title"><h1><field name="name"/></h1></div>

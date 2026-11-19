@@ -3,19 +3,19 @@
   <data noupdate="1">
     <record id="government_ecosystem_domain" model="security.domain">
       <field name="name">#Governance_and_Ecosystem</field>
-      <field name="description" type="html"><p>Includes “Information System Security Governance &amp; Risk Management” and “Ecosystem cybersecurity management” (including internal and external stakeholders).</p></field>
+      <field name="description">Includes “Information System Security Governance &amp; Risk Management” and “Ecosystem cybersecurity management” (including internal and external stakeholders).</field>
     </record>
     <record id="protection_domain" model="security.domain">
       <field name="name">#Protection</field>
-      <field name="description" type="html"><p>Includes “IT Security Architecture”, “IT Security Administration”, “Identity and access management”, “IT Security Maintenance” and “Physical and environmental security”.</p></field>
+      <field name="description">Includes “IT Security Architecture”, “IT Security Administration”, “Identity and access management”, “IT Security Maintenance” and “Physical and environmental security”.</field>
     </record>
     <record id="defense_domain" model="security.domain">
       <field name="name">#Defense</field>
-      <field name="description" type="html"><p>Includes “Detection” and “Computer Security Incident Management”.</p></field>
+      <field name="description">Includes “Detection” and “Computer Security Incident Management”.</field>
     </record>
     <record id="resilience_domain" model="security.domain">
       <field name="name">#Resilience</field>
-      <field name="description" type="html"><p>Includes “Continuity of operations” and “Crisis management”.</p></field>
+      <field name="description">Includes “Continuity of operations” and “Crisis management”.</field>
     </record>
   </data>
 </odoo>

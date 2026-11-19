@@ -71,6 +71,7 @@ class TestRiskDashboard(TransactionCase):
         ])
         cls.risks[0].write({'residual_risk': 'Medium'})
         cls.risks[1].write({'residual_risk': False})
+        cls.risks[:2].write({'state': 'approved'})
         cls.risks[2].write({'active': False})
 
     def test_counts_and_unassessed_residual(self):
@@ -83,6 +84,12 @@ class TestRiskDashboard(TransactionCase):
         counts = {(row['inherent_id'], row['residual_id']): row['count'] for row in data['counts']}
         self.assertEqual(counts[(critical, medium)], 1)
         self.assertEqual(counts[(critical, False)], 1)
+
+    def test_draft_and_review_risks_are_excluded(self):
+        self.risks[1].write({'state': 'review'})
+        self.assertEqual(self.env['risk.factor'].get_executive_risk_dashboard(
+            classification_id=self.classification.id,
+        )['total'], 1)
 
     def test_combined_filters_and_invalid_filter(self):
         dashboard = self.env['risk.factor'].get_executive_risk_dashboard

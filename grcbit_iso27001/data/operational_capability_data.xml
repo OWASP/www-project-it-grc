@@ -3,63 +3,63 @@
   <data noupdate="1">
     <record id="asset_management_capability" model="operational.capability">
       <field name="name">#Asset_management</field>
-      <field name="description" type="html"><p>The data, personnel, devices, systems, and facilities that enable the organization to achieve business purposes are identified and managed consistent with their relative importance to organizational objectives and the organization’s risk strategy.</p></field>
+      <field name="description">The data, personnel, devices, systems, and facilities that enable the organization to achieve business purposes are identified and managed consistent with their relative importance to organizational objectives and the organization’s risk strategy.</field>
     </record>
     <record id="information_protection_capability" model="operational.capability">
       <field name="name">#Information_protection</field>
-      <field name="description" type="html"><p>Information protection applies security solutions and other technologies, as well as processes and policies, to secure information. </p></field>
+      <field name="description">Information protection applies security solutions and other technologies, as well as processes and policies, to secure information. </field>
     </record>
     <record id="human_resources_security_capability" model="operational.capability">
       <field name="name">#Human_resource_security</field>
-      <field name="description" type="html"><p>Include Screening, Terms and conditions of employment, Information security awareness, education and training, Disciplinary process, Responsibilities after termination or change of employment, Confidentiality or non-disclosure agreements, Disciplinary process.</p></field>
+      <field name="description">Include Screening, Terms and conditions of employment, Information security awareness, education and training, Disciplinary process, Responsibilities after termination or change of employment, Confidentiality or non-disclosure agreements, Disciplinary process.</field>
     </record>
     <record id="physic_security_capability" model="operational.capability">
       <field name="name">#Physical_security</field>
-      <field name="description" type="html"><p>Include physical security perimeter, physical entry, securing offices, rooms, and facilities, security monitoring, physical and environmental threats, working in secure areas, clear desk and clear screen policy, equipment siting and protection, security of assets off-premises, storage media, supporting utilities, cabling security, equipment maintenance, disposal or  re-use of equipment.</p></field>
+      <field name="description">Include physical security perimeter, physical entry, securing offices, rooms, and facilities, security monitoring, physical and environmental threats, working in secure areas, clear desk and clear screen policy, equipment siting and protection, security of assets off-premises, storage media, supporting utilities, cabling security, equipment maintenance, disposal or  re-use of equipment.</field>
     </record>
     <record id="systems_networks_security_capability" model="operational.capability">
       <field name="name">#System_and_network_security</field>
-      <field name="description" type="html"><p>Protection of the underlying networking infrastructure from unauthorized access, misuse, or theft. It involves creating a secure infrastructure for devices, applications, users, and applications to work in a secure manner. Network security combines multiple layers of defenses at the edge and in the network. Each network security layer implements policies and controls. Authorized users gain access to network resources, but malicious actors are blocked from carrying out exploits and threats.</p></field>
+      <field name="description">Protection of the underlying networking infrastructure from unauthorized access, misuse, or theft. It involves creating a secure infrastructure for devices, applications, users, and applications to work in a secure manner. Network security combines multiple layers of defenses at the edge and in the network. Each network security layer implements policies and controls. Authorized users gain access to network resources, but malicious actors are blocked from carrying out exploits and threats.</field>
     </record>
     <record id="apps_security_capability" model="operational.capability">
       <field name="name">#Application_security</field>
-      <field name="description" type="html"><p>Application security is the process of developing, adding, and testing security features within applications to prevent security vulnerabilities against threats such as unauthorized access and modification.</p></field>
+      <field name="description">Application security is the process of developing, adding, and testing security features within applications to prevent security vulnerabilities against threats such as unauthorized access and modification.</field>
     </record>
     <record id="secure_settings_capability" model="operational.capability">
       <field name="name">#Secure_configuration</field>
-      <field name="description" type="html"><p>Secure configuration refers to security measures that are implemented when building and installing computers and network devices to reduce unnecessary cyber vulnerabilities. Security misconfigurations are one of the most common gaps that criminal hackers look to exploit.</p></field>
+      <field name="description">Secure configuration refers to security measures that are implemented when building and installing computers and network devices to reduce unnecessary cyber vulnerabilities. Security misconfigurations are one of the most common gaps that criminal hackers look to exploit.</field>
     </record>
     <record id="identity_access_mngmt_capability" model="operational.capability">
       <field name="name">#Identity_and_access_management</field>
-      <field name="description" type="html"><p>Access to physical and logical assets and associated facilities is limited to authorized users, processes, and devices, and is managed consistent with the assessed risk of unauthorized access to authorized activities and transactions.</p></field>
+      <field name="description">Access to physical and logical assets and associated facilities is limited to authorized users, processes, and devices, and is managed consistent with the assessed risk of unauthorized access to authorized activities and transactions.</field>
     </record>
     <record id="threat_vulnerability_mngmt_capability" model="operational.capability">
       <field name="name">#Threat_and_vulnerability_management</field>
-      <field name="description" type="html"><p>Vulnerability management is a continuous, proactive, and often automated process that keeps your computer systems, networks, and enterprise applications safe from cyberattacks and data breaches.</p></field>
+      <field name="description">Vulnerability management is a continuous, proactive, and often automated process that keeps your computer systems, networks, and enterprise applications safe from cyberattacks and data breaches.</field>
     </record>
     <record id="continuity_capability" model="operational.capability">
       <field name="name">#Continuity</field>
-      <field name="description" type="html"><p>Refers to proper planning that ensures smooth running or speedy recovery of operations after major natural/man-made disasters or cybersecurity events.</p></field>
+      <field name="description">Refers to proper planning that ensures smooth running or speedy recovery of operations after major natural/man-made disasters or cybersecurity events.</field>
     </record>
     <record id="supplier_relationshio_security_capability" model="operational.capability">
       <field name="name">#Supplier_relationships_security</field>
-      <field name="description" type="html"><p>Ensure protection of the organisation’s assets that are accessible by suppliers.</p></field>
+      <field name="description">Ensure protection of the organisation’s assets that are accessible by suppliers.</field>
     </record>
     <record id="compliance_legal_capability" model="operational.capability">
       <field name="name">#Legal_and_compliance</field>
-      <field name="description" type="html"><p>Standards and regulatory requirements set forth by some agency, law or authority group. Organizations must achieve compliance by  establishing risk-based controls that protect the confidentiality, integrity and availability (CIA) of information. The information must be protected, whether stored, processed, integrated or transferred.</p></field>
+      <field name="description">Standards and regulatory requirements set forth by some agency, law or authority group. Organizations must achieve compliance by  establishing risk-based controls that protect the confidentiality, integrity and availability (CIA) of information. The information must be protected, whether stored, processed, integrated or transferred.</field>
     </record>
     <record id="security_information_mngmt_capability" model="operational.capability">
       <field name="name">#Information_security_event_management</field>
-      <field name="description" type="html"><p>Anomalous activity is detected and the potential impact of events is understood.</p></field>
+      <field name="description">Anomalous activity is detected and the potential impact of events is understood.</field>
     </record>
     <record id="security_information_assurance_capability" model="operational.capability">
       <field name="name">#Information_security_assurance</field>
-      <field name="description" type="html"><p>Practice of managing information-related risks and the steps involved to protect information systems such as computer and network systems.</p></field>
+      <field name="description">Practice of managing information-related risks and the steps involved to protect information systems such as computer and network systems.</field>
     </record>
     <record id="government_capability" model="operational.capability">
       <field name="name">#Governance</field>
-      <field name="description" type="html"><p>The policies, procedures, and processes to manage and monitor the organization’s regulatory, legal, risk, environmental, and operational requirements are understood and inform the management of cybersecurity risk.</p></field>
+      <field name="description">The policies, procedures, and processes to manage and monitor the organization’s regulatory, legal, risk, environmental, and operational requirements are understood and inform the management of cybersecurity risk.</field>
     </record>
   </data>
 </odoo>

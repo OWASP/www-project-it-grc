@@ -116,6 +116,23 @@ class TestThirdPartyRisk(TransactionCase):
         self.assertTrue(risk.active)
         self.assertFalse(risk.approved_by_id or risk.approved_date)
 
+    def test_approved_form_is_readonly_until_reset(self):
+        risk = self.env['risk.factor'].create({
+            'name': 'Locked risk', 'consequence': 'Consequence',
+            'impact_level_id': self.env.ref('grcbit_risk_management.impact_level_1').id,
+            'probability_level_id': self.env.ref('grcbit_risk_management.probability_level_1').id,
+            'responsible': self.env['hr.employee'].create({'name': 'Owner'}).id,
+            'quantification': 1,
+        })
+        risk.write({'state': 'approved'})
+        with Form(risk, view='grcbit_risk_management.risk_factor_form') as form:
+            with self.assertRaises(AssertionError):
+                form.name = 'Edited'
+        risk.action_reset_draft()
+        with Form(risk, view='grcbit_risk_management.risk_factor_form') as form:
+            form.name = 'Edited'
+        self.assertEqual(risk.name, 'Edited')
+
     def test_legacy_associations_migration(self):
         process = self.env['business.process'].create({'process_name': 'Legacy process'})
         vendor = self.env['third.party'].create({'name': 'Legacy vendor', 'description': 'Vendor'})

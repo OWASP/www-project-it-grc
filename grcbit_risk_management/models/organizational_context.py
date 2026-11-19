@@ -10,7 +10,7 @@ class OrganizationalProfile(models.Model):
     _order = "name"
 
     name = fields.Char(string="Nombre", tracking=True)
-    description = fields.Html(string="Descripción general")
+    description = fields.Text(string="Descripción general")
     state = fields.Selection([
         ("draft", "Borrador"),
         ("review", "En revisión"),
@@ -24,14 +24,14 @@ class OrganizationalProfile(models.Model):
     approved_date = fields.Date(string="Fecha de aprobación", readonly=True, tracking=True)
     active = fields.Boolean(default=True, tracking=True)
 
-    purpose = fields.Html(string="Propósito y dirección estratégica")
-    scope_description = fields.Html(string="Alcance organizacional / SGSI")
-    business_market = fields.Html(string="Mercado, clientes y competencia")
-    business_compliance = fields.Html(string="Entorno legal, regulatorio y contractual")
-    business_geopolitical = fields.Html(string="Entorno político, económico y social")
-    business_corporate = fields.Html(string="Gobierno, estructura, cultura y capacidades")
-    technology_context = fields.Html(string="Tecnología, innovación y ciberamenazas")
-    environmental_context = fields.Html(string="Ambiente y cambio climático")
+    purpose = fields.Text(string="Propósito y dirección estratégica")
+    scope_description = fields.Text(string="Alcance organizacional / SGSI")
+    business_market = fields.Text(string="Mercado, clientes y competencia")
+    business_compliance = fields.Text(string="Entorno legal, regulatorio y contractual")
+    business_geopolitical = fields.Text(string="Entorno político, económico y social")
+    business_corporate = fields.Text(string="Gobierno, estructura, cultura y capacidades")
+    technology_context = fields.Text(string="Tecnología, innovación y ciberamenazas")
+    environmental_context = fields.Text(string="Ambiente y cambio climático")
 
     issue_ids = fields.One2many("organizational.issue", "profile_id", string="Cuestiones internas y externas")
     stakeholder_ids = fields.One2many("organizational.stakeholder", "profile_id", string="Partes interesadas")
@@ -110,7 +110,7 @@ class OrganizationalIssue(models.Model):
 
     sequence = fields.Integer(default=10)
     profile_id = fields.Many2one("organizational.profile", required=True, ondelete="cascade", index=True)
-    name = fields.Char(string="Cuestión", required=True)
+    name = fields.Char(string="Factor", required=True)
     issue_type = fields.Selection([("internal", "Interna"), ("external", "Externa")], required=True)
     category = fields.Many2one(
         "organizational.issue.category", string="Categoría", required=True, ondelete="restrict",
@@ -119,7 +119,6 @@ class OrganizationalIssue(models.Model):
     description = fields.Text(string="Descripción")
     relevance = fields.Selection([("low", "Baja"), ("medium", "Media"), ("high", "Alta")], default="medium")
     impact = fields.Text(string="Impacto en el SGSI / negocio")
-    evidence = fields.Char(string="Fuente o evidencia")
     active = fields.Boolean(default=True)
 
 
@@ -164,7 +163,6 @@ class OrganizationalRequirement(models.Model):
     ], required=True, default="other")
     stakeholder_id = fields.Many2one("organizational.stakeholder", string="Parte interesada")
     description = fields.Text(string="Descripción")
-    evidence = fields.Char(string="Fuente / evidencia")
     status = fields.Selection([("applicable", "Aplicable"), ("review", "En revisión"), ("not_applicable", "No aplicable")], default="review")
     justification = fields.Text(string="Justificación")
     active = fields.Boolean(default=True)
@@ -219,21 +217,21 @@ class CompanyRisk(models.Model):
     _order = "risk_name"
 
     risk_name = fields.Char(string="Nombre", tracking=True)
-    risk_description = fields.Html(string="Descripción")
-    risk_consequence = fields.Html(string="Consecuencia")
+    risk_description = fields.Text(string="Descripción")
+    risk_consequence = fields.Text(string="Consecuencia")
     company_objective_id = fields.Many2many("company.objective", string="Objetivos afectados")
     risk_classification = fields.Many2many("risk.classification", string="Categoría de riesgo")
     profile_id = fields.Many2one("organizational.profile", string="Perfil organizacional", ondelete="set null", index=True, tracking=True)
     owner_id = fields.Many2one("hr.employee", string="Propietario del riesgo", tracking=True)
     legacy_owner_login = fields.Char(string="Usuario responsable anterior", readonly=True, copy=False)
     source = fields.Char(string="Fuente / causa")
-    existing_controls = fields.Html(string="Controles existentes y evidencia")
+    existing_controls = fields.Text(string="Controles existentes y evidencia")
     likelihood = fields.Many2one("probability.level", string="Probabilidad", tracking=True, ondelete="restrict")
     impact = fields.Many2one("impact.level", string="Impacto", tracking=True, ondelete="restrict")
     likelihood_value = fields.Integer(related="likelihood.value")
     impact_value = fields.Integer(related="impact.value")
     treatment_option = fields.Selection([("avoid", "Evitar"), ("mitigate", "Mitigar"), ("transfer", "Compartir / transferir"), ("accept", "Aceptar")], tracking=True)
-    treatment_plan = fields.Html(string="Plan de tratamiento")
+    treatment_plan = fields.Text(string="Plan de tratamiento")
     risk_level = fields.Many2one("risk.level", string="Nivel de riesgo", compute="_compute_risk_level")
     risk_level_value = fields.Integer(related="risk_level.value")
     acceptance_justification = fields.Text(string="Justificación de aceptación")
