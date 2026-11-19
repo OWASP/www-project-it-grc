@@ -6,7 +6,7 @@
     'author':"grc4ciso",
     'website': "https://grc4ciso.com/",
     'category': 'grc4ciso',
-    'version': '19.0.2.18.0',
+    'version': '19.0.2.19.0',
     'depends': [
         'base',
         'hr',
