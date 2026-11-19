@@ -2,6 +2,7 @@ from lxml import etree
 from odoo.exceptions import UserError, ValidationError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
+from odoo.tests.common import new_test_user
 
 
 @tagged("post_install", "-at_install")
@@ -248,3 +249,34 @@ class TestAiArchitecture(TransactionCase):
             "quantification": 1,
         })
         self.assertEqual(risk.ai_system_id, self.system)
+
+    def test_risk_reassigns_ai_subject_without_ai_access(self):
+        process = self.env["business.process"].create({"process_name": "AI process"})
+        risk = self.env["risk.factor"].create({
+            "name": "AI subject", "risk_assessment_type": "ai_system", "ai_system_id": self.system.id,
+            "consequence": "Consequence",
+            "impact_level_id": self.env.ref("grcbit_risk_management.impact_level_1").id,
+            "probability_level_id": self.env.ref("grcbit_risk_management.probability_level_1").id,
+            "responsible": self.env["hr.employee"].create({"name": "Owner"}).id,
+            "quantification": 1,
+        })
+        user = new_test_user(
+            self.env, login="risk_without_ai_access",
+            groups="base.group_user,grcbit_base.group_risk_management",
+        )
+        new_risk = self.env["risk.factor"].with_user(user).create({
+            "name": "Process subject", "business_process_id": process.id,
+            "consequence": "Consequence",
+            "impact_level_id": self.env.ref("grcbit_risk_management.impact_level_1").id,
+            "probability_level_id": self.env.ref("grcbit_risk_management.probability_level_1").id,
+            "responsible": self.env["hr.employee"].create({"name": "Other owner"}).id,
+            "quantification": 1,
+        })
+        self.assertEqual(new_risk.risk_assessment_type, "process")
+        risk.with_user(user).write({"business_process_id": process.id})
+        self.assertFalse(risk.ai_system_id)
+        self.assertEqual(risk.risk_assessment_type, "process")
+        self.assertEqual(risk.business_process_id, process)
+        risk.write({"ai_system_id": self.system.id})
+        self.assertEqual(risk.risk_assessment_type, "ai_system")
+        self.assertFalse(risk.business_process_id)

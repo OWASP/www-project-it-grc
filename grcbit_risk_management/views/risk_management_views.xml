@@ -16,6 +16,7 @@
           <field name="active" column_invisible="1"/>
           <field name="risk_id" widget="badge" />
           <field name="name" />
+          <field name="state" widget="badge"/>
           <field name="consequence" optional="hide"/>
           <field name="impact_level_id" optional="hide" />
           <field name="probability_level_id" optional="hide"/>
@@ -34,6 +35,7 @@
         <search>
           <field name="name" />
           <field name="consequence"/>
+          <field name="state"/>
 	      </search>
       </field>
     </record>
@@ -64,6 +66,11 @@
       <field name="arch" type="xml">
         <form>
           <header name="risk_factor_header">
+            <button name="action_submit_review" type="object" string="Submit for Review" invisible="state != 'draft'" class="btn-primary"/>
+            <button name="action_approve" type="object" string="Approve" invisible="state != 'review'" class="btn-primary"/>
+            <button name="action_reset_draft" type="object" string="Reset to Draft" invisible="state == 'draft'"/>
+            <button name="action_obsolete" type="object" string="Mark Obsolete" invisible="state == 'obsolete'"/>
+            <field name="state" widget="statusbar" statusbar_visible="draft,review,approved,obsolete"/>
           </header>
 		      <sheet>
             <group>
@@ -80,6 +87,10 @@
                 <field name="quantification" optional="hide"/>
                 <field name="inherent_risk_value" invisible="1"/><field name="inherent_risk_display" widget="badge" class="risk_level_badge" decoration-success="inherent_risk_value == 1" decoration-primary="inherent_risk_value == 2" decoration-info="inherent_risk_value == 3" decoration-warning="inherent_risk_value == 4" decoration-danger="inherent_risk_value == 5"/>
                 <field name="residual_risk" invisible="1"/><field name="residual_risk_value" invisible="1"/><field name="residual_risk_display" widget="badge" class="risk_level_badge" decoration-success="residual_risk_value == 1" decoration-primary="residual_risk_value == 2" decoration-info="residual_risk_value == 3" decoration-warning="residual_risk_value == 4" decoration-danger="residual_risk_value == 5"/>
+                <field name="review_date"/>
+                <field name="next_review_date"/>
+                <field name="approved_by_id"/>
+                <field name="approved_date"/>
               </group>
             </group>
 	    <notebook>
