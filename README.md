@@ -50,6 +50,14 @@ Risk factors follow a draft, review, approved and obsolete workflow. Approval
 records the current user's employee and date; marking a risk obsolete archives
 it, and resetting it to draft reactivates it.
 
+The CVSS Calculator on a risk factor evaluates CVSS 3.1 or 4.0 base metrics.
+Choose the version, complete the metrics, and save to replace the factor's
+current score and vector; existing scores and vectors remain unchanged until
+saved. CVSS 4.0 threat, environmental and supplemental metrics are not included.
+Before installing or upgrading `grcbit_risk_management`, install the Python
+packages `packaging` and `cvss>=3.0` in the Odoo environment (alongside its
+existing `json2table` and `requests` dependencies).
+
 Assets that enable the organization to achieve business purposes are identified and managed consistent with their relative importance to organizational objectives and the organization’s risk strategy.
 
 Understanding the organization’s assets (e.g., data, hardware, software, systems, facilities, services, people), suppliers, and related cybersecurity risks enables an organization to prioritize its efforts consistent with its risk management strategy and the mission needs.

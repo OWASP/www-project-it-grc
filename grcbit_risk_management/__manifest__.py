@@ -6,14 +6,14 @@
     'author':"grc4ciso",
     'website': "https://grc4ciso.com/",
     'category': 'grc4ciso',
-    'version': '19.0.2.19.0',
+    'version': '19.0.2.20.0',
     'depends': [
         'base',
         'hr',
         'grcbit_base',
         #'grcbit_iso27001',
     ],
-    'external_dependencies': {'python': ['cvss', 'json2table', 'requests']},
+    'external_dependencies': {'python': ['packaging', 'cvss>=3.0', 'json2table', 'requests']},
 
     # always loaded
     'data': [

@@ -101,7 +101,11 @@ class TestConsolidatedRisk(TransactionCase):
         self.assertEqual(action['res_id'], cve.id)
         wizard = self.env['cvss.calculator'].with_context(
             active_model='risk.factor', active_id=risk.id,
-        ).create({'confidentiality': 'high', 'integrity': 'high', 'availability': 'high'})
+        ).create({
+            'version': '3.1',
+            'confidentiality': 'high', 'integrity': 'high', 'availability': 'high',
+        })
+        wizard.action_next()
         wizard.accept_done()
         self.assertGreater(risk.score, 0)
         self.assertEqual(risk.vector, wizard.vector)
