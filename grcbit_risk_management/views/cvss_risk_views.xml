@@ -46,7 +46,7 @@
       <field name="inherit_id" ref="grcbit_risk_management.risk_factor_form" />
       <field name="arch" type="xml">
         <xpath expr="//header[@name='risk_factor_header']" position="inside">
-		<button type="action" name="%(grcbit_risk_management.cvss_calculator_action)d" class="btn btn-primary" string="CVSS Calculator" invisible="risk_assessment_type in ('process', 'vendor')" />
+		<button type="action" name="%(grcbit_risk_management.cvss_calculator_action)d" class="btn btn-primary" string="CVSS Calculator" invisible="state == 'approved' or risk_assessment_type in ('process', 'vendor')" />
         </xpath>
         <xpath expr="//field[@name='active']" position="after">
           <field name="risk_assessment_type"/>

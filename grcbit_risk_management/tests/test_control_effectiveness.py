@@ -64,17 +64,22 @@ class TestControlEffectiveness(TransactionCase):
             'name': 'Test domain',
             'description': 'Test',
         })
+        classification = {}
+        if 'control_type_id' in self.env['control.design']._fields:
+            classification = {
+                'control_type_id': [(6, 0, types.ids)],
+                'security_property_id': [(6, 0, properties.ids)],
+                'cybersecurity_concept_id': [(6, 0, concepts.ids)],
+                'operational_capability_id': [(6, 0, capabilities.ids)],
+                'security_domain_id': [(6, 0, domains.ids)],
+            }
         controls = self.env['control.design'].create([
             {
                 'name': f'Test control {level}',
                 'description': 'Test',
                 'responsible_id': risk.responsible.id,
                 'risk_factor_id': [(6, 0, risk.ids)],
-                'control_type_id': [(6, 0, types.ids)],
-                'security_property_id': [(6, 0, properties.ids)],
-                'cybersecurity_concept_id': [(6, 0, concepts.ids)],
-                'operational_capability_id': [(6, 0, capabilities.ids)],
-                'security_domain_id': [(6, 0, domains.ids)],
+                **classification,
                 'control_design_criteria_id': criteria.id,
                 'control_evaluation_criteria_id': evaluations.filtered(
                     lambda item: item.level == level

@@ -26,18 +26,18 @@ class TestOrganizationalContext(TransactionCase):
             self.assertTrue(arch.xpath("//group[@string='Identification']"))
             self.assertTrue(arch.xpath("//group[@string='Assessment']"))
 
-    def test_profile_html_description_can_be_saved_with_chatter_tracking(self):
+    def test_profile_text_description_can_be_saved_with_chatter_tracking(self):
         profile = self.env['organizational.profile'].create({
-            'name': 'Original profile', 'description': '<p>Original <strong>text</strong></p>',
+            'name': 'Original profile', 'description': 'Original text',
         })
         self.env.cr.flush()
         profile.write({
             'name': 'Updated profile',
-            'description': '<p>Updated <strong>text</strong></p>',
+            'description': 'Updated text',
         })
         self.env.cr.flush()
         profile.invalidate_recordset(['description'])
-        self.assertIn('<strong>text</strong>', profile.description)
+        self.assertIn('text', profile.description)
         self.assertIn('Updated', profile.description)
         tracked = profile.message_ids.tracking_value_ids.mapped('field_id.name')
         self.assertIn('name', tracked)

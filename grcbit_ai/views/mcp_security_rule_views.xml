@@ -13,7 +13,7 @@
     <record id="rule_view_form" model="ir.ui.view">
         <field name="name">mcp.security.rule.form</field><field name="model">mcp.security.rule</field>
         <field name="arch" type="xml">
-            <form string="MCP Security Rule"><sheet>
+            <form string="MCP Security Rule"><sheet><div class="o_grcbit_ai_full_width"/>
                 <div class="oe_title"><label for="title"/><h1><field name="title"/></h1></div>
                 <group><group string="Identification"><field name="active" invisible="1"/><field name="code"/>
                     <field name="category"/><field name="severity"/><field name="risk_weight"/></group>

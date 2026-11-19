@@ -89,6 +89,7 @@
                                 invisible="not id"/>
                     </header>
                     <sheet>
+                       <div class="o_grcbit_ai_full_width"/>
                         <div class="o_grcbit_ai_full_width"/>
                         <group>
                             <group string="Server">
@@ -150,6 +151,7 @@
                                                     class="oe_highlight" icon="fa-wrench"/>
                                         </header>
                                         <sheet>
+                                            <div class="o_grcbit_ai_full_width"/>
                                             <group>
                                                 <field name="scan_date"/>
                                                 <field name="status"/>
@@ -221,6 +223,7 @@
             <field name="arch" type="xml">
                 <form create="0" delete="0">
                     <sheet>
+                        <div class="o_grcbit_ai_full_width"/>
                         <group>
                             <group string="Finding">
                                 <field name="server_id"/>

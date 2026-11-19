@@ -3,15 +3,15 @@
   <data noupdate="1">
     <record id="preventive_control" model="control.type">
       <field name="name">#Preventive</field>
-      <field name="description" type="html"><p>The control that is intended to prevent the occurrence of an information security incident.</p></field>
+      <field name="description">The control that is intended to prevent the occurrence of an information security incident.</field>
     </record>
     <record id="detective_control" model="control.type">
       <field name="name">#Detective</field>
-      <field name="description" type="html"><p>The control acts when an information security incident occurs.</p></field>
+      <field name="description">The control acts when an information security incident occurs.</field>
     </record>
     <record id="corrective_control" model="control.type">
       <field name="name">#Corrective</field>
-      <field name="description" type="html"><p>The control acts after an information security incident occurs.</p></field>
+      <field name="description">The control acts after an information security incident occurs.</field>
     </record>
   </data>
 </odoo>

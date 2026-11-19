@@ -24,11 +24,6 @@
           <field name="risk_factor_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}" />
           <field name="state" widget="badge" decoration-info="1" />  
           <field name="responsible_id" optional="hide" widget="many2one_avatar_user" />
-          <field name="control_type_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}" optional="hide" />
-          <field name="security_property_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}" optional="hide" />
-          <field name="cybersecurity_concept_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}" optional="hide" />
-          <field name="operational_capability_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}" optional="hide" />
-          <field name="security_domain_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}" optional="hide" />
           <field name="design_date" readonly="1" force_save="1" optional="hide" />
           <field name="implementation_date" readonly="1" force_save="1" optional="hide" />
           <field name="approve_date" readonly="1" force_save="1" optional="hide" />
@@ -48,11 +43,6 @@
           <field name="description"  />
           <field name="evidence_guide" />
           <field name="responsible_id" />
-          <field options="{'no_create': True, 'no_create_edit': True}" name="control_type_id" />
-          <field options="{'no_create': True, 'no_create_edit': True}" name="security_property_id" />
-          <field options="{'no_create': True, 'no_create_edit': True}" name="cybersecurity_concept_id" />
-          <field options="{'no_create': True, 'no_create_edit': True}" name="operational_capability_id" />
-          <field options="{'no_create': True, 'no_create_edit': True}" name="security_domain_id" />
         </search>
       </field>
     </record>
@@ -79,13 +69,7 @@
 	              <field name="estimated_date" readonly="state not in ('designed',)"/>
                 <field name="responsible_id" widget="many2one_avatar_user" readonly="not draft_control" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}"/>
               </group>
-              <group>
-                <field name="control_type_id" widget="many2many_tags_open" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}" readonly="not draft_control"/>
-                <field name="security_property_id" widget="many2many_tags_open" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}" readonly="not draft_control"/>
-                <field name="cybersecurity_concept_id" widget="many2many_tags_open" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}" readonly="not draft_control"/>
-                <field name="operational_capability_id" widget="many2many_tags_open" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}" readonly="not draft_control"/>
-                <field name="security_domain_id" widget="many2many_tags_open" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}" readonly="not draft_control"/>
-              </group>
+              <group name="control_classification"/>
             </group>
             <group>
               <field name="description" readonly="not draft_control"/>
