@@ -6,27 +6,42 @@
       <field name="model">cvss.calculator</field>
       <field name="arch" type="xml">
         <form>
-          <group>
+          <field name="step" invisible="1"/>
+          <field name="risk_factor_id" invisible="1"/>
+          <group invisible="step != 'version'">
+            <field name="version" widget="radio" required="1"/>
+          </group>
+          <group invisible="step != 'metrics'">
             <group>
+              <field name="version" readonly="1"/>
               <field name="attack_vector" widget="radio"/>
               <field name="attack_complexity" widget="radio"/>
+              <field name="attack_requirements" widget="radio" invisible="version != '4.0'" required="version == '4.0'"/>
               <field name="privileges_required" widget="radio"/>
-              <field name="user_interaction" widget="radio"/>
+              <field name="user_interaction" widget="radio" invisible="version != '3.1'" required="version == '3.1'"/>
+              <field name="user_interaction_v4" widget="radio" invisible="version != '4.0'" required="version == '4.0'"/>
             </group>
             <group>
-              <field name="scope" widget="radio"/>
-              <field name="confidentiality" widget="radio"/>
-              <field name="integrity" widget="radio"/>
-              <field name="availability" widget="radio"/>
+              <field name="scope" widget="radio" invisible="version != '3.1'" required="version == '3.1'"/>
+              <field name="confidentiality" widget="radio" invisible="version != '3.1'" required="version == '3.1'"/>
+              <field name="integrity" widget="radio" invisible="version != '3.1'" required="version == '3.1'"/>
+              <field name="availability" widget="radio" invisible="version != '3.1'" required="version == '3.1'"/>
+              <field name="vulnerable_confidentiality" widget="radio" invisible="version != '4.0'" required="version == '4.0'"/>
+              <field name="vulnerable_integrity" widget="radio" invisible="version != '4.0'" required="version == '4.0'"/>
+              <field name="vulnerable_availability" widget="radio" invisible="version != '4.0'" required="version == '4.0'"/>
+              <field name="subsequent_confidentiality" widget="radio" invisible="version != '4.0'" required="version == '4.0'"/>
+              <field name="subsequent_integrity" widget="radio" invisible="version != '4.0'" required="version == '4.0'"/>
+              <field name="subsequent_availability" widget="radio" invisible="version != '4.0'" required="version == '4.0'"/>
             </group>
           </group>
-          <group>
-            <field name="risk_factor_id" invisible="1"/>
+          <group invisible="step != 'metrics'">
             <field name="score" readonly="1"/>
             <field name="vector" readonly="1"/>
           </group>
           <footer>
-            <button name="accept_done" type="object" string="SAVE" class="btn btn-primary"/>
+            <button name="action_next" type="object" string="Next" class="btn btn-primary" invisible="step != 'version'"/>
+            <button name="action_back" type="object" string="Back" invisible="step != 'metrics'"/>
+            <button name="accept_done" type="object" string="SAVE" class="btn btn-primary" invisible="step != 'metrics'"/>
             <button special="cancel" type="object" string="DISCARD"/>
           </footer>
         </form>
@@ -37,7 +52,6 @@
 	    <field name="name">CVSS Calculator</field>
 	    <field name="res_model">cvss.calculator</field>
 	    <field name="view_mode">form</field>
-      <!-- <field name="context">{default_risk_factor: id}</field> -->
       <field name="target">new</field>
     </record>
 

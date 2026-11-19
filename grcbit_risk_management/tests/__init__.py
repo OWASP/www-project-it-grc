@@ -6,3 +6,4 @@ from . import test_control_effectiveness
 from . import test_catalog_translations
 from . import test_organizational_context
 from . import test_vulnerability_download
+from . import test_cvss_calculator

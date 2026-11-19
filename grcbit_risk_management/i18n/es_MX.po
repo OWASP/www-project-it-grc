@@ -2282,6 +2282,92 @@ msgid "Attack Complexity (AC)"
 msgstr "Complejidad Ataque (AC)"
 
 #. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__version
+msgid "CVSS Version"
+msgstr "Versión CVSS"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__step
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__step__metrics
+msgid "Metrics"
+msgstr "Métricas"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__attack_requirements
+msgid "Attack Requirements (AT)"
+msgstr "Requisitos Ataque (AT)"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__vulnerable_confidentiality
+msgid "Vulnerable System Confidentiality (VC)"
+msgstr "Confidencialidad Sistema Vulnerable (VC)"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__vulnerable_integrity
+msgid "Vulnerable System Integrity (VI)"
+msgstr "Integridad Sistema Vulnerable (VI)"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__vulnerable_availability
+msgid "Vulnerable System Availability (VA)"
+msgstr "Disponibilidad Sistema Vulnerable (VA)"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__subsequent_confidentiality
+msgid "Subsequent System Confidentiality (SC)"
+msgstr "Confidencialidad Sistema Subsecuente (SC)"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__subsequent_integrity
+msgid "Subsequent System Integrity (SI)"
+msgstr "Integridad Sistema Subsecuente (SI)"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__subsequent_availability
+msgid "Subsequent System Availability (SA)"
+msgstr "Disponibilidad Sistema Subsecuente (SA)"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__attack_requirements__present
+msgid "Present (P)"
+msgstr "Presente (P)"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__user_interaction_v4__passive
+msgid "Passive (P)"
+msgstr "Pasiva (P)"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__user_interaction_v4__active
+msgid "Active (A)"
+msgstr "Activa (A)"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.cvss_calculator_form
+msgid "Next"
+msgstr "Siguiente"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.cvss_calculator_form
+msgid "Back"
+msgstr "Anterior"
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/wizard/cvss_calculator.py:0
+msgid "Select a CVSS version."
+msgstr "Seleccione una versión CVSS."
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/wizard/cvss_calculator.py:0
+msgid "An approved risk factor cannot be modified."
+msgstr "No se puede modificar un factor riesgo aprobado."
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/wizard/cvss_calculator.py:0
+msgid "Complete the CVSS evaluation before saving."
+msgstr "Complete la evaluación CVSS antes de guardar."
+
+#. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__attack_vector
 msgid "Attack Vector (AV)"
 msgstr "Vector Ataque (AV)"
@@ -2324,6 +2410,12 @@ msgstr "DESCARTAR"
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__confidentiality__high
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__integrity__high
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__privileges_required__high
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__vulnerable_confidentiality__high
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__vulnerable_integrity__high
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__vulnerable_availability__high
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__subsequent_confidentiality__high
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__subsequent_integrity__high
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__subsequent_availability__high
 msgid "High (H)"
 msgstr "Alto (H)"
 
@@ -2348,6 +2440,12 @@ msgstr "Local (L)"
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__confidentiality__low
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__integrity__low
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__privileges_required__low
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__vulnerable_confidentiality__low
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__vulnerable_integrity__low
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__vulnerable_availability__low
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__subsequent_confidentiality__low
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__subsequent_integrity__low
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__subsequent_availability__low
 msgid "Low (L)"
 msgstr "Bajo (L)"
 
@@ -2362,6 +2460,14 @@ msgstr "Red (N)"
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__integrity__none
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__privileges_required__none
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__user_interaction__none
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__user_interaction_v4__none
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__attack_requirements__none
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__vulnerable_confidentiality__none
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__vulnerable_integrity__none
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__vulnerable_availability__none
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__subsequent_confidentiality__none
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__subsequent_integrity__none
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__subsequent_availability__none
 msgid "None (N)"
 msgstr "Ninguno (N)"
 
@@ -2418,6 +2524,7 @@ msgstr "Sin alterar (U)"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__user_interaction
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__user_interaction_v4
 msgid "User Interaction (UI)"
 msgstr "Interacción Usuario (UI)"
 
@@ -3222,6 +3329,7 @@ msgstr "El servicio CVE no devolvió información que se pueda mostrar."
 
 #. module: grcbit_risk_management
 #: code:addons/grcbit_risk_management/models/vulnerability.py:0
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__step__version
 msgid "Version"
 msgstr "Versión"
 
