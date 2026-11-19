@@ -1,5 +1,5 @@
 from odoo.exceptions import ValidationError
-from odoo.tests import TransactionCase
+from odoo.tests import Form, TransactionCase
 
 
 class TestCatalogData(TransactionCase):
@@ -11,6 +11,24 @@ class TestCatalogData(TransactionCase):
         cls.env['ir.module.module']._get('grcbit_iso27001')._update_translations(
             ['es_ES', 'es_MX'],
         )
+
+    def test_control_display_names_for_incomplete_records(self):
+        for model, code_field, view in (
+            ('control.category', 'id_control_category', 'control_category_form'),
+            ('iso.control', 'id_iso_control', 'iso_control_form'),
+        ):
+            for code, name, expected in (
+                (False, False, False),
+                ('A.1', False, 'A.1'),
+                (False, 'Example', 'Example'),
+                ('A.1', 'Example', 'A.1 Example'),
+            ):
+                with self.subTest(model=model, code=code, name=name):
+                    record = self.env[model].new({code_field: code, 'name': name})
+                    self.assertEqual(record.display_name or False, expected)
+            form = Form(self.env[model], view='grcbit_iso27001.' + view)
+            form.name = 'Example'
+            setattr(form, code_field, 'A.1')
 
     def test_existing_catalog_columns_support_translations(self):
         tables = (

@@ -67,7 +67,7 @@ class ControlCategory(models.Model):
     @api.depends('id_control_category','name')
     def _compute_display_name(self):
         for i in self:
-            i.display_name = i.id_control_category + ' ' + i.name
+            i.display_name = ' '.join(part for part in (i.id_control_category, i.name) if part)
 
     @api.model
     def web_read_group(self, domain, groupby, aggregates=(), limit=None, offset=0, order=None, **kwargs):
@@ -111,7 +111,7 @@ class IsoControl(models.Model):
     @api.depends('id_iso_control','name')
     def _compute_display_name(self):
         for i in self:
-            i.display_name = str(i.id_iso_control) + ' ' + i.name
+            i.display_name = ' '.join(part for part in (i.id_iso_control, i.name) if part)
 
 class StatementApplicability(models.Model):
     _name = 'statement.applicability'
