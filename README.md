@@ -39,10 +39,16 @@ The risk filters are below the heat map so the matrix stays visible on shorter s
 The Risk Register button on a business process, IT inventory item or vendor
 shows risk factors directly linked through the corresponding field. It does not
 infer risks from related assets or strategic risks. New risks opened from the
-button default to that record and assessment type. Existing links remain in
-effect if the assessment type is changed; the risk form displays populated
-links even when they do not match the selected type, so they can be reviewed
-or removed.
+button default to that record and assessment type. A risk factor can have at
+most one subject: an IT system, business process, vendor, or AI system.
+Changing its assessment type clears links to the previous subject. On upgrade,
+the link matching the selected type is retained; if no type is selected and
+multiple links exist, those ambiguous links are removed. A single legacy link
+without a type determines its type.
+
+Risk factors follow a draft, review, approved and obsolete workflow. Approval
+records the current user's employee and date; marking a risk obsolete archives
+it, and resetting it to draft reactivates it.
 
 Assets that enable the organization to achieve business purposes are identified and managed consistent with their relative importance to organizational objectives and the organization’s risk strategy.
 

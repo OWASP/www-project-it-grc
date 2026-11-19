@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api, _
+from odoo.exceptions import UserError, ValidationError
 import logging
 from collections import Counter
 from datetime import date
@@ -179,8 +180,40 @@ class RiskFactor(models.Model):
     residual_risk_value = fields.Integer(compute='_compute_risk_values')
     attachment = fields.Many2many('ir.attachment', string=_("Attachment"))
     active = fields.Boolean(default=True)
+    state = fields.Selection([
+        ('draft', 'Draft'), ('review', 'In Review'),
+        ('approved', 'Approved'), ('obsolete', 'Obsolete'),
+    ], default='draft', required=True, tracking=True, index=True, copy=False)
+    review_date = fields.Date(string="Review Date", tracking=True)
+    next_review_date = fields.Date(string="Next Review Date", tracking=True)
+    approved_by_id = fields.Many2one('hr.employee', string="Approved By", readonly=True, tracking=True, copy=False)
+    approved_date = fields.Date(string="Approval Date", readonly=True, tracking=True, copy=False)
     residual_risk_count = fields.Integer(string=_("Residual count"))
     risk_factor_company_risk_ids = fields.One2many('risk.factor.company.risk','risk_factor_id', string='Company Risk')
+
+    def action_submit_review(self):
+        self.write({'state': 'review', 'approved_by_id': False, 'approved_date': False})
+
+    def action_approve(self):
+        employee = self.env.user.employee_id
+        if not employee:
+            raise UserError(self.env._("Your user must have an employee linked to the current company to approve."))
+        self.write({
+            'state': 'approved', 'approved_by_id': employee.id,
+            'approved_date': fields.Date.context_today(self),
+        })
+
+    def action_reset_draft(self):
+        self.write({'state': 'draft', 'active': True, 'approved_by_id': False, 'approved_date': False})
+
+    def action_obsolete(self):
+        self.write({'state': 'obsolete', 'active': False})
+
+    @api.constrains('review_date', 'next_review_date')
+    def _check_review_dates(self):
+        for risk in self:
+            if risk.review_date and risk.next_review_date and risk.next_review_date < risk.review_date:
+                raise ValidationError(self.env._("The next review cannot be earlier than the review date."))
 
     @api.depends('inherent_risk', 'residual_risk')
     @api.depends_context('lang')

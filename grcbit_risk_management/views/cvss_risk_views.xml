@@ -50,11 +50,11 @@
         </xpath>
         <xpath expr="//field[@name='active']" position="after">
           <field name="risk_assessment_type"/>
-          <field name="business_process_id" invisible="risk_assessment_type != 'process' and not business_process_id"/>
-          <field name="third_party_id" invisible="risk_assessment_type != 'vendor' and not third_party_id"/>
+          <field name="business_process_id" invisible="risk_assessment_type != 'process'"/>
+          <field name="third_party_id" invisible="risk_assessment_type != 'vendor'"/>
         </xpath>
         <xpath expr="//field[@name='it_inventory_id']" position="attributes">
-          <attribute name="invisible">risk_assessment_type in ('process', 'vendor') and not it_inventory_id</attribute>
+          <attribute name="invisible">risk_assessment_type != 'it_system'</attribute>
         </xpath>
         <xpath expr="//field[@name='residual_risk_display']" position="after">
           <field name="score" readonly="1" invisible="risk_assessment_type in ('process', 'vendor')"/>

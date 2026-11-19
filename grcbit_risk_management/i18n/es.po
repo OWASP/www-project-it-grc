@@ -310,6 +310,7 @@ msgstr "Fecha de aprobación"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__control_design__state__approved
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor__state__approved
 msgid "Approved"
 msgstr "Aprobado"
 
@@ -802,6 +803,7 @@ msgstr "Unidad de tiempo de la duración de la interrupción."
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__control_design__state__draft
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor__state__draft
 #: model:res.groups,name:grcbit_risk_management.group_control_draft
 #: model:res.groups.privilege,name:grcbit_risk_management.privilege_control_draft
 msgid "Draft"
@@ -3262,3 +3264,73 @@ msgstr "Abrir CVE"
 #: code:addons/grcbit_risk_management/wizard/cvss_calculator.py:0
 msgid "Open the CVSS calculator from a risk factor."
 msgstr "Abra la calculadora CVSS desde un factor de riesgo."
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor__state__review
+msgid "In Review"
+msgstr "En revisión"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor__state__obsolete
+msgid "Obsolete"
+msgstr "Obsoleto"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__review_date
+msgid "Review Date"
+msgstr "Fecha de revisión"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__next_review_date
+msgid "Next Review Date"
+msgstr "Próxima revisión"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__approved_by_id
+msgid "Approved By"
+msgstr "Aprobado por"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__approved_date
+msgid "Approval Date"
+msgstr "Fecha de aprobación"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_factor_form
+msgid "Submit for Review"
+msgstr "Enviar a revisión"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_factor_form
+msgid "Approve"
+msgstr "Aprobar"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_factor_form
+msgid "Reset to Draft"
+msgstr "Volver a borrador"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_factor_form
+msgid "Mark Obsolete"
+msgstr "Marcar obsoleto"
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/cvss_risk_factor.py:0
+msgid "A risk factor can be linked to only one assessment subject."
+msgstr "Un factor de riesgo solo puede estar vinculado a un objeto de evaluación."
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/cvss_risk_factor.py:0
+msgid "The assessment subject must match the assessment type."
+msgstr "El objeto de evaluación debe coincidir con el tipo de evaluación."
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
+msgid "Your user must have an employee linked to the current company to approve."
+msgstr "Su usuario debe tener un empleado vinculado en la compañía actual para aprobar."
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
+msgid "The next review cannot be earlier than the review date."
+msgstr "La próxima revisión no puede ser anterior a la fecha de revisión."

@@ -1,4 +1,9 @@
-from odoo.tests import TransactionCase
+import importlib.util
+from pathlib import Path
+
+from odoo.exceptions import UserError, ValidationError
+from odoo.tests import Form, TransactionCase
+from odoo.tests.common import new_test_user
 from lxml import etree
 
 
@@ -33,25 +38,122 @@ class TestThirdPartyRisk(TransactionCase):
                 linked = factors.create(values)
                 other = factors.create(dict(values, **{relation: second.id}))
                 unlinked = factors.create(dict(values, **{relation: False}))
-                # The relation, not the assessment type, determines membership.
-                linked.risk_assessment_type = False
                 results = factors.search(action['domain'])
                 self.assertIn(linked, results)
                 self.assertNotIn(other, results)
                 self.assertNotIn(unlinked, results)
                 self.assertEqual(linked[relation], first)
 
-    def test_existing_relations_are_visible_when_assessment_type_differs(self):
+    def test_assessment_view_only_shows_selected_subject(self):
         arch = etree.fromstring(self.env.ref(
             'grcbit_risk_management.cvss_calculator_risk_factor_inherit_form'
         ).arch_db)
-        for field in ('business_process_id', 'third_party_id'):
+        for field, assessment_type in (('business_process_id', 'process'), ('third_party_id', 'vendor')):
             expression = arch.xpath("//field[@name='%s']" % field)[0].get('invisible')
-            self.assertIn('and not ' + field, expression)
+            self.assertEqual(expression, "risk_assessment_type != '%s'" % assessment_type)
         expression = arch.xpath(
             "//xpath[@expr=\"//field[@name='it_inventory_id']\"]/attribute[@name='invisible']"
         )[0].text
-        self.assertIn('and not it_inventory_id', expression)
+        self.assertEqual(expression, "risk_assessment_type != 'it_system'")
+
+    def test_subject_changes_clear_previous_links(self):
+        process = self.env['business.process'].create({'process_name': 'Assessment process'})
+        vendor = self.env['third.party'].create({'name': 'Assessment vendor', 'description': 'Vendor'})
+        inventory = self.env['it.inventory'].create({
+            'name': 'Assessment system', 'description': 'System',
+            'environment': self.env.ref('grcbit_base.it_environment_production').id,
+        })
+        risk = self.env['risk.factor'].create({
+            'name': 'Subject risk', 'consequence': 'Consequence',
+            'impact_level_id': self.env.ref('grcbit_risk_management.impact_level_1').id,
+            'probability_level_id': self.env.ref('grcbit_risk_management.probability_level_1').id,
+            'responsible': self.env['hr.employee'].create({'name': 'Owner'}).id,
+            'quantification': 1, 'it_inventory_id': inventory.id,
+        })
+        self.assertEqual(risk.risk_assessment_type, 'it_system')
+        risk.business_process_id = process
+        self.assertEqual(risk.risk_assessment_type, 'process')
+        self.assertFalse(risk.it_inventory_id)
+        self.assertNotIn(risk, self.env['risk.factor'].search(inventory.action_open_risk_factors()['domain']))
+        self.assertIn(risk, self.env['risk.factor'].search(process.action_open_risk_factors()['domain']))
+        with Form(risk, view='grcbit_risk_management.risk_factor_form') as form:
+            form.risk_assessment_type = 'vendor'
+            form.third_party_id = vendor
+        self.assertFalse(risk.business_process_id)
+        self.assertEqual(risk.third_party_id, vendor)
+        risk.risk_assessment_type = False
+        self.assertFalse(risk.third_party_id)
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            risk.write({'it_inventory_id': inventory.id, 'business_process_id': process.id})
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            risk.write({'risk_assessment_type': 'vendor', 'business_process_id': process.id})
+
+    def test_approval_workflow_and_review_dates(self):
+        user = new_test_user(self.env, login='risk_approver_without_employee',
+                             groups='base.group_user,grcbit_base.group_risk_management')
+        risk = self.env['risk.factor'].with_user(user).create({
+            'name': 'Approval risk', 'consequence': 'Consequence',
+            'impact_level_id': self.env.ref('grcbit_risk_management.impact_level_1').id,
+            'probability_level_id': self.env.ref('grcbit_risk_management.probability_level_1').id,
+            'responsible': self.env['hr.employee'].create({'name': 'Owner'}).id,
+            'quantification': 1,
+        })
+        self.assertEqual(risk.state, 'draft')
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            risk.write({'review_date': '2026-03-02', 'next_review_date': '2026-03-01'})
+        risk.action_submit_review()
+        with self.assertRaises(UserError):
+            risk.action_approve()
+        self.assertEqual(risk.state, 'review')
+        employee = self.env['hr.employee'].create({'name': 'Approver', 'user_id': user.id})
+        risk.action_approve()
+        self.assertEqual(risk.approved_by_id, employee)
+        self.assertTrue(risk.approved_date)
+        risk.action_obsolete()
+        self.assertFalse(risk.active)
+        risk.action_reset_draft()
+        self.assertEqual(risk.state, 'draft')
+        self.assertTrue(risk.active)
+        self.assertFalse(risk.approved_by_id or risk.approved_date)
+
+    def test_legacy_associations_migration(self):
+        process = self.env['business.process'].create({'process_name': 'Legacy process'})
+        vendor = self.env['third.party'].create({'name': 'Legacy vendor', 'description': 'Vendor'})
+        values = {
+            'name': 'Legacy risk', 'consequence': 'Consequence',
+            'impact_level_id': self.env.ref('grcbit_risk_management.impact_level_1').id,
+            'probability_level_id': self.env.ref('grcbit_risk_management.probability_level_1').id,
+            'responsible': self.env['hr.employee'].create({'name': 'Owner'}).id,
+            'quantification': 1,
+        }
+        matching, ambiguous, single, mismatched = self.env['risk.factor'].create([values.copy() for _ in range(4)])
+        self.env['risk.factor'].flush_model(['risk_assessment_type', 'business_process_id', 'third_party_id'])
+        self.cr.execute("""
+            UPDATE risk_factor SET risk_assessment_type = 'process',
+                business_process_id = %s, third_party_id = %s WHERE id = %s
+        """, (process.id, vendor.id, matching.id))
+        self.cr.execute("""
+            UPDATE risk_factor SET risk_assessment_type = NULL,
+                business_process_id = %s, third_party_id = %s WHERE id = %s
+        """, (process.id, vendor.id, ambiguous.id))
+        self.cr.execute("""
+            UPDATE risk_factor SET risk_assessment_type = NULL, third_party_id = %s WHERE id = %s
+        """, (vendor.id, single.id))
+        self.cr.execute("""
+            UPDATE risk_factor SET risk_assessment_type = 'process', third_party_id = %s WHERE id = %s
+        """, (vendor.id, mismatched.id))
+        path = Path(__file__).resolve().parents[1] / 'migrations/19.0.2.17.0/pre-migration.py'
+        spec = importlib.util.spec_from_file_location('risk_association_migration', path)
+        migration = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(migration)
+        migration.migrate(self.cr, '19.0.2.16.0')
+        (matching | ambiguous | single | mismatched).invalidate_recordset()
+        self.assertEqual(matching.business_process_id, process)
+        self.assertFalse(matching.third_party_id)
+        self.assertFalse(ambiguous.business_process_id or ambiguous.third_party_id)
+        self.assertEqual(single.risk_assessment_type, 'vendor')
+        self.assertEqual(single.third_party_id, vendor)
+        self.assertFalse(mismatched.third_party_id)
 
     def test_it_inventory_risk_action_filters_and_defaults_it_inventory(self):
         environment = self.env['it.environment'].create({'name': 'Test environment'})

@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 import logging
 from odoo import api, fields, models, _
+from odoo.exceptions import ValidationError
 
 _logger = logging.getLogger(__name__)
 
@@ -38,6 +39,82 @@ class RiskFactorInh(models.Model):
         'vulnerability_id',
         string='CVEs',
     )
+
+    @api.model
+    def _assessment_relation_fields(self):
+        relations = {
+            'it_system': 'it_inventory_id',
+            'process': 'business_process_id',
+            'vendor': 'third_party_id',
+        }
+        if 'ai_system_id' in self._fields:
+            relations['ai_system'] = 'ai_system_id'
+        return relations
+
+    @api.model
+    def _normalize_assessment_values(self, vals, defaults=None):
+        vals = dict(vals)
+        relations = self._assessment_relation_fields()
+        selected = [(kind, field) for kind, field in relations.items() if vals.get(field)]
+        if len(selected) > 1:
+            raise ValidationError(self.env._("A risk factor can be linked to only one assessment subject."))
+        if selected:
+            kind, field = selected[0]
+            if 'risk_assessment_type' in vals and vals['risk_assessment_type'] != kind:
+                raise ValidationError(self.env._("The assessment subject must match the assessment type."))
+            vals['risk_assessment_type'] = kind
+        elif 'risk_assessment_type' not in vals:
+            if defaults is None:
+                return vals
+            vals['risk_assessment_type'] = defaults.get('risk_assessment_type')
+            default_fields = [
+                (kind, field) for kind, field in relations.items()
+                if field not in vals and defaults.get(field)
+            ]
+            if not vals['risk_assessment_type'] and len(default_fields) == 1:
+                vals['risk_assessment_type'] = default_fields[0][0]
+        keep = relations.get(vals['risk_assessment_type'])
+        for field in relations.values():
+            if field != keep:
+                vals[field] = False
+        return vals
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        relations = self._assessment_relation_fields()
+        defaults = self.default_get(['risk_assessment_type'] + list(relations.values()))
+        normalized = []
+        for vals in vals_list:
+            for name in vals:
+                if name in self._fields:
+                    self._check_field_access(self._fields[name], 'write')
+            values = self._normalize_assessment_values(vals, defaults)
+            normalized.append({
+                key: value for key, value in values.items()
+                if key not in relations.values() or self._has_field_access(self._fields[key], 'write')
+            })
+        return super().create(normalized)
+
+    def write(self, vals):
+        self.check_access('write')
+        for name in vals:
+            if name in self._fields:
+                self._check_field_access(self._fields[name], 'write')
+        values = self._normalize_assessment_values(vals)
+        for field in self._assessment_relation_fields().values():
+            if field in values and not self._has_field_access(self._fields[field], 'write'):
+                values.pop(field)
+                super(RiskFactorInh, self.sudo()).write({field: False})
+        return super().write(values)
+
+    @api.onchange('risk_assessment_type')
+    def _onchange_assessment_type_clear_subjects(self):
+        relations = self._assessment_relation_fields()
+        for record in self:
+            keep = relations.get(record.risk_assessment_type)
+            for field in relations.values():
+                if field != keep and record._has_field_access(record._fields[field], 'write'):
+                    record[field] = False
 
 
 class ThirdParty(models.Model):
