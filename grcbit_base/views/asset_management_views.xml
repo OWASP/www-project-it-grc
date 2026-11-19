@@ -102,13 +102,13 @@
               <page name="it_component" string="IT Component">
                 <field name="it_component_ids">
                   <list editable="bottom" open_form_view="1">
-                    <field name="it_component_id" options="{'no_quick_create': True, 'no_create_edit': True, 'no_create': True}"/>
+                    <field name="it_component_id" required="1" options="{'no_quick_create': True, 'no_create_edit': True, 'no_create': True}"/>
                     <field name="ip"/><field name="url" widget="url"/><field name="is_cloud" widget="boolean_toggle"/>
                     <field name="description" string="Description"/><field name="responsible" widget="many2one_avatar_user"/>
                   </list>
                   <form>
                     <group>
-                      <field name="it_component_id"/><field name="ip"/><field name="url" widget="url"/>
+                      <field name="it_component_id" required="1"/><field name="ip"/><field name="url" widget="url"/>
                       <field name="is_cloud" widget="boolean_toggle"/><field name="description"/><field name="responsible" widget="many2one_avatar_user"/>
                     </group>
                     <field name="tcp_inventory_ids" string="TCP Ports">
@@ -241,34 +241,34 @@
               <page name="business_process" string="Business Process">
                 <field name="data_inventory_business_process_ids">
                   <list editable="bottom">
-                    <field name="business_process_id"/><field name="description"/>
+                    <field name="business_process_id" required="1"/><field name="description"/>
                     <button name="action_open_related_record" type="object" icon="fa-external-link" string="Open Business Process" invisible="not business_process_id"/>
                   </list>
-                  <form><group><field name="business_process_id"/><field name="description"/></group></form>
+                  <form><group><field name="business_process_id" required="1"/><field name="description"/></group></form>
                 </field>
               </page>
               <page name="it_inventory" string="IT Asset">
                 <field name="data_inventory_it_inventory_ids">
                   <list editable="bottom">
-                    <field name="it_inventory_id"/><field name="description"/>
+                    <field name="it_inventory_id" required="1"/><field name="description"/>
                     <button name="action_open_related_record" type="object" icon="fa-external-link" string="Open IT System" invisible="not it_inventory_id"/>
                   </list>
-                  <form><group><field name="it_inventory_id"/><field name="description"/></group></form>
+                  <form><group><field name="it_inventory_id" required="1"/><field name="description"/></group></form>
                 </field>
               </page>
               <page name="third_party" string="Vendor">
                 <field name="data_inventory_third_party_ids" string="Vendor">
                   <list editable="bottom">
-                    <field name="third_party_id" string="Vendor"/><field name="description"/>
+                    <field name="third_party_id" string="Vendor" required="1"/><field name="description"/>
                     <button name="action_open_related_record" type="object" icon="fa-external-link" string="Open Vendor" invisible="not third_party_id"/>
                   </list>
-                  <form><group><field name="third_party_id" string="Vendor"/><field name="description"/></group></form>
+                  <form><group><field name="third_party_id" string="Vendor" required="1"/><field name="description"/></group></form>
                 </field>
               </page>
               <page name="security_requirement" string="Security Requirement">
                 <field name="data_inventory_security_requirement_ids">
-                  <list editable="bottom" open_form_view="1"><field name="security_requirement"/><field name="description"/></list>
-                  <form><group><field name="security_requirement"/><field name="description"/></group></form>
+                  <list editable="bottom" open_form_view="1"><field name="security_requirement" required="1"/><field name="description"/></list>
+                  <form><group><field name="security_requirement" required="1"/><field name="description"/></group></form>
                 </field>
               </page>
             </notebook>

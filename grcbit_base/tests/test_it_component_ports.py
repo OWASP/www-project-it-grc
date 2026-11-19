@@ -66,6 +66,15 @@ class TestItComponentPorts(TransactionCase):
         arch = etree.fromstring(self.env.ref('grcbit_base.it_inventory_form').arch_db)
         component_list = arch.xpath("//page[@name='it_component']/field[@name='it_component_ids']/list")[0]
         self.assertEqual(component_list.get('open_form_view'), '1')
+        self.assertEqual(
+            component_list.xpath("./field[@name='it_component_id']/@required"), ['1'],
+        )
+        component_form = arch.xpath(
+            "//page[@name='it_component']/field[@name='it_component_ids']/form"
+        )[0]
+        self.assertEqual(
+            component_form.xpath(".//field[@name='it_component_id']/@required"), ['1'],
+        )
         lists = arch.xpath("//field[@name='it_component_ids']/form/field[@name='tcp_inventory_ids']/list")
         self.assertEqual(len(lists), 1)
         self.assertEqual(lists[0].get('editable'), 'bottom')
@@ -103,11 +112,23 @@ class TestItComponentPorts(TransactionCase):
                 self.assertEqual(len(lists), 1)
                 self.assertEqual(lists[0].get('editable'), 'bottom')
                 self.assertNotEqual(lists[0].get('open_form_view'), '1')
+                self.assertEqual(lists[0].xpath("./field[@name='%s']/@required" % field), ['1'])
                 buttons = lists[0].xpath("./button[@name='action_open_related_record' and @type='object']")
                 self.assertEqual(len(buttons), 1)
                 self.assertEqual(buttons[0].get('invisible'), 'not ' + field)
+                embedded_form = arch.xpath(
+                    "//page[@name='%s']/field/form//field[@name='%s']" % (page, field)
+                )
+                self.assertEqual(len(embedded_form), 1)
+                self.assertEqual(embedded_form[0].get('required'), '1')
         security_list = arch.xpath("//page[@name='security_requirement']/field/list")[0]
         self.assertEqual(security_list.get('editable'), 'bottom')
+        self.assertEqual(security_list.xpath("./field[@name='security_requirement']/@required"), ['1'])
+        security_form = arch.xpath(
+            "//page[@name='security_requirement']/field/form//field[@name='security_requirement']"
+        )
+        self.assertEqual(len(security_form), 1)
+        self.assertEqual(security_form[0].get('required'), '1')
         self.assertEqual(security_list.get('open_form_view'), '1')
 
     def test_data_asset_related_record_navigation(self):
