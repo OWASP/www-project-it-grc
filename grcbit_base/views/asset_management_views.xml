@@ -39,7 +39,11 @@
       <field name="name">Data Classification</field>
       <field name="model">data.classification</field>
       <field name="arch" type="xml">
-        <list><field name="name"/><field name="description"/></list>
+        <list>
+          <field name="color" invisible="1"/>
+          <field name="name" widget="badge" decoration-success="color == 1" decoration-info="color == 2" decoration-primary="color == 3" decoration-warning="color == 4" decoration-danger="color == 5"/>
+          <field name="description"/>
+        </list>
       </field>
     </record>
     <record id="data_classification_search" model="ir.ui.view">
@@ -209,7 +213,9 @@
       <field name="model">data.inventory</field>
       <field name="arch" type="xml">
         <list>
-          <field name="name"/><field name="description"/><field name="data_classification_id" widget="badge"/>
+          <field name="data_classification_color" invisible="1"/>
+          <field name="name"/><field name="description"/>
+          <field name="data_classification_id" widget="data_classification_many2one" decoration-success="data_classification_color == 1" decoration-info="data_classification_color == 2" decoration-primary="data_classification_color == 3" decoration-warning="data_classification_color == 4" decoration-danger="data_classification_color == 5"/>
           <field name="owner" widget="many2one_avatar_user" optional="hide"/>
           <field options="{'no_create': True, 'no_create_edit': True}" name="attachment" widget="many2many_binary" optional="hide"/>
         </list>
@@ -228,12 +234,13 @@
       <field name="arch" type="xml">
         <form>
           <sheet>
+            <field name="data_classification_color" invisible="1"/>
             <group>
               <group>
                 <field name="name"/><field name="description"/>
               </group>
               <group>
-                <field name="data_classification_id" options="{'no_quick_create': True, 'no_create_edit': True, 'no_create': True}"/>
+                <field name="data_classification_id" widget="data_classification_many2one" decoration-success="data_classification_color == 1" decoration-info="data_classification_color == 2" decoration-primary="data_classification_color == 3" decoration-warning="data_classification_color == 4" decoration-danger="data_classification_color == 5" options="{'no_quick_create': True, 'no_create_edit': True, 'no_create': True}"/>
                 <field name="owner" widget="many2one_avatar_user"/>
               </group>
             </group>
