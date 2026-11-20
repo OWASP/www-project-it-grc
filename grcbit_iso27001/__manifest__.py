@@ -6,7 +6,7 @@
     'author':"grc4ciso",
     'website': "https://grc4ciso.com/",
     'category': 'grc4ciso',
-    'version': '19.0.1.0.5',
+    'version': '19.0.1.0.6',
     'depends': [
         #'web',
         #'project',
@@ -33,6 +33,7 @@
         #views
         'views/iso_views.xml',
         'views/grcbit_base_views.xml',
+        'views/isms_profile_views.xml',
 
         #reports
         'reports/report_statement_applicability.xml',

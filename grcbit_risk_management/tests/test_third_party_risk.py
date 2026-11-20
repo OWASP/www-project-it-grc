@@ -22,6 +22,10 @@ class TestThirdPartyRisk(TransactionCase):
                 {'name': 'First vendor', 'description': 'Vendor'},
                 {'name': 'Second vendor', 'description': 'Vendor'},
             ]),
+            ('physical.location', 'physical_location_id', [
+                {'name': 'First location', 'description': 'Location'},
+                {'name': 'Second location', 'description': 'Location'},
+            ]),
         )
         values = {
             'name': 'Risk', 'consequence': 'Consequence',
@@ -48,7 +52,8 @@ class TestThirdPartyRisk(TransactionCase):
         arch = etree.fromstring(self.env.ref(
             'grcbit_risk_management.cvss_calculator_risk_factor_inherit_form'
         ).arch_db)
-        for field, assessment_type in (('business_process_id', 'process'), ('third_party_id', 'vendor')):
+        for field, assessment_type in (('business_process_id', 'process'), ('third_party_id', 'vendor'),
+                                       ('physical_location_id', 'physical_location')):
             expression = arch.xpath("//field[@name='%s']" % field)[0].get('invisible')
             self.assertEqual(expression, "risk_assessment_type != '%s'" % assessment_type)
         expression = arch.xpath(
@@ -87,6 +92,11 @@ class TestThirdPartyRisk(TransactionCase):
             risk.write({'it_inventory_id': inventory.id, 'business_process_id': process.id})
         with self.assertRaises(ValidationError), self.cr.savepoint():
             risk.write({'risk_assessment_type': 'vendor', 'business_process_id': process.id})
+        location = self.env['physical.location'].create({'name': 'Assessment site', 'description': 'Site'})
+        risk.physical_location_id = location
+        self.assertEqual(risk.risk_assessment_type, 'physical_location')
+        self.assertFalse(risk.third_party_id)
+        self.assertIn(risk, self.env['risk.factor'].search(location.action_open_risk_factors()['domain']))
 
     def test_approval_workflow_and_review_dates(self):
         user = new_test_user(self.env, login='risk_approver_without_employee',
@@ -126,6 +136,10 @@ class TestThirdPartyRisk(TransactionCase):
         })
         risk.write({'state': 'approved'})
         with Form(risk, view='grcbit_risk_management.risk_factor_form') as form:
+            with self.assertRaises(AssertionError):
+                form.name = 'Edited'
+        risk.action_obsolete()
+        with Form(risk.with_context(active_test=False), view='grcbit_risk_management.risk_factor_form') as form:
             with self.assertRaises(AssertionError):
                 form.name = 'Edited'
         risk.action_reset_draft()

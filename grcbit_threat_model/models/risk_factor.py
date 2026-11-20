@@ -10,6 +10,7 @@ APPLICABILITY_BY_ASSESSMENT_TYPE = {
     "process": "processes",
     "vendor": "vendor",
     "ai_system": "ai_system",
+    "physical_location": "physical_location",
 }
 
 
@@ -19,7 +20,7 @@ class RiskFactor(models.Model):
     risk_assessment_type = fields.Selection(
         selection_add=[("ai_system", "AI System")],
         ondelete={"ai_system": "set null"},
-        help="Assessment category used to scope risk analysis. Supported catalog values are it_system, process, vendor, and ai_system; process remains the base value and maps internally to the processes applicability label.",
+        help="Assessment category used to scope risk analysis. Supported catalog values are it_system, process, vendor, ai_system, and physical_location; process remains the base value and maps internally to the processes applicability label.",
     )
     threat_applicability_code = fields.Char(
         compute="_compute_threat_applicability_code",
@@ -81,7 +82,7 @@ class RiskFactor(models.Model):
             if not applicability_code:
                 raise ValidationError(
                     _(
-                        "Threat catalog entries require an IT system, process, vendor, or AI system assessment type."
+                        "Threat catalog entries require an IT system, process, vendor, AI system, or physical location assessment type."
                     )
                 )
             invalid_events = record.threat_event_ids.filtered(

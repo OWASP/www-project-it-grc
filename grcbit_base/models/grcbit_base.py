@@ -119,6 +119,22 @@ class ThirdParty(models.Model):
         _("The third party name already exists."),
     )
 
+
+class PhysicalLocation(models.Model):
+    _name = 'physical.location'
+    _inherit = ['mail.thread', 'mail.activity.mixin']
+    _description = 'Physical Location'
+
+    name = fields.Char(required=True, tracking=True)
+    description = fields.Text(required=True, tracking=True)
+    point_of_contact = fields.Char(string='Point of Contact', tracking=True)
+    active = fields.Boolean(default=True)
+    _name_uniq = models.Constraint(
+        'UNIQUE (name)',
+        'The physical location name already exists.',
+    )
+
+
 class BusinessProcess(models.Model):
     _name = 'business.process'
     _inherit = ["mail.thread", "mail.activity.mixin"]

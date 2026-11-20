@@ -19,7 +19,7 @@ CATALOG_MODELS = (
 
 class TestThreatModel(TransactionCase):
     def test_seed_catalog_and_internal_relations(self):
-        expected_counts = (4, 10, 99, 18, 7, 107, 24, 97)
+        expected_counts = (5, 10, 99, 18, 7, 107, 24, 97)
         for model_name, expected_count in zip(CATALOG_MODELS, expected_counts):
             model = self.env[model_name]
             self.assertEqual(model.search_count([]), expected_count)
@@ -55,14 +55,22 @@ class TestThreatModel(TransactionCase):
                 ("it_system", "IT System"),
                 ("process", "Process"),
                 ("vendor", "Vendor"),
+                ("physical_location", "Physical Location"),
                 ("ai_system", "AI System"),
             ],
+        )
+        self.assertTrue(
+            self.env["grcbit.threat.applicability"].search([
+                ("code", "=", "physical_location"),
+            ])
         )
 
         risk = model.new({"risk_assessment_type": "process"})
         self.assertEqual(risk.threat_applicability_code, "processes")
         risk.risk_assessment_type = "ai_system"
         self.assertEqual(risk.threat_applicability_code, "ai_system")
+        risk.risk_assessment_type = "physical_location"
+        self.assertEqual(risk.threat_applicability_code, "physical_location")
 
     def test_risk_factor_rejects_non_applicable_catalog_entries(self):
         event = self.env.ref("grcbit_threat_model.event_ai_adv_001")

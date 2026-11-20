@@ -200,9 +200,10 @@ class RiskFactor(models.Model):
                 arch.insert(0, etree.Element('field', name='state', **{
                     'invisible' if view_type == 'form' else 'column_invisible': '1',
                 }))
-            for field in arch.xpath(".//field[not(ancestor::field) and @name != 'state']"):
+            for field in arch.xpath(".//field[not(ancestor::field)]"):
                 readonly = field.get('readonly')
-                field.set('readonly', f"({readonly}) or state == 'approved'" if readonly else "state == 'approved'")
+                condition = "state in ('approved', 'obsolete')"
+                field.set('readonly', f"({readonly}) or {condition}" if readonly else condition)
         return arch, view
 
     def action_submit_review(self):

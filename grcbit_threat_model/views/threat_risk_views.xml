@@ -7,7 +7,7 @@
     <field name="arch" type="xml">
       <xpath expr="//sheet/notebook" position="inside">
         <page name="threat_model" string="Threat Model"
-              invisible="risk_assessment_type not in ('it_system', 'process', 'vendor', 'ai_system')">
+              invisible="risk_assessment_type not in ('it_system', 'process', 'vendor', 'ai_system', 'physical_location')">
           <field name="threat_applicability_code" invisible="1"/>
           <group>
             <field name="threat_event_ids" widget="many2many_tags"

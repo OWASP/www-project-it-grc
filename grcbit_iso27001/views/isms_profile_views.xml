@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="organizational_profile_isms_form" model="ir.ui.view">
+    <field name="name">organizational.profile.isms.form</field>
+    <field name="model">organizational.profile</field>
+    <field name="inherit_id" ref="grcbit_risk_management.organizational_profile_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//page[@name='related_assets']" position="after">
+        <page name="isms_raci" string="ISMS RACI">
+          <field name="isms_raci_ids">
+            <list editable="bottom" open_form_view="1">
+              <field name="responsible"/><field name="role"/><field name="description"/>
+            </list>
+            <form><sheet><group>
+              <field name="responsible"/><field name="role"/><field name="description"/>
+            </group></sheet></form>
+          </field>
+        </page>
+        <page name="isms_kpi" string="ISMS KPIs">
+          <field name="isms_kpi_ids">
+            <list editable="bottom" open_form_view="1">
+              <field name="name"/><field name="responsible"/><field name="target"/><field name="periodicity"/>
+            </list>
+            <form><sheet><group><group>
+              <field name="name"/><field name="responsible"/><field name="target"/><field name="periodicity"/>
+            </group><group>
+              <field name="description"/><field name="formula"/><field name="purpose"/>
+            </group></group></sheet></form>
+          </field>
+        </page>
+      </xpath>
+    </field>
+  </record>
+</odoo>

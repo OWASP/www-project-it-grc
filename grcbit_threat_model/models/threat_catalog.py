@@ -16,10 +16,11 @@ class ThreatApplicability(models.Model):
             ("processes", "Processes"),
             ("vendor", "Vendor"),
             ("ai_system", "AI System"),
+            ("physical_location", "Physical Location"),
         ],
         required=True,
         index=True,
-        help="Stable internal filter code for applicable threat events and scenarios. Use it_system, processes, vendor, or ai_system; these are labels only and are not relationships to systems, processes, or suppliers.",
+        help="Stable internal filter code for applicable threat events and scenarios. Use it_system, processes, vendor, ai_system, or physical_location; these are labels only and are not relationships to systems, processes, or suppliers.",
     )
     description = fields.Text(
         help="Explain which kinds of risks the internal label covers. Describe assessment scope and threat-model use without identifying or linking an external system, process, or supplier.",
