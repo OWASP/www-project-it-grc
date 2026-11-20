@@ -1,5 +1,6 @@
 from odoo.exceptions import ValidationError
 from odoo.tests import Form, TransactionCase
+from lxml import etree
 
 
 class TestCatalogData(TransactionCase):
@@ -29,6 +30,28 @@ class TestCatalogData(TransactionCase):
             form = Form(self.env[model], view='grcbit_iso27001.' + view)
             form.name = 'Example'
             setattr(form, code_field, 'A.1')
+
+    def test_control_design_attributes_are_optional_and_grouped(self):
+        fields = (
+            'control_type_id', 'security_property_id', 'cybersecurity_concept_id',
+            'operational_capability_id', 'security_domain_id',
+        )
+        design = self.env['control.design']
+        for field in fields:
+            self.assertFalse(design._fields[field].required)
+        self.assertEqual(design._fields['iso_control_id'].comodel_name, 'control.category')
+        arch = etree.fromstring(self.env.ref('grcbit_iso27001.control_design_iso_control_form').arch_db)
+        page = arch.xpath("//page[@name='control_attributes']")[0]
+        self.assertEqual(set(page.xpath(".//field/@name")), set(fields))
+        employee = self.env['hr.employee'].create({'name': 'Control owner'})
+        category = self.env.ref('grcbit_iso27001.organizational_control')
+        record = design.create({
+            'name': 'Control without attributes',
+            'description': 'Description',
+            'responsible_id': employee.id,
+            'iso_control_id': [(6, 0, category.ids)],
+        })
+        self.assertEqual(record.iso_control_id, category)
 
     def test_existing_catalog_columns_support_translations(self):
         tables = (
