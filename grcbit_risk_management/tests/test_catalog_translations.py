@@ -124,6 +124,36 @@ class TestCatalogTranslations(TransactionCase):
                 with self.subTest(record=xmlid, lang=lang):
                     self.assertEqual(record.with_context(lang=lang).name, name)
 
+    def test_active_menus_have_english_names_for_english_users(self):
+        expected_names = {
+            'menu_risk_metric': 'Risk Management',
+            'menu_risk_context': 'Context',
+            'menu_organizational_profile': 'Organizational profile',
+            'menu_company_objective': 'Company Objective',
+            'menu_company_risk': 'Strategic Risk',
+            'menu_company_product_service': 'Products and Services',
+            'menu_organizational_issue_category': 'Issue Categories',
+            'menu_risk_assessment': 'Risk Register',
+            'menu_risk_factor': 'Risk Register',
+            'menu_control_design': 'Control',
+            'menu_metric': 'Metric',
+            'menu_impact_level': 'Impact Level',
+            'menu_probability_level': 'Probability Level',
+            'menu_risk_level': 'Risk Level',
+            'menu_inherent_risk_level': 'Inherent Risk Level',
+            'menu_residual_risk_level': 'Residual Risk Level',
+            'menu_risk_classification': 'Risk Category',
+            'menu_control_design_criteria': 'Design Criteria',
+            'menu_control_evaluation_criteria': 'Implementation Criteria',
+            'menu_cve': 'CVE',
+        }
+        module = self.env['ir.module.module']._get('grcbit_risk_management')
+        module._update_translations(['en_US'], overwrite=True)
+        for xmlid, expected in expected_names.items():
+            with self.subTest(menu=xmlid):
+                menu = self.env.ref('grcbit_risk_management.' + xmlid)
+                self.assertEqual(menu.with_context(lang='en_US').name, expected)
+
     def test_upgrade_replaces_only_old_risk_register_translations(self):
         self.env['res.lang']._activate_lang('es_MX')
         menu = self.env.ref('grcbit_risk_management.menu_risk_factor')

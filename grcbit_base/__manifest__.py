@@ -6,7 +6,7 @@
     'author':"grc4ciso",
     'website': "https://grc4ciso.com/",
     'category': 'grc4ciso',
-    'version': '19.0.1.0.8',
+    'version': '19.0.1.0.9',
     'depends': [
         'base',
         'hr',
@@ -28,6 +28,8 @@
     'assets':{
         'web.assets_backend':[
             'grcbit_base/static/src/js/relational_fields.js',
+            'grcbit_base/static/src/js/data_classification_many2one.js',
+            'grcbit_base/static/src/xml/data_classification_many2one.xml',
             'grcbit_base/static/src/css/selection.css',
         ],
         'web.assets_unit_tests': [

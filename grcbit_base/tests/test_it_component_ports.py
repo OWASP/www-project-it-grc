@@ -188,6 +188,42 @@ class TestItComponentPorts(TransactionCase):
         self.assertIn(system_link, asset.data_inventory_it_inventory_ids)
         self.assertEqual(process_link.description, 'Process relationship')
         self.assertEqual(system_link.description, 'System relationship')
+
+    def test_data_classification_colors_render_on_name_and_inventory_relation(self):
+        seeded_classification = self.env.ref('grcbit_base.data_classification_public')
+        self.assertIn(seeded_classification.color, range(1, 6))
+        classification = self.env['data.classification'].create({
+            'name': 'Color test classification',
+            'description': 'Classification with random color',
+        })
+        self.assertIn(classification.color, range(1, 6))
+        attachment = self.env['ir.attachment'].create({
+            'name': 'Color test evidence',
+            'datas': 'dGVzdA==',
+        })
+        inventory = self.env['data.inventory'].create({
+            'name': 'Color test asset',
+            'description': 'Asset description',
+            'data_classification_id': classification.id,
+            'attachment': [(6, 0, [attachment.id])],
+        })
+        self.assertEqual(inventory.data_classification_color, classification.color)
+
+        classification_list = etree.fromstring(
+            self.env.ref('grcbit_base.data_classification_view').arch_db
+        )
+        name_field = classification_list.xpath("//field[@name='name']")[0]
+        self.assertEqual(name_field.get('widget'), 'badge')
+        for color in ('success', 'info', 'primary', 'warning', 'danger'):
+            self.assertTrue(name_field.get('decoration-' + color))
+
+        inventory_form = etree.fromstring(
+            self.env.ref('grcbit_base.data_inventory_form').arch_db
+        )
+        classification_field = inventory_form.xpath(
+            "//field[@name='data_classification_id']"
+        )[0]
+        self.assertEqual(classification_field.get('widget'), 'data_classification_many2one')
         for model in ('data.inventory', 'data.inventory.business.process', 'data.inventory.it.inventory'):
             self.assertFalse(any(name.startswith(('rto_', 'rpo_')) for name in self.env[model]._fields))
         arch = etree.fromstring(self.env.ref('grcbit_base.data_inventory_form').arch_db)

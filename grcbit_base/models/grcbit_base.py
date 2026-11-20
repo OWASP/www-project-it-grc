@@ -31,6 +31,7 @@ class DataClassification(models.Model):
 
     name = fields.Char(string=_('Data Classification'), required=True, help="Categorizing data based on its sensitivity, importance, and predefined criteria.", tracking=True, translate=True)
     description = fields.Text(string=_('Description'), required=True, help="Categorizing data based on its sensitivity, importance, and predefined criteria.", tracking=True, translate=True)
+    color = fields.Integer(default=lambda self: r.randint(1, 5), copy=False)
     active = fields.Boolean(default=True)
     _name_uniq = models.Constraint(
         'UNIQUE (name)',
@@ -79,6 +80,7 @@ class DataInventory(models.Model):
     owner = fields.Many2one('hr.employee', string="Data Asset Owner", tracking=True)
     description = fields.Text(string=_('Description'), required=True, tracking=True)
     data_classification_id = fields.Many2one('data.classification', help="Categorizing data based on its sensitivity, importance, and predefined criteria.", string=_('Data Classification'), required=True, tracking=True)
+    data_classification_color = fields.Integer(related='data_classification_id.color')
     data_inventory_business_process_ids = fields.One2many('data.inventory.business.process', 'data_inventory_id', string='Business Process', tracking=True)
     data_inventory_third_party_ids = fields.One2many('data.inventory.third.party', 'data_inventory_id', string='Supplier', tracking=True)
     data_inventory_security_requirement_ids = fields.One2many('data.inventory.security.requirement','data_inventory_id', string='Security Requirement', tracking=True)

@@ -10,6 +10,7 @@ msgstr ""
 "PO-Revision-Date: 2023-12-15 18:30+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: en_US\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -248,7 +249,7 @@ msgstr ""
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_control_design
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.control_set_groups_formview_inh
 msgid "Control"
-msgstr ""
+msgstr "Control"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__display_name
@@ -400,7 +401,7 @@ msgstr ""
 #: model:ir.model,name:grcbit_risk_management.model_control_design_criteria
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_control_design_criteria
 msgid "Design Criteria"
-msgstr ""
+msgstr "Design Criteria"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__design_date
@@ -528,7 +529,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__impact_level_id
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_impact_level
 msgid "Impact Level"
-msgstr ""
+msgstr "Impact Level"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_set_groups_user__control_implementation
@@ -541,7 +542,7 @@ msgstr ""
 #: model:ir.model,name:grcbit_risk_management.model_control_evaluation_criteria
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_control_evaluation_criteria
 msgid "Implementation Criteria"
-msgstr ""
+msgstr "Implementation Criteria"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__implementation_date
@@ -566,7 +567,7 @@ msgstr ""
 #: model:ir.model,name:grcbit_risk_management.model_inherent_risk_level
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_inherent_risk_level
 msgid "Inherent Risk Level"
-msgstr ""
+msgstr "Inherent Risk Level"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__message_is_follower
@@ -722,7 +723,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__probability_level_id
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_probability_level
 msgid "Probability Level"
-msgstr ""
+msgstr "Probability Level"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__quantification
@@ -759,7 +760,7 @@ msgstr ""
 #: model:ir.model,name:grcbit_risk_management.model_residual_risk_level
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_residual_risk_level
 msgid "Residual Risk Level"
-msgstr ""
+msgstr "Residual Risk Level"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__residual_risk_count
@@ -806,12 +807,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_level__name
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_level
 msgid "Risk Level"
-msgstr ""
+msgstr "Risk Level"
 
 #. module: grcbit_risk_management
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_metric
 msgid "Risk Management"
-msgstr ""
+msgstr "Risk Management"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__responsible
@@ -823,7 +824,7 @@ msgstr ""
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_assessment
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_factor
 msgid "Risk Register"
-msgstr ""
+msgstr "Risk Register"
 
 #. module: grcbit_risk_management
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.control_design_form
@@ -1064,3 +1065,43 @@ msgstr ""
 #: model:ir.model,name:grcbit_risk_management.model_cvss_calculator
 msgid "cvss.calculator"
 msgstr ""
+
+#. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_context
+msgid "Context"
+msgstr "Context"
+
+#. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_organizational_profile
+msgid "Organizational profile"
+msgstr "Organizational profile"
+
+#. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_company_objective
+msgid "Company Objective"
+msgstr "Company Objective"
+
+#. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_company_risk
+msgid "Strategic Risk"
+msgstr "Strategic Risk"
+
+#. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_company_product_service
+msgid "Products and Services"
+msgstr "Products and Services"
+
+#. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_organizational_issue_category
+msgid "Issue Categories"
+msgstr "Issue Categories"
+
+#. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_metric
+msgid "Metric"
+msgstr "Metric"
+
+#. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_cve
+msgid "CVE"
+msgstr "CVE"
