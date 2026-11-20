@@ -352,6 +352,7 @@ msgstr "Inventario Dato"
 #: model:ir.model.fields,field_description:grcbit_base.field_third_party__description
 #: model_terms:ir.ui.view,arch_db:grcbit_base.data_inventory_form
 #: model_terms:ir.ui.view,arch_db:grcbit_base.it_inventory_form
+#: model:ir.model.fields,field_description:grcbit_base.field_physical_location__description
 msgid "Description"
 msgstr "Descripción"
 
@@ -695,6 +696,7 @@ msgstr "N/A (No aplica)"
 #. module: grcbit_base
 #: model:ir.model.fields,field_description:grcbit_base.field_it_components__name
 #: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__name
+#: model:ir.model.fields,field_description:grcbit_base.field_physical_location__name
 msgid "Name"
 msgstr "Nombre"
 
@@ -4573,3 +4575,24 @@ msgid ""
 msgstr ""
 "Puerto habitual de aplicaciones y administración de SAP; verifica el uso "
 "específico de la instancia."
+
+#. module: grcbit_base
+#: model:ir.model,name:grcbit_base.model_physical_location
+msgid "Physical Location"
+msgstr "Ubicación Física"
+
+#. module: grcbit_base
+#: model:ir.actions.act_window,name:grcbit_base.physical_location_action
+#: model:ir.ui.menu,name:grcbit_base.menu_physical_location
+msgid "Physical Locations"
+msgstr "Ubicaciones Físicas"
+
+#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_physical_location__point_of_contact
+msgid "Point of Contact"
+msgstr "Punto Contacto"
+
+#. module: grcbit_base
+#: model:ir.model.constraint,message:grcbit_base.constraint_physical_location_name_uniq
+msgid "The physical location name already exists."
+msgstr "Nombre Ubicación Física Ya Existe"

@@ -51,6 +51,7 @@ class TestOrganizationalContext(TransactionCase):
             'environment': self.env.ref('grcbit_base.it_environment_production').id,
         })
         vendor = self.env['third.party'].create({'name': 'Profile vendor', 'description': 'Vendor'})
+        location = self.env['physical.location'].create({'name': 'Profile location', 'description': 'Location'})
         attachment = self.env['ir.attachment'].create({'name': 'Evidence', 'datas': 'dGVzdA=='})
         data = self.env['data.inventory'].create({
             'name': 'Profile data',
@@ -64,6 +65,7 @@ class TestOrganizationalContext(TransactionCase):
             form.it_asset_ids.add(system)
             form.third_party_ids.add(vendor)
             form.data_inventory_ids.add(data)
+            form.physical_location_ids.add(location)
             with form.issue_ids.new() as issue:
                 issue.name = 'Context issue'
                 issue.issue_type = 'internal'
@@ -83,12 +85,29 @@ class TestOrganizationalContext(TransactionCase):
         self.assertEqual(profile.it_asset_ids, system)
         self.assertEqual(profile.third_party_ids, vendor)
         self.assertEqual(profile.data_inventory_ids, data)
+        self.assertEqual(profile.physical_location_ids, location)
         arch = etree.fromstring(self.env.ref('grcbit_risk_management.organizational_profile_form').arch_db)
         self.assertEqual(
             set(arch.xpath('//notebook/page/@name')),
             {'general_context', 'issues', 'stakeholders', 'requirements', 'objectives',
              'products_services', 'risks', 'related_assets'},
         )
+        self.assertEqual(arch.xpath("//page[@name='related_assets']/@string"), ['ISMS Scope'])
+        self.assertEqual(
+            arch.xpath("//field[@name='physical_location_ids']/@widget"), ['many2many_tags_open'],
+        )
+
+    def test_profile_is_readonly_when_approved_or_obsolete(self):
+        profile = self.env['organizational.profile'].create({'name': 'Locked profile'})
+        for state in ('approved', 'obsolete'):
+            profile.write({'state': state})
+            with Form(profile, view='grcbit_risk_management.organizational_profile_form') as form:
+                with self.assertRaises(AssertionError):
+                    form.name = 'Edited'
+        profile.action_reset_draft()
+        with Form(profile, view='grcbit_risk_management.organizational_profile_form') as form:
+            form.name = 'Edited'
+        self.assertEqual(profile.name, 'Edited')
 
     def test_review_approval_and_dates(self):
         profile = self.env['organizational.profile'].create({'name': 'Review profile'})

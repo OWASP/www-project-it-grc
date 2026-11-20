@@ -132,7 +132,7 @@ class TestRiskViews(TransactionCase):
             'stakeholders': ('Interested Parties', 'Partes Interesadas'),
             'requirements': ('Security Requirements', 'Requerimientos Seguridad'),
             'products_services': ('Products and Services', 'Productos y Servicios'),
-            'related_assets': ('Related Assets', 'Activos Relacionados'),
+            'related_assets': ('ISMS Scope', 'Alcance SGSI'),
         }
         self.env['res.lang']._activate_lang('es_ES')
         self.env['res.lang']._activate_lang('es_MX')

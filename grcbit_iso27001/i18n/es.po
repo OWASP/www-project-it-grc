@@ -312,6 +312,8 @@ msgstr "Inventario de datos"
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__description
 #: model_terms:ir.ui.view,arch_db:grcbit_iso27001.statement_applicability_print_template
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_raci__description
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__description
 msgid "Description"
 msgstr "Descripción"
 
@@ -584,6 +586,7 @@ msgstr "Fecha límite de mi actividad"
 
 #. module: grcbit_iso27001
 #: model_terms:ir.ui.view,arch_db:grcbit_iso27001.statement_applicability_print_template
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__name
 msgid "Name"
 msgstr "Nombre"
 
@@ -676,6 +679,7 @@ msgstr "Nombre de la persona"
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__purpose
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__purpose
 msgid "Purpose"
 msgstr "Objetivo"
 
@@ -1244,3 +1248,53 @@ msgstr "Controles tecnológicos"
 #: model_terms:control.category,description:grcbit_iso27001.technological_control
 msgid "Technical measures for protecting information, systems and networks."
 msgstr "Medidas técnicas para proteger la información, los sistemas y las redes."
+
+#. module: grcbit_iso27001
+#: model:ir.model,name:grcbit_iso27001.model_isms_raci
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_organizational_profile__isms_raci_ids
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.organizational_profile_isms_form
+msgid "ISMS RACI"
+msgstr "RACI SGSI"
+
+#. module: grcbit_iso27001
+#: model:ir.model,name:grcbit_iso27001.model_isms_kpi
+msgid "ISMS KPI"
+msgstr "KPI SGSI"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_organizational_profile__isms_kpi_ids
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.organizational_profile_isms_form
+msgid "ISMS KPIs"
+msgstr "KPI SGSI"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_raci__profile_id
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__profile_id
+msgid "Organizational Profile"
+msgstr "Perfil Organizacional"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_raci__responsible
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__responsible
+msgid "Responsible"
+msgstr "Responsable"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_raci__role
+msgid "Role"
+msgstr "Rol"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__formula
+msgid "Formula"
+msgstr "Fórmula"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__target
+msgid "Target"
+msgstr "Meta"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__periodicity
+msgid "Periodicity"
+msgstr "Periodicidad"

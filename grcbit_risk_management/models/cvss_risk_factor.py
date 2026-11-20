@@ -25,11 +25,13 @@ class RiskFactorInh(models.Model):
             ('it_system', 'IT System'),
             ('process', 'Process'),
             ('vendor', 'Vendor'),
+            ('physical_location', 'Physical Location'),
         ],
         string="Risk Assessment Type",
     )
     business_process_id = fields.Many2one('business.process', string='Business Process')
     third_party_id = fields.Many2one('third.party', string='Third Party')
+    physical_location_id = fields.Many2one('physical.location', string='Physical Location')
     score = fields.Float(string="Score", digits=(1,1))
     vector = fields.Char(string="Vector")
     common_vulnerability_exposure_ids = fields.Many2many(
@@ -46,6 +48,7 @@ class RiskFactorInh(models.Model):
             'it_system': 'it_inventory_id',
             'process': 'business_process_id',
             'vendor': 'third_party_id',
+            'physical_location': 'physical_location_id',
         }
         if 'ai_system_id' in self._fields:
             relations['ai_system'] = 'ai_system_id'
@@ -122,6 +125,13 @@ class ThirdParty(models.Model):
 
     def action_open_risk_factors(self):
         return _action_open_risk_factors(self, 'third_party_id', 'vendor')
+
+
+class PhysicalLocation(models.Model):
+    _inherit = 'physical.location'
+
+    def action_open_risk_factors(self):
+        return _action_open_risk_factors(self, 'physical_location_id', 'physical_location')
 
 
 class ItInventory(models.Model):

@@ -5,6 +5,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #. module: grcbit_threat_model
+#: model:grcbit.threat.applicability,name:grcbit_threat_model.applicability_physical_location
+#: model:ir.model.fields.selection,name:grcbit_threat_model.selection__grcbit_threat_applicability__code__physical_location
+msgid "Physical Location"
+msgstr "Ubicación Física"
+
+#. module: grcbit_threat_model
+#. odoo-python
+#: code:addons/grcbit_threat_model/models/risk_factor.py:0
+msgid "Threat catalog entries require an IT system, process, vendor, AI system, or physical location assessment type."
+msgstr "Las amenazas requieren evaluación de sistema TI, proceso, proveedor, sistema IA o ubicación física."
+
+#. module: grcbit_threat_model
 #: model_terms:ir.ui.view,arch_db:grcbit_threat_model.threat_risk_factor_formview_inh
 msgid "Threat Model"
 msgstr "Modelo de amenazas"

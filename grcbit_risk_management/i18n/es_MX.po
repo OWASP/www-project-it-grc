@@ -1901,6 +1901,7 @@ msgstr "Dueño Riesgo"
 #: model:ir.actions.act_window,name:grcbit_risk_management.risk_factor_action
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_assessment
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_factor
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.physical_location_risk_factor_form
 msgid "Risk Register"
 msgstr "Registro Riesgos"
 
@@ -3442,3 +3443,19 @@ msgstr "Su usuario debe tener un empleado vinculado en la compañía actual para
 #: code:addons/grcbit_risk_management/models/risk_management.py:0
 msgid "The next review cannot be earlier than the review date."
 msgstr "La próxima revisión no puede ser anterior a la fecha de revisión."
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.organizational_profile_form
+msgid "ISMS Scope"
+msgstr "Alcance SGSI"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__physical_location_ids
+msgid "Physical Locations"
+msgstr "Ubicaciones Físicas"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__physical_location_id
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor__risk_assessment_type__physical_location
+msgid "Physical Location"
+msgstr "Ubicación Física"

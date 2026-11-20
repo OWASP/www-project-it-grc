@@ -27,6 +27,19 @@
         </xpath>
       </field>
     </record>
+    <record id="physical_location_risk_factor_form" model="ir.ui.view">
+      <field name="name">physical.location.risk.factor.form</field>
+      <field name="model">physical.location</field>
+      <field name="inherit_id" ref="grcbit_base.physical_location_form"/>
+      <field name="arch" type="xml">
+        <xpath expr="//sheet/group" position="before">
+          <div class="oe_button_box" name="button_box">
+            <button type="object" name="action_open_risk_factors" class="oe_stat_button" icon="fa-exclamation-triangle" string="Risk Register"
+                    groups="grcbit_base.group_grc_admin,grcbit_base.group_grc_consultant,grcbit_base.group_asset_management,grcbit_base.group_risk_management,grcbit_base.group_isms,grcbit_base.group_control,grcbit_base.group_compliance,grcbit_base.group_guest"/>
+          </div>
+        </xpath>
+      </field>
+    </record>
     <record id="business_process_risk_factor_form" model="ir.ui.view">
       <field name="name">business.process.risk.factor.form</field>
       <field name="model">business.process</field>
@@ -46,19 +59,20 @@
       <field name="inherit_id" ref="grcbit_risk_management.risk_factor_form" />
       <field name="arch" type="xml">
         <xpath expr="//header[@name='risk_factor_header']" position="inside">
-		<button type="action" name="%(grcbit_risk_management.cvss_calculator_action)d" class="btn btn-primary" string="CVSS Calculator" invisible="state == 'approved' or risk_assessment_type in ('process', 'vendor')" />
+		<button type="action" name="%(grcbit_risk_management.cvss_calculator_action)d" class="btn btn-primary" string="CVSS Calculator" invisible="state in ('approved', 'obsolete') or risk_assessment_type in ('process', 'vendor', 'physical_location')" />
         </xpath>
         <xpath expr="//field[@name='active']" position="after">
           <field name="risk_assessment_type"/>
           <field name="business_process_id" invisible="risk_assessment_type != 'process'"/>
           <field name="third_party_id" invisible="risk_assessment_type != 'vendor'"/>
+          <field name="physical_location_id" invisible="risk_assessment_type != 'physical_location'"/>
         </xpath>
         <xpath expr="//field[@name='it_inventory_id']" position="attributes">
           <attribute name="invisible">risk_assessment_type != 'it_system'</attribute>
         </xpath>
         <xpath expr="//field[@name='residual_risk_display']" position="after">
-          <field name="score" readonly="1" invisible="risk_assessment_type in ('process', 'vendor')"/>
-          <field name="vector" readonly="1" invisible="risk_assessment_type in ('process', 'vendor')"/>
+          <field name="score" readonly="1" invisible="risk_assessment_type in ('process', 'vendor', 'physical_location')"/>
+          <field name="vector" readonly="1" invisible="risk_assessment_type in ('process', 'vendor', 'physical_location')"/>
         </xpath>
       </field>
     </record>

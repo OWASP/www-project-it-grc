@@ -8,6 +8,7 @@
     <menuitem name="IT System" id="menu_it_inventory" parent="menu_asset_management" action="it_inventory_action" sequence="2" />
     <menuitem name="Data Asset" id="menu_data_inventory" parent="menu_asset_management" action="data_inventory_action" sequence="1" />
     <menuitem name="Vendor" id="menu_third_party" parent="menu_asset_management" action="third_party_action" sequence="3"/>
+    <menuitem name="Physical Locations" id="menu_physical_location" parent="menu_asset_management" action="physical_location_action" sequence="4"/>
 
     <!-- RES USERS -->
     <menuitem name="Settings" id="menu_settings" parent="menu_root"  sequence="99" groups="grcbit_base.group_grc_admin"/>

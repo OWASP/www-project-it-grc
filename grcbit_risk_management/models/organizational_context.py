@@ -56,10 +56,29 @@ class OrganizationalProfile(models.Model):
         "data.inventory", "org_profile_data_inventory_rel", "profile_id", "data_id",
         string="Datos e información"
     )
+    physical_location_ids = fields.Many2many(
+        "physical.location", "org_profile_physical_location_rel", "profile_id", "location_id",
+        string="Physical Locations",
+    )
 
     issue_count = fields.Integer(compute="_compute_counts")
     stakeholder_count = fields.Integer(compute="_compute_counts")
     risk_count = fields.Integer(compute="_compute_counts")
+
+    @api.model
+    def _get_view(self, view_id=None, view_type="form", **options):
+        arch, view = super()._get_view(view_id=view_id, view_type=view_type, **options)
+        if view_type in ("form", "list"):
+            if not arch.xpath(".//field[@name='state' and not(ancestor::field)]"):
+                from lxml import etree
+                arch.insert(0, etree.Element("field", name="state", **{
+                    "invisible" if view_type == "form" else "column_invisible": "1",
+                }))
+            for field in arch.xpath(".//field[not(ancestor::field)]"):
+                readonly = field.get("readonly")
+                condition = "state in ('approved', 'obsolete')"
+                field.set("readonly", f"({readonly}) or {condition}" if readonly else condition)
+        return arch, view
 
     @api.depends("issue_ids", "stakeholder_ids", "risk_ids")
     def _compute_counts(self):
