@@ -60,36 +60,21 @@ class ComplianceVersion(models.Model):
 
 
     def get_data_records(self):
-        data = {}
-        record = []
-        c_records = []
-        for i in self:
-            r = []
-            r.append(i.display_name)
-            r.append(i.description)
-            for ii in i.compliance_control_objective_ids:
-                rr=[]
-                rr.append(ii.display_name)
-                rr.append(ii.description) 
-                for iii in ii.compliance_control_ids:
-                    d = []
-                    compliance_detail = self.env['compliance.iso.control'].search([('compliance_control_id','=',iii.id)])
-                    for iiii in compliance_detail:
-                        rrr=[]
-                        
-                        rrr.append(iiii.compliance_control_id.display_name)
-                        rrr.append(iiii.description)
-                        rrr.append([x.display_name for x in iiii.control_id])
+        records = []
+        controls = self.env['control.design']
+        for version in self:
+            for objective in version.compliance_control_objective_ids:
+                for requirement in objective.compliance_control_ids:
+                    designs = controls.search([
+                        ('compliance_control_ids', 'in', requirement.id),
+                    ])
+                    records.append([
+                        requirement.display_name,
+                        requirement.description or '',
+                        ', '.join(designs.mapped('display_name')),
+                    ])
+        return records
 
-                        c_records.append(rrr)
-                        d.append(rrr)
-                    rr.append(d)
-                r.append(rr)
-            record.append(r)
-        data['compliance'] = record
-        data['c_records'] = c_records
-        return data['c_records']
-    
 class ComplianceControlObjective(models.Model):
     _name = 'compliance.control.objective'
     _inherit = ["mail.thread", "mail.activity.mixin"]
@@ -142,52 +127,3 @@ class ComplianceControl(models.Model):
             objective = rec.compliance_control_objective_id
             version = objective.compliance_version_id.name or ''
             rec.display_name = '%s - %s - %s' % (version, objective.name or '', rec.name or '')
-
-class ComplianceIsoControl(models.Model):
-    _name = 'compliance.iso.control'
-    _inherit = ["mail.thread", "mail.activity.mixin"]
-    _description = 'Compliance - ISMS'
-
-    compliance_control_id = fields.Many2one('compliance.control', string='Compliance Requirement', required=True) #requerimiento NIST - AC-1 POLICY AND PROCEDURES
-    iso_control_id     = fields.Many2many('iso.control', string='ISMS Control', required=True) #ISO
-    active = fields.Boolean(default=True)
-    compliance_version = fields.Many2one(
-        'compliance.version', 
-        string="Compliance Version", 
-        compute="get_version",
-        store=True)
-    #control_id = fields.Many2many('control.design', string="Control", required=True)
-    description  = fields.Html(string='Compliance Description', required=True) #Cumplimiento
-    #control_status = fields.Integer(string="Status")
-    is_applicable = fields.Boolean(string="Is Applicable")
-    is_implemented = fields.Boolean(string="Is Implemented")
-    #is_compensatory_control = fields.Boolean(string="Is Compensatory Control")
-
-    _compliance_control_id_uniq = models.Constraint(
-        'UNIQUE (compliance_control_id)',
-        "The Compliance Control it is already being used.",
-    )
-
-    @api.depends('compliance_control_id')
-    def get_version(self):
-        for rec in self:
-            if rec.compliance_control_id:
-                rec.compliance_version = rec.compliance_control_id.compliance_control_objective_id.compliance_version_id.id
-    '''
-    @api.onchange('control_id','control_id.state')
-    def _status_control(self):
-        status = 0
-        for i in self.control_id:
-            if i.state == 'draft':
-                status += 25
-            if i.state == 'designed':
-                status += 50
-            if i.state == 'implemented':
-                status += 75
-            if i.state == 'approved':
-                status += 100
-        if len(self.control_id) > 0:
-            self.sudo().control_status = status / len(self.control_id)
-        else:
-            self.sudo().control_status = 0
-    '''

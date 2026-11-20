@@ -68,3 +68,20 @@ class TestComplianceCatalogData(TransactionCase):
                 record.with_context(lang='es_ES').name = 'Nombre de prueba único'
                 with self.assertRaises(IntegrityError), self.env.cr.savepoint():
                     record.copy({'name': 'Unique test catalog name'})
+
+    def test_removed_iso_compliance_model_and_report_uses_existing_relations(self):
+        self.assertNotIn('compliance.iso.control', self.env)
+        version = self.env['compliance.version'].create({'name': 'Report test version'})
+        objective = self.env['compliance.control.objective'].create({
+            'name': 'Report test objective',
+            'compliance_version_id': version.id,
+        })
+        requirement = self.env['compliance.control'].create({
+            'name': 'Report test requirement',
+            'compliance_control_objective_id': objective.id,
+            'description': '<p>Requirement details</p>',
+        })
+        self.assertEqual(
+            version.get_data_records(),
+            [[requirement.display_name, requirement.description, '']],
+        )

@@ -18,7 +18,6 @@ msgstr ""
 #. module: grcbit_compliance
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__active
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__active
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_iso_control__active
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__active
 msgid "Active"
 msgstr ""
@@ -30,21 +29,9 @@ msgid "Attachment"
 msgstr ""
 
 #. module: grcbit_compliance
-#: model:ir.actions.act_window,name:grcbit_compliance.compliance_iso_control_action
 #: model:ir.ui.menu,name:grcbit_compliance.menu_compliance
-#: model:ir.ui.menu,name:grcbit_compliance.menu_compliance_iso_control
 #: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_print_template
 msgid "Compliance"
-msgstr ""
-
-#. module: grcbit_compliance
-#: model:ir.model,name:grcbit_compliance.model_compliance_iso_control
-msgid "Compliance - ISMS"
-msgstr ""
-
-#. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_iso_control__description
-msgid "Compliance Description"
 msgstr ""
 
 #. module: grcbit_compliance
@@ -70,7 +57,6 @@ msgstr ""
 #: model:ir.actions.act_window,name:grcbit_compliance.compliance_control_objective_action
 #: model:ir.model,name:grcbit_compliance.model_compliance_control
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__name
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_iso_control__compliance_control_id
 #: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_control_objective_form
 msgid "Compliance Requirement"
 msgstr ""
@@ -84,11 +70,6 @@ msgid "Compliance Version"
 msgstr ""
 
 #. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_iso_control__control_id
-msgid "Control"
-msgstr ""
-
-#. module: grcbit_compliance
 #: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_print_template
 msgid "Control design"
 msgstr ""
@@ -96,7 +77,6 @@ msgstr ""
 #. module: grcbit_compliance
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__create_uid
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__create_uid
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_iso_control__create_uid
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__create_uid
 msgid "Created by"
 msgstr ""
@@ -104,7 +84,6 @@ msgstr ""
 #. module: grcbit_compliance
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__create_date
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__create_date
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_iso_control__create_date
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__create_date
 msgid "Created on"
 msgstr ""
@@ -119,7 +98,6 @@ msgstr ""
 #. module: grcbit_compliance
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__display_name
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__display_name
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_iso_control__display_name
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__display_name
 msgid "Display Name"
 msgstr ""
@@ -127,20 +105,13 @@ msgstr ""
 #. module: grcbit_compliance
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__id
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__id
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_iso_control__id
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__id
 msgid "ID"
 msgstr ""
 
 #. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_iso_control__iso_control_id
-msgid "ISMS Control"
-msgstr ""
-
-#. module: grcbit_compliance
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control____last_update
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective____last_update
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_iso_control____last_update
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version____last_update
 msgid "Last Modified on"
 msgstr ""
@@ -148,7 +119,6 @@ msgstr ""
 #. module: grcbit_compliance
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__write_uid
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__write_uid
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_iso_control__write_uid
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__write_uid
 msgid "Last Updated by"
 msgstr ""
@@ -156,7 +126,6 @@ msgstr ""
 #. module: grcbit_compliance
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__write_date
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__write_date
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_iso_control__write_date
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__write_date
 msgid "Last Updated on"
 msgstr ""
