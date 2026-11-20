@@ -122,12 +122,18 @@
       <field name="inherit_id" ref="grcbit_risk_management.control_design_form"/>
       <field name="arch" type="xml">
         <xpath expr="//group[@name='control_classification']" position="inside">
-          <field name="control_type_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}" readonly="not draft_control"/>
-          <field name="security_property_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}" readonly="not draft_control"/>
-          <field name="cybersecurity_concept_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}" readonly="not draft_control"/>
-          <field name="operational_capability_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}" readonly="not draft_control"/>
-          <field name="security_domain_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}" readonly="not draft_control"/>
           <field name="iso_control_id" widget="many2many_tags_open" options="{'no_quick_create': True, 'no_create_edit': True, 'no_create': True}" readonly="not draft_control"/>
+        </xpath>
+        <xpath expr="//notebook" position="inside">
+          <page name="control_attributes" string="Control Attribute">
+            <group>
+              <field name="control_type_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}" readonly="not draft_control"/>
+              <field name="security_property_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}" readonly="not draft_control"/>
+              <field name="cybersecurity_concept_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}" readonly="not draft_control"/>
+              <field name="operational_capability_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}" readonly="not draft_control"/>
+              <field name="security_domain_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}" readonly="not draft_control"/>
+            </group>
+          </page>
         </xpath>
       </field>
     </record>

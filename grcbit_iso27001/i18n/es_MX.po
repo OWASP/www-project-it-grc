@@ -17,6 +17,16 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: grcbit_iso27001
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.control_design_iso_control_form
+msgid "Control Attribute"
+msgstr "Atributos de control"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,help:grcbit_iso27001.field_control_design__iso_control_id
+msgid "Related ISO 27001 control categories"
+msgstr "Categorías relacionadas de controles ISO 27001"
+
+#. module: grcbit_iso27001
 #: model:ir.ui.menu,name:grcbit_iso27001.menu_control_type
 msgid "#Control_Type"
 msgstr "#Tipo_Control"
@@ -237,6 +247,7 @@ msgstr "Control"
 #: model:ir.model,name:grcbit_iso27001.model_control_category
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__display_name
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__name
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_design__iso_control_id
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__control_category_id
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__control_category_id
 #: model:ir.ui.menu,name:grcbit_iso27001.menu_control_category
@@ -453,7 +464,6 @@ msgstr "El nombre del rol del SGSI ya existe."
 #: model:ir.actions.act_window,name:grcbit_iso27001.iso_control_action
 #: model:ir.actions.act_window,name:grcbit_iso27001.iso_control_dash
 #: model:ir.model,name:grcbit_iso27001.model_iso_control
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_design__iso_control_id
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__name
 #: model:ir.ui.menu,name:grcbit_iso27001.menu_iso_control
 msgid "ISO Control"
@@ -710,7 +720,6 @@ msgstr ""
 "en el SGSI."
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,help:grcbit_iso27001.field_control_design__iso_control_id
 msgid "Related ISO 27001 controls"
 msgstr "Controles ISO 27001 relacionados"
 

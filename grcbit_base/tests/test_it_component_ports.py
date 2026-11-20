@@ -191,12 +191,14 @@ class TestItComponentPorts(TransactionCase):
 
     def test_data_classification_colors_render_on_name_and_inventory_relation(self):
         seeded_classification = self.env.ref('grcbit_base.data_classification_public')
-        self.assertIn(seeded_classification.color, range(1, 6))
-        classification = self.env['data.classification'].create({
-            'name': 'Color test classification',
-            'description': 'Classification with random color',
-        })
-        self.assertIn(classification.color, range(1, 6))
+        classifications = self.env['data.classification'].create([
+            {'name': f'Color test classification {i}', 'description': 'Classification'}
+            for i in range(12)
+        ])
+        classification = classifications[0]
+        self.assertEqual(len(set(classifications.mapped('color'))), len(classifications))
+        self.assertEqual(seeded_classification.color, seeded_classification.id)
+        self.assertNotIn(seeded_classification.color, classifications.mapped('color'))
         attachment = self.env['ir.attachment'].create({
             'name': 'Color test evidence',
             'datas': 'dGVzdA==',
@@ -213,9 +215,10 @@ class TestItComponentPorts(TransactionCase):
             self.env.ref('grcbit_base.data_classification_view').arch_db
         )
         name_field = classification_list.xpath("//field[@name='name']")[0]
-        self.assertEqual(name_field.get('widget'), 'badge')
-        for color in ('success', 'info', 'primary', 'warning', 'danger'):
-            self.assertTrue(name_field.get('decoration-' + color))
+        self.assertEqual(name_field.get('widget'), 'data_classification_badge')
+        self.assertEqual(classification_list.xpath("//field[@name='color']")[0].get('column_invisible'), '1')
+        inventory_list = etree.fromstring(self.env.ref('grcbit_base.data_inventory_view').arch_db)
+        self.assertEqual(inventory_list.xpath("//field[@name='data_classification_color']")[0].get('column_invisible'), '1')
 
         inventory_form = etree.fromstring(
             self.env.ref('grcbit_base.data_inventory_form').arch_db

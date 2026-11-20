@@ -31,12 +31,16 @@ class DataClassification(models.Model):
 
     name = fields.Char(string=_('Data Classification'), required=True, help="Categorizing data based on its sensitivity, importance, and predefined criteria.", tracking=True, translate=True)
     description = fields.Text(string=_('Description'), required=True, help="Categorizing data based on its sensitivity, importance, and predefined criteria.", tracking=True, translate=True)
-    color = fields.Integer(default=lambda self: r.randint(1, 5), copy=False)
+    color = fields.Integer(compute='_compute_color')
     active = fields.Boolean(default=True)
     _name_uniq = models.Constraint(
         'UNIQUE (name)',
         _("The data classification name already exists."),
     )
+
+    def _compute_color(self):
+        for record in self:
+            record.color = record.id if isinstance(record.id, int) else 0
 
 class ItEnvironment(models.Model):
     _name = 'it.environment'

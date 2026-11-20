@@ -25,14 +25,17 @@ class DataInventoryInh(models.Model):
 class ControlDesignIso(models.Model):
     _inherit = 'control.design'
 
-    control_type_id = fields.Many2many('control.type', string='Control Type', required=True)
-    security_property_id = fields.Many2many('security.property', string='Security Property', required=True)
-    cybersecurity_concept_id = fields.Many2many('cybersecurity.concept', string='Cybersecurity Concept', required=True)
-    operational_capability_id = fields.Many2many('operational.capability', string='Operational Capability', required=True)
-    security_domain_id = fields.Many2many('security.domain', string='Security Domain', required=True)
+    control_type_id = fields.Many2many('control.type', string='Control Type')
+    security_property_id = fields.Many2many('security.property', string='Security Property')
+    cybersecurity_concept_id = fields.Many2many('cybersecurity.concept', string='Cybersecurity Concept')
+    operational_capability_id = fields.Many2many('operational.capability', string='Operational Capability')
+    security_domain_id = fields.Many2many('security.domain', string='Security Domain')
 
     iso_control_id = fields.Many2many(
-        'iso.control',
-        string='ISO Control',
-        help="Related ISO 27001 controls",
+        'control.category',
+        'control_design_control_category_rel',
+        'control_design_id',
+        'control_category_id',
+        string='Control Category',
+        help="Related ISO 27001 control categories",
     )

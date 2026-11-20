@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
+  <t t-name="grcbit_base.DataClassificationBadge">
+    <span t-if="props.record.data[props.name]" class="badge rounded-pill" t-att-style="badgeStyle" t-esc="formattedValue"/>
+  </t>
   <t t-name="grcbit_base.DataClassificationMany2One">
     <div class="d-flex align-items-center gap-2">
       <Many2One t-if="!props.readonly" t-props="m2oProps"/>
-      <BadgeField name="props.name" record="props.record" decorations="props.decorations"/>
+      <DataClassificationBadge name="props.name" record="props.record" colorField="'data_classification_color'"/>
     </div>
   </t>
 </templates>
