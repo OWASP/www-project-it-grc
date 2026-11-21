@@ -205,7 +205,41 @@ class TestItComponentPorts(TransactionCase):
             arch.xpath("//page[@name='third_party']/following-sibling::page[1]/@name"),
             ['physical_locations'],
         )
-        self.assertTrue(arch.xpath("//page[@name='physical_locations']/field[@name='physical_location_ids']"))
+        list_view = arch.xpath("//page[@name='physical_locations']/field[@name='physical_location_ids']/list")[0]
+        self.assertEqual(list_view.xpath("./field/@name"), ['name', 'description'])
+        self.assertEqual(list_view.xpath("./field[@name='name']/@string"), ['Physical Location'])
+        self.assertIn("'create': False", list_view.getparent().get('options'))
+        self.assertEqual(
+            list_view.xpath("./button[@type='object']/@name"), ['action_open_details'],
+        )
+        action = location.action_open_details()
+        self.assertEqual(action['res_model'], 'physical.location')
+        self.assertEqual(action['res_id'], location.id)
+        self.assertEqual(action['views'], [(False, 'form')])
+        self.assertEqual(action['target'], 'current')
+        second = self.env['physical.location'].create({'name': 'Second site', 'description': 'Site'})
+        asset.write({'physical_location_ids': [(4, second.id)]})
+        asset.write({'physical_location_ids': [(3, second.id)]})
+        self.assertEqual(asset.physical_location_ids, location)
+        self.assertTrue(second.exists())
+
+    def test_data_inventory_physical_location_labels_are_translated(self):
+        for lang in ('es_ES', 'es_MX'):
+            self.env['res.lang']._activate_lang(lang)
+        self.env['ir.module.module']._get('grcbit_base')._update_translations(
+            ['es_ES', 'es_MX'], overwrite=True,
+        )
+        for lang in ('es_ES', 'es_MX'):
+            view = self.env.ref('grcbit_base.data_inventory_form').with_context(lang=lang)
+            arch = etree.fromstring(view.arch_db)
+            self.assertEqual(
+                arch.xpath("//page[@name='physical_locations']//field[@name='name']/@string"),
+                ['Ubicación Física'],
+            )
+            self.assertEqual(
+                arch.xpath("//page[@name='physical_locations']//button/@string"),
+                ['Abrir Ubicación Física'],
+            )
 
     def test_data_classification_colors_render_on_name_and_inventory_relation(self):
         seeded_classification = self.env.ref('grcbit_base.data_classification_public')
