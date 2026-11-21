@@ -4,7 +4,7 @@
     <field name="name">grcbit.threat.applicability.list</field>
     <field name="model">grcbit.threat.applicability</field>
     <field name="arch" type="xml">
-      <list create="0" edit="0" delete="0">
+      <list create="0" edit="0" delete="0" string="Threat Applicabilities">
         <field name="sequence"/><field name="name"/><field name="code"/><field name="active"/>
       </list>
     </field>
@@ -13,7 +13,7 @@
     <field name="name">grcbit.threat.applicability.form</field>
     <field name="model">grcbit.threat.applicability</field>
     <field name="arch" type="xml">
-      <form create="0" edit="0" delete="0"><sheet><group>
+      <form create="0" edit="0" delete="0" string="Threat Applicabilities"><sheet><group>
         <field name="name"/><field name="code"/><field name="active" invisible="1"/>
         <field name="description"/>
       </group></sheet></form>
@@ -24,7 +24,7 @@
     <field name="name">grcbit.threat.framework.list</field>
     <field name="model">grcbit.threat.framework</field>
     <field name="arch" type="xml">
-      <list create="0" edit="0" delete="0">
+      <list create="0" edit="0" delete="0" string="Threat Frameworks">
         <field name="name"/><field name="code"/><field name="publisher"/>
         <field name="version"/><field name="publication_date"/><field name="active"/>
       </list>
@@ -34,7 +34,7 @@
     <field name="name">grcbit.threat.framework.form</field>
     <field name="model">grcbit.threat.framework</field>
     <field name="arch" type="xml">
-      <form create="0" edit="0" delete="0"><sheet><group>
+      <form create="0" edit="0" delete="0" string="Threat Frameworks"><sheet><group>
         <group>
           <field name="name"/><field name="code"/><field name="publisher"/>
           <field name="version"/><field name="publication_date"/><field name="url"/>
@@ -53,7 +53,7 @@
     <field name="name">grcbit.threat.reference.list</field>
     <field name="model">grcbit.threat.reference</field>
     <field name="arch" type="xml">
-      <list create="0" edit="0" delete="0">
+      <list create="0" edit="0" delete="0" string="Threat References">
         <field name="framework_id"/><field name="code"/><field name="name"/>
         <field name="reference_type"/><field name="active"/>
       </list>
@@ -63,7 +63,7 @@
     <field name="name">grcbit.threat.reference.form</field>
     <field name="model">grcbit.threat.reference</field>
     <field name="arch" type="xml">
-      <form create="0" edit="0" delete="0"><sheet><group>
+      <form create="0" edit="0" delete="0" string="Threat References"><sheet><group>
         <group>
           <field name="name"/><field name="framework_id"/><field name="code"/>
           <field name="reference_type"/><field name="url"/><field name="active" invisible="1"/>
@@ -77,7 +77,7 @@
     <field name="name">grcbit.threat.component.list</field>
     <field name="model">grcbit.threat.component</field>
     <field name="arch" type="xml">
-      <list create="0" edit="0" delete="0">
+      <list create="0" edit="0" delete="0" string="Threat Components">
         <field name="name"/><field name="code"/><field name="layer"/><field name="active"/>
       </list>
     </field>
@@ -86,7 +86,7 @@
     <field name="name">grcbit.threat.component.form</field>
     <field name="model">grcbit.threat.component</field>
     <field name="arch" type="xml">
-      <form create="0" edit="0" delete="0"><sheet><group>
+      <form create="0" edit="0" delete="0" string="Threat Components"><sheet><group>
         <group>
           <field name="name"/><field name="code"/><field name="layer"/>
           <field name="active" invisible="1"/>
@@ -100,7 +100,7 @@
     <field name="name">grcbit.threat.source.list</field>
     <field name="model">grcbit.threat.source</field>
     <field name="arch" type="xml">
-      <list create="0" edit="0" delete="0">
+      <list create="0" edit="0" delete="0" string="Threat Sources">
         <field name="name"/><field name="code"/><field name="source_kind"/><field name="actor_type"/>
         <field name="default_capability_score"/><field name="default_intent_score"/>
         <field name="default_targeting_score"/><field name="default_range_of_effect_score"/>
@@ -112,7 +112,7 @@
     <field name="name">grcbit.threat.source.form</field>
     <field name="model">grcbit.threat.source</field>
     <field name="arch" type="xml">
-      <form create="0" edit="0" delete="0"><sheet><group>
+      <form create="0" edit="0" delete="0" string="Threat Sources"><sheet><group>
         <group>
           <field name="name"/><field name="code"/><field name="source_kind"/>
           <field name="actor_type"/><field name="default_capability_score"/>
@@ -128,7 +128,7 @@
     <field name="name">grcbit.threat.event.list</field>
     <field name="model">grcbit.threat.event</field>
     <field name="arch" type="xml">
-      <list create="0" edit="0" delete="0">
+      <list create="0" edit="0" delete="0" string="Threat Events">
         <field name="code"/><field name="name"/><field name="event_type"/>
         <field name="tactic"/><field name="lifecycle_stage"/><field name="relevance_default"/>
         <field name="evidence_maturity"/><field name="active"/>
@@ -139,7 +139,7 @@
     <field name="name">grcbit.threat.event.form</field>
     <field name="model">grcbit.threat.event</field>
     <field name="arch" type="xml">
-      <form create="0" edit="0" delete="0"><sheet><group>
+      <form create="0" edit="0" delete="0" string="Threat Events"><sheet><group>
         <group>
           <field name="name"/><field name="code"/><field name="event_type"/>
           <field name="tactic"/><field name="lifecycle_stage"/>
@@ -162,7 +162,7 @@
     <field name="name">grcbit.threat.scenario.list</field>
     <field name="model">grcbit.threat.scenario</field>
     <field name="arch" type="xml">
-      <list create="0" edit="0" delete="0">
+      <list create="0" edit="0" delete="0" string="Threat Scenarios">
         <field name="code"/><field name="name"/><field name="scenario_type"/>
         <field name="active"/>
       </list>
@@ -172,7 +172,7 @@
     <field name="name">grcbit.threat.scenario.form</field>
     <field name="model">grcbit.threat.scenario</field>
     <field name="arch" type="xml">
-      <form create="0" edit="0" delete="0"><sheet><group>
+      <form create="0" edit="0" delete="0" string="Threat Scenarios"><sheet><group>
         <group>
           <field name="name"/><field name="code"/><field name="scenario_type"/>
           <field name="applicability_ids" widget="many2many_tags"/>
@@ -196,7 +196,7 @@
     <field name="name">grcbit.threat.scenario.step.list</field>
     <field name="model">grcbit.threat.scenario.step</field>
     <field name="arch" type="xml">
-      <list create="0" edit="0" delete="0">
+      <list create="0" edit="0" delete="0" string="Threat Scenario Steps">
         <field name="scenario_id"/><field name="sequence"/><field name="name"/>
         <field name="event_id"/>
       </list>
@@ -206,7 +206,7 @@
     <field name="name">grcbit.threat.scenario.step.form</field>
     <field name="model">grcbit.threat.scenario.step</field>
     <field name="arch" type="xml">
-      <form create="0" edit="0" delete="0"><sheet><group>
+      <form create="0" edit="0" delete="0" string="Threat Scenario Steps"><sheet><group>
         <field name="scenario_id"/><field name="name"/>
         <field name="event_id"/><field name="description"/><field name="transition_condition"/>
         <field name="trust_boundary"/><field name="expected_evidence"/>
@@ -255,13 +255,13 @@
     <field name="view_mode">list,form</field>
   </record>
 
-  <menuitem id="menu_threat_model_catalog" name="Threat Model Catalog" sequence="20"/>
-  <menuitem id="menu_threat_applicabilities" name="Applicabilities" parent="menu_threat_model_catalog" action="threat_applicability_action" sequence="10"/>
-  <menuitem id="menu_threat_frameworks" name="Frameworks" parent="menu_threat_model_catalog" action="threat_framework_action" sequence="20"/>
-  <menuitem id="menu_threat_references" name="References" parent="menu_threat_model_catalog" action="threat_reference_action" sequence="30"/>
-  <menuitem id="menu_threat_components" name="Components" parent="menu_threat_model_catalog" action="threat_component_action" sequence="40"/>
+  <menuitem id="menu_threat_model_catalog" name="Threat Model Catalogs" sequence="20"/>
+  <menuitem id="menu_threat_applicabilities" name="Threat Applicabilities" parent="menu_threat_model_catalog" action="threat_applicability_action" sequence="10"/>
+  <menuitem id="menu_threat_frameworks" name="Threat Frameworks" parent="menu_threat_model_catalog" action="threat_framework_action" sequence="20"/>
+  <menuitem id="menu_threat_references" name="Threat References" parent="menu_threat_model_catalog" action="threat_reference_action" sequence="30"/>
+  <menuitem id="menu_threat_components" name="Threat Components" parent="menu_threat_model_catalog" action="threat_component_action" sequence="40"/>
   <menuitem id="menu_threat_sources" name="Threat Sources" parent="menu_threat_model_catalog" action="threat_source_action" sequence="50"/>
   <menuitem id="menu_threat_events" name="Threat Events" parent="menu_threat_model_catalog" action="threat_event_action" sequence="60"/>
   <menuitem id="menu_threat_scenarios" name="Threat Scenarios" parent="menu_threat_model_catalog" action="threat_scenario_action" sequence="70"/>
-  <menuitem id="menu_threat_scenario_steps" name="Scenario Steps" parent="menu_threat_model_catalog" action="threat_scenario_step_action" sequence="80"/>
+  <menuitem id="menu_threat_scenario_steps" name="Threat Scenario Steps" parent="menu_threat_model_catalog" action="threat_scenario_step_action" sequence="80"/>
 </odoo>

@@ -27,27 +27,22 @@ msgid "Related ISO 27001 control categories"
 msgstr "Categorías relacionadas de controles ISO 27001"
 
 #. module: grcbit_iso27001
-#: model:ir.ui.menu,name:grcbit_iso27001.menu_control_type
 msgid "#Control_Type"
 msgstr "#Tipo_Control"
 
 #. module: grcbit_iso27001
-#: model:ir.ui.menu,name:grcbit_iso27001.menu_cybersecurity_concept
 msgid "#Cybersecurity_Concept"
 msgstr "#Concepto_Ciberseguridad"
 
 #. module: grcbit_iso27001
-#: model:ir.ui.menu,name:grcbit_iso27001.menu_opertaional_capability
 msgid "#Operational_Capability"
 msgstr "#Capacidad_Operacional"
 
 #. module: grcbit_iso27001
-#: model:ir.ui.menu,name:grcbit_iso27001.menu_security_domain
 msgid "#Security_Domain"
 msgstr "#Dominio_Seguridad"
 
 #. module: grcbit_iso27001
-#: model:ir.ui.menu,name:grcbit_iso27001.menu_security_property
 msgid "#Security_Property"
 msgstr "#Propiedad_Seguridad"
 
@@ -242,7 +237,6 @@ msgstr "Control"
 #. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.actions.act_window,name:grcbit_iso27001.control_category_action
 #: model:ir.actions.act_window,name:grcbit_iso27001.control_category_dash
 #: model:ir.model,name:grcbit_iso27001.model_control_category
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__display_name
@@ -250,7 +244,6 @@ msgstr "Control"
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_control_design__iso_control_id
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__control_category_id
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__control_category_id
-#: model:ir.ui.menu,name:grcbit_iso27001.menu_control_category
 msgid "Control Category"
 msgstr "Categoría Control"
 
@@ -282,7 +275,6 @@ msgstr "Titulo de control"
 #. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.actions.act_window,name:grcbit_iso27001.control_type_action
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__control_type_id
 msgid "Control Type"
 msgstr "Tipo de control"
@@ -308,7 +300,6 @@ msgstr "Creado el"
 #. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.actions.act_window,name:grcbit_iso27001.cybersecurity_concept_action
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__cybersecurity_concept_id
 msgid "Cybersecurity Concept"
 msgstr "Concepto de Ciberseguridad"
@@ -431,7 +422,6 @@ msgid "ID ISO Control"
 msgstr "Control ISO ID"
 
 #. module: grcbit_iso27001
-#: model:ir.ui.menu,name:grcbit_iso27001.menu_control_attribute
 msgid "ISMS"
 msgstr "ISMS"
 
@@ -461,11 +451,9 @@ msgstr "El nombre del rol del SGSI ya existe."
 #. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.actions.act_window,name:grcbit_iso27001.iso_control_action
 #: model:ir.actions.act_window,name:grcbit_iso27001.iso_control_dash
 #: model:ir.model,name:grcbit_iso27001.model_iso_control
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__name
-#: model:ir.ui.menu,name:grcbit_iso27001.menu_iso_control
 msgid "ISO Control"
 msgstr "Control ISO"
 
@@ -666,7 +654,6 @@ msgstr "Número de mensajes con error de envío"
 #. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.actions.act_window,name:grcbit_iso27001.operational_capability_action
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__operational_capability_id
 msgid "Operational Capability"
 msgstr "Capacidad operacional"
@@ -777,7 +764,6 @@ msgstr "Error de envío del SMS"
 #. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.actions.act_window,name:grcbit_iso27001.security_domain_action
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__security_domain_id
 msgid "Security Domain"
 msgstr "Dominio de seguridad"
@@ -785,15 +771,12 @@ msgstr "Dominio de seguridad"
 #. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.actions.act_window,name:grcbit_iso27001.security_property_action
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__security_property_id
 msgid "Security Property"
 msgstr "Propiedad de seguridad"
 
 #. module: grcbit_iso27001
-#: model:ir.actions.act_window,name:grcbit_iso27001.statement_applicability_action
 #: model:ir.model,name:grcbit_iso27001.model_statement_applicability
-#: model:ir.ui.menu,name:grcbit_iso27001.menu_statement_applicability
 msgid "Statement Applicability"
 msgstr "Matriz Aplicabilidad"
 
@@ -972,3 +955,73 @@ msgstr "Periodicidad"
 #: model_terms:ir.ui.view,arch_db:grcbit_iso27001.organizational_profile_isms_form
 msgid "ISMS Scope"
 msgstr "Alcance SGSI"
+
+
+#. module: grcbit_iso27001
+#: model:ir.ui.menu,name:grcbit_iso27001.menu_control_attribute
+msgid "ISMS Modules"
+msgstr "Módulos SGSI"
+
+#. module: grcbit_iso27001
+#: model:ir.ui.menu,name:grcbit_iso27001.menu_statement_applicability
+#: model:ir.actions.act_window,name:grcbit_iso27001.statement_applicability_action
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.statement_applicability_view
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.statement_applicability_form
+msgid "Statements of Applicability"
+msgstr "Declaraciones Aplicabilidad"
+
+#. module: grcbit_iso27001
+#: model:ir.ui.menu,name:grcbit_iso27001.menu_iso_control
+#: model:ir.actions.act_window,name:grcbit_iso27001.iso_control_action
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.iso_control_view
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.iso_control_form
+msgid "ISO Controls"
+msgstr "Controles ISO"
+
+#. module: grcbit_iso27001
+#: model:ir.ui.menu,name:grcbit_iso27001.menu_control_category
+#: model:ir.actions.act_window,name:grcbit_iso27001.control_category_action
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.control_category_view
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.control_category_form
+msgid "Control Categories"
+msgstr "Categorías Control"
+
+#. module: grcbit_iso27001
+#: model:ir.ui.menu,name:grcbit_iso27001.menu_control_type
+#: model:ir.actions.act_window,name:grcbit_iso27001.control_type_action
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.control_type_view
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.control_type_form
+msgid "Control Types"
+msgstr "Tipos Control"
+
+#. module: grcbit_iso27001
+#: model:ir.ui.menu,name:grcbit_iso27001.menu_security_property
+#: model:ir.actions.act_window,name:grcbit_iso27001.security_property_action
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.security_property_view
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.security_property_form
+msgid "Security Properties"
+msgstr "Propiedades Seguridad"
+
+#. module: grcbit_iso27001
+#: model:ir.ui.menu,name:grcbit_iso27001.menu_cybersecurity_concept
+#: model:ir.actions.act_window,name:grcbit_iso27001.cybersecurity_concept_action
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.cybersecurity_concept_view
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.cybersecurity_concept_form
+msgid "Cybersecurity Concepts"
+msgstr "Conceptos Ciberseguridad"
+
+#. module: grcbit_iso27001
+#: model:ir.ui.menu,name:grcbit_iso27001.menu_opertaional_capability
+#: model:ir.actions.act_window,name:grcbit_iso27001.operational_capability_action
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.operational_capability_view
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.operational_capability_form
+msgid "Operational Capabilities"
+msgstr "Capacidades Operacionales"
+
+#. module: grcbit_iso27001
+#: model:ir.ui.menu,name:grcbit_iso27001.menu_security_domain
+#: model:ir.actions.act_window,name:grcbit_iso27001.security_domain_action
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.security_domain_view
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.security_domain_form
+msgid "Security Domains"
+msgstr "Dominios Seguridad"

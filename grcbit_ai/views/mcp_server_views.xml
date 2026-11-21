@@ -82,7 +82,7 @@
             <field name="name">mcp.server.form</field>
             <field name="model">mcp.server</field>
             <field name="arch" type="xml">
-                <form string="MCP Server">
+                <form string="MCP Servers">
                     <header>
                         <button name="action_scan_mcp_server" type="object" string="Scan MCP Server"
                                 class="oe_highlight" icon="fa-search"
@@ -260,13 +260,13 @@
             <field name="view_mode">list,form</field>
             <field name="group_ids" eval="[(4, ref('group_ai'))]"/>
         </record>
-        <menuitem id="mcp_server_menu_root" name="IA" sequence="90"
+        <menuitem id="mcp_server_menu_root" name="AI Resources" sequence="90"
                   parent="grcbit_base.menu_root" groups="grcbit_ai.group_ai"/>
-        <menuitem id="ai_agent_menu_group" name="Agent" parent="mcp_server_menu_root"
+        <menuitem id="ai_agent_menu_group" name="AI Agents" parent="mcp_server_menu_root"
                   sequence="20" groups="grcbit_ai.group_ai"/>
-        <menuitem id="mcp_menu_group" name="MCP" parent="mcp_server_menu_root"
+        <menuitem id="mcp_menu_group" name="MCP Resources" parent="mcp_server_menu_root"
                   sequence="30" groups="grcbit_ai.group_ai"/>
-        <menuitem id="mcp_server_menu" name="MCP Server" parent="mcp_menu_group"
+        <menuitem id="mcp_server_menu" name="MCP Servers" parent="mcp_menu_group"
                   action="mcp_server_action" sequence="1" groups="grcbit_ai.group_ai"/>
     </data>
 </odoo>

@@ -18,7 +18,7 @@
             <field name="name">ai.system.form</field>
             <field name="model">ai.system</field>
             <field name="arch" type="xml">
-                <form string="AI System">
+                <form string="AI Systems">
                     <header>
                         <field name="status" widget="statusbar" statusbar_visible="draft,active,restricted,retired"/>
                     </header>
@@ -114,7 +114,7 @@
             <field name="name">ai.application.form</field>
             <field name="model">ai.application</field>
             <field name="arch" type="xml">
-                <form string="AI Application">
+                <form string="AI Applications">
                     <sheet><div class="o_grcbit_ai_full_width"/>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                     <field name="active" invisible="1"/>
@@ -172,7 +172,7 @@
             <field name="name">ai.agent.form</field>
             <field name="model">ai.agent</field>
             <field name="arch" type="xml">
-                <form string="AI Agent">
+                <form string="AI Agents">
                     <sheet><div class="o_grcbit_ai_full_width"/>
                         <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                         <div class="oe_title"><h1><field name="name"/></h1></div>
@@ -301,7 +301,7 @@
             <field name="name">ai.integration.form</field>
             <field name="model">ai.integration</field>
             <field name="arch" type="xml">
-                <form string="AI Integration">
+                <form string="AI Integrations">
                     <sheet><div class="o_grcbit_ai_full_width"/>
                         <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                         <field name="active" invisible="1"/>
@@ -349,7 +349,7 @@
             <field name="name">ai.knowledge.source.form</field>
             <field name="model">ai.knowledge.source</field>
             <field name="arch" type="xml">
-                <form string="AI Knowledge Source">
+                <form string="AI Knowledge Sources">
                     <sheet><div class="o_grcbit_ai_full_width"/>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                     <field name="active" invisible="1"/>
@@ -394,7 +394,7 @@
             <field name="name">mcp.server.tool.architecture.form</field>
             <field name="model">mcp.server.tool</field>
             <field name="arch" type="xml">
-                <form string="MCP Tool">
+                <form string="MCP Tools">
                     <sheet><div class="o_grcbit_ai_full_width"/>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                     <field name="active" invisible="1"/>
@@ -456,9 +456,9 @@
                   action="ai_application_action" sequence="6" groups="grcbit_ai.group_ai"/>
         <menuitem id="ai_agent_menu" name="AI Agents" parent="ai_agent_menu_group"
                   action="ai_agent_action" sequence="7" groups="grcbit_ai.group_ai"/>
-        <menuitem id="ai_integration_menu" name="Integrations" parent="ai_agent_menu_group"
+        <menuitem id="ai_integration_menu" name="AI Integrations" parent="ai_agent_menu_group"
                   action="ai_integration_action" sequence="9" groups="grcbit_ai.group_ai"/>
-        <menuitem id="ai_knowledge_source_menu" name="Knowledge Sources" parent="mcp_server_menu_root"
+        <menuitem id="ai_knowledge_source_menu" name="AI Knowledge Sources" parent="mcp_server_menu_root"
                   action="ai_knowledge_source_action" sequence="10" groups="grcbit_ai.group_ai"/>
         <menuitem id="mcp_server_tool_architecture_menu" name="MCP Tools" parent="mcp_menu_group"
                   action="mcp_server_tool_architecture_action" sequence="11" groups="grcbit_ai.group_ai"/>

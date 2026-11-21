@@ -6,7 +6,7 @@
             <field name="name">company.product.service.tree</field>
             <field name="model">company.product.service</field>
             <field name="arch" type="xml">
-                <list>
+                <list string="Products and Services">
                     <field name="name"/>
                     <field name="type_product_service"/>
                     <field name="description"/>
@@ -20,7 +20,7 @@
             <field name="name">company.product.service.form</field>
             <field name="model">company.product.service</field>
             <field name="arch" type="xml">
-                <form>
+                <form string="Products and Services">
                     <sheet>
                         <group>
                             <field name="name"/>

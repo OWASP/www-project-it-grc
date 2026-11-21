@@ -29,7 +29,6 @@ msgid "Attachment"
 msgstr ""
 
 #. module: grcbit_compliance
-#: model:ir.ui.menu,name:grcbit_compliance.menu_compliance
 #: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_print_template
 msgid "Compliance"
 msgstr ""
@@ -54,7 +53,6 @@ msgstr ""
 
 #. module: grcbit_compliance
 #: model:ir.actions.act_window,name:grcbit_compliance.compliance_control_action
-#: model:ir.actions.act_window,name:grcbit_compliance.compliance_control_objective_action
 #: model:ir.model,name:grcbit_compliance.model_compliance_control
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__name
 #: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_control_objective_form
@@ -62,7 +60,6 @@ msgid "Compliance Requirement"
 msgstr ""
 
 #. module: grcbit_compliance
-#: model:ir.actions.act_window,name:grcbit_compliance.compliance_version_action
 #: model:ir.model,name:grcbit_compliance.model_compliance_version
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__compliance_version_id
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__name
@@ -136,7 +133,6 @@ msgid "Logo"
 msgstr ""
 
 #. module: grcbit_compliance
-#: model:ir.ui.menu,name:grcbit_compliance.menu_compliance_control_objective
 msgid "Requirement"
 msgstr ""
 
@@ -156,7 +152,6 @@ msgid "The compliance version name already exists."
 msgstr ""
 
 #. module: grcbit_compliance
-#: model:ir.ui.menu,name:grcbit_compliance.menu_compliance_version
 msgid "Version"
 msgstr ""
 
@@ -164,3 +159,27 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_print_template
 msgid "requirement"
 msgstr ""
+
+
+#. module: grcbit_compliance
+#: model:ir.ui.menu,name:grcbit_compliance.menu_compliance
+msgid "Compliance Records"
+msgstr "Compliance Records"
+
+#. module: grcbit_compliance
+#: model:ir.ui.menu,name:grcbit_compliance.menu_compliance_version
+#: model:ir.actions.act_window,name:grcbit_compliance.compliance_version_action
+#: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_version_view
+#: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_version_form
+#: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_version_kanban
+msgid "Compliance Versions"
+msgstr "Compliance Versions"
+
+#. module: grcbit_compliance
+#: model:ir.ui.menu,name:grcbit_compliance.menu_compliance_control_objective
+#: model:ir.actions.act_window,name:grcbit_compliance.compliance_control_objective_action
+#: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_control_objective_view
+#: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_control_objective_form
+#: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_control_objective_kanban
+msgid "Compliance Requirements"
+msgstr "Compliance Requirements"

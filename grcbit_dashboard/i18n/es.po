@@ -11,8 +11,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: grcbit_dashboard
-#: model:ir.actions.client,name:grcbit_dashboard.action_executive_dashboard
-#: model:ir.ui.menu,name:grcbit_dashboard.menu_executive_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
 msgid "Executive Dashboard"
 msgstr "Tablero ejecutivo"
@@ -179,3 +177,11 @@ msgstr "No se pudo cargar el tablero de cumplimiento."
 #: code:addons/grcbit_dashboard/models/compliance_version.py:0
 msgid "A control has an unsupported status for compliance scoring."
 msgstr "Un control tiene un estado no admitido para calcular el cumplimiento."
+
+
+#. module: grcbit_dashboard
+#: model:ir.ui.menu,name:grcbit_dashboard.menu_executive_dashboard
+#: model:ir.actions.client,name:grcbit_dashboard.action_executive_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+msgid "Executive Dashboards"
+msgstr "Paneles Ejecutivos"

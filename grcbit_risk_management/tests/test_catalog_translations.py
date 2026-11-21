@@ -117,35 +117,35 @@ class TestCatalogTranslations(TransactionCase):
         for xmlid in ('menu_risk_factor', 'risk_factor_action'):
             record = self.env.ref('grcbit_risk_management.' + xmlid)
             for lang, name in (
-                ('en_US', 'Risk Register'),
-                ('es_ES', 'Registro Riesgos'),
-                ('es_MX', 'Registro Riesgos'),
+                ('en_US', 'Risk Registers'),
+                ('es_ES', 'Registros Riesgos'),
+                ('es_MX', 'Registros Riesgos'),
             ):
                 with self.subTest(record=xmlid, lang=lang):
                     self.assertEqual(record.with_context(lang=lang).name, name)
 
     def test_active_menus_have_english_names_for_english_users(self):
         expected_names = {
-            'menu_risk_metric': 'Risk Management',
-            'menu_risk_context': 'Context',
-            'menu_organizational_profile': 'Organizational profile',
-            'menu_company_objective': 'Company Objective',
-            'menu_company_risk': 'Strategic Risk',
+            'menu_risk_metric': 'Risk Management Modules',
+            'menu_risk_context': 'Contexts',
+            'menu_organizational_profile': 'Organizational Profiles',
+            'menu_company_objective': 'Company Objectives',
+            'menu_company_risk': 'Strategic Risks',
             'menu_company_product_service': 'Products and Services',
             'menu_organizational_issue_category': 'Issue Categories',
-            'menu_risk_assessment': 'Risk Register',
-            'menu_risk_factor': 'Risk Register',
-            'menu_control_design': 'Control',
-            'menu_metric': 'Metric',
-            'menu_impact_level': 'Impact Level',
-            'menu_probability_level': 'Probability Level',
-            'menu_risk_level': 'Risk Level',
-            'menu_inherent_risk_level': 'Inherent Risk Level',
-            'menu_residual_risk_level': 'Residual Risk Level',
-            'menu_risk_classification': 'Risk Category',
+            'menu_risk_assessment': 'Risk Registers',
+            'menu_risk_factor': 'Risk Registers',
+            'menu_control_design': 'Control Designs',
+            'menu_metric': 'Metrics',
+            'menu_impact_level': 'Impact Levels',
+            'menu_probability_level': 'Probability Levels',
+            'menu_risk_level': 'Risk Levels',
+            'menu_inherent_risk_level': 'Inherent Risk Levels',
+            'menu_residual_risk_level': 'Residual Risk Levels',
+            'menu_risk_classification': 'Risk Categories',
             'menu_control_design_criteria': 'Design Criteria',
             'menu_control_evaluation_criteria': 'Implementation Criteria',
-            'menu_cve': 'CVE',
+            'menu_cve': 'CVEs',
         }
         module = self.env['ir.module.module']._get('grcbit_risk_management')
         module._update_translations(['en_US'], overwrite=True)

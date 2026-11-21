@@ -4,14 +4,14 @@
     <field name="name">organizational.issue.category.list</field>
     <field name="model">organizational.issue.category</field>
     <field name="arch" type="xml">
-      <list><field name="name"/></list>
+      <list string="Issue Categories"><field name="name"/></list>
     </field>
   </record>
   <record id="organizational_issue_category_form" model="ir.ui.view">
     <field name="name">organizational.issue.category.form</field>
     <field name="model">organizational.issue.category</field>
     <field name="arch" type="xml">
-      <form><sheet><group><field name="name"/><field name="active" invisible="1"/></group></sheet></form>
+      <form string="Issue Categories"><sheet><group><field name="name"/><field name="active" invisible="1"/></group></sheet></form>
     </field>
   </record>
   <record id="organizational_issue_category_action" model="ir.actions.act_window">

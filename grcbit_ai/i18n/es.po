@@ -48,8 +48,12 @@ msgstr "Aplicación de IA"
 
 #. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__ai_app_ids
+#: model:ir.ui.menu,name:grcbit_ai.ai_application_menu
+#: model:ir.actions.act_window,name:grcbit_ai.ai_application_action
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_application_view_list
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_application_view_form
 msgid "AI Applications"
-msgstr "Aplicaciones de IA"
+msgstr "Aplicaciones IA"
 
 #. module: grcbit_ai
 #: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_host_view_form
@@ -57,7 +61,7 @@ msgid "AI Capabilities"
 msgstr "Capacidades de IA"
 
 #. module: grcbit_ai
-#: model:ir.model,name:grcbit_ai.model_ai_host model_terms:ir.ui.view,arch_db:grcbit_ai.ai_host_view_form
+#: model:ir.model,name:grcbit_ai.model_ai_host
 msgid "AI Host"
 msgstr "Host de IA"
 
@@ -78,6 +82,7 @@ msgstr "Conexiones MCP del host de IA"
 
 #. module: grcbit_ai
 #: model:ir.actions.act_window,name:grcbit_ai.ai_host_action model:ir.model.fields,field_description:grcbit_ai.field_it_inventory__ai_host_ids model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__ai_host_count model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__ai_host_ids model:ir.ui.menu,name:grcbit_ai.ai_host_menu model_terms:ir.ui.view,arch_db:grcbit_ai.ai_host_search_view model_terms:ir.ui.view,arch_db:grcbit_ai.ai_host_view_list model_terms:ir.ui.view,arch_db:grcbit_ai.it_inventory_form_inherit_ai model_terms:ir.ui.view,arch_db:grcbit_ai.view_mcp_server_form_inherit_ai_hosts
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_host_view_form
 msgid "AI Hosts"
 msgstr "Hosts IA"
 
@@ -775,7 +780,6 @@ msgid "Hybrid"
 msgstr "Híbrido"
 
 #. module: grcbit_ai
-#: model:ir.ui.menu,name:grcbit_ai.mcp_server_menu_root
 msgid "IA"
 msgstr "IA"
 
@@ -915,12 +919,13 @@ msgid "JSON-encoded patterns matched by the rule."
 msgstr "Patrones coincidentes con la regla codificados en JSON."
 
 #. module: grcbit_ai
-#: model:ir.model,name:grcbit_ai.model_llm_model model_terms:ir.ui.view,arch_db:grcbit_ai.llm_model_view_form
+#: model:ir.model,name:grcbit_ai.model_llm_model
 msgid "LLM Model"
 msgstr "Modelo LLM"
 
 #. module: grcbit_ai
 #: model:ir.actions.act_window,name:grcbit_ai.llm_model_action model:ir.model.fields,field_description:grcbit_ai.field_ai_host__llm_model_ids model:ir.ui.menu,name:grcbit_ai.llm_model_menu model_terms:ir.ui.view,arch_db:grcbit_ai.llm_model_view_list
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.llm_model_view_form
 msgid "LLM Models"
 msgstr "Modelos LLM"
 
@@ -1012,17 +1017,16 @@ msgid "MCP Scan Complete"
 msgstr "Análisis MCP completado"
 
 #. module: grcbit_ai
-#: model:ir.model,name:grcbit_ai.model_mcp_security_rule model_terms:ir.ui.view,arch_db:grcbit_ai.rule_view_form
+#: model:ir.model,name:grcbit_ai.model_mcp_security_rule
 msgid "MCP Security Rule"
 msgstr "Regla de seguridad MCP"
 
 #. module: grcbit_ai
-#: model_terms:ir.ui.view,arch_db:grcbit_ai.rule_view_list
 msgid "MCP Security Rules"
 msgstr "Reglas de seguridad MCP"
 
 #. module: grcbit_ai
-#: model:ir.model,name:grcbit_ai.model_mcp_server model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__mcp_server_id model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__server_id model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__server_id model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__server_id model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_scan__server_id model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__server_id model:ir.model.fields.selection,name:grcbit_ai.selection__mcp_security_rule__target__server model:ir.model.fields.selection,name:grcbit_ai.selection__mcp_server_finding__target__server model:ir.ui.menu,name:grcbit_ai.mcp_server_menu model_terms:ir.ui.view,arch_db:grcbit_ai.mcp_server_view_form
+#: model:ir.model,name:grcbit_ai.model_mcp_server model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__mcp_server_id model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__server_id model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__server_id model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__server_id model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_scan__server_id model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__server_id model:ir.model.fields.selection,name:grcbit_ai.selection__mcp_security_rule__target__server model:ir.model.fields.selection,name:grcbit_ai.selection__mcp_server_finding__target__server
 msgid "MCP Server"
 msgstr "Servidor MCP"
 
@@ -1053,6 +1057,8 @@ msgstr "Herramienta del servidor MCP"
 
 #. module: grcbit_ai
 #: model:ir.actions.act_window,name:grcbit_ai.mcp_server_action model:ir.model.fields,field_description:grcbit_ai.field_it_inventory__mcp_server_ids model_terms:ir.ui.view,arch_db:grcbit_ai.ai_host_view_form model_terms:ir.ui.view,arch_db:grcbit_ai.it_inventory_form_inherit_ai model_terms:ir.ui.view,arch_db:grcbit_ai.mcp_server_view_tree
+#: model:ir.ui.menu,name:grcbit_ai.mcp_server_menu
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.mcp_server_view_form
 msgid "MCP Servers"
 msgstr "Servidores MCP"
 
@@ -1774,6 +1780,8 @@ msgstr "Regla de seguridad"
 
 #. module: grcbit_ai
 #: model:ir.actions.act_window,name:grcbit_ai.rule_action model:ir.ui.menu,name:grcbit_ai.mcp_security_rule_menu
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.rule_view_list
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.rule_view_form
 msgid "Security Rules"
 msgstr "Reglas Seguridad"
 
@@ -2145,8 +2153,12 @@ msgid "AI System"
 msgstr "Sistema de IA"
 
 #. module: grcbit_ai
+#: model:ir.ui.menu,name:grcbit_ai.ai_system_menu
+#: model:ir.actions.act_window,name:grcbit_ai.ai_system_action
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_system_view_list
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_system_view_form
 msgid "AI Systems"
-msgstr "Sistemas de IA"
+msgstr "Sistemas IA"
 
 #. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__agent_id
@@ -2154,8 +2166,13 @@ msgid "AI Agent"
 msgstr "Agente de IA"
 
 #. module: grcbit_ai
+#: model:ir.ui.menu,name:grcbit_ai.ai_agent_menu_group
+#: model:ir.ui.menu,name:grcbit_ai.ai_agent_menu
+#: model:ir.actions.act_window,name:grcbit_ai.ai_agent_action
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_agent_view_list
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_agent_view_form
 msgid "AI Agents"
-msgstr "Agentes de IA"
+msgstr "Agentes IA"
 
 #. module: grcbit_ai
 msgid "Agent MCP Assignment"
@@ -2171,11 +2188,14 @@ msgid "AI Integration"
 msgstr "Integración de IA"
 
 #. module: grcbit_ai
+#: model:ir.ui.menu,name:grcbit_ai.ai_integration_menu
+#: model:ir.actions.act_window,name:grcbit_ai.ai_integration_action
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_integration_view_list
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_integration_view_form
 msgid "AI Integrations"
-msgstr "Integraciones de IA"
+msgstr "Integraciones IA"
 
 #. module: grcbit_ai
-#: model:ir.ui.menu,name:grcbit_ai.ai_integration_menu
 msgid "Integrations"
 msgstr "Integraciones"
 
@@ -2184,8 +2204,12 @@ msgid "AI Knowledge Source"
 msgstr "Fuente de conocimiento de IA"
 
 #. module: grcbit_ai
+#: model:ir.ui.menu,name:grcbit_ai.ai_knowledge_source_menu
+#: model:ir.actions.act_window,name:grcbit_ai.ai_knowledge_source_action
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_knowledge_source_view_list
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_knowledge_source_view_form
 msgid "AI Knowledge Sources"
-msgstr "Fuentes de conocimiento de IA"
+msgstr "Fuentes Conocimiento IA"
 
 #. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__knowledge_source_ids
@@ -2201,7 +2225,6 @@ msgid "Applications"
 msgstr "Aplicaciones"
 
 #. module: grcbit_ai
-#: model:ir.ui.menu,name:grcbit_ai.ai_agent_menu_group
 msgid "Agent"
 msgstr "Agente"
 
@@ -2248,7 +2271,6 @@ msgid "Legacy AI Applications"
 msgstr "Aplicaciones de IA anteriores"
 
 #. module: grcbit_ai
-#: model:ir.ui.menu,name:grcbit_ai.mcp_menu_group
 msgid "MCP"
 msgstr "MCP"
 
@@ -2307,6 +2329,10 @@ msgid "MCP Tool"
 msgstr "Herramienta MCP"
 
 #. module: grcbit_ai
+#: model:ir.ui.menu,name:grcbit_ai.mcp_server_tool_architecture_menu
+#: model:ir.actions.act_window,name:grcbit_ai.mcp_server_tool_architecture_action
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.mcp_server_tool_architecture_view_list
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.mcp_server_tool_architecture_view_form
 msgid "MCP Tools"
 msgstr "Herramientas MCP"
 
@@ -2384,3 +2410,14 @@ msgstr "Ejecución de código"
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__browser_access_enabled
 msgid "Browser Access"
 msgstr "Acceso al navegador"
+
+
+#. module: grcbit_ai
+#: model:ir.ui.menu,name:grcbit_ai.mcp_server_menu_root
+msgid "AI Resources"
+msgstr "Recursos IA"
+
+#. module: grcbit_ai
+#: model:ir.ui.menu,name:grcbit_ai.mcp_menu_group
+msgid "MCP Resources"
+msgstr "Recursos MCP"
