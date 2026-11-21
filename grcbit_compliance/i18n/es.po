@@ -17,60 +17,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__message_needaction
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__message_needaction
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__message_needaction
-msgid "Action Needed"
-msgstr "Acción requerida"
-
-#. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__active
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__active
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__active
-msgid "Active"
-msgstr "Activo"
-
-#. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__activity_ids
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__activity_ids
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__activity_ids
-msgid "Activities"
-msgstr "Actividades"
-
-#. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__activity_exception_decoration
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__activity_exception_decoration
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__activity_exception_decoration
-msgid "Activity Exception Decoration"
-msgstr "Decoración de Actividad de Excepción"
-
-#. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__activity_state
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__activity_state
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__activity_state
-msgid "Activity State"
-msgstr "Estado de la actividad"
-
-#. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__activity_type_icon
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__activity_type_icon
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__activity_type_icon
-msgid "Activity Type Icon"
-msgstr "Icono de tipo de actividad"
-
-#. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__attachment_file
-msgid "Attachment"
-msgstr "Adjunto"
-
-#. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__message_attachment_count
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__message_attachment_count
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__message_attachment_count
-msgid "Attachment Count"
-msgstr "Número de archivos adjuntos"
-
-#. module: grcbit_compliance
 #: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_print_template
 #: model_terms:ir.ui.view,arch_db:grcbit_compliance.grcbit_compliance_data_inventory_form_inherit
 msgid "Compliance"
@@ -78,8 +24,6 @@ msgstr "Cumplimiento"
 
 #. module: grcbit_compliance
 #: model:ir.model,name:grcbit_compliance.model_compliance_control_objective
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__compliance_control_objective_id
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__name
 #: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_version_form
 msgid "Compliance Objective"
 msgstr "Objetivo"
@@ -97,13 +41,11 @@ msgstr "Reporte Cumplimiento:"
 #. module: grcbit_compliance
 #: model:ir.actions.act_window,name:grcbit_compliance.compliance_control_action
 #: model:ir.model,name:grcbit_compliance.model_compliance_control
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__name
 #: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_control_objective_form
 msgid "Compliance Requirement"
 msgstr "Requerimiento"
 
 #. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_control_design__compliance_control_ids
 #: model_terms:ir.ui.view,arch_db:grcbit_compliance.control_design_compliance_form
 #: model:ir.ui.menu,name:grcbit_compliance.menu_compliance_control_objective
 #: model:ir.actions.act_window,name:grcbit_compliance.compliance_control_objective_action
@@ -115,10 +57,6 @@ msgstr "Requisitos Cumplimiento"
 
 #. module: grcbit_compliance
 #: model:ir.model,name:grcbit_compliance.model_compliance_version
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__compliance_version_id
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__name
-#: model:ir.model.fields,field_description:grcbit_compliance.field_data_inventory__data_inventory_compliance_version_ids
-#: model:ir.model.fields,field_description:grcbit_compliance.field_data_inventory_compliance_version__compliance_version_id
 #: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_control_objective_search
 msgid "Compliance Version"
 msgstr "Versión"
@@ -129,58 +67,14 @@ msgid "Control Design"
 msgstr "Diseño de control"
 
 #. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__create_uid
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__create_uid
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__create_uid
-#: model:ir.model.fields,field_description:grcbit_compliance.field_data_inventory_compliance_version__create_uid
-msgid "Created by"
-msgstr "Creado Por"
-
-#. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__create_date
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__create_date
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__create_date
-#: model:ir.model.fields,field_description:grcbit_compliance.field_data_inventory_compliance_version__create_date
-msgid "Created on"
-msgstr "Creado El"
-
-#. module: grcbit_compliance
 #: model:ir.model,name:grcbit_compliance.model_data_inventory
-#: model:ir.model.fields,field_description:grcbit_compliance.field_data_inventory_compliance_version__data_inventory_id
 msgid "Data Inventory"
 msgstr "Inventario de datos"
 
 #. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__description
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__description
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__description
-#: model:ir.model.fields,field_description:grcbit_compliance.field_data_inventory_compliance_version__description
 #: model_terms:ir.ui.view,arch_db:grcbit_compliance.grcbit_compliance_data_inventory_form_inherit
 msgid "Description"
 msgstr "Descripción"
-
-#. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__display_name
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__display_name
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__display_name
-#: model:ir.model.fields,field_description:grcbit_compliance.field_data_inventory__display_name
-#: model:ir.model.fields,field_description:grcbit_compliance.field_data_inventory_compliance_version__display_name
-msgid "Display Name"
-msgstr "Nombre Mostrar"
-
-#. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__message_follower_ids
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__message_follower_ids
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__message_follower_ids
-msgid "Followers"
-msgstr "Seguidores"
-
-#. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__message_partner_ids
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__message_partner_ids
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__message_partner_ids
-msgid "Followers (Partners)"
-msgstr "Seguidores (Contactos)"
 
 #. module: grcbit_compliance
 #: model:ir.model.fields,help:grcbit_compliance.field_compliance_control__activity_type_icon
@@ -188,29 +82,6 @@ msgstr "Seguidores (Contactos)"
 #: model:ir.model.fields,help:grcbit_compliance.field_compliance_version__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
 msgstr "Icono de Font Awesome p. ej. fa-tasks"
-
-#. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__has_message
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__has_message
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__has_message
-msgid "Has Message"
-msgstr "Tiene un mensaje"
-
-#. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__id
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__id
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__id
-#: model:ir.model.fields,field_description:grcbit_compliance.field_data_inventory__id
-#: model:ir.model.fields,field_description:grcbit_compliance.field_data_inventory_compliance_version__id
-msgid "ID"
-msgstr "ID"
-
-#. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__activity_exception_icon
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__activity_exception_icon
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__activity_exception_icon
-msgid "Icon"
-msgstr "Icono"
 
 #. module: grcbit_compliance
 #: model:ir.model.fields,help:grcbit_compliance.field_compliance_control__activity_exception_icon
@@ -237,93 +108,9 @@ msgid "If checked, some messages have a delivery error."
 msgstr "Si está marcada, algunos mensajes tienen error de envío."
 
 #. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__is_applicable
-msgid "Is Applicable"
-msgstr "Es aplicable"
-
-#. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__message_is_follower
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__message_is_follower
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__message_is_follower
-msgid "Is Follower"
-msgstr "Es un seguidor"
-
-#. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__write_uid
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__write_uid
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__write_uid
-#: model:ir.model.fields,field_description:grcbit_compliance.field_data_inventory_compliance_version__write_uid
-msgid "Last Updated by"
-msgstr "Última Actualización Por"
-
-#. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__write_date
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__write_date
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__write_date
-#: model:ir.model.fields,field_description:grcbit_compliance.field_data_inventory_compliance_version__write_date
-msgid "Last Updated on"
-msgstr "Última Actualización El"
-
-#. module: grcbit_compliance
 #: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_print_template
 msgid "Logo"
 msgstr "Logotipo"
-
-#. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__message_has_error
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__message_has_error
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__message_has_error
-msgid "Message Delivery error"
-msgstr "Error de envío de mensaje"
-
-#. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__message_ids
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__message_ids
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__message_ids
-msgid "Messages"
-msgstr "Mensajes"
-
-#. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__my_activity_date_deadline
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__my_activity_date_deadline
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__my_activity_date_deadline
-msgid "My Activity Deadline"
-msgstr "Fecha límite de mi actividad"
-
-#. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__activity_date_deadline
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__activity_date_deadline
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__activity_date_deadline
-msgid "Next Activity Deadline"
-msgstr "Fecha límite de la siguiente actividad"
-
-#. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__activity_summary
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__activity_summary
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__activity_summary
-msgid "Next Activity Summary"
-msgstr "Resumen de la siguiente actividad"
-
-#. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__activity_type_id
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__activity_type_id
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__activity_type_id
-msgid "Next Activity Type"
-msgstr "Tipo de la siguiente actividad"
-
-#. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__message_needaction_counter
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__message_needaction_counter
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__message_needaction_counter
-msgid "Number of Actions"
-msgstr "Número de acciones"
-
-#. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__message_has_error_counter
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__message_has_error_counter
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__message_has_error_counter
-msgid "Number of errors"
-msgstr "Número de errores"
 
 #. module: grcbit_compliance
 #: model:ir.model.fields,help:grcbit_compliance.field_compliance_control__message_needaction_counter
@@ -343,20 +130,6 @@ msgstr "Número de mensajes con error de envío"
 #: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_print_template
 msgid "Requirement"
 msgstr "Requerimiento"
-
-#. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__activity_user_id
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__activity_user_id
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__activity_user_id
-msgid "Responsible User"
-msgstr "Usuario responsable"
-
-#. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__message_has_sms_error
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__message_has_sms_error
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__message_has_sms_error
-msgid "SMS Delivery error"
-msgstr "Error de envío del SMS"
 
 #. module: grcbit_compliance
 #: model:ir.model.fields,help:grcbit_compliance.field_compliance_control__activity_state
@@ -398,13 +171,6 @@ msgstr "Tipo de actividad de excepción en el registro."
 #. module: grcbit_compliance
 msgid "Version"
 msgstr "Versión"
-
-#. module: grcbit_compliance
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__website_message_ids
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__website_message_ids
-#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__website_message_ids
-msgid "Website Messages"
-msgstr "Mensajes del sitio web"
 
 #. module: grcbit_compliance
 #: model:ir.model.fields,help:grcbit_compliance.field_compliance_control__website_message_ids
@@ -1957,3 +1723,318 @@ msgstr "Registros Cumplimiento"
 #: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_version_kanban
 msgid "Compliance Versions"
 msgstr "Versiones Cumplimiento"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__message_needaction
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__message_needaction
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__message_needaction
+msgctxt "field-label-0"
+msgid "Action Needed"
+msgstr "Acción Requerida"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__active
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__active
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__active
+msgctxt "field-label-1"
+msgid "Active"
+msgstr "Activo"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__activity_ids
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__activity_ids
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__activity_ids
+msgctxt "field-label-2"
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__activity_exception_decoration
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__activity_exception_decoration
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__activity_exception_decoration
+msgctxt "field-label-3"
+msgid "Activity Exception Decoration"
+msgstr "Decoración Actividad Excepción"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__activity_state
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__activity_state
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__activity_state
+msgctxt "field-label-4"
+msgid "Activity State"
+msgstr "Estado Actividad"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__activity_type_icon
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__activity_type_icon
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__activity_type_icon
+msgctxt "field-label-5"
+msgid "Activity Type Icon"
+msgstr "Icono Tipo Actividad"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__attachment_file
+msgctxt "field-label-6"
+msgid "Attachment"
+msgstr "Adjunto"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__message_attachment_count
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__message_attachment_count
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__message_attachment_count
+msgctxt "field-label-7"
+msgid "Attachment Count"
+msgstr "Número Archivos Adjuntos"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__compliance_control_objective_id
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__name
+msgctxt "field-label-8"
+msgid "Compliance Objective"
+msgstr "Objetivo"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__name
+msgctxt "field-label-9"
+msgid "Compliance Requirement"
+msgstr "Requerimiento"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_control_design__applicable_compliance_control_ids
+#: model:ir.model.fields,field_description:grcbit_compliance.field_control_design__compliance_control_ids
+msgctxt "field-label-10"
+msgid "Compliance Requirements"
+msgstr "Requisitos Cumplimiento"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__compliance_version_id
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__name
+#: model:ir.model.fields,field_description:grcbit_compliance.field_data_inventory__data_inventory_compliance_version_ids
+#: model:ir.model.fields,field_description:grcbit_compliance.field_data_inventory_compliance_version__compliance_version_id
+msgctxt "field-label-11"
+msgid "Compliance Version"
+msgstr "Versión"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_control_design__display_name
+msgctxt "field-label-12"
+msgid "Control"
+msgstr "Control"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__create_uid
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__create_uid
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__create_uid
+#: model:ir.model.fields,field_description:grcbit_compliance.field_data_inventory_compliance_version__create_uid
+msgctxt "field-label-13"
+msgid "Created by"
+msgstr "Usuario Creación"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__create_date
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__create_date
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__create_date
+#: model:ir.model.fields,field_description:grcbit_compliance.field_data_inventory_compliance_version__create_date
+msgctxt "field-label-14"
+msgid "Created on"
+msgstr "Fecha Creación"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_data_inventory_compliance_version__data_inventory_id
+msgctxt "field-label-15"
+msgid "Data Inventory"
+msgstr "Inventario Datos"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__description
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__description
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__description
+#: model:ir.model.fields,field_description:grcbit_compliance.field_data_inventory_compliance_version__description
+msgctxt "field-label-16"
+msgid "Description"
+msgstr "Descripción"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__display_name
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__display_name
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__display_name
+#: model:ir.model.fields,field_description:grcbit_compliance.field_data_inventory__display_name
+#: model:ir.model.fields,field_description:grcbit_compliance.field_data_inventory_compliance_version__display_name
+msgctxt "field-label-17"
+msgid "Display Name"
+msgstr "Nombre Mostrar"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__message_follower_ids
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__message_follower_ids
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__message_follower_ids
+msgctxt "field-label-18"
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__message_partner_ids
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__message_partner_ids
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__message_partner_ids
+msgctxt "field-label-19"
+msgid "Followers (Partners)"
+msgstr "Seguidores (Contactos)"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__has_message
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__has_message
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__has_message
+msgctxt "field-label-20"
+msgid "Has Message"
+msgstr "Tiene Un Mensaje"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__id
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__id
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__id
+#: model:ir.model.fields,field_description:grcbit_compliance.field_control_design__id
+#: model:ir.model.fields,field_description:grcbit_compliance.field_data_inventory__id
+#: model:ir.model.fields,field_description:grcbit_compliance.field_data_inventory_compliance_version__id
+msgctxt "field-label-21"
+msgid "ID"
+msgstr "ID"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__activity_exception_icon
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__activity_exception_icon
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__activity_exception_icon
+msgctxt "field-label-22"
+msgid "Icon"
+msgstr "Icono"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__is_applicable
+msgctxt "field-label-23"
+msgid "Is Applicable"
+msgstr "Es Aplicable"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__message_is_follower
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__message_is_follower
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__message_is_follower
+msgctxt "field-label-24"
+msgid "Is Follower"
+msgstr "Es Un Seguidor"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__write_uid
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__write_uid
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__write_uid
+#: model:ir.model.fields,field_description:grcbit_compliance.field_data_inventory_compliance_version__write_uid
+msgctxt "field-label-25"
+msgid "Last Updated by"
+msgstr "Usuario Última Actualización"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__write_date
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__write_date
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__write_date
+#: model:ir.model.fields,field_description:grcbit_compliance.field_data_inventory_compliance_version__write_date
+msgctxt "field-label-26"
+msgid "Last Updated on"
+msgstr "Fecha Última Actualización"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__message_has_error
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__message_has_error
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__message_has_error
+msgctxt "field-label-27"
+msgid "Message Delivery error"
+msgstr "Error Envío Mensaje"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__message_ids
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__message_ids
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__message_ids
+msgctxt "field-label-28"
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__my_activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__my_activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__my_activity_date_deadline
+msgctxt "field-label-29"
+msgid "My Activity Deadline"
+msgstr "Fecha Límite Mi Actividad"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__activity_date_deadline
+msgctxt "field-label-30"
+msgid "Next Activity Deadline"
+msgstr "Fecha Límite Siguiente Actividad"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__activity_summary
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__activity_summary
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__activity_summary
+msgctxt "field-label-31"
+msgid "Next Activity Summary"
+msgstr "Resumen Siguiente Actividad"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__activity_type_id
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__activity_type_id
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__activity_type_id
+msgctxt "field-label-32"
+msgid "Next Activity Type"
+msgstr "Tipo Siguiente Actividad"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__message_needaction_counter
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__message_needaction_counter
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__message_needaction_counter
+msgctxt "field-label-33"
+msgid "Number of Actions"
+msgstr "Número Acciones"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__message_has_error_counter
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__message_has_error_counter
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__message_has_error_counter
+msgctxt "field-label-34"
+msgid "Number of errors"
+msgstr "Número Errores"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__activity_user_id
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__activity_user_id
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__activity_user_id
+msgctxt "field-label-35"
+msgid "Responsible User"
+msgstr "Usuario Responsable"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__message_has_sms_error
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__message_has_sms_error
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__message_has_sms_error
+msgctxt "field-label-36"
+msgid "SMS Delivery error"
+msgstr "Error Envío SMS"
+
+#. module: grcbit_compliance
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__website_message_ids
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__website_message_ids
+#: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__website_message_ids
+msgctxt "field-label-37"
+msgid "Website Messages"
+msgstr "Mensajes Sitio Web"
+
+#. module: grcbit_compliance
+#: model_terms:ir.ui.view,arch_db:grcbit_compliance.grcbit_compliance_data_inventory_form_inherit
+msgctxt "field-view-label-0"
+msgid "Compliance"
+msgstr "Cumplimiento"
+
+#. module: grcbit_compliance
+#: model_terms:ir.ui.view,arch_db:grcbit_compliance.grcbit_compliance_data_inventory_form_inherit
+msgctxt "field-view-label-1"
+msgid "Description"
+msgstr "Descripción"

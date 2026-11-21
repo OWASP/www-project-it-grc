@@ -185,3 +185,22 @@ msgstr "Un control tiene un estado no admitido para calcular el cumplimiento."
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
 msgid "Executive Dashboards"
 msgstr "Paneles Ejecutivos"
+
+#. module: grcbit_dashboard
+#: model:ir.model.fields,field_description:grcbit_dashboard.field_risk_factor__display_name
+msgctxt "field-label-0"
+msgid "Control Category"
+msgstr "Categoria Control"
+
+#. module: grcbit_dashboard
+#: model:ir.model.fields,field_description:grcbit_dashboard.field_compliance_version__display_name
+msgctxt "field-label-1"
+msgid "Display Name"
+msgstr "Nombre Mostrar"
+
+#. module: grcbit_dashboard
+#: model:ir.model.fields,field_description:grcbit_dashboard.field_compliance_version__id
+#: model:ir.model.fields,field_description:grcbit_dashboard.field_risk_factor__id
+msgctxt "field-label-2"
+msgid "ID"
+msgstr "ID"

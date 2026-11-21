@@ -161,6 +161,8 @@ When the AI module is installed, users with AI access can link existing MCP serv
 
 IT environments are managed in **Asset Management > IT Environments**. Production, Development, and Staging are provided initially; users with asset-management permissions can add, rename, or archive environments. Existing environments remain assigned to IT systems when upgrading the module.
 
+The system's responsible person is selected from employees. Physical locations also use an employee as their point of contact. After upgrading, any previous free-text contact is retained as **Previous Contact**; assign the appropriate employee manually.
+
 <img width="959" alt="image" src="https://github.com/user-attachments/assets/a0b85ffc-6bb2-48d7-b265-c9c711c59bb3">
 
 ### **Business Process**

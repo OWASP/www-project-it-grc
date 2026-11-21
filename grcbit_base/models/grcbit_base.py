@@ -64,6 +64,7 @@ class ItInventory(models.Model):
     description = fields.Text(string=_('Description'), required=True, tracking=True)
     environment = fields.Many2one('it.environment', string=_('Enviroment'), required=True,
                                   ondelete='restrict', tracking=True)
+    responsible = fields.Many2one('hr.employee', string='Responsible', tracking=True)
     users_qty = fields.Integer(string=_('User Quantity'), tracking=True)
     attachment = fields.Many2many('ir.attachment', string=_("Attachment"), tracking=True)
     active = fields.Boolean(default=True)
@@ -113,10 +114,10 @@ class ThirdParty(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _description = 'Third-Party'
 
-    name = fields.Char(string=_('Third Party Vendor'), required=True, help="Organizations that do not directly interact with customers or business data consumers.", tracking=True)
+    name = fields.Char(string='Name', required=True, help="Organizations that do not directly interact with customers or business data consumers.", tracking=True)
     description = fields.Text(string=_('Description'), required=True, help="Organizations that do not directly interact with customers or business data consumers.", tracking=True)
     website = fields.Char(string="Website", tracking=True)
-    point_of_contact = fields.Char(string="Point of Contact", tracking=True)
+    point_of_contact = fields.Char(string="Vendor Email", tracking=True)
     attachment = fields.Many2many('ir.attachment', string=_("Attachment"), tracking=True)
     active = fields.Boolean(default=True)
     _name_uniq = models.Constraint(
@@ -132,7 +133,8 @@ class PhysicalLocation(models.Model):
 
     name = fields.Char(required=True, tracking=True)
     description = fields.Text(required=True, tracking=True)
-    point_of_contact = fields.Char(string='Point of Contact', tracking=True)
+    point_of_contact = fields.Many2one('hr.employee', string='Point of Contact', tracking=True)
+    legacy_point_of_contact = fields.Char(string='Previous Contact', readonly=True)
     active = fields.Boolean(default=True)
     _name_uniq = models.Constraint(
         'UNIQUE (name)',

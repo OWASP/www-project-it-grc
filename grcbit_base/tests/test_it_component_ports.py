@@ -90,7 +90,7 @@ class TestItComponentPorts(TransactionCase):
 
     def test_inventory_form_layout_and_record_navigation(self):
         forms = (
-            ('it_inventory_form', ('name', 'description'), ('environment', 'users_qty')),
+            ('it_inventory_form', ('name', 'description'), ('environment', 'responsible', 'users_qty')),
             ('data_inventory_form', ('name', 'description'), ('data_classification_id', 'owner')),
         )
         for view_name, left, right in forms:

@@ -42,11 +42,6 @@ class SecurityDomainColor(models.Model):
     color = fields.Integer(default=_attribute_color)
 
 
-class ItInventoryInh(models.Model):
-    _inherit = 'it.inventory'
-
-    responsible = fields.Many2one('hr.employee', string="IT Admin")
-
 class DataInventoryInh(models.Model):
     _inherit = 'data.inventory'
 

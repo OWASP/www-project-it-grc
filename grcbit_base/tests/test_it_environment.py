@@ -2,6 +2,8 @@ from lxml import etree
 
 from odoo.tests import TransactionCase
 
+from ..field_label_migration import migrate_field_labels
+
 
 class TestItEnvironment(TransactionCase):
     def test_active_is_hidden_in_environment_views(self):
@@ -34,3 +36,67 @@ class TestItEnvironment(TransactionCase):
         self.assertEqual(system.environment.name, 'QA')
         custom.active = False
         self.assertEqual(system.environment, custom)
+
+    def test_inventory_responsible_is_employee_and_visible(self):
+        employee = self.env['hr.employee'].create({'name': 'System responsible'})
+        system = self.env['it.inventory'].create({
+            'name': 'Responsible system',
+            'description': 'Test system',
+            'environment': self.env.ref('grcbit_base.it_environment_production').id,
+            'responsible': employee.id,
+        })
+        self.assertEqual(system.responsible, employee)
+        arch = etree.fromstring(self.env.ref('grcbit_base.it_inventory_form').arch_db)
+        self.assertTrue(arch.xpath('/form/sheet/group/group/field[@name="responsible"]'))
+
+    def test_environment_name_and_components_menu_in_spanish(self):
+        for lang in ('es_ES', 'es_MX'):
+            self.env['res.lang']._activate_lang(lang)
+        self.env['ir.module.module']._get('grcbit_base')._update_translations(
+            ['es_ES', 'es_MX'], overwrite=True,
+        )
+        for lang in ('es_ES', 'es_MX'):
+            self.assertEqual(
+                self.env['it.environment'].with_context(lang=lang).fields_get(['name'])['name']['string'],
+                'Nombre',
+            )
+            self.assertEqual(
+                self.env.ref('grcbit_base.menu_it_components').with_context(lang=lang).name,
+                'Componentes TI',
+            )
+
+    def test_spanish_field_labels_and_view_overrides(self):
+        for lang in ('es_ES', 'es_MX'):
+            self.env['res.lang']._activate_lang(lang)
+        self.env['ir.module.module']._get('grcbit_base')._update_translations(
+            ['es_ES', 'es_MX'], overwrite=True,
+        )
+        for lang in ('es_ES', 'es_MX'):
+            labels = self.env['business.process'].with_context(lang=lang).fields_get(['process_name'])
+            self.assertEqual(labels['process_name']['string'], 'Nombre Proceso')
+            view = self.env.ref('grcbit_base.it_inventory_form').with_context(lang=lang)
+            arch = etree.fromstring(view.arch_db)
+            self.assertEqual(
+                set(arch.xpath("//field[@name='business_justification']/@string")),
+                {'Justificación Negocio'},
+            )
+            self.assertEqual(
+                set(arch.xpath("//field[@name='is_open']/@string")),
+                {'Expuesto Internet'},
+            )
+
+    def test_existing_spanish_field_labels_are_updated(self):
+        self.env['res.lang']._activate_lang('es_ES')
+        self.env['ir.module.module']._get('grcbit_base')._update_translations(
+            ['es_ES'], overwrite=True,
+        )
+        field = self.env.ref('grcbit_base.field_business_process__process_name')
+        self.env.cr.execute(
+            """UPDATE ir_model_fields
+                  SET field_description = jsonb_set(field_description, '{es_ES}', '"Nombre del proceso"')
+                WHERE id = %s""",
+            [field.id],
+        )
+        migrate_field_labels(self.env.cr, 'grcbit_base')
+        self.env.cr.execute("SELECT field_description->>'es_ES' FROM ir_model_fields WHERE id = %s", [field.id])
+        self.assertEqual(self.env.cr.fetchone()[0], 'Nombre Proceso')
