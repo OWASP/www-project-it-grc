@@ -184,10 +184,28 @@ class TestCatalogData(TransactionCase):
             'control_category_action', 'control_category_dash', 'control_type_action',
             'security_property_action', 'cybersecurity_concept_action',
             'operational_capability_action', 'security_domain_action',
-            'isms_role_action', 'grc_employee_action',
+            'grc_employee_action',
         )
         for xmlid in action_ids:
             action = self.env.ref('grcbit_iso27001.' + xmlid)
             with self.subTest(action=xmlid):
                 self.assertEqual(action.view_mode, 'list,form')
                 self.assertEqual([view_type for _, view_type in action.views], ['list', 'form'])
+
+    def test_attribute_colors_are_hidden_and_used_by_views(self):
+        for model, view_id in (
+            ('control.type', 'control_type_view'),
+            ('security.property', 'security_property_view'),
+            ('cybersecurity.concept', 'cybersecurity_concept_view'),
+            ('operational.capability', 'operational_capability_view'),
+            ('security.domain', 'security_domain_view'),
+        ):
+            with self.subTest(model=model):
+                record = self.env[model].create({
+                    'name': 'Color test ' + model, 'description': 'Test',
+                })
+                self.assertIn(record.color, range(1, 12))
+                arch = etree.fromstring(self.env.ref('grcbit_iso27001.' + view_id).arch_db)
+                self.assertEqual(arch.xpath("//field[@name='color']/@column_invisible"), ['1'])
+                self.assertEqual(arch.xpath("//field[@name='name']/@widget"), ['data_classification_badge'])
+        self.assertFalse(self.env.get('isms.role'))

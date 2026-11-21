@@ -8,9 +8,6 @@
       <field name="model">hr.employee</field>
       <field name="inherit_id" ref="hr.view_employee_form"/>
       <field name="arch" type="xml">
-        <xpath expr="//field[@name='work_email']" position="after">
-          <field options="{'no_create': True, 'no_create_edit': True}" name="isms_roles_ids" widget="many2many_tags_open"/>
-        </xpath>
         <xpath expr="//page[@name='personal_information']" position="attributes">
           <attribute name="groups">base.group_system,base.group_erp_manager</attribute>
         </xpath>
@@ -95,11 +92,11 @@
       <field name="inherit_id" ref="grcbit_risk_management.control_design_view"/>
       <field name="arch" type="xml">
         <xpath expr="//field[@name='rejected_date']" position="after">
-          <field name="control_type_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}" optional="hide"/>
-          <field name="security_property_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}" optional="hide"/>
-          <field name="cybersecurity_concept_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}" optional="hide"/>
-          <field name="operational_capability_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}" optional="hide"/>
-          <field name="security_domain_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}" optional="hide"/>
+          <field name="control_type_id" widget="many2many_tags_open" options="{'color_field': 'color', 'no_create': True, 'no_create_edit': True}" optional="hide"/>
+          <field name="security_property_id" widget="many2many_tags_open" options="{'color_field': 'color', 'no_create': True, 'no_create_edit': True}" optional="hide"/>
+          <field name="cybersecurity_concept_id" widget="many2many_tags_open" options="{'color_field': 'color', 'no_create': True, 'no_create_edit': True}" optional="hide"/>
+          <field name="operational_capability_id" widget="many2many_tags_open" options="{'color_field': 'color', 'no_create': True, 'no_create_edit': True}" optional="hide"/>
+          <field name="security_domain_id" widget="many2many_tags_open" options="{'color_field': 'color', 'no_create': True, 'no_create_edit': True}" optional="hide"/>
           <field options="{'no_create': True, 'no_create_edit': True}" name="iso_control_id" optional="True"/>
         </xpath>
       </field>
@@ -127,11 +124,11 @@
         <xpath expr="//notebook" position="inside">
           <page name="control_attributes" string="Control Attribute">
             <group>
-              <field name="control_type_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}" readonly="not draft_control"/>
-              <field name="security_property_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}" readonly="not draft_control"/>
-              <field name="cybersecurity_concept_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}" readonly="not draft_control"/>
-              <field name="operational_capability_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}" readonly="not draft_control"/>
-              <field name="security_domain_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}" readonly="not draft_control"/>
+              <field name="control_type_id" widget="many2many_tags_open" options="{'color_field': 'color', 'no_create': True, 'no_create_edit': True}" readonly="not draft_control"/>
+              <field name="security_property_id" widget="many2many_tags_open" options="{'color_field': 'color', 'no_create': True, 'no_create_edit': True}" readonly="not draft_control"/>
+              <field name="cybersecurity_concept_id" widget="many2many_tags_open" options="{'color_field': 'color', 'no_create': True, 'no_create_edit': True}" readonly="not draft_control"/>
+              <field name="operational_capability_id" widget="many2many_tags_open" options="{'color_field': 'color', 'no_create': True, 'no_create_edit': True}" readonly="not draft_control"/>
+              <field name="security_domain_id" widget="many2many_tags_open" options="{'color_field': 'color', 'no_create': True, 'no_create_edit': True}" readonly="not draft_control"/>
             </group>
           </page>
         </xpath>

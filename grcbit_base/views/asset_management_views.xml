@@ -292,6 +292,9 @@
                   <form><group><field name="third_party_id" string="Vendor" required="1"/><field name="description"/></group></form>
                 </field>
               </page>
+              <page name="physical_locations" string="Physical Locations">
+                <field name="physical_location_ids" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}"/>
+              </page>
               <page name="security_requirement" string="Security Requirement">
                 <field name="data_inventory_security_requirement_ids">
                   <list editable="bottom" open_form_view="1"><field name="security_requirement" required="1"/><field name="description"/></list>

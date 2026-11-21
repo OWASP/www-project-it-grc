@@ -189,20 +189,6 @@ class StatementApplicability(models.Model):
             total = 0
         return int(total)
 
-class IsmsRole(models.Model):
-    _name = 'isms.role'
-    _inherit = ["mail.thread", "mail.activity.mixin"]
-    _rec_name = 'isms_role_name'
-
-    isms_role_name = fields.Char(string=_("Role Name"))
-    isms_role_description = fields.Html(string=_("Role Description"))
-    active = fields.Boolean(default=True)
-
-    _unique_isms_role_name = models.Constraint(
-        'UNIQUE (isms_role_name)',
-        'ISMS role name already exist.!',
-    )
-
 class IsmsPeople(models.Model):
     _name = 'isms.people'
     _inherit = ["mail.thread", "mail.activity.mixin"]
@@ -214,7 +200,6 @@ class IsmsPeople(models.Model):
         ('approve','Approve')
     ], string="Status", default="draft")
     isms_people_description = fields.Html(string=_("ISMS Responsibilities"))
-    isms_roles_ids = fields.Many2many('isms.role', string=_("ISMS Role"))
     isms_people_job_position = fields.Char(string=_("Job Position"))
     isms_people_email = fields.Char(string=_("Email"))
 

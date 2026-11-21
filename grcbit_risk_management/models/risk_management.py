@@ -248,6 +248,8 @@ class RiskFactor(models.Model):
     def create(self, vals_list):
         for vals in vals_list:
             vals['risk_id'] = self.env['ir.sequence'].next_by_code('risk.id.sequence')
+            if vals.get('state') == 'approved' and not vals.get('approved_date'):
+                vals['approved_date'] = fields.Date.context_today(self)
         return super().create(vals_list)
 
     @api.depends('risk_id', 'name')
@@ -258,6 +260,8 @@ class RiskFactor(models.Model):
             )
 
     def write(self, vals):
+        if vals.get('state') == 'approved' and not vals.get('approved_date'):
+            vals = dict(vals, approved_date=fields.Date.context_today(self))
         result = super().write(vals)
         if {'impact_level_id', 'probability_level_id'} & vals.keys():
             self._compute_inherent_risk()

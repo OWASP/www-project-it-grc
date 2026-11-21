@@ -40,27 +40,6 @@ class OrganizationalProfile(models.Model):
     product_service_ids = fields.One2many("company.product.service", "profile_id", string="Productos y servicios")
     risk_ids = fields.One2many("company.risk", "profile_id", string="Riesgos")
 
-    it_asset_ids = fields.Many2many(
-        "it.inventory", "org_profile_it_inventory_rel", "profile_id", "asset_id",
-        string="Activos de TI"
-    )
-    process_ids = fields.Many2many(
-        "business.process", "org_profile_business_process_rel", "profile_id", "process_id",
-        string="Procesos"
-    )
-    third_party_ids = fields.Many2many(
-        "third.party", "org_profile_third_party_rel", "profile_id", "third_party_id",
-        string="Terceros / vendors"
-    )
-    data_inventory_ids = fields.Many2many(
-        "data.inventory", "org_profile_data_inventory_rel", "profile_id", "data_id",
-        string="Datos e información"
-    )
-    physical_location_ids = fields.Many2many(
-        "physical.location", "org_profile_physical_location_rel", "profile_id", "location_id",
-        string="Physical Locations",
-    )
-
     issue_count = fields.Integer(compute="_compute_counts")
     stakeholder_count = fields.Integer(compute="_compute_counts")
     risk_count = fields.Integer(compute="_compute_counts")

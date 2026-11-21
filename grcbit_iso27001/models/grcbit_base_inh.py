@@ -2,15 +2,45 @@
 
 from odoo import models, fields, api, _
 import logging
+import random
 from datetime import date
 from statistics import mode
 
 _logger = logging.getLogger(__name__)
 
-class ResPartnerIsoInh(models.Model):
-    _inherit = 'hr.employee'
+def _attribute_color(_self):
+    return random.randint(1, 11)
 
-    isms_roles_ids = fields.Many2many('isms.role', string=_("ISMS Role"))
+
+class ControlTypeColor(models.Model):
+    _inherit = 'control.type'
+
+    color = fields.Integer(default=_attribute_color)
+
+
+class SecurityPropertyColor(models.Model):
+    _inherit = 'security.property'
+
+    color = fields.Integer(default=_attribute_color)
+
+
+class CybersecurityConceptColor(models.Model):
+    _inherit = 'cybersecurity.concept'
+
+    color = fields.Integer(default=_attribute_color)
+
+
+class OperationalCapabilityColor(models.Model):
+    _inherit = 'operational.capability'
+
+    color = fields.Integer(default=_attribute_color)
+
+
+class SecurityDomainColor(models.Model):
+    _inherit = 'security.domain'
+
+    color = fields.Integer(default=_attribute_color)
+
 
 class ItInventoryInh(models.Model):
     _inherit = 'it.inventory'

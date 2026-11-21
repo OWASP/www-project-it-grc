@@ -5,7 +5,16 @@
     <field name="model">organizational.profile</field>
     <field name="inherit_id" ref="grcbit_risk_management.organizational_profile_form"/>
     <field name="arch" type="xml">
-      <xpath expr="//page[@name='related_assets']" position="after">
+      <xpath expr="//page[@name='risks']" position="after">
+        <page name="related_assets" string="ISMS Scope">
+          <group>
+            <field name="it_asset_ids" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True}"/>
+            <field name="process_ids" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True}"/>
+            <field name="third_party_ids" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True}"/>
+            <field name="data_inventory_ids" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True}"/>
+            <field name="physical_location_ids" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}"/>
+          </group>
+        </page>
         <page name="isms_raci" string="ISMS RACI">
           <field name="isms_raci_ids">
             <list editable="bottom" open_form_view="1">

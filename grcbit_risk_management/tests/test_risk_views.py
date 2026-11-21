@@ -111,8 +111,7 @@ class TestRiskViews(TransactionCase):
             'company_risk_treeview': ('company_objective_id', 'risk_classification'),
             'company_risk_form': ('company_objective_id', 'risk_classification'),
             'organizational_profile_form': (
-                'company_objective_id', 'risk_classification', 'it_asset_ids', 'process_ids',
-                'third_party_ids', 'data_inventory_ids',
+                'company_objective_id', 'risk_classification',
             ),
         }
         for view_id, fields in view_fields.items():
@@ -132,7 +131,6 @@ class TestRiskViews(TransactionCase):
             'stakeholders': ('Interested Parties', 'Partes Interesadas'),
             'requirements': ('Security Requirements', 'Requerimientos Seguridad'),
             'products_services': ('Products and Services', 'Productos y Servicios'),
-            'related_assets': ('ISMS Scope', 'Alcance SGSI'),
         }
         self.env['res.lang']._activate_lang('es_ES')
         self.env['res.lang']._activate_lang('es_MX')

@@ -1,6 +1,7 @@
 import importlib.util
 from pathlib import Path
 
+from odoo import fields
 from odoo.exceptions import UserError, ValidationError
 from odoo.tests import Form, TransactionCase
 from odoo.tests.common import new_test_user
@@ -135,6 +136,7 @@ class TestThirdPartyRisk(TransactionCase):
             'quantification': 1,
         })
         risk.write({'state': 'approved'})
+        self.assertEqual(risk.approved_date, fields.Date.context_today(risk))
         with Form(risk, view='grcbit_risk_management.risk_factor_form') as form:
             with self.assertRaises(AssertionError):
                 form.name = 'Edited'

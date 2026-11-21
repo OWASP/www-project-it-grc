@@ -4,6 +4,21 @@ from odoo import fields, models
 class OrganizationalProfile(models.Model):
     _inherit = 'organizational.profile'
 
+    it_asset_ids = fields.Many2many(
+        'it.inventory', 'org_profile_it_inventory_rel', 'profile_id', 'asset_id',
+        string='Activos de TI')
+    process_ids = fields.Many2many(
+        'business.process', 'org_profile_business_process_rel', 'profile_id', 'process_id',
+        string='Procesos')
+    third_party_ids = fields.Many2many(
+        'third.party', 'org_profile_third_party_rel', 'profile_id', 'third_party_id',
+        string='Terceros / vendors')
+    data_inventory_ids = fields.Many2many(
+        'data.inventory', 'org_profile_data_inventory_rel', 'profile_id', 'data_id',
+        string='Datos e información')
+    physical_location_ids = fields.Many2many(
+        'physical.location', 'org_profile_physical_location_rel', 'profile_id', 'location_id',
+        string='Physical Locations')
     isms_raci_ids = fields.One2many('isms.raci', 'profile_id', string='ISMS RACI')
     isms_kpi_ids = fields.One2many('isms.kpi', 'profile_id', string='ISMS KPIs')
 
@@ -30,4 +45,11 @@ class IsmsKpi(models.Model):
     purpose = fields.Text()
     responsible = fields.Many2one('hr.employee')
     target = fields.Char()
-    periodicity = fields.Char()
+    periodicity = fields.Selection([
+        ('Monthly', 'Monthly'),
+        ('Bi-monthly', 'Bi-monthly'),
+        ('Quarterly', 'Quarterly'),
+        ('Tri-annual', 'Tri-annual'),
+        ('Semi-annual', 'Semi-annual'),
+        ('Annual', 'Annual'),
+    ])

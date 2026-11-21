@@ -87,6 +87,7 @@ class DataInventory(models.Model):
     data_classification_color = fields.Integer(related='data_classification_id.color')
     data_inventory_business_process_ids = fields.One2many('data.inventory.business.process', 'data_inventory_id', string='Business Process', tracking=True)
     data_inventory_third_party_ids = fields.One2many('data.inventory.third.party', 'data_inventory_id', string='Supplier', tracking=True)
+    physical_location_ids = fields.Many2many('physical.location', string='Physical Locations')
     data_inventory_security_requirement_ids = fields.One2many('data.inventory.security.requirement','data_inventory_id', string='Security Requirement', tracking=True)
     data_inventory_it_inventory_ids = fields.One2many('data.inventory.it.inventory','data_inventory_id', string='IT Inventory', tracking=True)
     attachment = fields.Many2many('ir.attachment', string=_("Attachment"), required=True, tracking=True)

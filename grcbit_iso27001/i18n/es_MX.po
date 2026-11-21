@@ -967,3 +967,8 @@ msgstr "Meta"
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__periodicity
 msgid "Periodicity"
 msgstr "Periodicidad"
+
+#. module: grcbit_iso27001
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.organizational_profile_isms_form
+msgid "ISMS Scope"
+msgstr "Alcance SGSI"

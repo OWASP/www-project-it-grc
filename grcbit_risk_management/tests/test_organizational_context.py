@@ -44,28 +44,8 @@ class TestOrganizationalContext(TransactionCase):
         self.assertNotIn('description', tracked)
 
     def test_profile_form_and_catalog_relations(self):
-        process = self.env['business.process'].create({'process_name': 'Profile process'})
-        system = self.env['it.inventory'].create({
-            'name': 'Profile system',
-            'description': 'System',
-            'environment': self.env.ref('grcbit_base.it_environment_production').id,
-        })
-        vendor = self.env['third.party'].create({'name': 'Profile vendor', 'description': 'Vendor'})
-        location = self.env['physical.location'].create({'name': 'Profile location', 'description': 'Location'})
-        attachment = self.env['ir.attachment'].create({'name': 'Evidence', 'datas': 'dGVzdA=='})
-        data = self.env['data.inventory'].create({
-            'name': 'Profile data',
-            'description': 'Data',
-            'data_classification_id': self.env.ref('grcbit_base.data_classification_public').id,
-            'attachment': [(6, 0, attachment.ids)],
-        })
         with Form(self.env['organizational.profile'], view='grcbit_risk_management.organizational_profile_form') as form:
             form.name = 'Profile'
-            form.process_ids.add(process)
-            form.it_asset_ids.add(system)
-            form.third_party_ids.add(vendor)
-            form.data_inventory_ids.add(data)
-            form.physical_location_ids.add(location)
             with form.issue_ids.new() as issue:
                 issue.name = 'Context issue'
                 issue.issue_type = 'internal'
@@ -81,20 +61,11 @@ class TestOrganizationalContext(TransactionCase):
         self.assertEqual(profile.risk_count, 1)
         self.assertEqual(profile.objective_ids.objective_name, 'Objective')
         self.assertEqual(profile.product_service_ids.name, 'Service')
-        self.assertEqual(profile.process_ids, process)
-        self.assertEqual(profile.it_asset_ids, system)
-        self.assertEqual(profile.third_party_ids, vendor)
-        self.assertEqual(profile.data_inventory_ids, data)
-        self.assertEqual(profile.physical_location_ids, location)
         arch = etree.fromstring(self.env.ref('grcbit_risk_management.organizational_profile_form').arch_db)
         self.assertEqual(
             set(arch.xpath('//notebook/page/@name')),
             {'general_context', 'issues', 'stakeholders', 'requirements', 'objectives',
-             'products_services', 'risks', 'related_assets'},
-        )
-        self.assertEqual(arch.xpath("//page[@name='related_assets']/@string"), ['ISMS Scope'])
-        self.assertEqual(
-            arch.xpath("//field[@name='physical_location_ids']/@widget"), ['many2many_tags_open'],
+             'products_services', 'risks'},
         )
 
     def test_profile_is_readonly_when_approved_or_obsolete(self):

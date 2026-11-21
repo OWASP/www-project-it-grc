@@ -973,15 +973,6 @@
                     <group string="Description"><field name="risk_description"/><field name="risk_consequence"/><field name="existing_controls"/><field name="treatment_plan"/></group></form>
                 </field>
               </page>
-              <page name="related_assets" string="ISMS Scope">
-                <group>
-                  <field name="it_asset_ids" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True}"/>
-                  <field name="process_ids" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True}"/>
-                  <field name="third_party_ids" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True}"/>
-                  <field name="data_inventory_ids" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True}"/>
-                  <field name="physical_location_ids" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}"/>
-                </group>
-              </page>
             </notebook>
             <chatter/>
           </sheet>

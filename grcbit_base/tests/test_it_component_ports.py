@@ -189,6 +189,24 @@ class TestItComponentPorts(TransactionCase):
         self.assertEqual(process_link.description, 'Process relationship')
         self.assertEqual(system_link.description, 'System relationship')
 
+    def test_data_inventory_physical_locations(self):
+        location = self.env['physical.location'].create({
+            'name': 'Asset location', 'description': 'Office',
+        })
+        asset = self.env['data.inventory'].create({
+            'name': 'Located data',
+            'description': 'Data',
+            'data_classification_id': self.env.ref('grcbit_base.data_classification_public').id,
+            'physical_location_ids': [(4, location.id)],
+        })
+        self.assertEqual(asset.physical_location_ids, location)
+        arch = etree.fromstring(self.env.ref('grcbit_base.data_inventory_form').arch_db)
+        self.assertEqual(
+            arch.xpath("//page[@name='third_party']/following-sibling::page[1]/@name"),
+            ['physical_locations'],
+        )
+        self.assertTrue(arch.xpath("//page[@name='physical_locations']/field[@name='physical_location_ids']"))
+
     def test_data_classification_colors_render_on_name_and_inventory_relation(self):
         seeded_classification = self.env.ref('grcbit_base.data_classification_public')
         classifications = self.env['data.classification'].create([
