@@ -6,7 +6,7 @@
     "author": "grc4ciso",
     "website": "https://grc4ciso.com/",
     "category": "grc4ciso",
-    "version": "19.0.2.1.0",
+    "version": "19.0.2.2.0",
     "depends": ["base", "grcbit_base", "grcbit_risk_management"],
     "data": [
         "security/ir.model.access.csv",

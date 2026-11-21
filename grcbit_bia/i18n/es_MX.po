@@ -122,7 +122,6 @@ msgid "Alternate procedures"
 msgstr "Procedimientos Alternos"
 
 #. module: grcbit_bia
-#: model:ir.ui.menu,name:grcbit_bia.menu_bia_analyses
 msgid "Analyses"
 msgstr "Análisis"
 
@@ -361,6 +360,10 @@ msgstr "Unidad Trabajo Pendiente"
 #. module: grcbit_bia
 #: model:ir.actions.act_window,name:grcbit_bia.action_grc_bia_analysis
 #: model:ir.model.fields,field_description:grcbit_bia.field_business_process__bia_ids
+#: model:ir.ui.menu,name:grcbit_bia.menu_bia
+#: model:ir.ui.menu,name:grcbit_bia.menu_bia_analyses
+#: model_terms:ir.ui.view,arch_db:grcbit_bia.view_grc_bia_analysis_list
+#: model_terms:ir.ui.view,arch_db:grcbit_bia.view_grc_bia_analysis_form
 msgid "Business Impact Analyses"
 msgstr "Análisis Impacto Negocio"
 
@@ -717,6 +720,8 @@ msgstr "TI, Datos, Proveedores"
 #. module: grcbit_bia
 #: model:ir.actions.act_window,name:grcbit_bia.action_bia_categories
 #: model:ir.ui.menu,name:grcbit_bia.menu_bia_categories
+#: model_terms:ir.ui.view,arch_db:grcbit_bia.view_bia_category_list
+#: model_terms:ir.ui.view,arch_db:grcbit_bia.view_bia_category_form
 msgid "Impact Categories"
 msgstr "Categorías Impacto"
 
@@ -743,6 +748,8 @@ msgstr "Importante"
 #. module: grcbit_bia
 #: model:ir.actions.act_window,name:grcbit_bia.action_bia_improvements
 #: model:ir.ui.menu,name:grcbit_bia.menu_bia_actions
+#: model_terms:ir.ui.view,arch_db:grcbit_bia.view_bia_action_list
+#: model_terms:ir.ui.view,arch_db:grcbit_bia.view_bia_action_form
 msgid "Improvement Actions"
 msgstr "Acciones Mejora"
 

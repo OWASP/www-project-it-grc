@@ -3,7 +3,7 @@
   <data>
     <!-- RISK FACTOR -->
     <record id="risk_factor_action" model="ir.actions.act_window">
-	    <field name="name">Risk Register</field>
+	    <field name="name">Risk Registers</field>
 	    <field name="res_model">risk.factor</field>
       <field name="limit" eval="10"/>
 	    <field name="view_mode">list,form</field>
@@ -12,7 +12,7 @@
       <field name="name">Risk Factor</field>
       <field name="model">risk.factor</field>
       <field name="arch" type="xml">
-        <list multi_edit="1">
+        <list multi_edit="1" string="Risk Registers">
           <field name="active" column_invisible="1"/>
           <field name="risk_id" widget="badge" />
           <field name="name" />
@@ -64,7 +64,7 @@
       <field name="name">Risk Factor</field>
       <field name="model">risk.factor</field>
       <field name="arch" type="xml">
-        <form>
+        <form string="Risk Registers">
           <header name="risk_factor_header">
             <button name="action_submit_review" type="object" string="Submit for Review" invisible="state != 'draft'" class="btn-primary"/>
             <button name="action_approve" type="object" string="Approve" invisible="state != 'review'" class="btn-primary"/>
@@ -120,7 +120,7 @@
       <field name="name">Risk Factor</field>
       <field name="model">risk.factor</field>
       <field name="arch" type="xml">
-	      <kanban class="o_kanban_mobile">
+	      <kanban class="o_kanban_mobile" string="Risk Registers">
           <field name="name"/>
           <field name="inherent_risk_value"/>
           <templates>
@@ -153,7 +153,7 @@
     </record>
     <!--  PROBABILITY LEVEL  -->
     <record id="probability_level_action" model="ir.actions.act_window">
-	    <field name="name">Probability Level</field>
+	    <field name="name">Probability Levels</field>
 	    <field name="res_model">probability.level</field>
 	    <field name="view_mode">list,form</field>
     </record>
@@ -161,7 +161,7 @@
       <field name="name">Probability Level</field>
       <field name="model">probability.level</field>
       <field name="arch" type="xml">
-        <list>
+        <list string="Probability Levels">
           <field name="active" column_invisible="1"/>
           <field name="name" widget="badge" class="risk_level_badge" decoration-success="value == 1" decoration-primary="value == 2" decoration-info="value == 3" decoration-warning="value == 4" decoration-danger="value == 5"/>
           <field name="value" widget="badge" class="risk_level_badge" decoration-success="value == 1" decoration-primary="value == 2" decoration-info="value == 3" decoration-warning="value == 4" decoration-danger="value == 5"/>
@@ -173,7 +173,7 @@
       <field name="name">Probability Level</field>
       <field name="model">probability.level</field>
       <field name="arch" type="xml">
-        <form>
+        <form string="Probability Levels">
           <sheet>
             <group>
                 <field name="active" invisible="1"/>
@@ -190,7 +190,7 @@
       <field name="name">Probability Level</field>
       <field name="model">probability.level</field>
       <field name="arch" type="xml">
-	      <kanban class="o_kanban_mobile">
+	      <kanban class="o_kanban_mobile" string="Probability Levels">
           <field name="name"/>
           <field name="value"/>
           <field name="description"/>
@@ -227,7 +227,7 @@
 
     <!--  IMPACT LEVEL  -->
     <record id="impact_level_action" model="ir.actions.act_window">
-      <field name="name">Impact Level</field>
+      <field name="name">Impact Levels</field>
       <field name="res_model">impact.level</field>
       <field name="view_mode">list,form</field>
     </record>
@@ -235,7 +235,7 @@
       <field name="name">Impact Level</field>
       <field name="model">impact.level</field>
       <field name="arch" type="xml">
-        <list>
+        <list string="Impact Levels">
           <field name="active" column_invisible="1"/>
           <field name="name" widget="badge" class="risk_level_badge" decoration-success="value == 1" decoration-primary="value == 2" decoration-info="value == 3" decoration-warning="value == 4" decoration-danger="value == 5"/>
           <field name="value" widget="badge" class="risk_level_badge" decoration-success="value == 1" decoration-primary="value == 2" decoration-info="value == 3" decoration-warning="value == 4" decoration-danger="value == 5"/>
@@ -247,7 +247,7 @@
       <field name="name">Impact Level</field>
       <field name="model">impact.level</field>
       <field name="arch" type="xml">
-        <form>
+        <form string="Impact Levels">
           <sheet>
             <group>
                 <field name="active" invisible="1"/>
@@ -264,7 +264,7 @@
       <field name="name">Impact Level</field>
       <field name="model">impact.level</field>
       <field name="arch" type="xml">
-	      <kanban class="o_kanban_mobile">
+	      <kanban class="o_kanban_mobile" string="Impact Levels">
           <field name="name"/>
           <field name="value"/>
           <field name="description"/>
@@ -301,7 +301,7 @@
 
     <!--  RISK LEVEL  -->
     <record id="risk_level_action" model="ir.actions.act_window">
-	    <field name="name">Risk Level</field>
+	    <field name="name">Risk Levels</field>
 	    <field name="res_model">risk.level</field>
 	    <field name="view_mode">list,form</field>
     </record>
@@ -309,7 +309,7 @@
       <field name="name">Risk Level</field>
       <field name="model">risk.level</field>
       <field name="arch" type="xml">
-        <list>
+        <list string="Risk Levels">
           <field name="active" column_invisible="1"/>
           <field name="name"  widget="badge" class="risk_level_badge" decoration-success="value == 1" decoration-primary="value == 2" decoration-info="value == 3" decoration-warning="value == 4" decoration-danger="value == 5"/>
           <field name="value" widget="badge" class="risk_level_badge" decoration-success="value == 1" decoration-primary="value == 2" decoration-info="value == 3" decoration-warning="value == 4" decoration-danger="value == 5"/>
@@ -321,7 +321,7 @@
       <field name="name">Risk Level</field>
       <field name="model">risk.level</field>
       <field name="arch" type="xml">
-        <form>
+        <form string="Risk Levels">
           <sheet>
             <group>
                 <field name="active" invisible="1"/>
@@ -338,7 +338,7 @@
       <field name="name">Risk Level</field>
       <field name="model">risk.level</field>
       <field name="arch" type="xml">
-	      <kanban class="o_kanban_mobile">
+	      <kanban class="o_kanban_mobile" string="Risk Levels">
           <field name="name"/>
           <field name="value"/>
           <field name="description"/>
@@ -375,7 +375,7 @@
 
     <!--  RISK CLASSIFICATION  -->
     <record id="risk_classification_action" model="ir.actions.act_window">
-	    <field name="name">Risk Category</field>
+	    <field name="name">Risk Categories</field>
 	    <field name="res_model">risk.classification</field>
 	    <field name="view_mode">list,form</field>
     </record>
@@ -383,7 +383,7 @@
       <field name="name">Risk Category</field>
       <field name="model">risk.classification</field>
       <field name="arch" type="xml">
-        <list multi_edit="1">
+        <list multi_edit="1" string="Risk Categories">
           <field name="active" column_invisible="1"/>
           <field name="name"/>
           <field name="description"/>
@@ -394,7 +394,7 @@
       <field name="name">Risk Category</field>
       <field name="model">risk.classification</field>
       <field name="arch" type="xml">
-        <form>
+        <form string="Risk Categories">
           <sheet>
             <group>
                 <field name="active" invisible="1"/>
@@ -410,7 +410,7 @@
       <field name="name">Risk Category</field>
       <field name="model">risk.classification</field>
       <field name="arch" type="xml">
-	      <kanban class="o_kanban_mobile">
+	      <kanban class="o_kanban_mobile" string="Risk Categories">
           <field name="name"/>
           <field name="description"/>
           <templates>
@@ -457,7 +457,7 @@
 
     <!--  INHERENT RISK LEVEL  -->
     <record id="inherent_risk_level_action" model="ir.actions.act_window">
-	    <field name="name">Inherent Risk Level</field>
+	    <field name="name">Inherent Risk Levels</field>
 	    <field name="res_model">inherent.risk.level</field>
 	    <field name="view_mode">list,form</field>
     </record>
@@ -465,7 +465,7 @@
       <field name="name">Inherent Risk Level</field>
       <field name="model">inherent.risk.level</field>
       <field name="arch" type="xml">
-        <list multi_edit="1">
+        <list multi_edit="1" string="Inherent Risk Levels">
           <field name="active" column_invisible="1"/>
           <field name="impact_level_id"/>
           <field name="probability_level_id"/>
@@ -477,7 +477,7 @@
       <field name="name">Inherent Risk Level</field>
       <field name="model">inherent.risk.level</field>
       <field name="arch" type="xml">
-        <form>
+        <form string="Inherent Risk Levels">
           <sheet>
             <group>
                 <field name="active" invisible="1"/>
@@ -495,7 +495,7 @@
       <field name="name">Inherent Risk Level</field>
       <field name="model">inherent.risk.level</field>
       <field name="arch" type="xml">
-	      <kanban class="o_kanban_mobile">
+	      <kanban class="o_kanban_mobile" string="Inherent Risk Levels">
           <field name="risk_level_id"/>
           <field name="risk_level_value"/>
           <field name="description"/>
@@ -532,7 +532,7 @@
 
     <!--  RESIDUAL RISK LEVEL  -->
     <record id="residual_risk_level_action" model="ir.actions.act_window">
-	    <field name="name">Residual Risk Level</field>
+	    <field name="name">Residual Risk Levels</field>
 	    <field name="res_model">residual.risk.level</field>
 	    <field name="view_mode">list,form</field>
     </record>
@@ -540,7 +540,7 @@
       <field name="name">Residual Risk Level</field>
       <field name="model">residual.risk.level</field>
       <field name="arch" type="xml">
-        <list multi_edit="1">
+        <list multi_edit="1" string="Residual Risk Levels">
           <field name="active" column_invisible="1"/>
           <field name="inherent_risk_level_id"/>
           <field name="control_evaluation_criteria_id"/>
@@ -552,7 +552,7 @@
       <field name="name">Residual Risk Level</field>
       <field name="model">residual.risk.level</field>
       <field name="arch" type="xml">
-        <form>
+        <form string="Residual Risk Levels">
           <sheet>
             <group>
               <group>
@@ -571,7 +571,7 @@
       <field name="name">Residual Risk Level</field>
       <field name="model">residual.risk.level</field>
       <field name="arch" type="xml">
-	      <kanban class="o_kanban_mobile">
+	      <kanban class="o_kanban_mobile" string="Residual Risk Levels">
           <field name="inherent_risk_level_id"/>
           <field name="residual_risk_level_value"/>
           <field name="residual_risk_level_id"/>
@@ -608,7 +608,7 @@
 
     <!--  COMPANY OBJECTIVE  -->
     <record id="company_objective_action" model="ir.actions.act_window">
-	    <field name="name">Company Objective</field>
+	    <field name="name">Company Objectives</field>
 	    <field name="res_model">company.objective</field>
 	    <field name="view_mode">list,form</field>
     </record>
@@ -616,7 +616,7 @@
       <field name="name">Company Objective Tree</field>
       <field name="model">company.objective</field>
       <field name="arch" type="xml">
-        <list multi_edit="1">
+        <list multi_edit="1" string="Company Objectives">
           <field name="objective_name"/>
           <field name="objective_description"/>
           <field name="profile_id"/>
@@ -627,7 +627,7 @@
       <field name="name">Company Objective Form</field>
       <field name="model">company.objective</field>
       <field name="arch" type="xml">
-        <form>
+        <form string="Company Objectives">
           <sheet>
             <group>
                 <field name="objective_name"/>
@@ -649,7 +649,7 @@
       <field name="name">Company Objective Kanban</field>
       <field name="model">company.objective</field>
       <field name="arch" type="xml">
-	      <kanban class="o_kanban_mobile">
+	      <kanban class="o_kanban_mobile" string="Company Objectives">
           <field name="objective_name"/>
           <field name="objective_description"/>
           <templates>
@@ -684,7 +684,7 @@
 
     <!--  COMPANY RISK  -->
     <record id="company_risk_action" model="ir.actions.act_window">
-	    <field name="name">Strategic Risk</field>
+	    <field name="name">Strategic Risks</field>
 	    <field name="res_model">company.risk</field>
 	    <field name="view_mode">list,form</field>
     </record>
@@ -692,7 +692,7 @@
       <field name="name">Company Risk Tree</field>
       <field name="model">company.risk</field>
       <field name="arch" type="xml">
-        <list multi_edit="1">
+        <list multi_edit="1" string="Strategic Risks">
           <field name="risk_name"/>
           <field name="risk_description"/>
           <field name="risk_consequence"/>
@@ -711,7 +711,7 @@
       <field name="name">Company Risk Form</field>
       <field name="model">company.risk</field>
       <field name="arch" type="xml">
-        <form>
+        <form string="Strategic Risks">
           <sheet>
             <group>
               <group string="Identification">
@@ -746,7 +746,7 @@
       <field name="name">Company Risk Kanban</field>
       <field name="model">company.risk</field>
       <field name="arch" type="xml">
-	      <kanban class="o_kanban_mobile">
+	      <kanban class="o_kanban_mobile" string="Strategic Risks">
           <field name="risk_name"/>
           <field name="risk_description"/>
           <field name="likelihood_value"/>
@@ -829,7 +829,7 @@
 
     <!--  ORGANIZATIONAL PROFILE  -->
     <record id="organizational_profile_action" model="ir.actions.act_window">
-	    <field name="name">Organizational Profile</field>
+	    <field name="name">Organizational Profiles</field>
 	    <field name="res_model">organizational.profile</field>
 	    <field name="view_mode">list,form</field>
     </record>
@@ -837,7 +837,7 @@
       <field name="name">Organizational Profile treeview</field>
       <field name="model">organizational.profile</field>
       <field name="arch" type="xml">
-        <list>
+        <list string="Organizational Profiles">
           <field name="name" />
           <field name="state" widget="badge"/>
           <field name="review_date" options="{'numeric': True}"/>
@@ -849,7 +849,7 @@
       <field name="name">Organizational Profile Form</field>
       <field name="model">organizational.profile</field>
       <field name="arch" type="xml">
-        <form>
+        <form string="Organizational Profiles">
           <header>
             <button name="action_submit_review" type="object" string="Enviar a revisión" invisible="state != 'draft'" class="btn-primary"/>
             <button name="action_approve" type="object" string="Aprobar" invisible="state != 'review'" class="btn-primary"/>

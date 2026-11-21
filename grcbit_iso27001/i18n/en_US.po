@@ -16,27 +16,22 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: grcbit_iso27001
-#: model:ir.ui.menu,name:grcbit_iso27001.menu_control_type
 msgid "#Control_Type"
 msgstr ""
 
 #. module: grcbit_iso27001
-#: model:ir.ui.menu,name:grcbit_iso27001.menu_cybersecurity_concept
 msgid "#Cybersecurity_Concept"
 msgstr ""
 
 #. module: grcbit_iso27001
-#: model:ir.ui.menu,name:grcbit_iso27001.menu_opertaional_capability
 msgid "#Operational_Capability"
 msgstr ""
 
 #. module: grcbit_iso27001
-#: model:ir.ui.menu,name:grcbit_iso27001.menu_security_domain
 msgid "#Security_Domain"
 msgstr ""
 
 #. module: grcbit_iso27001
-#: model:ir.ui.menu,name:grcbit_iso27001.menu_security_property
 msgid "#Security_Property"
 msgstr ""
 
@@ -100,13 +95,11 @@ msgid "Control"
 msgstr ""
 
 #. module: grcbit_iso27001
-#: model:ir.actions.act_window,name:grcbit_iso27001.control_category_action
 #: model:ir.actions.act_window,name:grcbit_iso27001.control_category_dash
 #: model:ir.model,name:grcbit_iso27001.model_control_category
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__display_name
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__name
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__control_category_id
-#: model:ir.ui.menu,name:grcbit_iso27001.menu_control_category
 msgid "Control Category"
 msgstr ""
 
@@ -122,7 +115,6 @@ msgid "Control Title"
 msgstr ""
 
 #. module: grcbit_iso27001
-#: model:ir.actions.act_window,name:grcbit_iso27001.control_type_action
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_control_type__name
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__control_type_id
 msgid "Control Type"
@@ -153,7 +145,6 @@ msgid "Created on"
 msgstr ""
 
 #. module: grcbit_iso27001
-#: model:ir.actions.act_window,name:grcbit_iso27001.cybersecurity_concept_action
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_cybersecurity_concept__name
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__cybersecurity_concept_id
 msgid "Cybersecurity Concept"
@@ -222,16 +213,13 @@ msgid "ID ISO Control"
 msgstr ""
 
 #. module: grcbit_iso27001
-#: model:ir.ui.menu,name:grcbit_iso27001.menu_control_attribute
 msgid "ISMS"
 msgstr ""
 
 #. module: grcbit_iso27001
-#: model:ir.actions.act_window,name:grcbit_iso27001.iso_control_action
 #: model:ir.actions.act_window,name:grcbit_iso27001.iso_control_dash
 #: model:ir.model,name:grcbit_iso27001.model_iso_control
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__name
-#: model:ir.ui.menu,name:grcbit_iso27001.menu_iso_control
 msgid "ISO Control"
 msgstr ""
 
@@ -287,7 +275,6 @@ msgid "Name"
 msgstr ""
 
 #. module: grcbit_iso27001
-#: model:ir.actions.act_window,name:grcbit_iso27001.operational_capability_action
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__operational_capability_id
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_operational_capability__name
 msgid "Operational Capability"
@@ -314,23 +301,19 @@ msgid "Reason for Selection"
 msgstr ""
 
 #. module: grcbit_iso27001
-#: model:ir.actions.act_window,name:grcbit_iso27001.security_domain_action
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__security_domain_id
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_security_domain__name
 msgid "Security Domain"
 msgstr ""
 
 #. module: grcbit_iso27001
-#: model:ir.actions.act_window,name:grcbit_iso27001.security_property_action
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__security_property_id
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_security_property__name
 msgid "Security Property"
 msgstr ""
 
 #. module: grcbit_iso27001
-#: model:ir.actions.act_window,name:grcbit_iso27001.statement_applicability_action
 #: model:ir.model,name:grcbit_iso27001.model_statement_applicability
-#: model:ir.ui.menu,name:grcbit_iso27001.menu_statement_applicability
 msgid "Statement Applicability"
 msgstr ""
 
@@ -405,3 +388,73 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:grcbit_iso27001.statement_applicability_print_template
 msgid "Title"
 msgstr ""
+
+
+#. module: grcbit_iso27001
+#: model:ir.ui.menu,name:grcbit_iso27001.menu_control_attribute
+msgid "ISMS Modules"
+msgstr "ISMS Modules"
+
+#. module: grcbit_iso27001
+#: model:ir.ui.menu,name:grcbit_iso27001.menu_statement_applicability
+#: model:ir.actions.act_window,name:grcbit_iso27001.statement_applicability_action
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.statement_applicability_view
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.statement_applicability_form
+msgid "Statements of Applicability"
+msgstr "Statements of Applicability"
+
+#. module: grcbit_iso27001
+#: model:ir.ui.menu,name:grcbit_iso27001.menu_iso_control
+#: model:ir.actions.act_window,name:grcbit_iso27001.iso_control_action
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.iso_control_view
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.iso_control_form
+msgid "ISO Controls"
+msgstr "ISO Controls"
+
+#. module: grcbit_iso27001
+#: model:ir.ui.menu,name:grcbit_iso27001.menu_control_category
+#: model:ir.actions.act_window,name:grcbit_iso27001.control_category_action
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.control_category_view
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.control_category_form
+msgid "Control Categories"
+msgstr "Control Categories"
+
+#. module: grcbit_iso27001
+#: model:ir.ui.menu,name:grcbit_iso27001.menu_control_type
+#: model:ir.actions.act_window,name:grcbit_iso27001.control_type_action
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.control_type_view
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.control_type_form
+msgid "Control Types"
+msgstr "Control Types"
+
+#. module: grcbit_iso27001
+#: model:ir.ui.menu,name:grcbit_iso27001.menu_security_property
+#: model:ir.actions.act_window,name:grcbit_iso27001.security_property_action
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.security_property_view
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.security_property_form
+msgid "Security Properties"
+msgstr "Security Properties"
+
+#. module: grcbit_iso27001
+#: model:ir.ui.menu,name:grcbit_iso27001.menu_cybersecurity_concept
+#: model:ir.actions.act_window,name:grcbit_iso27001.cybersecurity_concept_action
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.cybersecurity_concept_view
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.cybersecurity_concept_form
+msgid "Cybersecurity Concepts"
+msgstr "Cybersecurity Concepts"
+
+#. module: grcbit_iso27001
+#: model:ir.ui.menu,name:grcbit_iso27001.menu_opertaional_capability
+#: model:ir.actions.act_window,name:grcbit_iso27001.operational_capability_action
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.operational_capability_view
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.operational_capability_form
+msgid "Operational Capabilities"
+msgstr "Operational Capabilities"
+
+#. module: grcbit_iso27001
+#: model:ir.ui.menu,name:grcbit_iso27001.menu_security_domain
+#: model:ir.actions.act_window,name:grcbit_iso27001.security_domain_action
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.security_domain_view
+#: model_terms:ir.ui.view,arch_db:grcbit_iso27001.security_domain_form
+msgid "Security Domains"
+msgstr "Security Domains"

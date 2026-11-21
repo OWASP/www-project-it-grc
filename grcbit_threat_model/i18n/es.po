@@ -29,50 +29,66 @@ msgstr "Catálogo de modelos de amenazas"
 #. module: grcbit_threat_model
 #: model:ir.actions.act_window,name:grcbit_threat_model.threat_applicability_action
 #: model:ir.ui.menu,name:grcbit_threat_model.menu_threat_applicabilities
+#: model_terms:ir.ui.view,arch_db:grcbit_threat_model.threat_applicability_list
+#: model_terms:ir.ui.view,arch_db:grcbit_threat_model.threat_applicability_form
 msgid "Threat Applicabilities"
-msgstr "Aplicabilidades de amenazas"
+msgstr "Aplicabilidades Amenazas"
 
 #. module: grcbit_threat_model
 #: model:ir.actions.act_window,name:grcbit_threat_model.threat_framework_action
 #: model:ir.ui.menu,name:grcbit_threat_model.menu_threat_frameworks
+#: model_terms:ir.ui.view,arch_db:grcbit_threat_model.threat_framework_list
+#: model_terms:ir.ui.view,arch_db:grcbit_threat_model.threat_framework_form
 msgid "Threat Frameworks"
-msgstr "Marcos de referencia de amenazas"
+msgstr "Marcos Amenazas"
 
 #. module: grcbit_threat_model
 #: model:ir.actions.act_window,name:grcbit_threat_model.threat_reference_action
 #: model:ir.ui.menu,name:grcbit_threat_model.menu_threat_references
+#: model_terms:ir.ui.view,arch_db:grcbit_threat_model.threat_reference_list
+#: model_terms:ir.ui.view,arch_db:grcbit_threat_model.threat_reference_form
 msgid "Threat References"
-msgstr "Referencias de amenazas"
+msgstr "Referencias Amenazas"
 
 #. module: grcbit_threat_model
 #: model:ir.actions.act_window,name:grcbit_threat_model.threat_component_action
 #: model:ir.ui.menu,name:grcbit_threat_model.menu_threat_components
+#: model_terms:ir.ui.view,arch_db:grcbit_threat_model.threat_component_list
+#: model_terms:ir.ui.view,arch_db:grcbit_threat_model.threat_component_form
 msgid "Threat Components"
-msgstr "Componentes de amenazas"
+msgstr "Componentes Amenazas"
 
 #. module: grcbit_threat_model
 #: model:ir.actions.act_window,name:grcbit_threat_model.threat_source_action
 #: model:ir.ui.menu,name:grcbit_threat_model.menu_threat_sources
+#: model_terms:ir.ui.view,arch_db:grcbit_threat_model.threat_source_list
+#: model_terms:ir.ui.view,arch_db:grcbit_threat_model.threat_source_form
 msgid "Threat Sources"
-msgstr "Fuentes de amenazas"
+msgstr "Fuentes Amenazas"
 
 #. module: grcbit_threat_model
 #: model:ir.actions.act_window,name:grcbit_threat_model.threat_event_action
 #: model:ir.ui.menu,name:grcbit_threat_model.menu_threat_events
+#: model_terms:ir.ui.view,arch_db:grcbit_threat_model.threat_event_list
+#: model_terms:ir.ui.view,arch_db:grcbit_threat_model.threat_event_form
 msgid "Threat Events"
-msgstr "Eventos de amenazas"
+msgstr "Eventos Amenazas"
 
 #. module: grcbit_threat_model
 #: model:ir.actions.act_window,name:grcbit_threat_model.threat_scenario_action
 #: model:ir.ui.menu,name:grcbit_threat_model.menu_threat_scenarios
+#: model_terms:ir.ui.view,arch_db:grcbit_threat_model.threat_scenario_list
+#: model_terms:ir.ui.view,arch_db:grcbit_threat_model.threat_scenario_form
 msgid "Threat Scenarios"
-msgstr "Escenarios de amenazas"
+msgstr "Escenarios Amenazas"
 
 #. module: grcbit_threat_model
 #: model:ir.actions.act_window,name:grcbit_threat_model.threat_scenario_step_action
 #: model:ir.ui.menu,name:grcbit_threat_model.menu_threat_scenario_steps
+#: model_terms:ir.ui.view,arch_db:grcbit_threat_model.threat_scenario_step_list
+#: model_terms:ir.ui.view,arch_db:grcbit_threat_model.threat_scenario_step_form
 msgid "Threat Scenario Steps"
-msgstr "Pasos de escenarios de amenazas"
+msgstr "Pasos Escenarios Amenazas"
 
 #. module: grcbit_threat_model
 #: model:ir.model.fields,field_description:grcbit_threat_model.field_risk_factor__threat_event_ids
@@ -93,3 +109,9 @@ msgstr "Eventos del catálogo interno seleccionados para este factor de riesgo. 
 #: model:ir.model.fields,help:grcbit_threat_model.field_risk_factor__threat_scenario_ids
 msgid "Internal catalog threat scenarios selected for this risk factor. Choose active scenarios whose internal applicability label matches the assessment type; use their event sequences to analyze likelihood, impact, and treatment."
 msgstr "Escenarios de amenazas del catálogo interno seleccionados para este factor de riesgo. Elija escenarios activos cuya etiqueta interna de aplicabilidad coincida con el tipo de evaluación; use sus secuencias de eventos para analizar probabilidad, impacto y tratamiento."
+
+
+#. module: grcbit_threat_model
+#: model:ir.ui.menu,name:grcbit_threat_model.menu_threat_model_catalog
+msgid "Threat Model Catalogs"
+msgstr "Catálogos Modelos Amenazas"

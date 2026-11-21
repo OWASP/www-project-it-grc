@@ -3,7 +3,7 @@
   <data>
     <!--     STATEMENT APPLICABILITY     -->
     <record id="statement_applicability_action" model="ir.actions.act_window">
-      <field name="name">Statement Applicability</field>
+      <field name="name">Statements of Applicability</field>
       <field name="res_model">statement.applicability</field>
       <field name="limit" eval="10"/>
       <field name="view_mode">list,form</field>
@@ -12,7 +12,7 @@
       <field name="name">Statement Applicability</field>
       <field name="model">statement.applicability</field>
       <field name="arch" type="xml">
-        <list multi_edit="1" class="my_class">
+        <list multi_edit="1" class="my_class" string="Statements of Applicability">
           <field name="active" column_invisible="1"/>
           <field name="name"/>
           <field name="is_applicable" widget="boolean_toggle" />
@@ -41,7 +41,7 @@
       <field name="name">Statement Applicability</field>
       <field name="model">statement.applicability</field>
       <field name="arch" type="xml">
-        <form>
+        <form string="Statements of Applicability">
           <sheet>
             <group col="2">
               <group>
@@ -64,7 +64,7 @@
     </record>
     <!--     ISO CONTROL      -->
     <record id="iso_control_action" model="ir.actions.act_window">
-	    <field name="name">ISO Control</field>
+	    <field name="name">ISO Controls</field>
 	    <field name="res_model">iso.control</field>
       <field name="limit" eval="10"/>
 	    <field name="view_mode">list,form</field>
@@ -73,7 +73,7 @@
    	  <field name="name">ISO Control</field>
         <field name="model">iso.control</field>
         <field name="arch" type="xml">
-        <list multi_edit="1">
+        <list multi_edit="1" string="ISO Controls">
           <field name="active" column_invisible="1"/>
           <field name="id_iso_control"/>
           <field name="control_category_id" />
@@ -95,7 +95,7 @@
    	  <field name="name">ISO Control</field>
       <field name="model">iso.control</field>
       <field name="arch" type="xml">
-	      <form>
+	      <form string="ISO Controls">
           <sheet>
             <group>
               <group>
@@ -151,7 +151,7 @@
 
     <!--   CONTROL CATEGORY     -->
     <record id="control_category_action" model="ir.actions.act_window">
-	    <field name="name">Control Category</field>
+	    <field name="name">Control Categories</field>
 	    <field name="res_model">control.category</field>
 	    <field name="view_mode">list,form</field>
     </record>
@@ -159,7 +159,7 @@
    	  <field name="name">Control Category</field>
         <field name="model">control.category</field>
         <field name="arch" type="xml">
-        <list>
+        <list string="Control Categories">
           <field name="id_control_category"/>
           <field name="name"/>
           <field name="description"/>
@@ -170,7 +170,7 @@
       <field name="name">Control Category</field>
       <field name="model">control.category</field>
       <field name="arch" type="xml">
-        <form>
+        <form string="Control Categories">
           <sheet>
             <group>
               <group>
@@ -204,7 +204,7 @@
 
     <!--   CONTROL TYPE     -->
     <record id="control_type_action" model="ir.actions.act_window">
-	    <field name="name">Control Type</field>
+	    <field name="name">Control Types</field>
 	    <field name="res_model">control.type</field>
 	    <field name="view_mode">list,form</field>
     </record>
@@ -212,7 +212,7 @@
       <field name="name">Control Type</field>
       <field name="model">control.type</field>
       <field name="arch" type="xml">
-        <list multi_edit="1">
+        <list multi_edit="1" string="Control Types">
           <field name="color" column_invisible="1"/>
           <field name="name" widget="data_classification_badge" options="{'color_field': 'color'}"/>
           <field name="description"/>
@@ -223,7 +223,7 @@
       <field name="name">Control Type</field>
       <field name="model">control.type</field>
       <field name="arch" type="xml">
-        <form>
+        <form string="Control Types">
           <sheet>
             <group>
               <group>
@@ -249,7 +249,7 @@
 
     <!--     SECURITY PROPERTY     -->
     <record id="security_property_action" model="ir.actions.act_window">
-	    <field name="name">Security Property</field>
+	    <field name="name">Security Properties</field>
 	    <field name="res_model">security.property</field>
 	    <field name="view_mode">list,form</field>
     </record>
@@ -257,7 +257,7 @@
       <field name="name">Security Property</field>
       <field name="model">security.property</field>
       <field name="arch" type="xml">
-        <list multi_edit="1">
+        <list multi_edit="1" string="Security Properties">
           <field name="color" column_invisible="1"/>
           <field name="name" widget="data_classification_badge" options="{'color_field': 'color'}"/>
           <field name="description"/>
@@ -268,7 +268,7 @@
       <field name="name">Security Property</field>
       <field name="model">security.property</field>
       <field name="arch" type="xml">
-        <form>
+        <form string="Security Properties">
           <sheet>
             <group>
               <group>
@@ -294,7 +294,7 @@
 
     <!--     CYBERSECURITY CONCEPT     -->
     <record id="cybersecurity_concept_action" model="ir.actions.act_window">
-	    <field name="name">Cybersecurity Concept</field>
+	    <field name="name">Cybersecurity Concepts</field>
 	    <field name="res_model">cybersecurity.concept</field>
 	    <field name="view_mode">list,form</field>
     </record>
@@ -302,7 +302,7 @@
       <field name="name">Cybersecurity Concept</field>
       <field name="model">cybersecurity.concept</field>
       <field name="arch" type="xml">
-        <list>
+        <list string="Cybersecurity Concepts">
           <field name="color" column_invisible="1"/>
           <field name="name" widget="data_classification_badge" options="{'color_field': 'color'}"/>
           <field name="description"/>
@@ -313,7 +313,7 @@
       <field name="name">Cybersecurity Concept</field>
       <field name="model">cybersecurity.concept</field>
       <field name="arch" type="xml">
-        <form>
+        <form string="Cybersecurity Concepts">
           <sheet>
             <group>
               <group>
@@ -339,7 +339,7 @@
 
     <!--     OPERATIONAL CAPABILITY     -->
     <record id="operational_capability_action" model="ir.actions.act_window">
-	    <field name="name">Operational Capability</field>
+	    <field name="name">Operational Capabilities</field>
 	    <field name="res_model">operational.capability</field>
 	    <field name="view_mode">list,form</field>
     </record>
@@ -347,7 +347,7 @@
       <field name="name">Operational Capability</field>
       <field name="model">operational.capability</field>
       <field name="arch" type="xml">
-        <list>
+        <list string="Operational Capabilities">
           <field name="color" column_invisible="1"/>
           <field name="name" widget="data_classification_badge" options="{'color_field': 'color'}"/>
           <field name="description"/>
@@ -358,7 +358,7 @@
       <field name="name">Operational Capability</field>
       <field name="model">operational.capability</field>
       <field name="arch" type="xml">
-        <form>
+        <form string="Operational Capabilities">
           <sheet>
             <group>
               <group>
@@ -384,7 +384,7 @@
 
     <!--     SECURITY DOMAIN     -->
     <record id="security_domain_action" model="ir.actions.act_window">
-	    <field name="name">Security Domain</field>
+	    <field name="name">Security Domains</field>
 	    <field name="res_model">security.domain</field>
 	    <field name="view_mode">list,form</field>
     </record>
@@ -392,7 +392,7 @@
       <field name="name">Security Domain</field>
       <field name="model">security.domain</field>
       <field name="arch" type="xml">
-        <list>
+        <list string="Security Domains">
           <field name="color" column_invisible="1"/>
           <field name="name" widget="data_classification_badge" options="{'color_field': 'color'}"/>
           <field name="description"/>
@@ -403,7 +403,7 @@
       <field name="name">Security Domain</field>
       <field name="model">security.domain</field>
       <field name="arch" type="xml">
-        <form>
+        <form string="Security Domains">
           <sheet>
             <group>
               <group>
@@ -435,15 +435,15 @@
     </record>
 
     <!--MENUITEM-->
-    <menuitem name="ISMS" id="menu_control_attribute" parent="grcbit_base.menu_root" sequence="5" />
-    <menuitem name="Statement Applicability" id="menu_statement_applicability" parent="menu_control_attribute" action="statement_applicability_action" sequence="1"  />
-    <menuitem name="ISO Control" id="menu_iso_control" parent="menu_control_attribute" action="iso_control_action" sequence="2"  />
-    <menuitem name="Control Category" id="menu_control_category" parent="menu_control_attribute" action="control_category_action" sequence="3" />
-    <menuitem name="#Control_Type" id="menu_control_type" parent="menu_control_attribute" action="control_type_action" sequence="4" />
-    <menuitem name="#Security_Property" id="menu_security_property" parent="menu_control_attribute" action="security_property_action" sequence="5" />
-    <menuitem name="#Cybersecurity_Concept" id="menu_cybersecurity_concept" parent="menu_control_attribute" action="cybersecurity_concept_action" sequence="6" />
-    <menuitem name="#Operational_Capability" id="menu_opertaional_capability" parent="menu_control_attribute" action="operational_capability_action" sequence="7" />
-    <menuitem name="#Security_Domain" id="menu_security_domain" parent="menu_control_attribute" action="security_domain_action"  sequence="8" />
+    <menuitem name="ISMS Modules" id="menu_control_attribute" parent="grcbit_base.menu_root" sequence="5" />
+    <menuitem name="Statements of Applicability" id="menu_statement_applicability" parent="menu_control_attribute" action="statement_applicability_action" sequence="1"  />
+    <menuitem name="ISO Controls" id="menu_iso_control" parent="menu_control_attribute" action="iso_control_action" sequence="2"  />
+    <menuitem name="Control Categories" id="menu_control_category" parent="menu_control_attribute" action="control_category_action" sequence="3" />
+    <menuitem name="Control Types" id="menu_control_type" parent="menu_control_attribute" action="control_type_action" sequence="4" />
+    <menuitem name="Security Properties" id="menu_security_property" parent="menu_control_attribute" action="security_property_action" sequence="5" />
+    <menuitem name="Cybersecurity Concepts" id="menu_cybersecurity_concept" parent="menu_control_attribute" action="cybersecurity_concept_action" sequence="6" />
+    <menuitem name="Operational Capabilities" id="menu_opertaional_capability" parent="menu_control_attribute" action="operational_capability_action" sequence="7" />
+    <menuitem name="Security Domains" id="menu_security_domain" parent="menu_control_attribute" action="security_domain_action"  sequence="8" />
 
     <!-- <menuitem name="ISMS SoD" id="menu_isms_sod_people" parent="menu_control_attribute" action="isms_people_action" sequence="10"/> -->
   </data>

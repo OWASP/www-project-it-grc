@@ -429,8 +429,6 @@ msgid "Comment/Description"
 msgstr "Comentario/Descripción"
 
 #. module: grcbit_risk_management
-#: model:ir.actions.act_window,name:grcbit_risk_management.company_objective_action
-#: model:ir.ui.menu,name:grcbit_risk_management.menu_company_objective
 msgid "Company Objective"
 msgstr "Objetivo Compañía"
 
@@ -465,7 +463,6 @@ msgid "Consequence"
 msgstr "Consecuencia"
 
 #. module: grcbit_risk_management
-#: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_context
 msgid "Context"
 msgstr "Contexto"
 
@@ -474,7 +471,6 @@ msgstr "Contexto"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__control
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__display_name
 #: model:ir.module.category,name:grcbit_risk_management.module_grcbit_risk_control
-#: model:ir.ui.menu,name:grcbit_risk_management.menu_control_design
 msgid "Control"
 msgstr "Control"
 
@@ -491,7 +487,6 @@ msgid "Control Category"
 msgstr "Categoria Control"
 
 #. module: grcbit_risk_management
-#: model:ir.actions.act_window,name:grcbit_risk_management.control_design_action
 #: model:ir.model,name:grcbit_risk_management.model_control_design
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_evidence__control_design_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_line__control_design_id
@@ -722,8 +717,11 @@ msgstr "Comentarios Diseño"
 #: model:ir.actions.act_window,name:grcbit_risk_management.control_design_criteria_action
 #: model:ir.model,name:grcbit_risk_management.model_control_design_criteria
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_control_design_criteria
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.control_design_criteria_view
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.control_design_criteria_form
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.control_design_criteria_kanban
 msgid "Design Criteria"
-msgstr "Criterio Diseño"
+msgstr "Criterios Diseño"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__design_date
@@ -1148,13 +1146,11 @@ msgstr "Categoría de impacto"
 #. odoo-python
 #: code:addons/grcbit_risk_management/models/data_inventory_impact_category.py:0
 #: code:addons/grcbit_risk_management/models/risk_management.py:0
-#: model:ir.actions.act_window,name:grcbit_risk_management.impact_level_action
 #: model:ir.model,name:grcbit_risk_management.model_impact_level
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_data_inventory_impact_category__impact_level_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_level__name
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__impact_level_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__impact_level_id
-#: model:ir.ui.menu,name:grcbit_risk_management.menu_impact_level
 msgid "Impact Level"
 msgstr "Nivel Impacto"
 
@@ -1168,8 +1164,11 @@ msgstr "Implementar"
 #: model:ir.actions.act_window,name:grcbit_risk_management.control_evaluation_criteria_action
 #: model:ir.model,name:grcbit_risk_management.model_control_evaluation_criteria
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_control_evaluation_criteria
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.control_evaluation_criteria_view
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.control_evaluation_criteria_form
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.control_evaluation_criteria_kanban
 msgid "Implementation Criteria"
-msgstr "Criterio Implementación"
+msgstr "Criterios Implementación"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__implementation_date
@@ -1210,9 +1209,7 @@ msgid "Inherent Risk"
 msgstr "Riesgo inherente"
 
 #. module: grcbit_risk_management
-#: model:ir.actions.act_window,name:grcbit_risk_management.inherent_risk_level_action
 #: model:ir.model,name:grcbit_risk_management.model_inherent_risk_level
-#: model:ir.ui.menu,name:grcbit_risk_management.menu_inherent_risk_level
 msgid "Inherent Risk Level"
 msgstr "Nivel Riesgo Inherente"
 
@@ -1400,7 +1397,6 @@ msgid "Messages"
 msgstr "Mensajes"
 
 #. module: grcbit_risk_management
-#: model:ir.ui.menu,name:grcbit_risk_management.menu_metric
 msgid "Metric"
 msgstr "Métrica"
 
@@ -1650,13 +1646,11 @@ msgid "Operational capabilities is an attribute to view controls from the practi
 msgstr "Las capacidades operativas permiten ver los controles desde la operación y las capacidades de seguridad de la información."
 
 #. module: grcbit_risk_management
-#: model:ir.actions.act_window,name:grcbit_risk_management.organizational_profile_action
 #: model:ir.model,name:grcbit_risk_management.model_organizational_profile
 msgid "Organizational Profile"
 msgstr "Perfil organizacional"
 
 #. module: grcbit_risk_management
-#: model:ir.ui.menu,name:grcbit_risk_management.menu_organizational_profile
 msgid "Organizational profile"
 msgstr "Perfil Organizacional"
 
@@ -1678,12 +1672,10 @@ msgstr "Documento de política"
 #. module: grcbit_risk_management
 #. odoo-python
 #: code:addons/grcbit_risk_management/models/risk_management.py:0
-#: model:ir.actions.act_window,name:grcbit_risk_management.probability_level_action
 #: model:ir.model,name:grcbit_risk_management.model_probability_level
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__probability_level_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__name
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__probability_level_id
-#: model:ir.ui.menu,name:grcbit_risk_management.menu_probability_level
 msgid "Probability Level"
 msgstr "Nivel Probabilidad"
 
@@ -1721,8 +1713,10 @@ msgstr "Requerimientos Seguridad"
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.organizational_profile_form
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_company_product_service
 #: model:ir.actions.act_window,name:grcbit_risk_management.action_company_product_service
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.company_product_service_tree_view
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.company_product_service_form_view
 msgid "Products and Services"
-msgstr "Productos y Servicios"
+msgstr "Productos, Servicios"
 
 #. module: grcbit_risk_management
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.organizational_profile_form
@@ -1785,9 +1779,7 @@ msgid "Residual Risk"
 msgstr "Riesgo Residual"
 
 #. module: grcbit_risk_management
-#: model:ir.actions.act_window,name:grcbit_risk_management.residual_risk_level_action
 #: model:ir.model,name:grcbit_risk_management.model_residual_risk_level
-#: model:ir.ui.menu,name:grcbit_risk_management.menu_residual_risk_level
 msgid "Residual Risk Level"
 msgstr "Nivel Riesgo Residual"
 
@@ -1831,9 +1823,7 @@ msgid "Responsible User"
 msgstr "Usuario responsable"
 
 #. module: grcbit_risk_management
-#: model:ir.actions.act_window,name:grcbit_risk_management.risk_classification_action
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__risk_classification
-#: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_classification
 msgid "Risk Category"
 msgstr "Categoría Riesgo"
 
@@ -1876,17 +1866,14 @@ msgstr "ID Riesgo"
 #. module: grcbit_risk_management
 #. odoo-python
 #: code:addons/grcbit_risk_management/models/risk_management.py:0
-#: model:ir.actions.act_window,name:grcbit_risk_management.risk_level_action
 #: model:ir.model,name:grcbit_risk_management.model_risk_level
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__risk_level_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__risk_level_name
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_level__name
-#: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_level
 msgid "Risk Level"
 msgstr "Nivel Riesgo"
 
 #. module: grcbit_risk_management
-#: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_metric
 msgid "Risk Management"
 msgstr "Gestión Riesgo"
 
@@ -1898,9 +1885,6 @@ msgid "Risk Owner"
 msgstr "Dueño Riesgo"
 
 #. module: grcbit_risk_management
-#: model:ir.actions.act_window,name:grcbit_risk_management.risk_factor_action
-#: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_assessment
-#: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_factor
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.physical_location_risk_factor_form
 msgid "Risk Register"
 msgstr "Registro Riesgos"
@@ -2022,9 +2006,7 @@ msgstr ""
 "Planificada: actividades futuras."
 
 #. module: grcbit_risk_management
-#: model:ir.actions.act_window,name:grcbit_risk_management.company_risk_action
 #: model:ir.model,name:grcbit_risk_management.model_company_risk
-#: model:ir.ui.menu,name:grcbit_risk_management.menu_company_risk
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_factor_form
 msgid "Strategic Risk"
 msgstr "Riesgo Estratégico"
@@ -2290,6 +2272,7 @@ msgstr "Versión CVSS"
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__step
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__cvss_calculator__step__metrics
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_metric
 msgid "Metrics"
 msgstr "Métricas"
 
@@ -2732,9 +2715,7 @@ msgid "relevance.threat.events"
 msgstr "Relevancia de eventos de amenaza"
 
 #. module: grcbit_risk_management
-#: model:ir.actions.act_window,name:grcbit_risk_management.cve_action
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_common_vulnerability_exposure__cveId
-#: model:ir.ui.menu,name:grcbit_risk_management.menu_cve
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.cve_formview_inh
 msgid "CVE"
 msgstr "CVE"
@@ -2762,8 +2743,12 @@ msgstr "Exposición de vulnerabilidad común"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__common_vulnerability_exposure_ids
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_cve
+#: model:ir.actions.act_window,name:grcbit_risk_management.cve_action
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.cve_view
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.cve_form
 msgid "CVEs"
-msgstr "CVEs"
+msgstr "Vulnerabilidades CVE"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_common_vulnerability_exposure__date_download
@@ -3240,8 +3225,10 @@ msgstr ""
 #. module: grcbit_risk_management
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_organizational_issue_category
 #: model:ir.actions.act_window,name:grcbit_risk_management.organizational_issue_category_action
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.organizational_issue_category_list
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.organizational_issue_category_form
 msgid "Issue Categories"
-msgstr "Categorías Cuestiones"
+msgstr "Categorías Factores"
 
 #. module: grcbit_risk_management
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.cve_form
@@ -3459,3 +3446,113 @@ msgstr "Ubicaciones Físicas"
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor__risk_assessment_type__physical_location
 msgid "Physical Location"
 msgstr "Ubicación Física"
+
+
+#. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_metric
+msgid "Risk Management Modules"
+msgstr "Módulos Gestión Riesgos"
+
+#. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_context
+msgid "Contexts"
+msgstr "Contextos"
+
+#. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_organizational_profile
+#: model:ir.actions.act_window,name:grcbit_risk_management.organizational_profile_action
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.organizational_profile_treeview
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.organizational_profile_form
+msgid "Organizational Profiles"
+msgstr "Perfiles Organizacionales"
+
+#. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_company_objective
+#: model:ir.actions.act_window,name:grcbit_risk_management.company_objective_action
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.company_objective_treeview
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.company_objective_form
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.company_objective_kanban
+msgid "Company Objectives"
+msgstr "Objetivos Empresa"
+
+#. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_company_risk
+#: model:ir.actions.act_window,name:grcbit_risk_management.company_risk_action
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.company_risk_treeview
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.company_risk_form
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.company_risk_kanban
+msgid "Strategic Risks"
+msgstr "Riesgos Estratégicos"
+
+#. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_assessment
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_factor
+#: model:ir.actions.act_window,name:grcbit_risk_management.risk_factor_action
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_factor_view
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_factor_form
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_factor_kanban
+msgid "Risk Registers"
+msgstr "Registros Riesgos"
+
+#. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_control_design
+#: model:ir.actions.act_window,name:grcbit_risk_management.control_design_action
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.control_design_view
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.control_design_form
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.control_design_kanban
+msgid "Control Designs"
+msgstr "Diseños Control"
+
+#. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_impact_level
+#: model:ir.actions.act_window,name:grcbit_risk_management.impact_level_action
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.impact_level_view
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.impact_level_form
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.impact_level_kanban
+msgid "Impact Levels"
+msgstr "Niveles Impacto"
+
+#. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_probability_level
+#: model:ir.actions.act_window,name:grcbit_risk_management.probability_level_action
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.probability_level_view
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.probability_level_form
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.probability_level_kanban
+msgid "Probability Levels"
+msgstr "Niveles Probabilidad"
+
+#. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_level
+#: model:ir.actions.act_window,name:grcbit_risk_management.risk_level_action
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_level_view
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_level_form
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_level_kanban
+msgid "Risk Levels"
+msgstr "Niveles Riesgo"
+
+#. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_inherent_risk_level
+#: model:ir.actions.act_window,name:grcbit_risk_management.inherent_risk_level_action
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.inherent_risk_level_view
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.inherent_risk_level_form
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.inherent_risk_level_kanban
+msgid "Inherent Risk Levels"
+msgstr "Niveles Riesgo Inherente"
+
+#. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_residual_risk_level
+#: model:ir.actions.act_window,name:grcbit_risk_management.residual_risk_level_action
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.residual_risk_level_view
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.residual_risk_level_form
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.residual_risk_level_kanban
+msgid "Residual Risk Levels"
+msgstr "Niveles Riesgo Residual"
+
+#. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_classification
+#: model:ir.actions.act_window,name:grcbit_risk_management.risk_classification_action
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_classification_view
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_classification_form
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_classification_kanban
+msgid "Risk Categories"
+msgstr "Categorías Riesgo"

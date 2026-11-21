@@ -71,7 +71,6 @@ msgid "Attachment Count"
 msgstr "Número de archivos adjuntos"
 
 #. module: grcbit_compliance
-#: model:ir.ui.menu,name:grcbit_compliance.menu_compliance
 #: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_print_template
 #: model_terms:ir.ui.view,arch_db:grcbit_compliance.grcbit_compliance_data_inventory_form_inherit
 msgid "Compliance"
@@ -97,7 +96,6 @@ msgstr "Reporte Cumplimiento:"
 
 #. module: grcbit_compliance
 #: model:ir.actions.act_window,name:grcbit_compliance.compliance_control_action
-#: model:ir.actions.act_window,name:grcbit_compliance.compliance_control_objective_action
 #: model:ir.model,name:grcbit_compliance.model_compliance_control
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__name
 #: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_control_objective_form
@@ -107,11 +105,15 @@ msgstr "Requerimiento"
 #. module: grcbit_compliance
 #: model:ir.model.fields,field_description:grcbit_compliance.field_control_design__compliance_control_ids
 #: model_terms:ir.ui.view,arch_db:grcbit_compliance.control_design_compliance_form
+#: model:ir.ui.menu,name:grcbit_compliance.menu_compliance_control_objective
+#: model:ir.actions.act_window,name:grcbit_compliance.compliance_control_objective_action
+#: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_control_objective_view
+#: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_control_objective_form
+#: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_control_objective_kanban
 msgid "Compliance Requirements"
-msgstr "Requerimientos de cumplimiento"
+msgstr "Requisitos Cumplimiento"
 
 #. module: grcbit_compliance
-#: model:ir.actions.act_window,name:grcbit_compliance.compliance_version_action
 #: model:ir.model,name:grcbit_compliance.model_compliance_version
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control_objective__compliance_version_id
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__name
@@ -338,7 +340,6 @@ msgid "Number of messages with delivery error"
 msgstr "Número de mensajes con error de envío"
 
 #. module: grcbit_compliance
-#: model:ir.ui.menu,name:grcbit_compliance.menu_compliance_control_objective
 #: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_print_template
 msgid "Requirement"
 msgstr "Requerimiento"
@@ -395,7 +396,6 @@ msgid "Type of the exception activity on record."
 msgstr "Tipo de actividad de excepción en el registro."
 
 #. module: grcbit_compliance
-#: model:ir.ui.menu,name:grcbit_compliance.menu_compliance_version
 msgid "Version"
 msgstr "Versión"
 
@@ -1942,3 +1942,18 @@ msgstr "SAMM-O3 Gestión operativa"
 #: model_terms:compliance.control,description:grcbit_compliance.control_owasp_samm_2_0_samm_ops_003
 msgid "Manage data, backups, resilience, changes, capacity, and retirement securely."
 msgstr "Gestionar de forma segura datos, respaldos, resiliencia, cambios, capacidad y retiro."
+
+
+#. module: grcbit_compliance
+#: model:ir.ui.menu,name:grcbit_compliance.menu_compliance
+msgid "Compliance Records"
+msgstr "Registros Cumplimiento"
+
+#. module: grcbit_compliance
+#: model:ir.ui.menu,name:grcbit_compliance.menu_compliance_version
+#: model:ir.actions.act_window,name:grcbit_compliance.compliance_version_action
+#: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_version_view
+#: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_version_form
+#: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_version_kanban
+msgid "Compliance Versions"
+msgstr "Versiones Cumplimiento"

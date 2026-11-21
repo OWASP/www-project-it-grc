@@ -140,7 +140,6 @@ msgstr ""
 
 #. module: grcbit_base
 #: model:ir.model.fields,field_description:grcbit_base.field_set_groups_user__asset_management_check
-#: model:ir.ui.menu,name:grcbit_base.menu_asset_management
 #: model:res.groups,name:grcbit_base.group_asset_management
 msgid "Asset Management"
 msgstr ""
@@ -204,17 +203,14 @@ msgstr ""
 
 #. module: grcbit_base
 #: model:ir.actions.act_window,name:grcbit_base.data_inventory_action
-#: model:ir.ui.menu,name:grcbit_base.menu_data_inventory
 msgid "Data Asset"
 msgstr ""
 
 #. module: grcbit_base
-#: model:ir.actions.act_window,name:grcbit_base.data_classification_action
 #: model:ir.actions.act_window,name:grcbit_base.data_classification_dash
 #: model:ir.model,name:grcbit_base.model_data_classification
 #: model:ir.model.fields,field_description:grcbit_base.field_data_classification__name
 #: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__data_classification_id
-#: model:ir.ui.menu,name:grcbit_base.menu_data_classification
 #: model_terms:ir.ui.view,arch_db:grcbit_base.main_dashboard
 msgid "Data Classification"
 msgstr ""
@@ -253,7 +249,6 @@ msgstr ""
 
 #. module: grcbit_base
 #: model:ir.module.category,name:grcbit_base.module_grcbit_base
-#: model:ir.ui.menu,name:grcbit_base.menu_root
 #: model_terms:ir.ui.view,arch_db:grcbit_base.grcbit_base_set_groups_formview_inh
 msgid "GRC"
 msgstr ""
@@ -321,7 +316,6 @@ msgstr ""
 #: model:ir.actions.act_window,name:grcbit_base.it_inventory_action
 #: model:ir.actions.act_window,name:grcbit_base.it_inventory_dash
 #: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__it_inventory_id
-#: model:ir.ui.menu,name:grcbit_base.menu_it_inventory
 #: model_terms:ir.ui.view,arch_db:grcbit_base.data_asset_print_template
 #: model_terms:ir.ui.view,arch_db:grcbit_base.main_dashboard
 msgid "IT System"
@@ -402,7 +396,7 @@ msgstr ""
 #. module: grcbit_base
 #: model:ir.ui.menu,name:grcbit_base.menu_settings
 msgid "Settings"
-msgstr ""
+msgstr "Settings"
 
 #. module: grcbit_base
 #: model:it.environment,name:grcbit_base.it_environment_staging
@@ -466,9 +460,92 @@ msgstr ""
 #. module: grcbit_base
 #: model:ir.ui.menu,name:grcbit_base.menu_users
 msgid "Users"
-msgstr ""
+msgstr "Users"
 
 #. module: grcbit_base
 #: model:ir.model,name:grcbit_base.model_theme_data
 msgid "theme.data"
 msgstr ""
+
+
+#. module: grcbit_base
+#: model:ir.ui.menu,name:grcbit_base.menu_business_process
+#: model:ir.actions.act_window,name:grcbit_base.business_process_action
+#: model_terms:ir.ui.view,arch_db:grcbit_base.business_process_treeview
+#: model_terms:ir.ui.view,arch_db:grcbit_base.business_process_formview
+msgid "Business Processes"
+msgstr "Business Processes"
+
+#. module: grcbit_base
+#: model:ir.ui.menu,name:grcbit_base.menu_it_components
+#: model:ir.actions.act_window,name:grcbit_base.it_components_action
+#: model_terms:ir.ui.view,arch_db:grcbit_base.it_components_treeview
+#: model_terms:ir.ui.view,arch_db:grcbit_base.it_components_formview
+msgid "IT Components"
+msgstr "IT Components"
+
+#. module: grcbit_base
+#: model:ir.ui.menu,name:grcbit_base.menu_tcp_ports
+#: model:ir.actions.act_window,name:grcbit_base.tcp_ports_action
+#: model_terms:ir.ui.view,arch_db:grcbit_base.tcp_ports_treeview
+#: model_terms:ir.ui.view,arch_db:grcbit_base.tcp_ports_formview
+msgid "TCP Ports"
+msgstr "TCP Ports"
+
+#. module: grcbit_base
+#: model:ir.ui.menu,name:grcbit_base.menu_it_environment
+#: model:ir.actions.act_window,name:grcbit_base.it_environment_action
+#: model_terms:ir.ui.view,arch_db:grcbit_base.it_environment_listview
+#: model_terms:ir.ui.view,arch_db:grcbit_base.it_environment_formview
+msgid "IT Environments"
+msgstr "IT Environments"
+
+#. module: grcbit_base
+#: model:ir.ui.menu,name:grcbit_base.menu_root
+msgid "GRC Modules"
+msgstr "GRC Modules"
+
+#. module: grcbit_base
+#: model:ir.ui.menu,name:grcbit_base.menu_asset_management
+msgid "Asset Registers"
+msgstr "Asset Registers"
+
+#. module: grcbit_base
+#: model:ir.ui.menu,name:grcbit_base.menu_data_classification
+#: model:ir.actions.act_window,name:grcbit_base.data_classification_action
+#: model_terms:ir.ui.view,arch_db:grcbit_base.data_classification_view
+#: model_terms:ir.ui.view,arch_db:grcbit_base.data_classification_form
+msgid "Data Classifications"
+msgstr "Data Classifications"
+
+#. module: grcbit_base
+#: model:ir.ui.menu,name:grcbit_base.menu_it_inventory
+#: model:ir.actions.act_window,name:grcbit_base.it_inventory_action
+#: model_terms:ir.ui.view,arch_db:grcbit_base.it_inventory_view
+#: model_terms:ir.ui.view,arch_db:grcbit_base.it_inventory_form
+msgid "IT Systems"
+msgstr "IT Systems"
+
+#. module: grcbit_base
+#: model:ir.ui.menu,name:grcbit_base.menu_data_inventory
+#: model:ir.actions.act_window,name:grcbit_base.data_inventory_action
+#: model_terms:ir.ui.view,arch_db:grcbit_base.data_inventory_view
+#: model_terms:ir.ui.view,arch_db:grcbit_base.data_inventory_form
+msgid "Data Assets"
+msgstr "Data Assets"
+
+#. module: grcbit_base
+#: model:ir.ui.menu,name:grcbit_base.menu_third_party
+#: model:ir.actions.act_window,name:grcbit_base.third_party_action
+#: model_terms:ir.ui.view,arch_db:grcbit_base.third_party_view
+#: model_terms:ir.ui.view,arch_db:grcbit_base.third_party_form
+msgid "Vendors"
+msgstr "Vendors"
+
+#. module: grcbit_base
+#: model:ir.ui.menu,name:grcbit_base.menu_physical_location
+#: model:ir.actions.act_window,name:grcbit_base.physical_location_action
+#: model_terms:ir.ui.view,arch_db:grcbit_base.physical_location_view
+#: model_terms:ir.ui.view,arch_db:grcbit_base.physical_location_form
+msgid "Physical Locations"
+msgstr "Physical Locations"

@@ -21,7 +21,7 @@
             <field name="name">ai.host.form</field>
             <field name="model">ai.host</field>
             <field name="arch" type="xml">
-                <form string="AI Host">
+                <form string="AI Hosts">
                     <header><field name="status" widget="statusbar" statusbar_visible="draft,active,restricted,suspended,retired"/></header>
                     <sheet>
                         <div class="o_grcbit_ai_full_width"/>

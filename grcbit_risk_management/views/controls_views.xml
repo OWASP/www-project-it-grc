@@ -3,7 +3,7 @@
   <data>
     <!--       CONTROL DESIGN       -->
     <record id="control_design_action" model="ir.actions.act_window">
-	    <field name="name">Control Design</field>
+	    <field name="name">Control Designs</field>
 	    <field name="res_model">control.design</field>
       <field name="limit" eval="10"/>
 	    <field name="view_mode">list,form</field>
@@ -12,7 +12,7 @@
       <field name="name">Control Design</field>
       <field name="model">control.design</field>
       <field name="arch" type="xml">
-        <list multi_edit="1">
+        <list multi_edit="1" string="Control Designs">
           <field name="active" column_invisible="1"  />
           <field name="control_id" widget="badge" />
           <field name="name" />
@@ -50,7 +50,7 @@
       <field name="name">Control Design</field>
       <field name="model">control.design</field>
       <field name="arch" type="xml">
-        <form>
+        <form string="Control Designs">
         <header>
               <field name="state" widget="statusbar"/>
               <button name="action_draft" string="SET TO DRAFT" type="object" class="btn-primary" groups="grcbit_base.group_grc_admin,grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_draft"/>
@@ -143,7 +143,7 @@
       <field name="name">Control Design</field>
       <field name="model">control.design</field>
       <field name="arch" type="xml">
-	      <kanban class="o_kanban_mobile">
+	      <kanban class="o_kanban_mobile" string="Control Designs">
           <field name="name"/>
           <field name="description"/>
           <templates>
@@ -189,7 +189,7 @@
       <field name="name">Design Criteria</field>
       <field name="model">control.design.criteria</field>
       <field name="arch" type="xml">
-        <list multi_edit="1">
+        <list multi_edit="1" string="Design Criteria">
           <field name="level"/>
           <field name="name" />
           <field name="description" />
@@ -200,7 +200,7 @@
       <field name="name">Design Criteria</field>
       <field name="model">control.design.criteria</field>
       <field name="arch" type="xml">
-        <form>
+        <form string="Design Criteria">
           <sheet>
             <group>
                 <field name="level"/>
@@ -216,7 +216,7 @@
       <field name="name">Design Criteria</field>
       <field name="model">control.design.criteria</field>
       <field name="arch" type="xml">
-	      <kanban class="o_kanban_mobile">
+	      <kanban class="o_kanban_mobile" string="Design Criteria">
           <field name="name"/>
           <field name="description"/>
           <templates>
@@ -259,7 +259,7 @@
       <field name="name">Implementation Criteria</field>
       <field name="model">control.evaluation.criteria</field>
       <field name="arch" type="xml">
-        <list multi_edit="1">
+        <list multi_edit="1" string="Implementation Criteria">
           <field name="level"/>
           <field name="name" />
           <field name="description" />
@@ -270,7 +270,7 @@
       <field name="name">Implementation Criteria</field>
       <field name="model">control.evaluation.criteria</field>
       <field name="arch" type="xml">
-        <form>
+        <form string="Implementation Criteria">
           <sheet>
             <group>
                 <field name="level"/>
@@ -286,7 +286,7 @@
       <field name="name">Implementation Criteria</field>
       <field name="model">control.evaluation.criteria</field>
       <field name="arch" type="xml">
-	      <kanban class="o_kanban_mobile">
+	      <kanban class="o_kanban_mobile" string="Implementation Criteria">
           <field name="name"/>
           <field name="description"/>
           <templates>

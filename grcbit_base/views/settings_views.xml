@@ -10,7 +10,7 @@
       <field name="name">IT Environments</field>
       <field name="model">it.environment</field>
       <field name="arch" type="xml">
-        <list>
+        <list string="IT Environments">
           <field name="name"/>
           <field name="active" column_invisible="1"/>
         </list>
@@ -20,7 +20,7 @@
       <field name="name">IT Environments</field>
       <field name="model">it.environment</field>
       <field name="arch" type="xml">
-        <form>
+        <form string="IT Environments">
           <sheet>
             <group>
               <field name="name"/>
@@ -40,12 +40,12 @@
     <record id="it_components_treeview" model="ir.ui.view">
       <field name="name">IT Components</field>
       <field name="model">it.components</field>
-      <field name="arch" type="xml"><list><field name="name" required="1"/><field name="description"/></list></field>
+      <field name="arch" type="xml"><list string="IT Components"><field name="name" required="1"/><field name="description"/></list></field>
     </record>
     <record id="it_components_formview" model="ir.ui.view">
       <field name="name">IT Components</field>
       <field name="model">it.components</field>
-      <field name="arch" type="xml"><form><sheet><group><field name="name"/><field name="description"/></group><chatter/></sheet></form></field>
+      <field name="arch" type="xml"><form string="IT Components"><sheet><group><field name="name"/><field name="description"/></group><chatter/></sheet></form></field>
     </record>
 
     <!-- TCP Ports -->
@@ -58,17 +58,17 @@
     <record id="tcp_ports_treeview" model="ir.ui.view">
       <field name="name">TCP Ports</field>
       <field name="model">tcp.ports</field>
-      <field name="arch" type="xml"><list><field name="name" required="1"/><field name="description"/></list></field>
+      <field name="arch" type="xml"><list string="TCP Ports"><field name="name" required="1"/><field name="description"/></list></field>
     </record>
     <record id="tcp_ports_formview" model="ir.ui.view">
       <field name="name">TCP Ports</field>
       <field name="model">tcp.ports</field>
-      <field name="arch" type="xml"><form><sheet><group><field name="name"/><field name="description"/></group><chatter/></sheet></form></field>
+      <field name="arch" type="xml"><form string="TCP Ports"><sheet><group><field name="name"/><field name="description"/></group><chatter/></sheet></form></field>
     </record>
 
     <menuitem name="Business Processes" id="menu_business_process" parent="grcbit_base.menu_asset_management" groups="base.group_user" action="business_process_action" sequence="4"/>
-    <menuitem name="IT Component" id="menu_it_components" parent="grcbit_base.menu_asset_management" groups="base.group_user" action="it_components_action" sequence="6"/>
-    <menuitem name="TCP Port" id="menu_tcp_ports" parent="grcbit_base.menu_asset_management" groups="base.group_user" action="tcp_ports_action" sequence="7"/>
-    <menuitem name="IT Environment" id="menu_it_environment" parent="grcbit_base.menu_asset_management" groups="base.group_user" action="it_environment_action" sequence="8"/>
+    <menuitem name="IT Components" id="menu_it_components" parent="grcbit_base.menu_asset_management" groups="base.group_user" action="it_components_action" sequence="6"/>
+    <menuitem name="TCP Ports" id="menu_tcp_ports" parent="grcbit_base.menu_asset_management" groups="base.group_user" action="tcp_ports_action" sequence="7"/>
+    <menuitem name="IT Environments" id="menu_it_environment" parent="grcbit_base.menu_asset_management" groups="base.group_user" action="it_environment_action" sequence="8"/>
   </data>
 </odoo>

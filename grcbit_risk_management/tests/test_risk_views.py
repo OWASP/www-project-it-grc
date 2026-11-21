@@ -130,7 +130,7 @@ class TestRiskViews(TransactionCase):
             'issues': ('Factors', 'Factores'),
             'stakeholders': ('Interested Parties', 'Partes Interesadas'),
             'requirements': ('Security Requirements', 'Requerimientos Seguridad'),
-            'products_services': ('Products and Services', 'Productos y Servicios'),
+            'products_services': ('Products and Services', 'Productos, Servicios'),
         }
         self.env['res.lang']._activate_lang('es_ES')
         self.env['res.lang']._activate_lang('es_MX')

@@ -3,7 +3,7 @@
   <data>
     <!--   COMPLAINCE VERSION   -->
     <record id="compliance_version_action" model="ir.actions.act_window">
-      <field name="name">Compliance Version</field>
+      <field name="name">Compliance Versions</field>
       <field name="res_model">compliance.version</field>
       <field name="view_mode">kanban,list,form</field>
     </record>
@@ -11,7 +11,7 @@
       <field name="name">Compliance Version</field>
 	    <field name="model">compliance.version</field>
       <field name="arch" type="xml">
-	      <list multi_edit="1">
+	      <list multi_edit="1" string="Compliance Versions">
           <field name="name"/>
           <field name="is_applicable"/>
           <field name="description"/>
@@ -22,7 +22,7 @@
       <field name="name">Compliance Version</field>
       <field name="model">compliance.version</field>
       <field name="arch" type="xml">
-        <form>
+        <form string="Compliance Versions">
           <sheet>
             <group col="2">
               <group>
@@ -63,7 +63,7 @@
       <field name="name">Compliance Version</field>
       <field name="model">compliance.version</field>
       <field name="arch" type="xml">
-        <kanban class="o_kanban_mobile">
+        <kanban class="o_kanban_mobile" string="Compliance Versions">
           <field name="name"/>
           <field name="description"/>
           <templates>
@@ -98,7 +98,7 @@
 
     <!--   COMPLIANCE CONTROL OBJECTIVE   -->
     <record id="compliance_control_objective_action" model="ir.actions.act_window">
-      <field name="name">Compliance Requirement</field>
+      <field name="name">Compliance Requirements</field>
       <field name="res_model">compliance.control.objective</field>
       <field name="view_mode">kanban,list,form</field>
       <field name="context">{'search_default_group_by_compliance_version':1}</field>
@@ -107,7 +107,7 @@
 	    <field name="name">Compliance Requirement</field>
 	    <field name="model">compliance.control.objective</field>
       <field name="arch" type="xml">
-        <list multi_edit="1">
+        <list multi_edit="1" string="Compliance Requirements">
           <field name="compliance_version_id"/>
           <field name="name"/>
           <field name="description"/>
@@ -118,7 +118,7 @@
       <field name="name">Compliance Requirement</field>
       <field name="model">compliance.control.objective</field>
       <field name="arch" type="xml">
-        <form>
+        <form string="Compliance Requirements">
           <sheet>
 		        <group col="2">
               <group>
@@ -154,7 +154,7 @@
 	    <field name="name">Compliance Requirement</field>
       <field name="model">compliance.control.objective</field>
       <field name="arch" type="xml">
-        <kanban class="o_kanban_mobile" group_create="False" quick_create="False">
+        <kanban class="o_kanban_mobile" group_create="False" quick_create="False" string="Compliance Requirements">
           <field name="name"/>
           <field name="compliance_version_id"/>
           <templates>
@@ -262,8 +262,8 @@
 
     <!--   MENUITEMS   -->
     <!-- COMPLIANCE -->
-    <menuitem name="Compliance" id="menu_compliance" parent="grcbit_base.menu_root" sequence="6"/>
-    <menuitem name="Version" id="menu_compliance_version" parent="menu_compliance" action="compliance_version_action" sequence="2" />
-    <menuitem name="Requirement" id="menu_compliance_control_objective" parent="menu_compliance" action="compliance_control_objective_action" sequence="3" />
+    <menuitem name="Compliance Records" id="menu_compliance" parent="grcbit_base.menu_root" sequence="6"/>
+    <menuitem name="Compliance Versions" id="menu_compliance_version" parent="menu_compliance" action="compliance_version_action" sequence="2" />
+    <menuitem name="Compliance Requirements" id="menu_compliance_control_objective" parent="menu_compliance" action="compliance_control_objective_action" sequence="3" />
   </data>
 </odoo>
