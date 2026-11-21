@@ -293,7 +293,13 @@
                 </field>
               </page>
               <page name="physical_locations" string="Physical Locations">
-                <field name="physical_location_ids" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}"/>
+                <field name="physical_location_ids" options="{'create': False}">
+                  <list>
+                    <field name="name" string="Physical Location"/>
+                    <field name="description"/>
+                    <button name="action_open_details" type="object" icon="fa-external-link" string="Open Physical Location"/>
+                  </list>
+                </field>
               </page>
               <page name="security_requirement" string="Security Requirement">
                 <field name="data_inventory_security_requirement_ids">

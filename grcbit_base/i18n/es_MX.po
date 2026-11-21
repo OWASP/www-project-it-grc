@@ -4588,8 +4588,14 @@ msgstr ""
 
 #. module: grcbit_base
 #: model:ir.model,name:grcbit_base.model_physical_location
+#: model_terms:ir.ui.view,arch_db:grcbit_base.data_inventory_form
 msgid "Physical Location"
 msgstr "Ubicación Física"
+
+#. module: grcbit_base
+#: model_terms:ir.ui.view,arch_db:grcbit_base.data_inventory_form
+msgid "Open Physical Location"
+msgstr "Abrir Ubicación Física"
 
 #. module: grcbit_base
 #: model:ir.actions.act_window,name:grcbit_base.physical_location_action

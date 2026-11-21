@@ -139,6 +139,10 @@ class PhysicalLocation(models.Model):
         'The physical location name already exists.',
     )
 
+    def action_open_details(self):
+        self.ensure_one()
+        return _open_related_record(self)
+
 
 class BusinessProcess(models.Model):
     _name = 'business.process'
