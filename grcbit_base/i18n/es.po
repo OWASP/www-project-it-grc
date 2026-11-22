@@ -686,8 +686,8 @@ msgstr "Módulos GRC"
 
 #. module: grcbit_base
 #: model:ir.ui.menu,name:grcbit_base.menu_asset_management
-msgid "Asset Registers"
-msgstr "Registros Activos"
+msgid "Asset Management"
+msgstr "Gestión de Activos"
 
 #. module: grcbit_base
 #: model:ir.ui.menu,name:grcbit_base.menu_data_classification

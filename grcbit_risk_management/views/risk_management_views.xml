@@ -635,10 +635,11 @@
                 <field name="profile_id"/>
                 <field name="owner_id"/>
                 <field name="legacy_owner_login" invisible="not legacy_owner_login"/>
-                <field name="target"/>
-                <field name="target_date"/>
-                <field name="indicator"/>
-                <field name="status"/>
+                <field name="is_isms_objective"/>
+                <field name="target" invisible="not is_isms_objective"/>
+                <field name="target_date" invisible="not is_isms_objective"/>
+                <field name="indicator" invisible="not is_isms_objective"/>
+                <field name="status" invisible="not is_isms_objective"/>
             </group>
             <chatter/>
           </sheet>
@@ -796,8 +797,7 @@
         <form><sheet>
           <field name="active" invisible="1"/>
           <group><group><field name="name"/><field name="profile_id"/><field name="issue_type"/><field name="category"/></group>
-            <group><field name="relevance"/></group></group>
-          <group><field name="description"/></group>
+            <group><field name="description"/></group></group>
         </sheet></form>
       </field>
     </record>
@@ -808,7 +808,7 @@
         <form><sheet>
           <field name="active" invisible="1"/>
           <group><group><field name="name"/><field name="profile_id"/><field name="stakeholder_type"/></group>
-            <group><field name="influence"/></group></group>
+            <group><field name="influence"/><field name="impact"/></group></group>
           <group><field name="needs_expectations"/></group>
         </sheet></form>
       </field>
@@ -821,8 +821,7 @@
           <field name="active" invisible="1"/>
           <group><group><field name="name"/><field name="profile_id"/><field name="requirement_type"/>
             <field name="stakeholder_id" domain="[('profile_id', '=', profile_id)]"/></group>
-            <group><field name="status"/></group></group>
-          <group><field name="description"/></group>
+            <group><field name="description"/></group></group>
         </sheet></form>
       </field>
     </record>
@@ -888,21 +887,20 @@
                   <list editable="bottom" open_form_view="1">
                     <field name="sequence" widget="handle"/>
                     <field name="name"/><field name="issue_type"/><field name="category" required="1"/>
-                    <field name="relevance"/>
                   </list>
                   <form><group><group>
                     <field name="name"/><field name="issue_type"/><field name="category" required="1"/>
-                  </group><group><field name="relevance"/></group></group>
+                  </group></group>
                     <group><field name="description"/></group></form>
                 </field>
               </page>
               <page name="stakeholders" string="Interested Parties">
                 <field name="stakeholder_ids">
                   <list editable="bottom" open_form_view="1">
-                    <field name="name"/><field name="stakeholder_type"/><field name="influence"/>
+                    <field name="name"/><field name="stakeholder_type"/><field name="influence"/><field name="impact"/>
                   </list>
                   <form><group><group><field name="name"/><field name="stakeholder_type"/></group>
-                    <group><field name="influence"/></group></group>
+                    <group><field name="influence"/><field name="impact"/></group></group>
                     <group><field name="needs_expectations"/></group></form>
                 </field>
               </page>
@@ -911,11 +909,10 @@
                   <list editable="bottom" open_form_view="1">
                     <field name="name"/><field name="requirement_type"/>
                     <field name="stakeholder_id" domain="[('profile_id', '=', parent.id)]"/>
-                    <field name="status"/>
                   </list>
                   <form><group><group><field name="name"/><field name="requirement_type"/>
                     <field name="stakeholder_id" domain="[('profile_id', '=', parent.id)]"/>
-                    </group><group><field name="status"/></group></group>
+                    </group></group>
                     <group><field name="description"/></group></form>
                 </field>
               </page>
@@ -928,8 +925,11 @@
                   <form><group>
                     <field name="objective_name" required="1"/><field name="objective_description"/>
                     <field name="owner_id"/><field name="legacy_owner_login" invisible="not legacy_owner_login"/>
-                    <field name="target"/><field name="target_date"/>
-                    <field name="indicator"/><field name="status"/>
+                    <field name="is_isms_objective"/>
+                    <field name="target" invisible="not is_isms_objective"/>
+                    <field name="target_date" invisible="not is_isms_objective"/>
+                    <field name="indicator" invisible="not is_isms_objective"/>
+                    <field name="status" invisible="not is_isms_objective"/>
                   </group></form>
                 </field>
               </page>
@@ -937,11 +937,9 @@
                 <field name="product_service_ids">
                   <list editable="bottom" open_form_view="1">
                     <field name="name"/><field name="type_product_service"/>
-                    <field name="criticality"/>
                   </list>
                   <form><group>
                     <field name="name"/><field name="type_product_service"/><field name="description"/>
-                    <field name="criticality"/><field name="dependencies"/>
                   </group></form>
                 </field>
               </page>
@@ -953,7 +951,6 @@
                     <field name="likelihood" widget="risk_level_many2one" class="risk_level_badge" decoration-success="likelihood_value == 1" decoration-primary="likelihood_value == 2" decoration-info="likelihood_value == 3" decoration-warning="likelihood_value == 4" decoration-danger="likelihood_value == 5"/>
                     <field name="impact" widget="risk_level_many2one" class="risk_level_badge" decoration-success="impact_value == 1" decoration-primary="impact_value == 2" decoration-info="impact_value == 3" decoration-warning="impact_value == 4" decoration-danger="impact_value == 5"/>
                     <field name="risk_level" widget="badge" class="risk_level_badge" decoration-success="risk_level_value == 1" decoration-primary="risk_level_value == 2" decoration-info="risk_level_value == 3" decoration-warning="risk_level_value == 4" decoration-danger="risk_level_value == 5"/><field name="treatment_option"/>
-                    <field name="acceptance_justification" invisible="treatment_option != 'accept'" required="treatment_option == 'accept'"/>
                   </list>
                   <form><group><group string="Identification">
                     <field name="risk_name" required="1"/><field name="owner_id"/>
@@ -968,7 +965,7 @@
                     <field name="risk_level" readonly="1" widget="badge" class="risk_level_badge" decoration-success="risk_level_value == 1" decoration-primary="risk_level_value == 2" decoration-info="risk_level_value == 3" decoration-warning="risk_level_value == 4" decoration-danger="risk_level_value == 5"/>
                     <div class="alert alert-warning" invisible="not likelihood or not impact or risk_level">No active combination exists in the inherent risk matrix.</div>
                     <field name="treatment_option"/>
-                    <field name="acceptance_justification" invisible="treatment_option != 'accept'" required="treatment_option == 'accept'"/><field name="review_date"/>
+                    <field name="review_date"/>
                   </group></group>
                     <group string="Description"><field name="risk_description"/><field name="risk_consequence"/><field name="existing_controls"/><field name="treatment_plan"/></group></form>
                 </field>

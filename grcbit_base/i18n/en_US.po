@@ -507,8 +507,8 @@ msgstr "GRC Modules"
 
 #. module: grcbit_base
 #: model:ir.ui.menu,name:grcbit_base.menu_asset_management
-msgid "Asset Registers"
-msgstr "Asset Registers"
+msgid "Asset Management"
+msgstr "Asset Management"
 
 #. module: grcbit_base
 #: model:ir.ui.menu,name:grcbit_base.menu_data_classification

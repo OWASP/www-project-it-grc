@@ -117,8 +117,15 @@ class TestOrganizationalContext(TransactionCase):
             ('organizational.issue', 'impact'),
             ('organizational.stakeholder', 'communication'),
             ('organizational.requirement', 'justification'),
+            ('organizational.issue', 'relevance'),
+            ('organizational.requirement', 'status'),
+            ('company.product.service', 'criticality'),
+            ('company.product.service', 'dependencies'),
         ):
             self.assertNotIn(field, self.env[model]._fields)
+        self.assertEqual(self.env['organizational.stakeholder']._fields['impact'].selection,
+                         self.env['organizational.stakeholder']._fields['influence'].selection)
+        self.assertIn('is_isms_objective', self.env['company.objective']._fields)
         for lang in ('es_ES', 'es_MX'):
             self.env['res.lang']._activate_lang(lang)
         self.env['ir.module.module']._get('grcbit_risk_management')._update_translations(
@@ -137,6 +144,16 @@ class TestOrganizationalContext(TransactionCase):
             self.assertEqual(profile_fields['name']['string'], name)
             self.assertEqual(profile_fields['review_date']['string'], review)
             self.assertEqual(dict(profile_fields['state']['selection'])['approved'], state)
+            self.assertEqual(
+                self.env['organizational.stakeholder'].with_context(lang=lang)
+                .fields_get(['impact'])['impact']['string'],
+                'Impact' if lang == 'en_US' else 'Impacto',
+            )
+            self.assertEqual(
+                self.env['company.objective'].with_context(lang=lang)
+                .fields_get(['is_isms_objective'])['is_isms_objective']['string'],
+                'ISMS Objective' if lang == 'en_US' else 'Objetivo SGSI',
+            )
             category = self.env.ref('grcbit_risk_management.issue_category_governance').with_context(lang=lang)
             self.assertEqual(category.name, 'Governance and Organization' if lang == 'en_US'
                              else 'Gobierno y organización')
@@ -169,12 +186,19 @@ class TestOrganizationalContext(TransactionCase):
             risk_arch = etree.fromstring(self.env.ref('grcbit_risk_management.' + view_name).arch_db)
             self.assertFalse(risk_arch.xpath("//field[@name='legacy_residual_risk']"))
             fields = risk_arch.xpath("//field[@name='acceptance_justification']")
-            self.assertEqual(len(fields), 2 if view_name == 'organizational_profile_form' else 1)
+            self.assertEqual(len(fields), 0 if view_name == 'organizational_profile_form' else 1)
             for field in fields:
                 self.assertEqual(field.get('invisible'), "treatment_option != 'accept'")
                 self.assertEqual(field.get('required'), "treatment_option == 'accept'")
             self.assertEqual(risk_arch.xpath("//field[@name='risk_level' and @readonly='1']")[0].get('readonly'), '1')
         self.assertNotIn('legacy_residual_risk', self.env['company.risk']._fields)
+        profile_arch = etree.fromstring(self.env.ref('grcbit_risk_management.organizational_profile_form').arch_db)
+        for field_name in ('target', 'target_date', 'indicator', 'status'):
+            objective_field = profile_arch.xpath(
+                "//page[@name='objectives']//form//field[@name='%s']" % field_name,
+            )
+            self.assertEqual(len(objective_field), 1)
+            self.assertEqual(objective_field[0].get('invisible'), 'not is_isms_objective')
 
     def test_accepting_risk_requires_justification(self):
         Risk = self.env['company.risk']
@@ -194,13 +218,8 @@ class TestOrganizationalContext(TransactionCase):
             risk.write({'acceptance_justification': '  '})
         risk.write({'treatment_option': 'transfer', 'acceptance_justification': False})
         self.assertFalse(risk.acceptance_justification)
-        with Form(self.env['organizational.profile'], view='grcbit_risk_management.organizational_profile_form') as form:
-            form.name = 'Profile with accepted risk'
-            with form.risk_ids.new() as accepted:
-                accepted.risk_name = 'Accepted risk'
-                accepted.treatment_option = 'accept'
-                accepted.acceptance_justification = 'Risk within tolerance'
-        self.assertEqual(form.record.risk_ids.acceptance_justification, 'Risk within tolerance')
+        profile_arch = etree.fromstring(self.env.ref('grcbit_risk_management.organizational_profile_form').arch_db)
+        self.assertFalse(profile_arch.xpath("//field[@name='acceptance_justification']"))
 
     def test_configurable_issue_category_and_employee_owners(self):
         category = self.env['organizational.issue.category'].create({'name': 'Custom category'})

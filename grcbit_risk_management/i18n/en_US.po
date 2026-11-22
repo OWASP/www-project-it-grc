@@ -1106,8 +1106,8 @@ msgstr "CVEs"
 
 #. module: grcbit_risk_management
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_metric
-msgid "Risk Management Modules"
-msgstr "Risk Management Modules"
+msgid "Risk Management"
+msgstr "Risk Management"
 
 #. module: grcbit_risk_management
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_context
