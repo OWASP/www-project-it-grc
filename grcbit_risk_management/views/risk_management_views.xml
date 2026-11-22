@@ -919,24 +919,21 @@
               <page name="objectives" string="Objectives">
                 <field name="objective_ids">
                   <list editable="bottom" open_form_view="1">
-                    <field name="objective_name" required="1"/><field name="owner_id"/>
-                    <field name="target_date"/><field name="status"/>
+                    <field name="objective_name" required="1"/><field name="objective_description"/><field name="owner_id"/>
                   </list>
                   <form><group>
                     <field name="objective_name" required="1"/><field name="objective_description"/>
                     <field name="owner_id"/><field name="legacy_owner_login" invisible="not legacy_owner_login"/>
                     <field name="is_isms_objective"/>
                     <field name="target" invisible="not is_isms_objective"/>
-                    <field name="target_date" invisible="not is_isms_objective"/>
                     <field name="indicator" invisible="not is_isms_objective"/>
-                    <field name="status" invisible="not is_isms_objective"/>
                   </group></form>
                 </field>
               </page>
               <page name="products_services" string="Products and Services">
                 <field name="product_service_ids">
                   <list editable="bottom" open_form_view="1">
-                    <field name="name"/><field name="type_product_service"/>
+                    <field name="name"/><field name="type_product_service"/><field name="description"/>
                   </list>
                   <form><group>
                     <field name="name"/><field name="type_product_service"/><field name="description"/>
