@@ -33,7 +33,6 @@
                             <group>
                                 <field name="company_id" groups="base.group_multi_company"/>
                                 <field name="it_environment_id" options="{'no_create': True}"/>
-                                <field name="user_qty"/>
                             </group>
                         </group>
                         <group>
@@ -76,7 +75,18 @@
                                 <field name="application_ids" widget="many2many_tags"/>
                             </page>
                             <page name="agents" string="AI Agents">
-                                <field name="agent_ids" widget="many2many_tags"/>
+                                <field name="agent_line_ids">
+                                    <list editable="bottom" open_form_view="1">
+                                        <field name="ai_agent_id" options="{'no_create': True}"/>
+                                        <field name="function"/>
+                                    </list>
+                                    <form>
+                                        <group>
+                                            <field name="ai_agent_id" options="{'no_create': True}"/>
+                                            <field name="function"/>
+                                        </group>
+                                    </form>
+                                </field>
                             </page>
                             <page name="knowledge" string="Knowledge Sources">
                                 <field name="knowledge_source_ids" widget="many2many_tags"/>
@@ -111,8 +121,7 @@
             <field name="arch" type="xml">
                 <list string="AI Applications">
                     <field name="name"/>
-                    <field name="company_id" groups="base.group_multi_company"/>
-                    <field name="owner_id"/>
+                    <field name="application_type"/>
                     <field name="status" widget="badge"/>
                 </list>
             </field>
@@ -123,39 +132,76 @@
             <field name="arch" type="xml">
                 <form string="AI Applications">
                     <sheet><div class="o_grcbit_ai_full_width"/>
-                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
-                    <field name="active" invisible="1"/>
                         <div class="oe_title"><h1><field name="name"/></h1></div>
                         <group>
                             <group>
-                                <field name="owner_id"/>
                                 <field name="status"/>
+                                <field name="application_type"/>
+                                <field name="application_type_description" invisible="application_type != 'other'" required="application_type == 'other'"/>
+                                <field name="interaction_mode"/>
                             </group>
                             <group>
-                                <field name="company_id" groups="base.group_multi_company"/>
+                                <field name="user_scope"/>
+                                <field name="estimated_user_count"/>
+                                <field name="access_channel"/>
+                                <field name="base_url" widget="url"/>
                             </group>
                         </group>
-                        <group><field name="description" string="Description"/></group>
-                        <group><field name="purpose" string="Purpose"/></group>
+                        <group><field name="description"/></group>
                         <notebook>
-                            <page name="processes" string="Business Processes">
-                                <field name="business_process_line_ids">
-                                    <list editable="bottom" open_form_view="1">
-                                        <field name="business_process_id"/>
-                                        <field name="use_cases"/>
-                                    </list>
-                                    <form>
-                                        <group>
-                                            <field name="business_process_id"/>
-                                            <field name="use_cases" string="Use Cases"/>
-                                        </group>
-                                    </form>
-                                </field>
+                            <page name="access" string="Access and Authentication">
+                                <group>
+                                    <group>
+                                        <field name="public_access"/>
+                                        <field name="anonymous_access"/>
+                                        <field name="authentication_type"/>
+                                    </group>
+                                    <group>
+                                        <field name="sso_enabled"/>
+                                        <field name="mfa_enabled"/>
+                                        <field name="role_based_access_enabled"/>
+                                        <field name="user_authorization_enforced"/>
+                                    </group>
+                                </group>
                             </page>
-                            <page name="knowledge" string="Knowledge Sources">
-                                <field name="knowledge_source_ids" widget="many2many_tags"/>
+                            <page name="transparency" string="Transparency and Interaction">
+                                <group>
+                                    <field name="ai_disclosure_enabled"/>
+                                    <field name="output_review_supported"/>
+                                    <field name="user_feedback_enabled"/>
+                                    <field name="appeal_or_correction_enabled"/>
+                                    <field name="source_citations_displayed"/>
+                                    <field name="confidence_displayed"/>
+                                </group>
+                            </page>
+                            <page name="input_output" string="Input and Output">
+                                <group>
+                                    <field name="file_upload_enabled"/>
+                                    <field name="supported_file_types" invisible="not file_upload_enabled"/>
+                                    <field name="voice_input_enabled"/>
+                                    <field name="image_input_enabled"/>
+                                    <field name="generated_content_download_enabled"/>
+                                </group>
+                            </page>
+                            <page name="history" string="Conversation History">
+                                <group>
+                                    <field name="conversation_history_enabled"/>
+                                    <field name="conversation_retention_days" invisible="not conversation_history_enabled"/>
+                                    <field name="user_can_delete_history" invisible="not conversation_history_enabled"/>
+                                </group>
+                            </page>
+                            <page name="controls" string="Application Controls">
+                                <group>
+                                    <field name="input_validation_enabled"/>
+                                    <field name="input_filtering_enabled"/>
+                                    <field name="output_filtering_enabled"/>
+                                    <field name="rate_limiting_enabled"/>
+                                    <field name="session_timeout_enabled"/>
+                                    <field name="audit_logging_enabled"/>
+                                </group>
                             </page>
                         </notebook>
+                        <group><field name="notes"/></group>
                     </sheet>
                     <chatter/>
                 </form>
@@ -190,7 +236,7 @@
                             </group>
                             <group>
                                 <field name="active" invisible="1"/>
-                                <field name="description"/>
+                                <field name="description" string="Description"/>
                             </group>
                         </group>
                         <group><field name="notes"/></group>

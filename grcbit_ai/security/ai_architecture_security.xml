@@ -10,19 +10,13 @@
         <record id="rule_ai_system_it_inventory_company" model="ir.rule">
             <field name="name">AI System IT Inventory: company isolation</field>
             <field name="model_id" ref="model_ai_system_it_inventory"/>
-            <field name="domain_force">[("company_id", "in", company_ids)]</field>
+            <field name="domain_force">[("system_id.company_id", "in", company_ids)]</field>
             <field name="groups" eval="[(4, ref('group_ai')), (4, ref('group_ai_admin'))]"/>
         </record>
-        <record id="rule_ai_application_company" model="ir.rule">
-            <field name="name">AI Application: company isolation</field>
-            <field name="model_id" ref="model_ai_application"/>
-            <field name="domain_force">[("company_id", "in", company_ids)]</field>
-            <field name="groups" eval="[(4, ref('group_ai')), (4, ref('group_ai_admin'))]"/>
-        </record>
-        <record id="rule_ai_application_business_process_company" model="ir.rule">
-            <field name="name">AI Application Business Process: company isolation</field>
-            <field name="model_id" ref="model_ai_application_business_process"/>
-            <field name="domain_force">[("company_id", "in", company_ids)]</field>
+        <record id="rule_ai_system_agent_company" model="ir.rule">
+            <field name="name">AI System Agent: company isolation</field>
+            <field name="model_id" ref="model_ai_system_agent"/>
+            <field name="domain_force">[("system_id.company_id", "in", company_ids)]</field>
             <field name="groups" eval="[(4, ref('group_ai')), (4, ref('group_ai_admin'))]"/>
         </record>
         <record id="rule_ai_knowledge_source_company" model="ir.rule">

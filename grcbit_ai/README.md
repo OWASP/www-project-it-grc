@@ -10,6 +10,12 @@ sources. IT inventory links have their own descriptions. Agents retain their
 integrations and model associations; MCP scans retain their operational server,
 tool and finding relationships.
 
+Upgrading to 19.0.1.12.0 preserves system-agent links as rows with an optional
+function. Applications are shared across companies and now use the application
+governance fields. Previously archived applications become retired; the former
+application owner, purpose, business-process and knowledge-source fields and
+system user quantity are no longer available.
+
 Upgrading to 19.0.1.11.0 preserves existing AI System IT inventory links as
 description-bearing rows. The vendor, criticality and direct system associations
 with hosts, integrations, models, MCP assets and legacy applications are no
