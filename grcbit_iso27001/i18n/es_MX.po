@@ -752,7 +752,6 @@ msgstr "KPI SGSI"
 msgid "ISMS Scope"
 msgstr "Alcance SGSI"
 
-
 #. module: grcbit_iso27001
 #: model:ir.ui.menu,name:grcbit_iso27001.menu_control_attribute
 msgid "ISMS Modules"
@@ -876,12 +875,6 @@ msgid "Activity Type Icon"
 msgstr "Icono Tipo Actividad"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_organizational_profile__it_asset_ids
-msgctxt "field-label-6"
-msgid "Activos de TI"
-msgstr "Activos TI"
-
-#. module: grcbit_iso27001
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_data_inventory__owner
 msgctxt "field-label-7"
 msgid "Asset Owner"
@@ -979,12 +972,6 @@ msgstr "Fecha Creación"
 msgctxt "field-label-18"
 msgid "Cybersecurity Concept"
 msgstr "Concepto Ciberseguridad"
-
-#. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_organizational_profile__data_inventory_ids
-msgctxt "field-label-19"
-msgid "Datos e información"
-msgstr "Datos E Información"
 
 #. module: grcbit_iso27001
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__description
@@ -1274,12 +1261,6 @@ msgid "Physical Locations"
 msgstr "Ubicaciones Físicas"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_organizational_profile__process_ids
-msgctxt "field-label-55"
-msgid "Procesos"
-msgstr "Procesos"
-
-#. module: grcbit_iso27001
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__profile_id
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_raci__profile_id
 msgctxt "field-label-56"
@@ -1369,12 +1350,6 @@ msgid "Target"
 msgstr "Meta"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_organizational_profile__third_party_ids
-msgctxt "field-label-69"
-msgid "Terceros / vendors"
-msgstr "Terceros / Vendors"
-
-#. module: grcbit_iso27001
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__website_message_ids
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__website_message_ids
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__website_message_ids
@@ -1382,3 +1357,27 @@ msgstr "Terceros / Vendors"
 msgctxt "field-label-70"
 msgid "Website Messages"
 msgstr "Mensajes Sitio Web"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_organizational_profile__it_asset_ids
+msgctxt "field-label-iso-scope-0"
+msgid "IT Assets"
+msgstr "Activos TI"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_organizational_profile__process_ids
+msgctxt "field-label-iso-scope-1"
+msgid "Business Processes"
+msgstr "Procesos"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_organizational_profile__third_party_ids
+msgctxt "field-label-iso-scope-2"
+msgid "Third Parties / Vendors"
+msgstr "Terceros / Proveedores"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_organizational_profile__data_inventory_ids
+msgctxt "field-label-iso-scope-3"
+msgid "Data and Information"
+msgstr "Datos Información"

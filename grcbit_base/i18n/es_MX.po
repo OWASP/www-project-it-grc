@@ -4693,6 +4693,18 @@ msgid "Previous Contact"
 msgstr "Contacto Anterior"
 
 #. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_physical_location__physical_location_id
+msgctxt "inventory-location-field"
+msgid "Physical Location"
+msgstr "Ubicación Física"
+
+#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_physical_location__description
+msgctxt "inventory-location-description"
+msgid "Description"
+msgstr "Descripción"
+
+#. module: grcbit_base
 #: model:ir.model.fields,field_description:grcbit_base.field_business_process__process_name
 msgctxt "field-label-47"
 msgid "Process Name"

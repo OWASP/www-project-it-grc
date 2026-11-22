@@ -1,6 +1,7 @@
 from lxml import etree
 
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo import fields
 from odoo.tests import Form, TransactionCase
 from odoo.tests.common import new_test_user
 
@@ -99,6 +100,53 @@ class TestOrganizationalContext(TransactionCase):
         self.assertFalse(profile.approved_by_id)
         self.assertFalse(profile.approved_date)
 
+    def test_approval_date_on_direct_state_transition(self):
+        first, second = self.env['organizational.profile'].create([
+            {'name': 'First'}, {'name': 'Second', 'state': 'approved'},
+        ])
+        self.assertEqual(second.approved_date, fields.Date.context_today(second))
+        second.approved_date = '2020-01-01'
+        (first | second).write({'state': 'approved'})
+        self.assertEqual(first.approved_date, fields.Date.context_today(first))
+        self.assertEqual(str(second.approved_date), '2020-01-01')
+        arch = etree.fromstring(self.env.ref('grcbit_risk_management.organizational_profile_form').arch_db)
+        self.assertEqual(arch.xpath("//field[@name='approved_date']/@readonly"), ['1'])
+
+    def test_removed_context_fields_and_language(self):
+        for model, field in (
+            ('organizational.issue', 'impact'),
+            ('organizational.stakeholder', 'communication'),
+            ('organizational.requirement', 'justification'),
+        ):
+            self.assertNotIn(field, self.env[model]._fields)
+        for lang in ('es_ES', 'es_MX'):
+            self.env['res.lang']._activate_lang(lang)
+        self.env['ir.module.module']._get('grcbit_risk_management')._update_translations(
+            ['es_ES', 'es_MX'], overwrite=True,
+        )
+        for lang, name, kind, review, state in (
+            ('en_US', 'Name', 'Factor Type', 'Review Date', 'Approved'),
+            ('es_ES', 'Nombre', 'Tipo Factor', 'Fecha Revisión', 'Aprobado'),
+            ('es_MX', 'Nombre', 'Tipo Factor', 'Fecha Revisión', 'Aprobado'),
+        ):
+            self.assertEqual(self.env['organizational.issue'].with_context(lang=lang)
+                             .fields_get(['issue_type'])['issue_type']['string'], kind)
+            profile_fields = self.env['organizational.profile'].with_context(lang=lang).fields_get(
+                ['name', 'review_date', 'state'],
+            )
+            self.assertEqual(profile_fields['name']['string'], name)
+            self.assertEqual(profile_fields['review_date']['string'], review)
+            self.assertEqual(dict(profile_fields['state']['selection'])['approved'], state)
+            category = self.env.ref('grcbit_risk_management.issue_category_governance').with_context(lang=lang)
+            self.assertEqual(category.name, 'Governance and Organization' if lang == 'en_US'
+                             else 'Gobierno y organización')
+            message = ('The next review date cannot be earlier than the review date.' if lang == 'en_US'
+                       else 'La próxima revisión no puede ser anterior a la fecha de revisión.')
+            with self.assertRaisesRegex(ValidationError, message), self.cr.savepoint():
+                self.env['organizational.profile'].with_context(lang=lang).create({
+                    'name': 'Invalid dates', 'review_date': '2026-03-02',
+                    'next_review_date': '2026-03-01',
+                })
     def test_approval_requires_employee(self):
         user = new_test_user(
             self.env, login='no_employee_approver',

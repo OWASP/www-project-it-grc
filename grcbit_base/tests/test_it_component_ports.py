@@ -205,23 +205,61 @@ class TestItComponentPorts(TransactionCase):
             arch.xpath("//page[@name='third_party']/following-sibling::page[1]/@name"),
             ['physical_locations'],
         )
-        list_view = arch.xpath("//page[@name='physical_locations']/field[@name='physical_location_ids']/list")[0]
-        self.assertEqual(list_view.xpath("./field/@name"), ['name', 'description'])
-        self.assertEqual(list_view.xpath("./field[@name='name']/@string"), ['Physical Location'])
-        self.assertIn("'create': False", list_view.getparent().get('options'))
+        list_view = arch.xpath("//page[@name='physical_locations']/field[@name='data_inventory_physical_location_ids']/list")[0]
+        self.assertEqual(list_view.xpath("./field/@name"), ['physical_location_id', 'description'])
         self.assertEqual(
-            list_view.xpath("./button[@type='object']/@name"), ['action_open_details'],
+            list_view.xpath("./button[@type='object']/@name"), ['action_open_related_record'],
         )
-        action = location.action_open_details()
+        link = asset.data_inventory_physical_location_ids
+        link.description = 'Relationship description'
+        self.assertEqual(location.description, 'Office')
+        action = link.action_open_related_record()
         self.assertEqual(action['res_model'], 'physical.location')
         self.assertEqual(action['res_id'], location.id)
         self.assertEqual(action['views'], [(False, 'form')])
         self.assertEqual(action['target'], 'current')
         second = self.env['physical.location'].create({'name': 'Second site', 'description': 'Site'})
         asset.write({'physical_location_ids': [(4, second.id)]})
+        self.assertEqual(set(asset.data_inventory_physical_location_ids.mapped('physical_location_id').ids),
+                         {location.id, second.id})
         asset.write({'physical_location_ids': [(3, second.id)]})
         self.assertEqual(asset.physical_location_ids, location)
+        self.assertEqual(asset.data_inventory_physical_location_ids.description, 'Relationship description')
         self.assertTrue(second.exists())
+        second_asset = self.env['data.inventory'].create({
+            'name': 'Second data asset', 'description': 'Data',
+            'data_classification_id': self.env.ref('grcbit_base.data_classification_public').id,
+        })
+        second_link = self.env['data.inventory.physical.location'].create({
+            'data_inventory_id': second_asset.id, 'physical_location_id': location.id,
+            'description': 'Other relationship',
+        })
+        self.assertEqual(second_asset.physical_location_ids, location)
+        self.assertEqual(link.description, 'Relationship description')
+        second_link.unlink()
+        self.assertFalse(second_asset.physical_location_ids)
+        self.assertTrue(location.exists())
+
+    def test_edit_physical_location_relationship_from_asset_form(self):
+        location, other = self.env['physical.location'].create([
+            {'name': 'Relationship site', 'description': 'Shared location'},
+            {'name': 'Replacement site', 'description': 'Replacement location'},
+        ])
+        asset = self.env['data.inventory'].create({
+            'name': 'Relationship asset', 'description': 'Data',
+            'data_classification_id': self.env.ref('grcbit_base.data_classification_public').id,
+        })
+        with Form(asset, view='grcbit_base.data_inventory_form') as form:
+            with form.data_inventory_physical_location_ids.new() as association:
+                association.physical_location_id = location
+                association.description = 'Per asset description'
+        self.assertEqual(asset.physical_location_ids, location)
+        link = asset.data_inventory_physical_location_ids
+        self.assertEqual(link.description, 'Per asset description')
+        link.physical_location_id = other
+        self.assertEqual(asset.physical_location_ids, other)
+        self.assertTrue(location.exists())
+        self.assertEqual(link.description, 'Per asset description')
 
     def test_data_inventory_physical_location_labels_are_translated(self):
         for lang in ('es_ES', 'es_MX'):
@@ -233,8 +271,9 @@ class TestItComponentPorts(TransactionCase):
             view = self.env.ref('grcbit_base.data_inventory_form').with_context(lang=lang)
             arch = etree.fromstring(view.arch_db)
             self.assertEqual(
-                arch.xpath("//page[@name='physical_locations']//field[@name='name']/@string"),
-                ['Ubicación Física'],
+                self.env['data.inventory.physical.location'].with_context(lang=lang)
+                    .fields_get(['physical_location_id'])['physical_location_id']['string'],
+                'Ubicación Física',
             )
             self.assertEqual(
                 arch.xpath("//page[@name='physical_locations']//button/@string"),

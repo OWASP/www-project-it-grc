@@ -27,6 +27,14 @@ class TestIsmsProfile(TransactionCase):
             self.env['organizational.profile']._fields['physical_location_ids'].relation,
             'org_profile_physical_location_rel',
         )
+        for lang in ('es_ES', 'es_MX'):
+            self.env['res.lang']._activate_lang(lang)
+        self.env['ir.module.module']._get('grcbit_iso27001')._update_translations(
+            ['es_ES', 'es_MX'], overwrite=True,
+        )
+        for lang, label in (('en_US', 'IT Assets'), ('es_ES', 'Activos TI'), ('es_MX', 'Activos TI')):
+            fields = profile.with_context(lang=lang).fields_get(['it_asset_ids'])
+            self.assertEqual(fields['it_asset_ids']['string'], label)
 
     def test_kpi_periodicity_choices(self):
         profile = self.env['organizational.profile'].create({'name': 'KPI scope'})

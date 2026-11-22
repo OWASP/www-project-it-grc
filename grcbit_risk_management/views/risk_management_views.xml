@@ -730,7 +730,7 @@
                 <field name="likelihood" widget="risk_level_many2one" class="risk_level_badge" decoration-success="likelihood_value == 1" decoration-primary="likelihood_value == 2" decoration-info="likelihood_value == 3" decoration-warning="likelihood_value == 4" decoration-danger="likelihood_value == 5"/>
                 <field name="impact" widget="risk_level_many2one" class="risk_level_badge" decoration-success="impact_value == 1" decoration-primary="impact_value == 2" decoration-info="impact_value == 3" decoration-warning="impact_value == 4" decoration-danger="impact_value == 5"/>
                 <field name="risk_level" readonly="1" widget="badge" class="risk_level_badge" decoration-success="risk_level_value == 1" decoration-primary="risk_level_value == 2" decoration-info="risk_level_value == 3" decoration-warning="risk_level_value == 4" decoration-danger="risk_level_value == 5"/>
-                <div class="alert alert-warning" invisible="not likelihood or not impact or risk_level">No existe una combinación activa en la matriz de riesgo inherente.</div>
+                <div class="alert alert-warning" invisible="not likelihood or not impact or risk_level">No active combination exists in the inherent risk matrix.</div>
                 <field name="treatment_option"/>
                 <field name="acceptance_justification" invisible="treatment_option != 'accept'" required="treatment_option == 'accept'"/>
                 <field name="review_date"/>
@@ -797,7 +797,7 @@
           <field name="active" invisible="1"/>
           <group><group><field name="name"/><field name="profile_id"/><field name="issue_type"/><field name="category"/></group>
             <group><field name="relevance"/></group></group>
-          <group><field name="description"/><field name="impact"/></group>
+          <group><field name="description"/></group>
         </sheet></form>
       </field>
     </record>
@@ -809,7 +809,7 @@
           <field name="active" invisible="1"/>
           <group><group><field name="name"/><field name="profile_id"/><field name="stakeholder_type"/></group>
             <group><field name="influence"/></group></group>
-          <group><field name="needs_expectations"/><field name="communication"/></group>
+          <group><field name="needs_expectations"/></group>
         </sheet></form>
       </field>
     </record>
@@ -822,7 +822,7 @@
           <group><group><field name="name"/><field name="profile_id"/><field name="requirement_type"/>
             <field name="stakeholder_id" domain="[('profile_id', '=', profile_id)]"/></group>
             <group><field name="status"/></group></group>
-          <group><field name="description"/><field name="justification"/></group>
+          <group><field name="description"/></group>
         </sheet></form>
       </field>
     </record>
@@ -851,10 +851,10 @@
       <field name="arch" type="xml">
         <form string="Organizational Profiles">
           <header>
-            <button name="action_submit_review" type="object" string="Enviar a revisión" invisible="state != 'draft'" class="btn-primary"/>
-            <button name="action_approve" type="object" string="Aprobar" invisible="state != 'review'" class="btn-primary"/>
-            <button name="action_reset_draft" type="object" string="Volver a borrador" invisible="state == 'draft'"/>
-            <button name="action_obsolete" type="object" string="Marcar obsoleto" invisible="state == 'obsolete'"/>
+            <button name="action_submit_review" type="object" string="Submit for Review" invisible="state != 'draft'" class="btn-primary"/>
+            <button name="action_approve" type="object" string="Approve" invisible="state != 'review'" class="btn-primary"/>
+            <button name="action_reset_draft" type="object" string="Reset to Draft" invisible="state == 'draft'"/>
+            <button name="action_obsolete" type="object" string="Mark Obsolete" invisible="state == 'obsolete'"/>
             <field name="state" widget="statusbar" statusbar_visible="draft,review,approved,obsolete"/>
           </header>
           <sheet>
@@ -867,12 +867,12 @@
                 <group>
                   <field name="approved_by_id" readonly="not legacy_approver_login"/>
                   <field name="legacy_approver_login" invisible="not legacy_approver_login"/>
-                  <field name="approved_date" options="{'numeric': True}"/>
+                  <field name="approved_date" readonly="1" options="{'numeric': True}"/>
                   <field name="active" invisible="1"/>
                 </group>
             </group>
             <notebook>
-              <page name="general_context" string="Contexto">
+              <page name="general_context" string="Context">
                 <field name="description"/>
                 <field name="purpose"/>
                 <field name="scope_description"/>
@@ -893,7 +893,7 @@
                   <form><group><group>
                     <field name="name"/><field name="issue_type"/><field name="category" required="1"/>
                   </group><group><field name="relevance"/></group></group>
-                    <group><field name="description"/><field name="impact"/></group></form>
+                    <group><field name="description"/></group></form>
                 </field>
               </page>
               <page name="stakeholders" string="Interested Parties">
@@ -903,7 +903,7 @@
                   </list>
                   <form><group><group><field name="name"/><field name="stakeholder_type"/></group>
                     <group><field name="influence"/></group></group>
-                    <group><field name="needs_expectations"/><field name="communication"/></group></form>
+                    <group><field name="needs_expectations"/></group></form>
                 </field>
               </page>
               <page name="requirements" string="Security Requirements">
@@ -916,10 +916,10 @@
                   <form><group><group><field name="name"/><field name="requirement_type"/>
                     <field name="stakeholder_id" domain="[('profile_id', '=', parent.id)]"/>
                     </group><group><field name="status"/></group></group>
-                    <group><field name="description"/><field name="justification"/></group></form>
+                    <group><field name="description"/></group></form>
                 </field>
               </page>
-              <page name="objectives" string="Objetivos">
+              <page name="objectives" string="Objectives">
                 <field name="objective_ids">
                   <list editable="bottom" open_form_view="1">
                     <field name="objective_name" required="1"/><field name="owner_id"/>
@@ -945,7 +945,7 @@
                   </group></form>
                 </field>
               </page>
-              <page name="risks" string="Riesgos">
+              <page name="risks" string="Risks">
                 <field name="risk_ids">
                   <list editable="bottom" open_form_view="1">
                     <field name="risk_name" required="1"/><field name="owner_id"/>
@@ -966,7 +966,7 @@
                     <field name="likelihood" widget="risk_level_many2one" class="risk_level_badge" decoration-success="likelihood_value == 1" decoration-primary="likelihood_value == 2" decoration-info="likelihood_value == 3" decoration-warning="likelihood_value == 4" decoration-danger="likelihood_value == 5"/>
                     <field name="impact" widget="risk_level_many2one" class="risk_level_badge" decoration-success="impact_value == 1" decoration-primary="impact_value == 2" decoration-info="impact_value == 3" decoration-warning="impact_value == 4" decoration-danger="impact_value == 5"/>
                     <field name="risk_level" readonly="1" widget="badge" class="risk_level_badge" decoration-success="risk_level_value == 1" decoration-primary="risk_level_value == 2" decoration-info="risk_level_value == 3" decoration-warning="risk_level_value == 4" decoration-danger="risk_level_value == 5"/>
-                    <div class="alert alert-warning" invisible="not likelihood or not impact or risk_level">No existe una combinación activa en la matriz de riesgo inherente.</div>
+                    <div class="alert alert-warning" invisible="not likelihood or not impact or risk_level">No active combination exists in the inherent risk matrix.</div>
                     <field name="treatment_option"/>
                     <field name="acceptance_justification" invisible="treatment_option != 'accept'" required="treatment_option == 'accept'"/><field name="review_date"/>
                   </group></group>

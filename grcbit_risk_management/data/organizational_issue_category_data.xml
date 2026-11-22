@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo noupdate="1">
-  <record id="issue_category_governance" model="organizational.issue.category"><field name="name">Gobierno y organización</field></record>
-  <record id="issue_category_market" model="organizational.issue.category"><field name="name">Mercado y clientes</field></record>
-  <record id="issue_category_legal" model="organizational.issue.category"><field name="name">Legal / regulatorio / contractual</field></record>
-  <record id="issue_category_technology" model="organizational.issue.category"><field name="name">Tecnología y amenazas</field></record>
-  <record id="issue_category_people" model="organizational.issue.category"><field name="name">Personas y cultura</field></record>
-  <record id="issue_category_environment" model="organizational.issue.category"><field name="name">Ambiente / cambio climático</field></record>
-  <record id="issue_category_economic" model="organizational.issue.category"><field name="name">Económico / geopolítico</field></record>
-  <record id="issue_category_other" model="organizational.issue.category"><field name="name">Otro</field></record>
+  <record id="issue_category_governance" model="organizational.issue.category"><field name="name">Governance and Organization</field></record>
+  <record id="issue_category_market" model="organizational.issue.category"><field name="name">Market and Customers</field></record>
+  <record id="issue_category_legal" model="organizational.issue.category"><field name="name">Legal / Regulatory / Contractual</field></record>
+  <record id="issue_category_technology" model="organizational.issue.category"><field name="name">Technology and Threats</field></record>
+  <record id="issue_category_people" model="organizational.issue.category"><field name="name">People and Culture</field></record>
+  <record id="issue_category_environment" model="organizational.issue.category"><field name="name">Environment / Climate Change</field></record>
+  <record id="issue_category_economic" model="organizational.issue.category"><field name="name">Economic / Geopolitical</field></record>
+  <record id="issue_category_other" model="organizational.issue.category"><field name="name">Other</field></record>
 </odoo>

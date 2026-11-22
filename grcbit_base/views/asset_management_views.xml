@@ -294,12 +294,13 @@
                 </field>
               </page>
               <page name="physical_locations" string="Physical Locations">
-                <field name="physical_location_ids" options="{'create': False}">
-                  <list>
-                    <field name="name" string="Physical Location"/>
+                <field name="data_inventory_physical_location_ids">
+                  <list editable="bottom">
+                    <field name="physical_location_id" options="{'no_create': True}"/>
                     <field name="description"/>
-                    <button name="action_open_details" type="object" icon="fa-external-link" string="Open Physical Location"/>
+                    <button name="action_open_related_record" type="object" icon="fa-external-link" string="Open Physical Location" invisible="not physical_location_id"/>
                   </list>
+                  <form><group><field name="physical_location_id" options="{'no_create': True}"/><field name="description"/></group></form>
                 </field>
               </page>
               <page name="security_requirement" string="Security Requirement">
