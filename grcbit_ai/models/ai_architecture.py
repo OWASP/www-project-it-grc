@@ -21,7 +21,6 @@ class AiSystem(models.Model):
     technical_owner = fields.Many2one("hr.employee", string="Technical Owner", check_company=True, tracking=True)
     purpose = fields.Text()
     it_environment_id = fields.Many2one("it.environment", string="Environment", ondelete="set null")
-    user_qty = fields.Integer(string="User Quantity", default=0)
     status = fields.Selection(
         [("draft", "Draft"), ("active", "Active"), ("restricted", "Restricted"),
          ("retired", "Retired")],
@@ -29,11 +28,10 @@ class AiSystem(models.Model):
     )
     application_ids = fields.Many2many(
         "ai.application", "ai_system_application_rel", "system_id", "application_id",
-        string="Applications", check_company=True,
+        string="Applications",
     )
-    agent_ids = fields.Many2many(
-        "ai.agent", "ai_system_agent_rel", "system_id", "agent_id",
-        string="AI Agents",
+    agent_line_ids = fields.One2many(
+        "ai.system.agent", "system_id", string="AI Agents",
     )
     use_case_ids = fields.Many2many(
         "ai.use.case", "ai_system_use_case_rel", "system_id", "use_case_id",
@@ -47,20 +45,12 @@ class AiSystem(models.Model):
         "system_id", "knowledge_source_id", string="Knowledge Sources", check_company=True,
     )
 
-    @api.constrains("user_qty")
-    def _check_user_qty(self):
-        for system in self:
-            if system.user_qty < 0:
-                raise ValidationError(_("User Quantity cannot be negative."))
-
-
 class AiSystemItInventory(models.Model):
     _name = "ai.system.it.inventory"
     _description = "AI System IT Inventory"
     _order = "system_id, it_inventory_id"
 
     system_id = fields.Many2one("ai.system", required=True, ondelete="cascade", index=True)
-    company_id = fields.Many2one(related="system_id.company_id", store=True, readonly=True, index=True)
     it_inventory_id = fields.Many2one("it.inventory", required=True, ondelete="restrict", index=True)
     description = fields.Text()
 
@@ -70,53 +60,248 @@ class AiSystemItInventory(models.Model):
     )
 
 
+class AiSystemAgent(models.Model):
+    _name = "ai.system.agent"
+    _description = "AI System Agent"
+    _order = "system_id, ai_agent_id"
+
+    system_id = fields.Many2one("ai.system", required=True, ondelete="cascade", index=True)
+    ai_agent_id = fields.Many2one("ai.agent", required=True, ondelete="restrict", index=True)
+    function = fields.Text()
+
+    _system_agent_unique = models.Constraint(
+        "UNIQUE(system_id, ai_agent_id)",
+        "An AI agent can only be linked once to the same AI System.",
+    )
+
+
 class AiApplication(models.Model):
     _name = "ai.application"
     _description = "AI Application"
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "name"
-    _check_company_auto = True
-
-    name = fields.Char(required=True, index=True, tracking=True)
-    description = fields.Text()
-    active = fields.Boolean(default=True, tracking=True)
-    company_id = fields.Many2one(
-        "res.company", required=True, default=lambda self: self.env.company, index=True,
+    name = fields.Char(
+        string="Application Name", required=True, index=True, tracking=True,
+        help="Name used to identify the AI-enabled application. Examples: Procurement Copilot, "
+             "Customer Support Chatbot, Contract Review Portal, or Coding Assistant.",
     )
-    owner_id = fields.Many2one("hr.employee", check_company=True, tracking=True)
+    description = fields.Text(
+        string="Description",
+        help="High-level description of the application, its intended function, and the "
+             "AI-enabled capabilities presented to users.",
+    )
     status = fields.Selection(
-        [("development", "Development"), ("production", "Production"),
-         ("suspended", "Suspended"), ("retired", "Retired")],
-        required=True, default="development", tracking=True,
+        [("planned", "Planned"), ("development", "In Development"), ("testing", "Testing"),
+         ("pilot", "Pilot"), ("production", "Production"), ("suspended", "Suspended"),
+         ("retired", "Retired")],
+        string="Status", required=True, default="planned", tracking=True,
+        help="Current lifecycle status of the AI application.",
     )
-    purpose = fields.Text()
-    business_process_line_ids = fields.One2many(
-        "ai.application.business.process", "application_id", string="Business Processes",
+    application_type = fields.Selection(
+        [("chatbot", "Chatbot"), ("copilot", "Copilot"), ("web_application", "Web Application"),
+         ("mobile_application", "Mobile Application"), ("desktop_application", "Desktop Application"),
+         ("ide_extension", "IDE Extension"), ("browser_extension", "Browser Extension"),
+         ("embedded_assistant", "Embedded Assistant"), ("messaging_bot", "Messaging Bot"),
+         ("voice_assistant", "Voice Assistant"), ("api_service", "API or Backend Service"),
+         ("other", "Other")],
+        string="Application Type", required=True, default="web_application", tracking=True,
+        help="Type of application or interface through which users or systems consume the AI-enabled capability.",
     )
-    knowledge_source_ids = fields.Many2many(
-        "ai.knowledge.source", "ai_application_knowledge_source_rel",
-        "application_id", "knowledge_source_id", string="Knowledge Sources",
+    application_type_description = fields.Char(
+        string="Other Application Type", help="Description of the application type when 'Other' is selected.",
+    )
+    interaction_mode = fields.Selection(
+        [("conversational", "Conversational"), ("form_based", "Form-Based"),
+         ("embedded_suggestions", "Embedded Suggestions"), ("document_processing", "Document Processing"),
+         ("voice", "Voice"), ("background_processing", "Background Processing"), ("api", "API"),
+         ("mixed", "Mixed"), ("other", "Other")],
+        string="Interaction Mode", required=True, default="conversational", tracking=True,
+        help="Primary method through which users or systems interact with the AI application.",
+    )
+    user_scope = fields.Selection(
+        [("single_user", "Single User"), ("internal_team", "Internal Team"),
+         ("organization", "Entire Organization"), ("customers", "Customers"), ("partners", "Partners"),
+         ("public", "Public Users"), ("mixed", "Mixed Users"), ("system_to_system", "System-to-System"),
+         ("unknown", "Unknown")],
+        string="User Scope", required=True, default="internal_team", tracking=True,
+        help="Primary population authorized or expected to use the AI application.",
+    )
+    estimated_user_count = fields.Integer(
+        string="Estimated Users", default=0,
+        help="Approximate number of expected application users. Use zero when the number has not been determined.",
+    )
+    access_channel = fields.Selection(
+        [("browser", "Web Browser"), ("mobile", "Mobile Device"), ("desktop", "Desktop Client"),
+         ("ide", "Integrated Development Environment"), ("messaging", "Messaging Platform"),
+         ("voice", "Voice Interface"), ("api", "API"), ("multiple", "Multiple Channels"), ("other", "Other")],
+        string="Access Channel", required=True, default="browser", tracking=True,
+        help="Primary channel through which users or systems access the AI application.",
+    )
+    base_url = fields.Char(
+        string="Application URL",
+        help="Non-secret URL used to access the application. Do not include session identifiers, "
+             "authentication tokens, API keys, passwords, or other credentials.",
+    )
+    public_access = fields.Boolean(
+        string="Publicly Accessible", default=False, tracking=True,
+        help="Indicates whether the application can be reached from the public Internet. "
+             "This does not necessarily mean that anonymous access is permitted.",
+    )
+    anonymous_access = fields.Boolean(
+        string="Anonymous Access", default=False, tracking=True,
+        help="Indicates whether users can interact with the AI application without authenticating.",
+    )
+    authentication_type = fields.Selection(
+        [("corporate_sso", "Corporate SSO"), ("oauth_oidc", "OAuth / OpenID Connect"),
+         ("saml", "SAML"), ("local_account", "Local Account"), ("api_credential", "API Credential"),
+         ("certificate", "Certificate"), ("anonymous", "Anonymous"), ("mixed", "Mixed"),
+         ("external_managed", "Managed by External Platform"), ("unknown", "Unknown")],
+        string="Authentication Type", required=True, default="unknown", tracking=True,
+        help="Primary authentication mechanism used to access the AI application. Do not store "
+             "credentials, passwords, tokens, certificates, or secrets in this record.",
+    )
+    sso_enabled = fields.Boolean(
+        string="SSO Enabled", default=False, tracking=True,
+        help="Indicates whether centralized single sign-on is enabled for the AI application.",
+    )
+    mfa_enabled = fields.Boolean(
+        string="MFA Enabled", default=False, tracking=True,
+        help="Indicates whether multi-factor authentication is enforced for application access.",
+    )
+    role_based_access_enabled = fields.Boolean(
+        string="Role-Based Access", default=False, tracking=True,
+        help="Indicates whether application functions are restricted according to assigned user roles.",
+    )
+    user_authorization_enforced = fields.Boolean(
+        string="User Authorization Enforced", default=True, tracking=True,
+        help="Indicates whether the application respects the effective permissions of the authenticated "
+             "user when displaying information or allowing actions.",
+    )
+    ai_disclosure_enabled = fields.Boolean(
+        string="AI Disclosure", default=True, tracking=True,
+        help="Indicates whether users are clearly informed that they are interacting with an "
+             "AI-enabled application or receiving AI-generated content.",
+    )
+    output_review_supported = fields.Boolean(
+        string="Output Review Supported", default=True, tracking=True,
+        help="Indicates whether users can review AI-generated output before it is accepted, submitted, published, or used.",
+    )
+    user_feedback_enabled = fields.Boolean(
+        string="User Feedback Enabled", default=False, tracking=True,
+        help="Indicates whether users can report inaccurate, inappropriate, unsafe, or otherwise problematic AI-generated results.",
+    )
+    appeal_or_correction_enabled = fields.Boolean(
+        string="Correction or Appeal Available", default=False, tracking=True,
+        help="Indicates whether users can request correction or challenge an AI-generated result or recommendation.",
+    )
+    source_citations_displayed = fields.Boolean(
+        string="Source Citations Displayed", default=False, tracking=True,
+        help="Indicates whether the application shows the sources or references used to produce an AI-generated response.",
+    )
+    confidence_displayed = fields.Boolean(
+        string="Confidence Displayed", default=False, tracking=True,
+        help="Indicates whether the application communicates uncertainty, confidence, or limitations associated with AI output.",
+    )
+    file_upload_enabled = fields.Boolean(
+        string="File Upload Enabled", default=False, tracking=True,
+        help="Indicates whether users can upload files for processing by the AI application.",
+    )
+    supported_file_types = fields.Char(
+        string="Supported File Types",
+        help="Comma-separated list of file extensions accepted by the application. Example: PDF, DOCX, XLSX, PNG.",
+    )
+    voice_input_enabled = fields.Boolean(
+        string="Voice Input Enabled", default=False, tracking=True,
+        help="Indicates whether the application accepts spoken input.",
+    )
+    image_input_enabled = fields.Boolean(
+        string="Image Input Enabled", default=False, tracking=True,
+        help="Indicates whether the application accepts images as input.",
+    )
+    generated_content_download_enabled = fields.Boolean(
+        string="Generated Content Download", default=False, tracking=True,
+        help="Indicates whether users can download AI-generated files, reports, code, images, or other content.",
+    )
+    conversation_history_enabled = fields.Boolean(
+        string="Conversation History Enabled", default=False, tracking=True,
+        help="Indicates whether the application stores previous conversations or interactions.",
+    )
+    conversation_retention_days = fields.Integer(
+        string="Conversation Retention Days", default=0,
+        help="Number of days that conversation or interaction history is retained. Use zero when history "
+             "is not retained or when the retention period has not been defined.",
+    )
+    user_can_delete_history = fields.Boolean(
+        string="User Can Delete History", default=False, tracking=True,
+        help="Indicates whether users can delete their stored conversation or interaction history.",
+    )
+    input_validation_enabled = fields.Boolean(
+        string="Input Validation", default=False, tracking=True,
+        help="Indicates whether user input is validated before it is sent for AI processing.",
+    )
+    input_filtering_enabled = fields.Boolean(
+        string="Input Filtering", default=False, tracking=True,
+        help="Indicates whether the application filters prohibited, unsafe, sensitive, or unsupported user input.",
+    )
+    output_filtering_enabled = fields.Boolean(
+        string="Output Filtering", default=False, tracking=True,
+        help="Indicates whether AI-generated output is filtered before it is presented or returned to the user.",
+    )
+    rate_limiting_enabled = fields.Boolean(
+        string="Rate Limiting", default=False, tracking=True,
+        help="Indicates whether the application limits the frequency or volume of user requests.",
+    )
+    session_timeout_enabled = fields.Boolean(
+        string="Session Timeout", default=False, tracking=True,
+        help="Indicates whether inactive application sessions are automatically terminated.",
+    )
+    audit_logging_enabled = fields.Boolean(
+        string="Audit Logging", default=False, tracking=True,
+        help="Indicates whether relevant user interactions, administrative changes, and AI application events are recorded.",
+    )
+    notes = fields.Text(
+        string="Notes", help="Additional information about the AI application that is not represented by the structured fields.",
     )
 
+    @api.constrains("estimated_user_count")
+    def _check_estimated_user_count(self):
+        for application in self:
+            if application.estimated_user_count < 0:
+                raise ValidationError(_("Estimated Users cannot be negative."))
 
-class AiApplicationBusinessProcess(models.Model):
-    _name = "ai.application.business.process"
-    _description = "AI Application Business Process"
-    _order = "application_id, business_process_id"
+    @api.constrains("conversation_retention_days")
+    def _check_conversation_retention_days(self):
+        for application in self:
+            if application.conversation_retention_days < 0:
+                raise ValidationError(_("Conversation Retention Days cannot be negative."))
 
-    name = fields.Char(compute="_compute_name", store=True)
-    application_id = fields.Many2one("ai.application", required=True, ondelete="cascade", index=True)
-    company_id = fields.Many2one(related="application_id.company_id", store=True, readonly=True, index=True)
-    business_process_id = fields.Many2one("business.process", required=True, ondelete="restrict", index=True)
-    use_cases = fields.Text(string="Use Cases")
+    @api.constrains("application_type", "application_type_description")
+    def _check_other_application_type(self):
+        for application in self:
+            if application.application_type == "other" and not application.application_type_description:
+                raise ValidationError(_("Describe the application type when 'Other' is selected."))
 
-    @api.depends("application_id.name", "business_process_id.process_name")
-    def _compute_name(self):
-        for record in self:
-            record.name = "%s - %s" % (
-                record.application_id.name or _("New Application"),
-                record.business_process_id.process_name or _("New Business Process"),
-            )
+    @api.constrains("authentication_type", "anonymous_access", "public_access")
+    def _check_anonymous_access(self):
+        for application in self:
+            if application.authentication_type == "anonymous" and not application.anonymous_access:
+                raise ValidationError(_("Anonymous authentication requires Anonymous Access to be enabled."))
+            if application.anonymous_access and not application.public_access:
+                raise ValidationError(_("An application that permits anonymous access must be publicly accessible."))
+
+    @api.constrains("file_upload_enabled", "supported_file_types")
+    def _check_supported_file_types(self):
+        for application in self:
+            if application.supported_file_types and not application.file_upload_enabled:
+                raise ValidationError(_("Supported File Types can only be configured when File Upload is enabled."))
+
+    @api.constrains("conversation_history_enabled", "conversation_retention_days", "user_can_delete_history")
+    def _check_conversation_history(self):
+        for application in self:
+            if not application.conversation_history_enabled and (
+                application.conversation_retention_days > 0 or application.user_can_delete_history
+            ):
+                raise ValidationError(_("Conversation retention and deletion options require Conversation History to be enabled."))
 
 
 class AiAgent(models.Model):

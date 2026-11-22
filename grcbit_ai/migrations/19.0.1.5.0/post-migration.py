@@ -14,18 +14,19 @@ def migrate(cr, version):
             })
         env["llm.model"].browse(model_id).provider = provider
 
-    cr.execute("SELECT application_id, business_process_id FROM grcbit_ai_150_app_process")
-    for application_id, process_id in cr.fetchall():
-        env["ai.application.business.process"].create({
-            "application_id": application_id,
-            "business_process_id": process_id,
-        })
+    if "ai.application.business.process" in env:
+        cr.execute("SELECT application_id, business_process_id FROM grcbit_ai_150_app_process")
+        for application_id, process_id in cr.fetchall():
+            env["ai.application.business.process"].create({
+                "application_id": application_id,
+                "business_process_id": process_id,
+            })
 
     cr.execute("SELECT application_id, knowledge_source_id FROM grcbit_ai_150_app_knowledge")
     for application_id, source_id in cr.fetchall():
         application = env["ai.application"].browse(application_id).exists()
         source = env["ai.knowledge.source"].browse(source_id).exists()
-        if application and source:
+        if application and source and "knowledge_source_ids" in application._fields:
             application.knowledge_source_ids = [(4, source.id)]
 
     cr.execute("SELECT * FROM grcbit_ai_150_mcp ORDER BY old_id")

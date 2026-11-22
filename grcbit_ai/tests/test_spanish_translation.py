@@ -31,9 +31,8 @@ class TestSpanishTranslation(TransactionCase):
         self.assertEqual(host_labels["third_party_id"]["string"], "Proveedor")
         self.assertEqual(host_labels["it_environment_id"]["string"], "Entorno")
         system = self.env["ai.system"].with_user(self.user).with_context(**context)
-        system_fields = system.fields_get(["user_qty", "use_case_ids", "it_inventory_line_ids"])
-        self.assertEqual(system_fields["user_qty"]["string"], "Cantidad de usuarios")
-        self.assertEqual(system_fields["use_case_ids"]["string"], "Casos de uso de IA")
+        system_fields = system.fields_get(["use_case_ids", "it_inventory_line_ids"])
+        self.assertEqual(system_fields["use_case_ids"]["string"], "Casos Uso IA")
         self.assertEqual(system_fields["it_inventory_line_ids"]["string"], "Inventario TI")
         llm = self.env["llm.model"].with_user(self.user).with_context(**context)
         provider_field = llm.fields_get(["provider", "hosting_type"])
@@ -41,12 +40,25 @@ class TestSpanishTranslation(TransactionCase):
         self.assertEqual(dict(provider_field["hosting_type"]["selection"])["cloud_hosted"], "Alojado en la nube")
         self.assertIn("El proveedor opera el modelo", provider_field["hosting_type"]["help"])
         menu = self.env.ref("grcbit_ai.mcp_menu_group").with_context(**context)
-        self.assertEqual(menu.name, "MCP e integración")
+        self.assertEqual(menu.name, "Recursos MCP")
         server_model = self.env["mcp.server"].with_user(self.user).with_context(**context)
         arch = etree.fromstring(server_model.get_view(self.env.ref("grcbit_ai.mcp_server_view_form").id, "form")["arch"])
         self.assertEqual(arch.xpath("//button[@name='action_scan_mcp_server']/@string"), ["Analizar servidor MCP"])
         rule = self.env.ref("grcbit_ai.rule_anonymous_access").with_user(self.user).with_context(**context)
         self.assertEqual(rule.title, "Punto de conexión MCP accesible sin credenciales")
+
+    def test_ai_application_governance_translations(self):
+        application = self.env["ai.application"].with_user(self.user).with_context(lang=self.user.lang)
+        fields = application.fields_get(["name", "application_type", "status"])
+        self.assertEqual(fields["name"]["string"], "Nombre Aplicación")
+        self.assertEqual(
+            dict(fields["application_type"]["selection"])["web_application"],
+            "Aplicación Web",
+        )
+        self.assertEqual(
+            dict(fields["status"]["selection"])["development"],
+            "En Desarrollo",
+        )
 
     def test_scanner_error_uses_spanish(self):
         server = self.env["mcp.server"].create({"name": "Translation test", "transport": "stdio"})

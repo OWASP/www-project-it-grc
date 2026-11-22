@@ -16,7 +16,7 @@ class TestAiArchitecture(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.system = cls.env["ai.system"].create({"name": "Architecture Test System", "user_qty": 12})
+        cls.system = cls.env["ai.system"].create({"name": "Architecture Test System"})
 
     def test_system_is_the_pivot_for_assets(self):
         application = self.env["ai.application"].create({"name": "Application"})
@@ -24,11 +24,13 @@ class TestAiArchitecture(TransactionCase):
         source = self.env["ai.knowledge.source"].create({"name": "Knowledge"})
         llm = self.env["llm.model"].create({"name": "Model"})
         self.system.write({
-            "application_ids": [(4, application.id)], "agent_ids": [(4, agent.id)],
+            "application_ids": [(4, application.id)],
+            "agent_line_ids": [(0, 0, {"ai_agent_id": agent.id, "function": "Support"})],
             "knowledge_source_ids": [(4, source.id)],
         })
         self.assertEqual(self.system.application_ids, application)
-        self.assertEqual(self.system.agent_ids, agent)
+        self.assertEqual(self.system.agent_line_ids.ai_agent_id, agent)
+        self.assertEqual(self.system.agent_line_ids.function, "Support")
         self.assertEqual(self.system.knowledge_source_ids, source)
         agent.write({
             "llm_model_line_ids": [(0, 0, {
@@ -81,15 +83,14 @@ class TestAiArchitecture(TransactionCase):
         line = self.system.it_inventory_line_ids
         self.assertEqual(line.it_inventory_id, inventory)
         self.assertEqual(line.description, "Supports the assistant")
-        self.assertEqual(line.company_id, self.system.company_id)
+        self.assertNotIn("company_id", line._fields)
         with self.assertRaises(IntegrityError), self.cr.savepoint():
             self.env["ai.system.it.inventory"].create({
                 "system_id": self.system.id, "it_inventory_id": inventory.id,
             })
         self.assertNotIn("ai_host_id", use_case._fields)
         self.assertNotIn("it_component_ids", self.system._fields)
-        with self.assertRaises(ValidationError):
-            self.system.user_qty = -1
+        self.assertNotIn("user_qty", self.system._fields)
 
     def test_system_fields(self):
         employee = self.env["hr.employee"].create({"name": "Technical owner"})
@@ -155,7 +156,27 @@ class TestAiArchitecture(TransactionCase):
         lines = self.system.it_inventory_line_ids
         self.assertEqual(len(lines), 1)
         self.assertEqual(lines.it_inventory_id, inventory)
-        self.assertEqual(lines.company_id, self.system.company_id)
+        self.assertEqual(lines.system_id, self.system)
+
+    def test_upgrade_preserves_system_agent_links(self):
+        agent = self.env["ai.agent"].create({"name": "Migrated agent"})
+        self.env.flush_all()
+        self.cr.execute("CREATE TABLE ai_system_agent_rel (system_id integer, agent_id integer)")
+        self.cr.execute(
+            "INSERT INTO ai_system_agent_rel VALUES (%s, %s)", (self.system.id, agent.id),
+        )
+        migrations = Path(__file__).resolve().parents[1] / "migrations/19.0.1.12.0"
+        for filename in ("pre-migration.py", "post-migration.py"):
+            spec = spec_from_file_location("ai_agent_migration_" + filename, migrations / filename)
+            migration = module_from_spec(spec)
+            spec.loader.exec_module(migration)
+            if filename == "post-migration.py":
+                with patch.object(migration, "migrate_field_labels"):
+                    migration.migrate(self.cr, "19.0.1.11.0")
+            else:
+                migration.migrate(self.cr, "19.0.1.11.0")
+        self.env.invalidate_all()
+        self.assertEqual(self.system.agent_line_ids.ai_agent_id, agent)
 
     def test_inventory_links_respect_system_company(self):
         other_company = self.env["res.company"].create({"name": "Other inventory company"})
@@ -189,20 +210,103 @@ class TestAiArchitecture(TransactionCase):
     def test_shared_agent_and_company_specific_assets(self):
         agent = self.env["ai.agent"].create({"name": "Shared agent"})
         self.assertNotIn("company_id", agent._fields)
-        self.assertFalse(self.env["ai.system"]._fields["agent_ids"].check_company)
         other_company = self.env["res.company"].create({"name": "Other AI company"})
         other_system = self.env["ai.system"].create({
             "name": "Other company system", "company_id": other_company.id,
         })
-        self.system.agent_ids = [(4, agent.id)]
-        other_system.agent_ids = [(4, agent.id)]
-        self.assertIn(agent, self.system.agent_ids & other_system.agent_ids)
+        self.system.agent_line_ids = [(0, 0, {"ai_agent_id": agent.id})]
+        other_system.agent_line_ids = [(0, 0, {"ai_agent_id": agent.id})]
+        self.assertIn(agent, self.system.agent_line_ids.ai_agent_id & other_system.agent_line_ids.ai_agent_id)
+        application = self.env["ai.application"].create({"name": "Shared application"})
+        self.system.application_ids = [(4, application.id)]
+        other_system.application_ids = [(4, application.id)]
+        self.assertIn(application, self.system.application_ids & other_system.application_ids)
 
-        application = self.env["ai.application"].create({
-            "name": "Other company application", "company_id": other_company.id,
+    def test_application_fields_defaults_and_constraints(self):
+        application = self.env["ai.application"].create({"name": "Governed application"})
+        self.assertEqual(
+            (application.status, application.application_type, application.interaction_mode,
+             application.user_scope, application.access_channel, application.authentication_type),
+            ("planned", "web_application", "conversational", "internal_team", "browser", "unknown"),
+        )
+        self.assertTrue(application.user_authorization_enforced)
+        self.assertTrue(application.ai_disclosure_enabled)
+        self.assertTrue(application.output_review_supported)
+        for field in ("active", "company_id", "owner_id", "purpose", "business_process_line_ids",
+                      "knowledge_source_ids"):
+            self.assertNotIn(field, application._fields)
+        self.assertNotIn("ai.application.business.process", self.env)
+        invalid = (
+            {"estimated_user_count": -1},
+            {"conversation_retention_days": -1},
+            {"application_type": "other"},
+            {"authentication_type": "anonymous"},
+            {"anonymous_access": True},
+            {"supported_file_types": "PDF"},
+            {"conversation_retention_days": 1},
+            {"user_can_delete_history": True},
+        )
+        for values in invalid:
+            with self.subTest(values=values), self.assertRaises(ValidationError), self.cr.savepoint():
+                application.write(values)
+        application.write({
+            "application_type": "other", "application_type_description": "Custom",
+            "public_access": True, "anonymous_access": True, "authentication_type": "anonymous",
+            "file_upload_enabled": True, "supported_file_types": "PDF",
+            "conversation_history_enabled": True, "conversation_retention_days": 30,
+            "user_can_delete_history": True,
         })
-        with self.assertRaises(UserError), self.cr.savepoint():
-            self.system.application_ids = [(4, application.id)]
+        self.assertEqual(application.conversation_retention_days, 30)
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            application.file_upload_enabled = False
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            application.conversation_history_enabled = False
+
+    def test_system_agent_links_enforce_uniqueness_and_company(self):
+        agent = self.env["ai.agent"].create({"name": "Linked agent"})
+        line = self.env["ai.system.agent"].create({
+            "system_id": self.system.id, "ai_agent_id": agent.id, "function": "Support",
+        })
+        with self.assertRaises(IntegrityError), self.cr.savepoint():
+            self.env["ai.system.agent"].create({"system_id": self.system.id, "ai_agent_id": agent.id})
+        other_company = self.env["res.company"].create({"name": "Agent company"})
+        other_system = self.env["ai.system"].create({"name": "Other system", "company_id": other_company.id})
+        other_line = self.env["ai.system.agent"].create({"system_id": other_system.id, "ai_agent_id": agent.id})
+        user = new_test_user(
+            self.env, login="ai_agent_company_user",
+            groups="base.group_user,grcbit_ai.group_ai",
+            company_id=self.system.company_id.id,
+            company_ids=[(6, 0, self.system.company_id.ids)],
+        )
+        self.assertEqual(line.with_user(user).function, "Support")
+        with self.assertRaises(AccessError):
+            other_line.with_user(user).read(["function"])
+        other_agent = self.env["ai.agent"].create({"name": "Other agent"})
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            self.env["ai.system.agent"].with_user(user).create({
+                "system_id": other_system.id, "ai_agent_id": other_agent.id,
+            })
+
+    def test_application_form_includes_all_governance_fields(self):
+        arch = etree.fromstring(self.env.ref("grcbit_ai.ai_application_view_form").arch_db)
+        expected = (
+            "name", "description", "status", "application_type", "application_type_description",
+            "interaction_mode", "user_scope", "estimated_user_count", "access_channel", "base_url",
+            "public_access", "anonymous_access", "authentication_type", "sso_enabled", "mfa_enabled",
+            "role_based_access_enabled", "user_authorization_enforced", "ai_disclosure_enabled",
+            "output_review_supported", "user_feedback_enabled", "appeal_or_correction_enabled",
+            "source_citations_displayed", "confidence_displayed", "file_upload_enabled",
+            "supported_file_types", "voice_input_enabled", "image_input_enabled",
+            "generated_content_download_enabled", "conversation_history_enabled",
+            "conversation_retention_days", "user_can_delete_history", "input_validation_enabled",
+            "input_filtering_enabled", "output_filtering_enabled", "rate_limiting_enabled",
+            "session_timeout_enabled", "audit_logging_enabled", "notes",
+        )
+        self.assertEqual(set(arch.xpath("//field/@name")), set(expected))
+        system = etree.fromstring(self.env.ref("grcbit_ai.ai_system_view_form").arch_db)
+        tab = system.xpath("//page[@name='agents']/field[@name='agent_line_ids']")[0]
+        for mode in ("list", "form"):
+            self.assertEqual(set(tab.xpath("./%s//field/@name" % mode)), {"ai_agent_id", "function"})
 
     def test_integration_uses_the_replacement_schema(self):
         agent = self.env["ai.agent"].create({"name": "Agent"})
@@ -226,20 +330,6 @@ class TestAiArchitecture(TransactionCase):
             "production_access", "human_approval_required", "notes",
         }
         self.assertLessEqual(expected_fields, set(integration_model._fields))
-
-    def test_application_process_lines_and_knowledge_sources(self):
-        application = self.env["ai.application"].create({"name": "Application"})
-        process = self.env["business.process"].create({"process_name": "Support"})
-        source = self.env["ai.knowledge.source"].create({"name": "Policies"})
-        line = self.env["ai.application.business.process"].create({
-            "application_id": application.id, "business_process_id": process.id,
-            "use_cases": "Answer support questions",
-        })
-        application.knowledge_source_ids = [(4, source.id)]
-        self.assertIn(line, application.business_process_line_ids)
-        self.assertEqual(line.use_cases, "Answer support questions")
-        self.assertEqual(application.knowledge_source_ids, source)
-        self.assertNotIn("data_classification_id", source._fields)
 
     def test_mcp_scanner_sync_preserves_governance_fields(self):
         server = self.env["mcp.server"].create({"name": "Scanner MCP"})
@@ -270,12 +360,12 @@ class TestAiArchitecture(TransactionCase):
         for xml_id in ("ai_agent_view_form", "ai_knowledge_source_view_form"):
             arch = etree.fromstring(self.env.ref("grcbit_ai.%s" % xml_id).arch_db)
             self.assertTrue(arch.xpath("//field[@name='description' and @string='Description']"))
-        self.assertEqual(self.env.ref("grcbit_ai.ai_integration_menu").name, "Integrations")
+        self.assertEqual(self.env.ref("grcbit_ai.ai_integration_menu").name, "AI Integrations")
         self.assertFalse(self.env.ref("grcbit_ai.ai_agent_mcp_connection_menu", raise_if_not_found=False))
         self.assertEqual(self.env.ref("grcbit_ai.llm_model_menu").parent_id,
                          self.env.ref("grcbit_ai.ai_agent_menu_group"))
-        self.assertEqual(self.env.ref("grcbit_ai.ai_agent_menu_group").name, "Agent")
-        self.assertEqual(self.env.ref("grcbit_ai.mcp_menu_group").name, "MCP")
+        self.assertEqual(self.env.ref("grcbit_ai.ai_agent_menu_group").name, "AI Agents")
+        self.assertEqual(self.env.ref("grcbit_ai.mcp_menu_group").name, "MCP Resources")
         self.assertEqual(self.env.ref("grcbit_ai.ai_integration_menu").parent_id,
                          self.env.ref("grcbit_ai.ai_agent_menu_group"))
 
@@ -304,7 +394,7 @@ class TestAiArchitecture(TransactionCase):
 
         arch = etree.fromstring(self.env.ref("grcbit_ai.ai_agent_view_form").arch_db)
         for field in ("name", "description", "active", "owner_id", "technical_owner_id", "notes"):
-            self.assertTrue(arch.xpath("//sheet/group//field[@name='%s']" % field))
+            self.assertTrue(arch.xpath("//sheet//field[@name='%s']" % field))
         for page, field_names in {
             "agent_function": (
                 "agent_type", "role", "goal", "instructions_summary",
