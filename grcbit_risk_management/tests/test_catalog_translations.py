@@ -163,10 +163,27 @@ class TestCatalogTranslations(TransactionCase):
         menu = self.env.ref('grcbit_risk_management.menu_risk_metric')
         for lang, expected in (
             ('en_US', 'Risk Management'),
-            ('es_ES', 'Gestión de Riesgos'),
-            ('es_MX', 'Gestión de Riesgos'),
+            ('es_ES', 'Gestión Riesgos'),
+            ('es_MX', 'Gestión Riesgos'),
         ):
             self.assertEqual(menu.with_context(lang=lang).name, expected)
+
+    def test_upgrade_preserves_custom_risk_management_menu_translation(self):
+        self.env['res.lang']._activate_lang('es_MX')
+        menu = self.env.ref('grcbit_risk_management.menu_risk_metric')
+        menu.update_field_translations('name', {
+            'es_ES': 'Gestión de Riesgos',
+            'es_MX': 'Menú personalizado',
+        })
+        self.env.flush_all()
+        path = Path(__file__).resolve().parents[1] / 'migrations/19.0.2.28.0/post-migration.py'
+        spec = spec_from_file_location('risk_menu_translation_migration', path)
+        migration = module_from_spec(spec)
+        spec.loader.exec_module(migration)
+        migration.migrate(self.env.cr, '19.0.2.27.0')
+        self.env.invalidate_all()
+        self.assertEqual(menu.with_context(lang='es_ES').name, 'Gestión Riesgos')
+        self.assertEqual(menu.with_context(lang='es_MX').name, 'Menú personalizado')
 
     def test_upgrade_replaces_only_old_risk_register_translations(self):
         self.env['res.lang']._activate_lang('es_MX')

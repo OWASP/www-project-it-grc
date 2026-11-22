@@ -2507,8 +2507,9 @@ msgstr "Ubicación Física"
 
 #. module: grcbit_risk_management
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_metric
+msgctxt "menu-risk-management"
 msgid "Risk Management"
-msgstr "Gestión de Riesgos"
+msgstr "Gestión Riesgos"
 
 #. module: grcbit_risk_management
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_context
