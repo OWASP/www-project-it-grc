@@ -91,16 +91,6 @@ msgid "Threat Scenario Steps"
 msgstr "Pasos Escenarios Amenazas"
 
 #. module: grcbit_threat_model
-#: model:ir.model.fields,field_description:grcbit_threat_model.field_risk_factor__threat_event_ids
-msgid "Applicable Threat Events"
-msgstr "Eventos de amenaza aplicables"
-
-#. module: grcbit_threat_model
-#: model:ir.model.fields,field_description:grcbit_threat_model.field_risk_factor__threat_scenario_ids
-msgid "Applicable Threat Scenarios"
-msgstr "Escenarios de amenaza aplicables"
-
-#. module: grcbit_threat_model
 #: model:ir.model.fields,help:grcbit_threat_model.field_risk_factor__threat_event_ids
 msgid "Internal catalog threat events selected for this risk factor. Choose active events whose internal applicability label matches the assessment type; use them to assess threat relevance, likelihood, and impact under NIST SP 800-30."
 msgstr "Eventos del catálogo interno seleccionados para este factor de riesgo. Elija eventos activos cuya etiqueta interna de aplicabilidad coincida con el tipo de evaluación; utilícelos para analizar la pertinencia, probabilidad e impacto de amenazas según NIST SP 800-30."
@@ -115,3 +105,431 @@ msgstr "Escenarios de amenazas del catálogo interno seleccionados para este fac
 #: model:ir.ui.menu,name:grcbit_threat_model.menu_threat_model_catalog
 msgid "Threat Model Catalogs"
 msgstr "Catálogos Modelos Amenazas"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_applicability__active
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_component__active
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_event__active
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_framework__active
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_reference__active
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario__active
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_source__active
+msgctxt "field-label-0"
+msgid "Active"
+msgstr "Activo"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_source__actor_type
+msgctxt "field-label-1"
+msgid "Actor Type"
+msgstr "Tipo Actor"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_event__applicability_ids
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario__applicability_ids
+msgctxt "field-label-2"
+msgid "Applicabilities"
+msgstr "Aplicabilidades"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_risk_factor__threat_event_ids
+msgctxt "field-label-3"
+msgid "Applicable Threat Events"
+msgstr "Eventos Amenaza Aplicables"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_risk_factor__threat_scenario_ids
+msgctxt "field-label-4"
+msgid "Applicable Threat Scenarios"
+msgstr "Escenarios Amenaza Aplicables"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario__assumptions
+msgctxt "field-label-5"
+msgid "Assumptions"
+msgstr "Supuestos"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario__business_impacts
+msgctxt "field-label-6"
+msgid "Business Impacts"
+msgstr "Impactos Negocio"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_applicability__code
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_component__code
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_event__code
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_framework__code
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_reference__code
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario__code
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_source__code
+msgctxt "field-label-7"
+msgid "Code"
+msgstr "Código"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_event__component_ids
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario__component_ids
+msgctxt "field-label-8"
+msgid "Components"
+msgstr "Componentes"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_risk_factor__display_name
+msgctxt "field-label-9"
+msgid "Control Category"
+msgstr "Categoria Control"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_applicability__create_uid
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_component__create_uid
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_event__create_uid
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_framework__create_uid
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_reference__create_uid
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario__create_uid
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario_step__create_uid
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_source__create_uid
+msgctxt "field-label-10"
+msgid "Created by"
+msgstr "Usuario Creación"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_applicability__create_date
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_component__create_date
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_event__create_date
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_framework__create_date
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_reference__create_date
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario__create_date
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario_step__create_date
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_source__create_date
+msgctxt "field-label-11"
+msgid "Created on"
+msgstr "Fecha Creación"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_source__default_capability_score
+msgctxt "field-label-12"
+msgid "Default Capability Score"
+msgstr "Puntuación Capacidad Predeterminada"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_source__default_intent_score
+msgctxt "field-label-13"
+msgid "Default Intent Score"
+msgstr "Puntuación Intención Predeterminada"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_source__default_range_of_effect_score
+msgctxt "field-label-14"
+msgid "Default Range Of Effect Score"
+msgstr "Puntuación Alcance Efecto Predeterminada"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_source__default_targeting_score
+msgctxt "field-label-15"
+msgid "Default Targeting Score"
+msgstr "Puntuación Selección Objetivos Predeterminada"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_applicability__description
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_component__description
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_event__description
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_reference__description
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario__description
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario_step__description
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_source__description
+msgctxt "field-label-16"
+msgid "Description"
+msgstr "Descripción"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_event__detection_signals
+msgctxt "field-label-17"
+msgid "Detection Signals"
+msgstr "Señales Detección"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario__detection_strategy
+msgctxt "field-label-18"
+msgid "Detection Strategy"
+msgstr "Estrategia Detección"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_applicability__display_name
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_component__display_name
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_event__display_name
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_framework__display_name
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_reference__display_name
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario__display_name
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario_step__display_name
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_source__display_name
+msgctxt "field-label-19"
+msgid "Display Name"
+msgstr "Nombre Mostrar"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario__entry_condition
+msgctxt "field-label-20"
+msgid "Entry Condition"
+msgstr "Condición Entrada"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario_step__event_id
+msgctxt "field-label-21"
+msgid "Event"
+msgstr "Evento"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_event__event_type
+msgctxt "field-label-22"
+msgid "Event Type"
+msgstr "Tipo Evento"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_event__evidence_maturity
+msgctxt "field-label-23"
+msgid "Evidence Maturity"
+msgstr "Madurez Evidencia"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario_step__expected_evidence
+msgctxt "field-label-24"
+msgid "Expected Evidence"
+msgstr "Evidencia Esperada"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario__expected_outcome
+msgctxt "field-label-25"
+msgid "Expected Outcome"
+msgstr "Resultado Esperado"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_reference__framework_id
+msgctxt "field-label-26"
+msgid "Framework"
+msgstr "Marco"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_applicability__id
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_component__id
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_event__id
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_framework__id
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_reference__id
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario__id
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario_step__id
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_source__id
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_risk_factor__id
+msgctxt "field-label-27"
+msgid "ID"
+msgstr "ID"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_event__immediate_consequence
+msgctxt "field-label-28"
+msgid "Immediate Consequence"
+msgstr "Consecuencia Inmediata"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_applicability__write_uid
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_component__write_uid
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_event__write_uid
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_framework__write_uid
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_reference__write_uid
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario__write_uid
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario_step__write_uid
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_source__write_uid
+msgctxt "field-label-29"
+msgid "Last Updated by"
+msgstr "Usuario Última Actualización"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_applicability__write_date
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_component__write_date
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_event__write_date
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_framework__write_date
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_reference__write_date
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario__write_date
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario_step__write_date
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_source__write_date
+msgctxt "field-label-30"
+msgid "Last Updated on"
+msgstr "Fecha Última Actualización"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_component__layer
+msgctxt "field-label-31"
+msgid "Layer"
+msgstr "Capa"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_event__lifecycle_stage
+msgctxt "field-label-32"
+msgid "Lifecycle Stage"
+msgstr "Etapa Ciclo Vida"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_applicability__name
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_component__name
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_event__name
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_framework__name
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_reference__name
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario__name
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario_step__name
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_source__name
+msgctxt "field-label-33"
+msgid "Name"
+msgstr "Nombre"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_event__potential_impacts
+msgctxt "field-label-34"
+msgid "Potential Impacts"
+msgstr "Impactos Potenciales"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_event__preconditions
+msgctxt "field-label-35"
+msgid "Preconditions"
+msgstr "Precondiciones"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_framework__publication_date
+msgctxt "field-label-36"
+msgid "Publication Date"
+msgstr "Fecha Publicación"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_framework__publisher
+msgctxt "field-label-37"
+msgid "Publisher"
+msgstr "Publicador"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_event__recommended_controls
+msgctxt "field-label-38"
+msgid "Recommended Controls"
+msgstr "Controles Recomendados"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_reference__reference_type
+msgctxt "field-label-39"
+msgid "Reference Type"
+msgstr "Tipo Referencia"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_event__reference_ids
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_framework__reference_ids
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario__reference_ids
+msgctxt "field-label-40"
+msgid "References"
+msgstr "Referencias"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_event__relevance_default
+msgctxt "field-label-41"
+msgid "Relevance Default"
+msgstr "Relevancia Predeterminada"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario__response_strategy
+msgctxt "field-label-42"
+msgid "Response Strategy"
+msgstr "Estrategia Respuesta"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_risk_factor__risk_assessment_type
+msgctxt "field-label-43"
+msgid "Risk Assessment Type"
+msgstr "Tipo Evaluación Riesgo"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario_step__scenario_id
+msgctxt "field-label-44"
+msgid "Scenario"
+msgstr "Escenario"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario__scenario_type
+msgctxt "field-label-45"
+msgid "Scenario Type"
+msgstr "Tipo Escenario"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_framework__scope
+msgctxt "field-label-46"
+msgid "Scope"
+msgstr "Alcance"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_applicability__sequence
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario_step__sequence
+msgctxt "field-label-47"
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_source__source_kind
+msgctxt "field-label-48"
+msgid "Source Kind"
+msgstr "Clase Origen"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario__step_ids
+msgctxt "field-label-49"
+msgid "Steps"
+msgstr "Pasos"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_event__tactic
+msgctxt "field-label-50"
+msgid "Tactic"
+msgstr "Táctica"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_event__target
+msgctxt "field-label-51"
+msgid "Target"
+msgstr "Objetivo"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_event__threat_action
+msgctxt "field-label-52"
+msgid "Threat Action"
+msgstr "Acción Amenaza"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_risk_factor__threat_applicability_code
+msgctxt "field-label-53"
+msgid "Threat Applicability Code"
+msgstr "Código Aplicabilidad Amenaza"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario_step__transition_condition
+msgctxt "field-label-54"
+msgid "Transition Condition"
+msgstr "Condición Transición"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario__trust_boundaries
+msgctxt "field-label-55"
+msgid "Trust Boundaries"
+msgstr "Límites Confianza"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_scenario_step__trust_boundary
+msgctxt "field-label-56"
+msgid "Trust Boundary"
+msgstr "Límite Confianza"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_framework__url
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_reference__url
+msgctxt "field-label-57"
+msgid "Url"
+msgstr "URL"
+
+#. module: grcbit_threat_model
+#: model:ir.model.fields,field_description:grcbit_threat_model.field_grcbit_threat_framework__version
+msgctxt "field-label-58"
+msgid "Version"
+msgstr "Versión"

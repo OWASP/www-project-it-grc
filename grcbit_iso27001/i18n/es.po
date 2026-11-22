@@ -145,55 +145,32 @@ msgid "<strong>Statement Applicability Report</strong>"
 msgstr "<strong>Reporte de declaración de aplicabilidad</strong>"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__message_needaction
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__message_needaction
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_role__message_needaction
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__message_needaction
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__message_needaction
 msgid "Action Needed"
 msgstr "Acción requerida"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__active
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_role__active
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__active
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__active
 msgid "Active"
 msgstr "Activo"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__activity_ids
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__activity_ids
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_role__activity_ids
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__activity_ids
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__activity_ids
 msgid "Activities"
 msgstr "Actividades"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__activity_exception_decoration
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__activity_exception_decoration
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_role__activity_exception_decoration
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__activity_exception_decoration
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__activity_exception_decoration
 msgid "Activity Exception Decoration"
 msgstr "Decoración de Actividad de Excepción"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__activity_state
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__activity_state
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_role__activity_state
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__activity_state
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__activity_state
 msgid "Activity State"
 msgstr "Estado de la actividad"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__activity_type_icon
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__activity_type_icon
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_role__activity_type_icon
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__activity_type_icon
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__activity_type_icon
 msgid "Activity Type Icon"
 msgstr "Icono de tipo de actividad"
 
@@ -203,33 +180,19 @@ msgid "Approve"
 msgstr "Aprobar"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_data_inventory__owner
-msgid "Asset Owner"
-msgstr "Propietario del activo"
-
-#. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__attachment
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__attachment
 msgid "Attachment"
 msgstr "Adjunto"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__message_attachment_count
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__message_attachment_count
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_role__message_attachment_count
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__message_attachment_count
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__message_attachment_count
 msgid "Attachment Count"
 msgstr "Número de archivos adjuntos"
 
 #. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_design__display_name
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__control
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__control_design_id
 #: model_terms:ir.ui.view,arch_db:grcbit_iso27001.statement_applicability_print_template
 msgid "Control"
 msgstr "Control"
@@ -239,11 +202,6 @@ msgstr "Control"
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
 #: model:ir.actions.act_window,name:grcbit_iso27001.control_category_dash
 #: model:ir.model,name:grcbit_iso27001.model_control_category
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__display_name
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__name
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_design__iso_control_id
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__control_category_id
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__control_category_id
 msgid "Control Category"
 msgstr "Categoría Control"
 
@@ -260,47 +218,34 @@ msgstr "ID de control"
 #. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__control_status
 msgid "Control Status"
 msgstr "Estado del control"
 
 #. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__display_name
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__name
 msgid "Control Title"
 msgstr "Titulo de control"
 
 #. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__control_type_id
 msgid "Control Type"
 msgstr "Tipo de control"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__create_uid
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__create_uid
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_role__create_uid
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__create_uid
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__create_uid
 msgid "Created by"
 msgstr "Creado por"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__create_date
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__create_date
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_role__create_date
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__create_date
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__create_date
 msgid "Created on"
 msgstr "Creado el"
 
 #. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__cybersecurity_concept_id
 msgid "Cybersecurity Concept"
 msgstr "Concepto de Ciberseguridad"
 
@@ -312,20 +257,13 @@ msgstr "Inventario de datos"
 #. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__description
 #: model_terms:ir.ui.view,arch_db:grcbit_iso27001.statement_applicability_print_template
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_raci__description
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__description
 msgid "Description"
 msgstr "Descripción"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_data_inventory__display_name
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_hr_employee__display_name
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__display_name
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_role__display_name
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_it_inventory__display_name
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__display_name
 msgid "Display Name"
 msgstr "Nombre a mostrar"
 
@@ -337,7 +275,6 @@ msgstr "Borrador"
 #. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__isms_people_email
 msgid "Email"
 msgstr "Correo electrónico"
 
@@ -352,20 +289,12 @@ msgid "Employees"
 msgstr "Empleados"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__message_follower_ids
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__message_follower_ids
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_role__message_follower_ids
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__message_follower_ids
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__message_follower_ids
 msgid "Followers"
 msgstr "Seguidores"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__message_partner_ids
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__message_partner_ids
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_role__message_partner_ids
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__message_partner_ids
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "Seguidores (Contactos)"
 
@@ -381,43 +310,29 @@ msgstr "Icono de Font Awesome p. ej. fa-tasks"
 #. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__guidance
 msgid "Guidance"
 msgstr "Guía"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__has_message
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__has_message
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_role__has_message
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__has_message
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__has_message
 msgid "Has Message"
 msgstr "Tiene un mensaje"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__id
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_design__id
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_data_inventory__id
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_hr_employee__id
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__id
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_role__id
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__id
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_it_inventory__id
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__id
 msgid "ID"
 msgstr "ID"
 
 #. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__id_control_category
 msgid "ID Control Category"
 msgstr "ID Categoria Control"
 
 #. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__id_iso_control
 msgid "ID ISO Control"
 msgstr "Control ISO ID"
 
@@ -428,7 +343,6 @@ msgstr "ISMS"
 #. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__isms_people_description
 msgid "ISMS Responsibilities"
 msgstr "Responsabilidades del SGSI"
 
@@ -453,14 +367,8 @@ msgstr "El nombre del rol del SGSI ya existe."
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
 #: model:ir.actions.act_window,name:grcbit_iso27001.iso_control_dash
 #: model:ir.model,name:grcbit_iso27001.model_iso_control
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__name
 msgid "ISO Control"
 msgstr "Control ISO"
-
-#. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_it_inventory__responsible
-msgid "IT Admin"
-msgstr "Administrador de TI"
 
 #. module: grcbit_iso27001
 #: model:ir.model,name:grcbit_iso27001.model_it_inventory
@@ -468,11 +376,7 @@ msgid "IT Inventory"
 msgstr "Inventario de TI"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__activity_exception_icon
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__activity_exception_icon
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_role__activity_exception_icon
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__activity_exception_icon
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__activity_exception_icon
 msgid "Icon"
 msgstr "Icono"
 
@@ -511,41 +415,27 @@ msgstr "Si está marcada, algunos mensajes tienen error de envío."
 #. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__is_applicable
 msgid "Is Applicable?"
 msgstr "¿Es aplicable?"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__message_is_follower
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__message_is_follower
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_role__message_is_follower
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__message_is_follower
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__message_is_follower
 msgid "Is Follower"
 msgstr "Es un seguidor"
 
 #. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__isms_people_job_position
 msgid "Job Position"
 msgstr "Puesto de trabajo"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__write_uid
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__write_uid
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_role__write_uid
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__write_uid
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__write_uid
 msgid "Last Updated by"
 msgstr "Última actualización por"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__write_date
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__write_date
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_role__write_date
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__write_date
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__write_date
 msgid "Last Updated on"
 msgstr "Última actualización el"
 
@@ -556,80 +446,47 @@ msgid "Logo"
 msgstr "Logotipo"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__message_has_error
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__message_has_error
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_role__message_has_error
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__message_has_error
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__message_has_error
 msgid "Message Delivery error"
 msgstr "Error de envío de mensaje"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__message_ids
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__message_ids
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_role__message_ids
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__message_ids
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__message_ids
 msgid "Messages"
 msgstr "Mensajes"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__my_activity_date_deadline
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__my_activity_date_deadline
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_role__my_activity_date_deadline
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__my_activity_date_deadline
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr "Fecha límite de mi actividad"
 
 #. module: grcbit_iso27001
 #: model_terms:ir.ui.view,arch_db:grcbit_iso27001.statement_applicability_print_template
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__name
 msgid "Name"
 msgstr "Nombre"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__activity_date_deadline
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__activity_date_deadline
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_role__activity_date_deadline
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__activity_date_deadline
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr "Fecha límite de la siguiente actividad"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__activity_summary
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__activity_summary
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_role__activity_summary
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__activity_summary
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__activity_summary
 msgid "Next Activity Summary"
 msgstr "Resumen de la siguiente actividad"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__activity_type_id
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__activity_type_id
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_role__activity_type_id
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__activity_type_id
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__activity_type_id
 msgid "Next Activity Type"
 msgstr "Tipo de la siguiente actividad"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__message_needaction_counter
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__message_needaction_counter
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_role__message_needaction_counter
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__message_needaction_counter
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__message_needaction_counter
 msgid "Number of Actions"
 msgstr "Número de acciones"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__message_has_error_counter
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__message_has_error_counter
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_role__message_has_error_counter
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__message_has_error_counter
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__message_has_error_counter
 msgid "Number of errors"
 msgstr "Número de errores"
 
@@ -654,36 +511,30 @@ msgstr "Número de mensajes con error de envío"
 #. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__operational_capability_id
 msgid "Operational Capability"
 msgstr "Capacidad operacional"
 
 #. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__other_information
 msgid "Other Information"
 msgstr "Otra información"
 
 #. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__isms_people_name
 msgid "People Name"
 msgstr "Nombre de la persona"
 
 #. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__purpose
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__purpose
 msgid "Purpose"
 msgstr "Objetivo"
 
 #. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__control_real_status
 msgid "Real Status"
 msgstr "Estado real"
 
@@ -695,7 +546,6 @@ msgstr "Estado real de implementación de los controles."
 #. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__reason_selection
 msgid "Reason for Selection"
 msgstr "Razón de Selección"
 
@@ -725,11 +575,7 @@ msgstr ""
 " disponibilidad."
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__activity_user_id
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__activity_user_id
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_role__activity_user_id
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__activity_user_id
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__activity_user_id
 msgid "Responsible User"
 msgstr "Usuario responsable"
 
@@ -753,25 +599,19 @@ msgid "Role Name"
 msgstr "Nombre del rol"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__message_has_sms_error
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__message_has_sms_error
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_role__message_has_sms_error
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__message_has_sms_error
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr "Error de envío del SMS"
 
 #. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__security_domain_id
 msgid "Security Domain"
 msgstr "Dominio de seguridad"
 
 #. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__security_property_id
 msgid "Security Property"
 msgstr "Propiedad de seguridad"
 
@@ -783,7 +623,6 @@ msgstr "Matriz Aplicabilidad"
 #. module: grcbit_iso27001
 #. odoo-python
 #: code:addons/grcbit_iso27001/models/iso_models.py:0
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__statement_applicability_count
 msgid "Statement Applicability Acount"
 msgstr "Cuenta de la matriz de aplicabilidad"
 
@@ -801,11 +640,6 @@ msgstr "Reporte de declaración de aplicabilidad (detalle)"
 #: model:ir.actions.report,name:grcbit_iso27001.summary_print_statement_report
 msgid "Statement Applicability Report (summary)"
 msgstr "Reporte de declaración de aplicabilidad (resumen)"
-
-#. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__state
-msgid "Status"
-msgstr "Estatus implementación Control"
 
 #. module: grcbit_iso27001
 #: model_terms:ir.ui.view,arch_db:grcbit_iso27001.statement_applicability_print_template
@@ -874,11 +708,7 @@ msgid "Type of the exception activity on record."
 msgstr "Tipo de actividad de excepción en el registro."
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__website_message_ids
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__website_message_ids
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_role__website_message_ids
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__website_message_ids
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__website_message_ids
 msgid "Website Messages"
 msgstr "Mensajes del sitio web"
 
@@ -1243,7 +1073,6 @@ msgstr "Medidas técnicas para proteger la información, los sistemas y las rede
 
 #. module: grcbit_iso27001
 #: model:ir.model,name:grcbit_iso27001.model_isms_raci
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_organizational_profile__isms_raci_ids
 #: model_terms:ir.ui.view,arch_db:grcbit_iso27001.organizational_profile_isms_form
 msgid "ISMS RACI"
 msgstr "RACI SGSI"
@@ -1254,42 +1083,9 @@ msgid "ISMS KPI"
 msgstr "KPI SGSI"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_organizational_profile__isms_kpi_ids
 #: model_terms:ir.ui.view,arch_db:grcbit_iso27001.organizational_profile_isms_form
 msgid "ISMS KPIs"
 msgstr "KPI SGSI"
-
-#. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_raci__profile_id
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__profile_id
-msgid "Organizational Profile"
-msgstr "Perfil Organizacional"
-
-#. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_raci__responsible
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__responsible
-msgid "Responsible"
-msgstr "Responsable"
-
-#. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_raci__role
-msgid "Role"
-msgstr "Rol"
-
-#. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__formula
-msgid "Formula"
-msgstr "Fórmula"
-
-#. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__target
-msgid "Target"
-msgstr "Meta"
-
-#. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__periodicity
-msgid "Periodicity"
-msgstr "Periodicidad"
 
 #. module: grcbit_iso27001
 #: model_terms:ir.ui.view,arch_db:grcbit_iso27001.organizational_profile_isms_form
@@ -1365,3 +1161,564 @@ msgstr "Capacidades Operacionales"
 #: model_terms:ir.ui.view,arch_db:grcbit_iso27001.security_domain_form
 msgid "Security Domains"
 msgstr "Dominios Seguridad"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__message_needaction
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__message_needaction
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__message_needaction
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__message_needaction
+msgctxt "field-label-0"
+msgid "Action Needed"
+msgstr "Acción Requerida"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__active
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__active
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__active
+msgctxt "field-label-1"
+msgid "Active"
+msgstr "Activo"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__activity_ids
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__activity_ids
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__activity_ids
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__activity_ids
+msgctxt "field-label-2"
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__activity_exception_decoration
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__activity_exception_decoration
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__activity_exception_decoration
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__activity_exception_decoration
+msgctxt "field-label-3"
+msgid "Activity Exception Decoration"
+msgstr "Decoración Actividad Excepción"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__activity_state
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__activity_state
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__activity_state
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__activity_state
+msgctxt "field-label-4"
+msgid "Activity State"
+msgstr "Estado Actividad"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__activity_type_icon
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__activity_type_icon
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__activity_type_icon
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__activity_type_icon
+msgctxt "field-label-5"
+msgid "Activity Type Icon"
+msgstr "Icono Tipo Actividad"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_organizational_profile__it_asset_ids
+msgctxt "field-label-6"
+msgid "Activos de TI"
+msgstr "Activos TI"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_data_inventory__owner
+msgctxt "field-label-7"
+msgid "Asset Owner"
+msgstr "Propietario Activo"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__attachment
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__attachment
+msgctxt "field-label-8"
+msgid "Attachment"
+msgstr "Adjunto"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__message_attachment_count
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__message_attachment_count
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__message_attachment_count
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__message_attachment_count
+msgctxt "field-label-9"
+msgid "Attachment Count"
+msgstr "Número Archivos Adjuntos"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_type__color
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_cybersecurity_concept__color
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_operational_capability__color
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_security_domain__color
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_security_property__color
+msgctxt "field-label-10"
+msgid "Color"
+msgstr "Color"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_design__display_name
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__control
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__control_design_id
+msgctxt "field-label-11"
+msgid "Control"
+msgstr "Control"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__display_name
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__name
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_design__iso_control_id
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__control_category_id
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__control_category_id
+msgctxt "field-label-12"
+msgid "Control Category"
+msgstr "Categoría Control"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__control_status
+msgctxt "field-label-13"
+msgid "Control Status"
+msgstr "Estado Control"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__display_name
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__name
+msgctxt "field-label-14"
+msgid "Control Title"
+msgstr "Titulo Control"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_design__control_type_id
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__control_type_id
+msgctxt "field-label-15"
+msgid "Control Type"
+msgstr "Tipo Control"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__create_uid
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__create_uid
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__create_uid
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_raci__create_uid
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__create_uid
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__create_uid
+msgctxt "field-label-16"
+msgid "Created by"
+msgstr "Usuario Creación"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__create_date
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__create_date
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__create_date
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_raci__create_date
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__create_date
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__create_date
+msgctxt "field-label-17"
+msgid "Created on"
+msgstr "Fecha Creación"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_design__cybersecurity_concept_id
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__cybersecurity_concept_id
+msgctxt "field-label-18"
+msgid "Cybersecurity Concept"
+msgstr "Concepto Ciberseguridad"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_organizational_profile__data_inventory_ids
+msgctxt "field-label-19"
+msgid "Datos e información"
+msgstr "Datos E Información"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__description
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__description
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_raci__description
+msgctxt "field-label-20"
+msgid "Description"
+msgstr "Descripción"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_type__display_name
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_cybersecurity_concept__display_name
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_data_inventory__display_name
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__display_name
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__display_name
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_raci__display_name
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_it_inventory__display_name
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_operational_capability__display_name
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_organizational_profile__display_name
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_security_domain__display_name
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_security_property__display_name
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__display_name
+msgctxt "field-label-21"
+msgid "Display Name"
+msgstr "Nombre Mostrar"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__isms_people_email
+msgctxt "field-label-22"
+msgid "Email"
+msgstr "Correo Electrónico"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__message_follower_ids
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__message_follower_ids
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__message_follower_ids
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__message_follower_ids
+msgctxt "field-label-23"
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__message_partner_ids
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__message_partner_ids
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__message_partner_ids
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__message_partner_ids
+msgctxt "field-label-24"
+msgid "Followers (Partners)"
+msgstr "Seguidores (Contactos)"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__formula
+msgctxt "field-label-25"
+msgid "Formula"
+msgstr "Fórmula"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__guidance
+msgctxt "field-label-26"
+msgid "Guidance"
+msgstr "Guía"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__has_message
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__has_message
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__has_message
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__has_message
+msgctxt "field-label-27"
+msgid "Has Message"
+msgstr "Tiene Un Mensaje"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__id
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_design__id
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_type__id
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_cybersecurity_concept__id
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_data_inventory__id
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__id
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__id
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_raci__id
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__id
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_it_inventory__id
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_operational_capability__id
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_organizational_profile__id
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_security_domain__id
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_security_property__id
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__id
+msgctxt "field-label-28"
+msgid "ID"
+msgstr "ID"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__id_control_category
+msgctxt "field-label-29"
+msgid "ID Control Category"
+msgstr "ID Categoria Control"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__id_iso_control
+msgctxt "field-label-30"
+msgid "ID ISO Control"
+msgstr "Control ISO ID"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_organizational_profile__isms_kpi_ids
+msgctxt "field-label-31"
+msgid "ISMS KPIs"
+msgstr "KPI SGSI"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_organizational_profile__isms_raci_ids
+msgctxt "field-label-32"
+msgid "ISMS RACI"
+msgstr "RACI SGSI"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__isms_people_description
+msgctxt "field-label-33"
+msgid "ISMS Responsibilities"
+msgstr "Responsabilidades SGSI"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__name
+msgctxt "field-label-34"
+msgid "ISO Control"
+msgstr "Control ISO"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__activity_exception_icon
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__activity_exception_icon
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__activity_exception_icon
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__activity_exception_icon
+msgctxt "field-label-35"
+msgid "Icon"
+msgstr "Icono"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__is_applicable
+msgctxt "field-label-36"
+msgid "Is Applicable?"
+msgstr "¿Es Aplicable?"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__message_is_follower
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__message_is_follower
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__message_is_follower
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__message_is_follower
+msgctxt "field-label-37"
+msgid "Is Follower"
+msgstr "Es Un Seguidor"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__isms_people_job_position
+msgctxt "field-label-38"
+msgid "Job Position"
+msgstr "Puesto Trabajo"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__write_uid
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__write_uid
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__write_uid
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_raci__write_uid
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__write_uid
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__write_uid
+msgctxt "field-label-39"
+msgid "Last Updated by"
+msgstr "Usuario Última Actualización"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__write_date
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__write_date
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__write_date
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_raci__write_date
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__write_date
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__write_date
+msgctxt "field-label-40"
+msgid "Last Updated on"
+msgstr "Fecha Última Actualización"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__message_has_error
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__message_has_error
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__message_has_error
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__message_has_error
+msgctxt "field-label-41"
+msgid "Message Delivery error"
+msgstr "Error Envío Mensaje"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__message_ids
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__message_ids
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__message_ids
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__message_ids
+msgctxt "field-label-42"
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__my_activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__my_activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__my_activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__my_activity_date_deadline
+msgctxt "field-label-43"
+msgid "My Activity Deadline"
+msgstr "Fecha Límite Mi Actividad"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__name
+msgctxt "field-label-44"
+msgid "Name"
+msgstr "Nombre"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__activity_date_deadline
+msgctxt "field-label-45"
+msgid "Next Activity Deadline"
+msgstr "Fecha Límite Siguiente Actividad"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__activity_summary
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__activity_summary
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__activity_summary
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__activity_summary
+msgctxt "field-label-46"
+msgid "Next Activity Summary"
+msgstr "Resumen Siguiente Actividad"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__activity_type_id
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__activity_type_id
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__activity_type_id
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__activity_type_id
+msgctxt "field-label-47"
+msgid "Next Activity Type"
+msgstr "Tipo Siguiente Actividad"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__message_needaction_counter
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__message_needaction_counter
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__message_needaction_counter
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__message_needaction_counter
+msgctxt "field-label-48"
+msgid "Number of Actions"
+msgstr "Número Acciones"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__message_has_error_counter
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__message_has_error_counter
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__message_has_error_counter
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__message_has_error_counter
+msgctxt "field-label-49"
+msgid "Number of errors"
+msgstr "Número Errores"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_design__operational_capability_id
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__operational_capability_id
+msgctxt "field-label-50"
+msgid "Operational Capability"
+msgstr "Capacidad Operacional"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__other_information
+msgctxt "field-label-51"
+msgid "Other Information"
+msgstr "Otra Información"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__isms_people_name
+msgctxt "field-label-52"
+msgid "People Name"
+msgstr "Nombre Persona"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__periodicity
+msgctxt "field-label-53"
+msgid "Periodicity"
+msgstr "Periodicidad"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_organizational_profile__physical_location_ids
+msgctxt "field-label-54"
+msgid "Physical Locations"
+msgstr "Ubicaciones Físicas"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_organizational_profile__process_ids
+msgctxt "field-label-55"
+msgid "Procesos"
+msgstr "Procesos"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__profile_id
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_raci__profile_id
+msgctxt "field-label-56"
+msgid "Profile"
+msgstr "Perfil Organizacional"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__purpose
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__purpose
+msgctxt "field-label-57"
+msgid "Purpose"
+msgstr "Objetivo"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__control_real_status
+msgctxt "field-label-58"
+msgid "Real Status"
+msgstr "Estado Real"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__reason_selection
+msgctxt "field-label-59"
+msgid "Reason for Selection"
+msgstr "Razón Selección"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__responsible
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_raci__responsible
+msgctxt "field-label-60"
+msgid "Responsible"
+msgstr "Responsable"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__activity_user_id
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__activity_user_id
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__activity_user_id
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__activity_user_id
+msgctxt "field-label-61"
+msgid "Responsible User"
+msgstr "Usuario Responsable"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_raci__role
+msgctxt "field-label-62"
+msgid "Role"
+msgstr "Rol"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__message_has_sms_error
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__message_has_sms_error
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__message_has_sms_error
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__message_has_sms_error
+msgctxt "field-label-63"
+msgid "SMS Delivery error"
+msgstr "Error Envío SMS"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_design__security_domain_id
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__security_domain_id
+msgctxt "field-label-64"
+msgid "Security Domain"
+msgstr "Dominio Seguridad"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_design__security_property_id
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__security_property_id
+msgctxt "field-label-65"
+msgid "Security Property"
+msgstr "Propiedad Seguridad"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__statement_applicability_count
+msgctxt "field-label-66"
+msgid "Statement Applicability Acount"
+msgstr "Cuenta Matriz Aplicabilidad"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__state
+msgctxt "field-label-67"
+msgid "Status"
+msgstr "Estatus Implementación Control"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__target
+msgctxt "field-label-68"
+msgid "Target"
+msgstr "Meta"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_organizational_profile__third_party_ids
+msgctxt "field-label-69"
+msgid "Terceros / vendors"
+msgstr "Terceros / Vendors"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__website_message_ids
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__website_message_ids
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__website_message_ids
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__website_message_ids
+msgctxt "field-label-70"
+msgid "Website Messages"
+msgstr "Mensajes Sitio Web"

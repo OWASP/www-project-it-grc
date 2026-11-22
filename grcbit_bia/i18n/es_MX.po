@@ -69,52 +69,9 @@ msgid "A time horizon must be greater than zero and at most 365 days."
 msgstr "Horizonte temporal debe superar cero y tener máximo 365 días."
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__action_ids
-msgid "Action"
-msgstr "Acción"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__activation_authority_id
-msgid "Activation Authority"
-msgstr "Autoridad Activación"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__activation_time_hours
-msgid "Activation Time Hours"
-msgstr "Horas Activación"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__activation_time_unit
-msgid "Activation Time Unit"
-msgstr "Unidad Tiempo Activación"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__activation_time_value
-msgid "Activation Time Value"
-msgstr "Tiempo Activación"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__active
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__active
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_category__active
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_scenario__active
-msgid "Active"
-msgstr "Activo"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_scenario__affected_scope
-msgid "Affected Scope"
-msgstr "Alcance Afectado"
-
-#. module: grcbit_bia
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_action__source__workaround
 msgid "Alternate Procedure"
 msgstr "Procedimiento Alterno"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_third_party_relation__alternate_supplier
-msgid "Alternate Supplier"
-msgstr "Proveedor Alterno"
 
 #. module: grcbit_bia
 #: model_terms:ir.ui.view,arch_db:grcbit_bia.view_grc_bia_analysis_form
@@ -124,22 +81,6 @@ msgstr "Procedimientos Alternos"
 #. module: grcbit_bia
 msgid "Analyses"
 msgstr "Análisis"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_line__analysis_id
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_state_history__analysis_id
-msgid "Analysis"
-msgstr "Análisis"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__analysis_date
-msgid "Analysis Date"
-msgstr "Fecha Análisis"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__analyst_id
-msgid "Analyst"
-msgstr "Analista"
 
 #. module: grcbit_bia
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_critical_period__period_type__annual
@@ -155,11 +96,6 @@ msgstr "Aplicar Sugerencias"
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_action__source__approval
 msgid "Approval Condition"
 msgstr "Condición Aprobación"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__approval_date
-msgid "Approval Date"
-msgstr "Fecha Aprobación"
 
 #. module: grcbit_bia
 #: model_terms:ir.ui.view,arch_db:grcbit_bia.view_grc_bia_analysis_form
@@ -178,23 +114,6 @@ msgstr "Aprobar BIA %s"
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_state_history__to_state__approved
 msgid "Approved"
 msgstr "Aprobado"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__approver_id
-msgid "Approver"
-msgstr "Aprobador"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__assessment_ids
-msgid "Assessment"
-msgstr "Evaluación"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__assumptions
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__assumptions
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_scenario__assumptions
-msgid "Assumptions"
-msgstr "Supuestos"
 
 #. module: grcbit_bia
 #. odoo-python
@@ -228,14 +147,6 @@ msgstr "Aprobación BIA"
 #: model:res.groups,name:grcbit_bia.group_bia_approver
 msgid "BIA Approver"
 msgstr "Aprobador BIA"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_business_process__bia_count
-#: model:ir.model.fields,field_description:grcbit_bia.field_data_inventory__bia_count
-#: model:ir.model.fields,field_description:grcbit_bia.field_it_inventory__bia_count
-#: model:ir.model.fields,field_description:grcbit_bia.field_third_party__bia_count
-msgid "BIA Count"
-msgstr "Total BIA"
 
 #. module: grcbit_bia
 #: model:ir.model,name:grcbit_bia.model_grc_bia_critical_period
@@ -298,13 +209,6 @@ msgid "BIA Reader"
 msgstr "Lector BIA"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_data_inventory__bia_relation_ids
-#: model:ir.model.fields,field_description:grcbit_bia.field_it_inventory__bia_relation_ids
-#: model:ir.model.fields,field_description:grcbit_bia.field_third_party__bia_relation_ids
-msgid "BIA Relations"
-msgstr "Relaciones BIA"
-
-#. module: grcbit_bia
 #: model:mail.activity.type,name:grcbit_bia.mail_activity_type_bia_due
 msgid "BIA Review"
 msgstr "Revisión BIA"
@@ -353,13 +257,7 @@ msgid "BIA reviews"
 msgstr "Revisiones BIA"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__backlog_uom
-msgid "Backlog Uom"
-msgstr "Unidad Trabajo Pendiente"
-
-#. module: grcbit_bia
 #: model:ir.actions.act_window,name:grcbit_bia.action_grc_bia_analysis
-#: model:ir.model.fields,field_description:grcbit_bia.field_business_process__bia_ids
 #: model:ir.ui.menu,name:grcbit_bia.menu_bia
 #: model:ir.ui.menu,name:grcbit_bia.menu_bia_analyses
 #: model_terms:ir.ui.view,arch_db:grcbit_bia.view_grc_bia_analysis_list
@@ -389,16 +287,6 @@ msgid "Cancelled"
 msgstr "Cancelado"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__capacity_percentage
-msgid "Capacity Percentage"
-msgstr "Porcentaje Capacidad"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__capacity_uom
-msgid "Capacity Uom"
-msgstr "Unidad Capacidad"
-
-#. module: grcbit_bia
 #. odoo-python
 #: code:addons/grcbit_bia/models/bia.py:0
 msgid "Capacity and recovery time cannot be negative."
@@ -411,26 +299,9 @@ msgid "Capacity must be between 0 and 100 and durations cannot be negative."
 msgstr "Capacidad: rango permitido 0–100; duraciones no pueden ser negativas."
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__category_id
 #: model_terms:ir.ui.view,arch_db:grcbit_bia.report_bia_document
 msgid "Category"
 msgstr "Categoría"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_state_history__changed_by_id
-msgid "Changed By"
-msgstr "Modificado Por"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_state_history__changed_on
-msgid "Changed On"
-msgstr "Fecha Modificación"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__code
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_category__code
-msgid "Code"
-msgstr "Código"
 
 #. module: grcbit_bia
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_minimum_resource__resource_type__communication
@@ -443,26 +314,10 @@ msgid "Communication Failure"
 msgstr "Falla Comunicación"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__company_id
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_category__company_id
-msgid "Company"
-msgstr "Compañía"
-
-#. module: grcbit_bia
 #. odoo-python
 #: code:addons/grcbit_bia/models/bia.py:0
 msgid "Complete the BIA and continuity objectives before submitting or approving."
 msgstr "Complete BIA y objetivos continuidad antes del envío o aprobación."
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__completeness_percentage
-msgid "Completeness Percentage"
-msgstr "Porcentaje Completado"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__completion_date
-msgid "Completion Date"
-msgstr "Fecha Finalización"
 
 #. module: grcbit_bia
 #: model_terms:ir.ui.view,arch_db:grcbit_bia.report_bia_document
@@ -479,26 +334,9 @@ msgid "Critical"
 msgstr "Crítico"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__critical_period_ids
-msgid "Critical Period"
-msgstr "Periodo Crítico"
-
-#. module: grcbit_bia
 #: model_terms:ir.ui.view,arch_db:grcbit_bia.view_grc_bia_analysis_form
 msgid "Critical periods"
 msgstr "Periodos Críticos"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_data_relation__criticality
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_it_relation__criticality
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_third_party_relation__criticality
-msgid "Criticality"
-msgstr "Criticidad"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_business_process__current_bia_id
-msgid "Current Approved BIA"
-msgstr "BIA Aprobado Vigente"
 
 #. module: grcbit_bia
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_scenario__scenario_type__cyber_event
@@ -509,16 +347,6 @@ msgstr "Evento Ciberseguridad"
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_critical_period__period_type__daily
 msgid "Daily"
 msgstr "Diario"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_data_relation__data_inventory_id
-msgid "Data Inventory"
-msgstr "Inventario Datos"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__data_relation_ids
-msgid "Data Relation"
-msgstr "Relación Datos"
 
 #. module: grcbit_bia
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_analysis__mtpd_unit__days
@@ -537,31 +365,9 @@ msgid "Days"
 msgstr "Días"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__dependency_ids
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_action__source__dependency
 msgid "Dependency"
 msgstr "Dependencia"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_process_dependency__dependency_type
-msgid "Dependency Type"
-msgstr "Tipo Dependencia"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__description
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__description
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__description
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_category__description
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_process_dependency__description
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_scenario__description
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__description
-msgid "Description"
-msgstr "Descripción"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_process_dependency__direction
-msgid "Direction"
-msgstr "Dirección"
 
 #. module: grcbit_bia
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_minimum_resource__resource_type__document
@@ -587,35 +393,9 @@ msgid "Draft"
 msgstr "Borrador"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__due_date
-msgid "Due Date"
-msgstr "Fecha Vencimiento"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__end_date
-msgid "End Date"
-msgstr "Fecha Final"
-
-#. module: grcbit_bia
 #: model:ir.model.constraint,message:grcbit_bia.constraint_grc_bia_time_horizon_unique_horizon
 msgid "Equivalent time horizons cannot be repeated in the same BIA."
 msgstr "Horizontes temporales equivalentes no pueden repetirse dentro del mismo BIA."
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__evaluator_id
-msgid "Evaluator"
-msgstr "Evaluador"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__evidence
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__evidence
-msgid "Evidence"
-msgstr "Evidencia"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__exclusions
-msgid "Exclusions"
-msgstr "Exclusiones"
 
 #. module: grcbit_bia
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_analysis__state__expired
@@ -645,34 +425,14 @@ msgid "Financial"
 msgstr "Financiero"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__financial_amount
-msgid "Financial Amount"
-msgstr "Importe Financiero"
-
-#. module: grcbit_bia
 #: model:ir.model.constraint,message:grcbit_bia.constraint_grc_bia_impact_assessment_financial_positive
 msgid "Financial impact cannot be negative."
 msgstr "Impacto financiero no puede ser negativo."
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__first_unacceptable_assessment_id
-msgid "First Unacceptable Assessment"
-msgstr "Primera Evaluación Inaceptable"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_state_history__from_state
-msgid "From State"
-msgstr "Estado Inicial"
-
-#. module: grcbit_bia
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_minimum_resource__resource_type__general
 msgid "General Resource"
 msgstr "Recurso General"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_category__guidance
-msgid "Guidance"
-msgstr "Orientación"
 
 #. module: grcbit_bia
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_action__priority__1
@@ -683,20 +443,16 @@ msgid "High"
 msgstr "Alto"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__history_ids
 #: model_terms:ir.ui.view,arch_db:grcbit_bia.view_grc_bia_analysis_form
 msgid "History"
 msgstr "Historial"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__horizon_ids
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__horizon_id
 #: model_terms:ir.ui.view,arch_db:grcbit_bia.report_bia_document
 msgid "Horizon"
 msgstr "Horizonte"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_time_horizon__hours
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_analysis__mtpd_unit__hours
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_analysis__normal_recovery_unit__hours
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_analysis__rto_unit__hours
@@ -724,11 +480,6 @@ msgstr "TI, Datos, Proveedores"
 #: model_terms:ir.ui.view,arch_db:grcbit_bia.view_bia_category_form
 msgid "Impact Categories"
 msgstr "Categorías Impacto"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__impact_level_id
-msgid "Impact Level"
-msgstr "Nivel Impacto"
 
 #. module: grcbit_bia
 #: model_terms:ir.ui.view,arch_db:grcbit_bia.view_grc_bia_analysis_form
@@ -771,54 +522,9 @@ msgid "In Progress"
 msgstr "Curso"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_scenario__initial_capacity_percentage
-msgid "Initial Capacity Percentage"
-msgstr "Porcentaje Capacidad Inicial"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__is_current
-msgid "Is Current"
-msgstr "Vigente"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__is_relevant
-msgid "Is Relevant"
-msgstr "Relevante"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_scenario__is_total_interruption
-msgid "Is Total Interruption"
-msgstr "Interrupción Total"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__is_unacceptable
-msgid "Is Unacceptable"
-msgstr "Inaceptable"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_it_relation__it_inventory_id
-msgid "It Inventory"
-msgstr "Inventario TI"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__it_relation_ids
-msgid "It Relation"
-msgstr "Relación TI"
-
-#. module: grcbit_bia
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_scenario__scenario_type__key_personnel_unavailable
 msgid "Key Personnel Unavailable"
 msgstr "Personal Clave No Disponible"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_time_horizon__label
-msgid "Label"
-msgstr "Etiqueta"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__last_test_date
-msgid "Last Test Date"
-msgstr "Fecha Última Prueba"
 
 #. module: grcbit_bia
 #: model:grc.bia.impact.category,name:grcbit_bia.category_legal
@@ -831,11 +537,6 @@ msgid "Level"
 msgstr "Nivel"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__limitations
-msgid "Limitations"
-msgstr "Limitaciones"
-
-#. module: grcbit_bia
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_scenario__scenario_type__location_unavailable
 msgid "Location Unavailable"
 msgstr "Ubicación No Disponible"
@@ -846,16 +547,6 @@ msgstr "Ubicación No Disponible"
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_third_party_relation__criticality__low
 msgid "Low"
 msgstr "Bajo"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__minimum_capacity
-msgid "MBCO Capacity"
-msgstr "Capacidad MBCO"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__minimum_service_description
-msgid "MBCO Description"
-msgstr "Descripción MBCO"
 
 #. module: grcbit_bia
 #. odoo-python
@@ -874,36 +565,6 @@ msgid "Mandatory"
 msgstr "Obligatorio"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__maximum_backlog
-msgid "Maximum Backlog"
-msgstr "Trabajo Pendiente Máximo"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__maximum_duration_hours
-msgid "Maximum Duration Hours"
-msgstr "Horas Duración Máxima"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__maximum_duration_unit
-msgid "Maximum Duration Unit"
-msgstr "Unidad Duración Máxima"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__maximum_duration_value
-msgid "Maximum Duration Value"
-msgstr "Duración Máxima"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__maximum_impact_level_id
-msgid "Maximum Impact Level"
-msgstr "Nivel Impacto Máximo"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__maximum_impact_score
-msgid "Maximum Impact Score"
-msgstr "Puntuación Impacto Máximo"
-
-#. module: grcbit_bia
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_data_relation__criticality__medium
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_it_relation__criticality__medium
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_third_party_relation__criticality__medium
@@ -911,30 +572,9 @@ msgid "Medium"
 msgstr "Medio"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__methodology
-msgid "Methodology"
-msgstr "Metodología"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__minimum_capacity_override
-msgid "Minimum Capacity Override"
-msgstr "Capacidad Mínima Alterna"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_data_relation__minimum_requirement
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_it_relation__minimum_requirement
-msgid "Minimum Requirement"
-msgstr "Requisito Mínimo"
-
-#. module: grcbit_bia
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_action__source__resource
 msgid "Minimum Resource"
 msgstr "Recurso Mínimo"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_third_party_relation__minimum_service_level
-msgid "Minimum Service Level"
-msgstr "Nivel Servicio Mínimo"
 
 #. module: grcbit_bia
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_analysis__mtpd_unit__minutes
@@ -964,30 +604,9 @@ msgid "Monthly"
 msgstr "Mensual"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__mtpd_hours
-msgid "Mtpd Hours"
-msgstr "Horas MTPD"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__mtpd_unit
-msgid "Mtpd Unit"
-msgstr "Unidad MTPD"
-
-#. module: grcbit_bia
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_process_dependency__direction__mutual
 msgid "Mutual"
 msgstr "Mutua"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__name
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__name
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__name
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_category__name
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__name
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_scenario__name
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__name
-msgid "Name"
-msgstr "Nombre"
 
 #. module: grcbit_bia
 #. odoo-python
@@ -1001,16 +620,6 @@ msgid "New version"
 msgstr "Nueva Versión"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__next_review_date
-msgid "Next Review Date"
-msgstr "Fecha Próxima Revisión"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__next_version_ids
-msgid "Next Version"
-msgstr "Versión Siguiente"
-
-#. module: grcbit_bia
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_minimum_resource__resource_type__equipment
 msgid "Non-IT Equipment"
 msgstr "Equipo No TI"
@@ -1021,43 +630,10 @@ msgid "Normal"
 msgstr "Normal"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__normal_capacity
-msgid "Normal Capacity"
-msgstr "Capacidad Normal"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__normal_recovery_hours
-msgid "Normal Recovery Hours"
-msgstr "Horas Recuperación Normal"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__normal_recovery_unit
-msgid "Normal Recovery Unit"
-msgstr "Unidad Recuperación Normal"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__normal_recovery_value
-msgid "Normal Recovery Value"
-msgstr "Tiempo Recuperación Normal"
-
-#. module: grcbit_bia
 #. odoo-python
 #: code:addons/grcbit_bia/models/bia.py:0
 msgid "Normal recovery time cannot be lower than RTO."
 msgstr "Tiempo recuperación normal no puede ser menor que RTO."
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_data_relation__notes
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__notes
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_state_history__notes
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_third_party_relation__notes
-msgid "Notes"
-msgstr "Notas"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__objectives_justification
-msgid "Objectives Justification"
-msgstr "Justificación Objetivos"
 
 #. module: grcbit_bia
 #. odoo-python
@@ -1118,11 +694,6 @@ msgid "Open"
 msgstr "Abierto"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__operating_schedule
-msgid "Operating Schedule"
-msgstr "Horario Operación"
-
-#. module: grcbit_bia
 #: model:grc.bia.impact.category,name:grcbit_bia.category_operational
 msgid "Operational"
 msgstr "Operacional"
@@ -1132,11 +703,6 @@ msgstr "Operacional"
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_scenario__scenario_type__other
 msgid "Other"
 msgstr "Otro"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__owner_id
-msgid "Owner"
-msgstr "Responsable"
 
 #. module: grcbit_bia
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_workaround__test_result__partial
@@ -1149,11 +715,6 @@ msgid "Partial Degradation"
 msgstr "Degradación Parcial"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__participant_ids
-msgid "Participant"
-msgstr "Participante"
-
-#. module: grcbit_bia
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_analysis__state__pending_review
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_state_history__from_state__pending_review
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_state_history__to_state__pending_review
@@ -1161,49 +722,14 @@ msgid "Pending Review"
 msgstr "Revisión Pendiente"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__period_type
-msgid "Period Type"
-msgstr "Tipo Periodo"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__previous_version_id
-msgid "Previous Version"
-msgstr "Versión Anterior"
-
-#. module: grcbit_bia
 #: model_terms:ir.ui.view,arch_db:grcbit_bia.view_grc_bia_analysis_form
 msgid "Print"
 msgstr "Imprimir"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__priority
-msgid "Priority"
-msgstr "Prioridad"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__procedure_document
-msgid "Procedure Document"
-msgstr "Documento Procedimiento"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__procedure_filename
-msgid "Procedure Filename"
-msgstr "Nombre Archivo Procedimiento"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__process_id
-msgid "Process"
-msgstr "Proceso"
-
-#. module: grcbit_bia
 #: model_terms:ir.ui.view,arch_db:grcbit_bia.report_bia_document
 msgid "Process:"
 msgstr "Proceso:"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__quantity
-msgid "Quantity"
-msgstr "Cantidad"
 
 #. module: grcbit_bia
 #. odoo-python
@@ -1223,27 +749,10 @@ msgid "RTO:"
 msgstr "RTO:"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_data_relation__recovery_priority
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_it_relation__recovery_priority
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_third_party_relation__recovery_priority
-msgid "Recovery Priority"
-msgstr "Prioridad Recuperación"
-
-#. module: grcbit_bia
 #. odoo-python
 #: code:addons/grcbit_bia/models/bia.py:0
 msgid "Recovery times and capacities cannot be negative."
 msgstr "Tiempos recuperación y capacidades no pueden ser negativos."
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__rejection_reason
-msgid "Rejection Reason"
-msgstr "Motivo Rechazo"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_process_dependency__related_process_id
-msgid "Related Process"
-msgstr "Proceso Relacionado"
 
 #. module: grcbit_bia
 #: model:grc.bia.impact.category,name:grcbit_bia.category_reputation
@@ -1251,54 +760,9 @@ msgid "Reputation"
 msgstr "Reputación"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_data_relation__required_by_hours
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_it_relation__required_by_hours
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__required_by_hours
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_third_party_relation__required_by_hours
-msgid "Required By Hours"
-msgstr "Horas Requeridas"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_data_relation__required_by_unit
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_it_relation__required_by_unit
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__required_by_unit
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_third_party_relation__required_by_unit
-msgid "Required By Unit"
-msgstr "Unidad Tiempo Requerido"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_data_relation__required_by_value
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_it_relation__required_by_value
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__required_by_value
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_third_party_relation__required_by_value
-msgid "Required By Value"
-msgstr "Tiempo Requerido"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_category__requires_financial_value
-msgid "Requires Financial Value"
-msgstr "Requiere Valor Financiero"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__resource_ids
-msgid "Resource"
-msgstr "Recurso"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__resource_type
-msgid "Resource Type"
-msgstr "Tipo Recurso"
-
-#. module: grcbit_bia
 #: model_terms:ir.ui.view,arch_db:grcbit_bia.view_grc_bia_analysis_form
 msgid "Resources and dependencies"
 msgstr "Recursos Dependencias"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__responsible_id
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__responsible_id
-msgid "Responsible"
-msgstr "Responsable"
 
 #. module: grcbit_bia
 #: model_terms:ir.ui.view,arch_db:grcbit_bia.view_grc_bia_analysis_form
@@ -1323,45 +787,9 @@ msgid "Review BIA %s"
 msgstr "Revisar BIA %s"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__review_interval_months
-msgid "Review Interval Months"
-msgstr "Intervalo Revisión Meses"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_data_relation__role
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_it_relation__role
-msgid "Role"
-msgstr "Rol"
-
-#. module: grcbit_bia
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_minimum_resource__resource_type__role
 msgid "Role / Personnel"
 msgstr "Rol / Personal"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__rto_hours
-msgid "Rto Hours"
-msgstr "Horas RTO"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__rto_override_hours
-msgid "Rto Override Hours"
-msgstr "Horas RTO Alterno"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__rto_override_unit
-msgid "Rto Override Unit"
-msgstr "Unidad RTO Alterno"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__rto_override_value
-msgid "Rto Override Value"
-msgstr "RTO Alterno"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__rto_unit
-msgid "Rto Unit"
-msgstr "Unidad RTO"
 
 #. module: grcbit_bia
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_workaround__test_result__satisfactory
@@ -1369,16 +797,9 @@ msgid "Satisfactory"
 msgstr "Satisfactorio"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__scenario_ids
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__scenario_id
 #: model_terms:ir.ui.view,arch_db:grcbit_bia.report_bia_document
 msgid "Scenario"
 msgstr "Escenario"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_scenario__scenario_type
-msgid "Scenario Type"
-msgstr "Tipo Escenario"
 
 #. module: grcbit_bia
 #: model_terms:ir.ui.view,arch_db:grcbit_bia.view_grc_bia_analysis_form
@@ -1386,7 +807,6 @@ msgid "Scenarios and horizons"
 msgstr "Escenarios Horizontes"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__scope
 #: model_terms:ir.ui.view,arch_db:grcbit_bia.report_bia_document
 msgid "Scope"
 msgstr "Alcance"
@@ -1395,28 +815,6 @@ msgstr "Alcance"
 #: model_terms:ir.ui.view,arch_db:grcbit_bia.view_grc_bia_analysis_form
 msgid "Scope and context"
 msgstr "Alcance Contexto"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__sequence
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_category__sequence
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__sequence
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_process_dependency__sequence
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_scenario__sequence
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_time_horizon__sequence
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__sequence
-msgid "Sequence"
-msgstr "Secuencia"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_third_party_relation__service
-msgid "Service"
-msgstr "Servicio"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__source
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__source
-msgid "Source"
-msgstr "Origen"
 
 #. module: grcbit_bia
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_critical_period__period_type__specific
@@ -1429,40 +827,14 @@ msgid "Start"
 msgstr "Iniciar"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__start_date
-msgid "Start Date"
-msgstr "Fecha Inicio"
-
-#. module: grcbit_bia
 #: model_terms:ir.ui.view,arch_db:grcbit_bia.view_grc_bia_analysis_form
 msgid "Start assessment"
 msgstr "Iniciar Evaluación"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__state
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__state
-msgid "State"
-msgstr "Estado"
-
-#. module: grcbit_bia
 #: model_terms:ir.ui.view,arch_db:grcbit_bia.view_grc_bia_analysis_form
 msgid "Submit for review"
 msgstr "Enviar Revisión"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__submitted_date
-msgid "Submitted Date"
-msgstr "Fecha Envío"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__suggested_mtpd_hours
-msgid "Suggested Mtpd Hours"
-msgstr "Horas MTPD Sugeridas"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__suggested_rto_hours
-msgid "Suggested Rto Hours"
-msgstr "Horas RTO Sugeridas"
 
 #. module: grcbit_bia
 #. odoo-python
@@ -1481,16 +853,6 @@ msgstr "Sustituido"
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_process_dependency__dependency_type__supporting
 msgid "Supporting"
 msgstr "Apoyo"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__test_result
-msgid "Test Result"
-msgstr "Resultado Prueba"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__tested
-msgid "Tested"
-msgstr "Probado"
 
 #. module: grcbit_bia
 #: model:ir.model.constraint,message:grcbit_bia.constraint_grc_bia_analysis_code_unique
@@ -1553,59 +915,14 @@ msgid "The third party is already linked to this BIA."
 msgstr "Tercero ya está vinculado a este BIA."
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_third_party_relation__third_party_id
-msgid "Third Party"
-msgstr "Tercero"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__third_party_relation_ids
-msgid "Third Party Relation"
-msgstr "Relación Tercero"
-
-#. module: grcbit_bia
 #: model:ir.model.constraint,message:grcbit_bia.constraint_grc_bia_impact_assessment_matrix_unique
 msgid "This assessment already exists."
 msgstr "Evaluación ya existente."
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_state_history__to_state
-msgid "To State"
-msgstr "Estado Final"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_process_dependency__tolerance_hours
-msgid "Tolerance Hours"
-msgstr "Horas Tolerancia"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_process_dependency__tolerance_unit
-msgid "Tolerance Unit"
-msgstr "Unidad Tolerancia"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_process_dependency__tolerance_value
-msgid "Tolerance Value"
-msgstr "Tiempo Tolerancia"
-
-#. module: grcbit_bia
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_scenario__scenario_type__total_unavailability
 msgid "Total Unavailability"
 msgstr "Indisponibilidad Total"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_scenario__trigger_condition
-msgid "Trigger Condition"
-msgstr "Condición Activación"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_time_horizon__unit
-msgid "Unit"
-msgstr "Unidad"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__uom
-msgid "Uom"
-msgstr "Unidad Medida"
 
 #. module: grcbit_bia
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_process_dependency__direction__upstream
@@ -1617,16 +934,6 @@ msgstr "Entrada / Proveedor"
 #: code:addons/grcbit_bia/models/bia.py:0
 msgid "Use the BIA workflow actions to change status or version."
 msgstr "Use acciones flujo BIA para cambiar estado o versión."
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_time_horizon__value
-msgid "Value"
-msgstr "Valor"
-
-#. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__version
-msgid "Version"
-msgstr "Versión"
 
 #. module: grcbit_bia
 #: model:ir.model.fields.selection,name:grcbit_bia.selection__grc_bia_action__priority__2
@@ -1655,13 +962,6 @@ msgid "Weeks"
 msgstr "Semanas"
 
 #. module: grcbit_bia
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__workaround_ids
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_it_relation__workaround
-#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_process_dependency__workaround
-msgid "Workaround"
-msgstr "Procedimiento Alterno"
-
-#. module: grcbit_bia
 #. odoo-python
 #: code:addons/grcbit_bia/models/bia.py:0
 msgid "You do not have permission for this BIA transition."
@@ -1681,3 +981,1208 @@ msgstr "| Estado:"
 #: model_terms:ir.ui.view,arch_db:grcbit_bia.report_bia_document
 msgid "| Version:"
 msgstr "| Versión:"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__action_ids
+msgctxt "field-label-0"
+msgid "Action"
+msgstr "Acción"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__message_needaction
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__message_needaction
+msgctxt "field-label-1"
+msgid "Action Needed"
+msgstr "Acción Requerida"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__activation_authority_id
+msgctxt "field-label-2"
+msgid "Activation Authority"
+msgstr "Autoridad Activación"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__activation_time_hours
+msgctxt "field-label-3"
+msgid "Activation Time Hours"
+msgstr "Horas Activación"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__activation_time_unit
+msgctxt "field-label-4"
+msgid "Activation Time Unit"
+msgstr "Unidad Tiempo Activación"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__activation_time_value
+msgctxt "field-label-5"
+msgid "Activation Time Value"
+msgstr "Tiempo Activación"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__active
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__active
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_category__active
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_scenario__active
+msgctxt "field-label-6"
+msgid "Active"
+msgstr "Activo"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__activity_ids
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__activity_ids
+msgctxt "field-label-7"
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__activity_exception_decoration
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__activity_exception_decoration
+msgctxt "field-label-8"
+msgid "Activity Exception Decoration"
+msgstr "Decoración Actividad Excepción"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__activity_state
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__activity_state
+msgctxt "field-label-9"
+msgid "Activity State"
+msgstr "Estado Actividad"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__activity_type_icon
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__activity_type_icon
+msgctxt "field-label-10"
+msgid "Activity Type Icon"
+msgstr "Icono Tipo Actividad"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_scenario__affected_scope
+msgctxt "field-label-11"
+msgid "Affected Scope"
+msgstr "Alcance Afectado"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_third_party_relation__alternate_supplier
+msgctxt "field-label-12"
+msgid "Alternate Supplier"
+msgstr "Proveedor Alterno"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__analysis_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__analysis_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_data_relation__analysis_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__analysis_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_it_relation__analysis_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_line__analysis_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__analysis_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_process_dependency__analysis_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_scenario__analysis_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_state_history__analysis_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_third_party_relation__analysis_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_time_horizon__analysis_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__analysis_id
+msgctxt "field-label-13"
+msgid "Analysis"
+msgstr "Análisis"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__analysis_date
+msgctxt "field-label-14"
+msgid "Analysis Date"
+msgstr "Fecha Análisis"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__analyst_id
+msgctxt "field-label-15"
+msgid "Analyst"
+msgstr "Analista"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__approval_date
+msgctxt "field-label-16"
+msgid "Approval Date"
+msgstr "Fecha Aprobación"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__approver_id
+msgctxt "field-label-17"
+msgid "Approver"
+msgstr "Aprobador"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__assessment_ids
+msgctxt "field-label-18"
+msgid "Assessment"
+msgstr "Evaluación"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__assumptions
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__assumptions
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_scenario__assumptions
+msgctxt "field-label-19"
+msgid "Assumptions"
+msgstr "Supuestos"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__message_attachment_count
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__message_attachment_count
+msgctxt "field-label-20"
+msgid "Attachment Count"
+msgstr "Número Archivos Adjuntos"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_business_process__bia_count
+#: model:ir.model.fields,field_description:grcbit_bia.field_data_inventory__bia_count
+#: model:ir.model.fields,field_description:grcbit_bia.field_it_inventory__bia_count
+#: model:ir.model.fields,field_description:grcbit_bia.field_third_party__bia_count
+msgctxt "field-label-21"
+msgid "BIA Count"
+msgstr "Total BIA"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_data_inventory__bia_relation_ids
+#: model:ir.model.fields,field_description:grcbit_bia.field_it_inventory__bia_relation_ids
+#: model:ir.model.fields,field_description:grcbit_bia.field_third_party__bia_relation_ids
+msgctxt "field-label-22"
+msgid "BIA Relations"
+msgstr "Relaciones BIA"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__backlog_uom
+msgctxt "field-label-23"
+msgid "Backlog Uom"
+msgstr "Unidad Trabajo Pendiente"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_business_process__bia_ids
+msgctxt "field-label-24"
+msgid "Business Impact Analyses"
+msgstr "Análisis Impacto Negocio"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__capacity_percentage
+msgctxt "field-label-25"
+msgid "Capacity Percentage"
+msgstr "Porcentaje Capacidad"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__capacity_uom
+msgctxt "field-label-26"
+msgid "Capacity Uom"
+msgstr "Unidad Capacidad"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__category_id
+msgctxt "field-label-27"
+msgid "Category"
+msgstr "Categoría"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_state_history__changed_by_id
+msgctxt "field-label-28"
+msgid "Changed By"
+msgstr "Usuario Modificación"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_state_history__changed_on
+msgctxt "field-label-29"
+msgid "Changed On"
+msgstr "Fecha Modificación"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__code
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_category__code
+msgctxt "field-label-30"
+msgid "Code"
+msgstr "Código"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__company_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__company_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__company_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_data_relation__company_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__company_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_category__company_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_it_relation__company_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_line__company_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__company_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_process_dependency__company_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_scenario__company_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_state_history__company_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_third_party_relation__company_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_time_horizon__company_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__company_id
+msgctxt "field-label-31"
+msgid "Company"
+msgstr "Compañía"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__completeness_percentage
+msgctxt "field-label-32"
+msgid "Completeness Percentage"
+msgstr "Porcentaje Completado"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__completion_date
+msgctxt "field-label-33"
+msgid "Completion Date"
+msgstr "Fecha Finalización"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__create_uid
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__create_uid
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__create_uid
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_data_relation__create_uid
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__create_uid
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_category__create_uid
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_it_relation__create_uid
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__create_uid
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_process_dependency__create_uid
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_scenario__create_uid
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_state_history__create_uid
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_third_party_relation__create_uid
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_time_horizon__create_uid
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__create_uid
+msgctxt "field-label-34"
+msgid "Created by"
+msgstr "Usuario Creación"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__create_date
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__create_date
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__create_date
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_data_relation__create_date
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__create_date
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_category__create_date
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_it_relation__create_date
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__create_date
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_process_dependency__create_date
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_scenario__create_date
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_state_history__create_date
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_third_party_relation__create_date
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_time_horizon__create_date
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__create_date
+msgctxt "field-label-35"
+msgid "Created on"
+msgstr "Fecha Creación"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__critical_period_ids
+msgctxt "field-label-36"
+msgid "Critical Period"
+msgstr "Periodo Crítico"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_data_relation__criticality
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_it_relation__criticality
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_third_party_relation__criticality
+msgctxt "field-label-37"
+msgid "Criticality"
+msgstr "Criticidad"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__currency_id
+msgctxt "field-label-38"
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_business_process__current_bia_id
+msgctxt "field-label-39"
+msgid "Current Approved BIA"
+msgstr "BIA Aprobado Vigente"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_data_relation__data_inventory_id
+msgctxt "field-label-40"
+msgid "Data Inventory"
+msgstr "Inventario Datos"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__data_relation_ids
+msgctxt "field-label-41"
+msgid "Data Relation"
+msgstr "Relación Datos"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__dependency_ids
+msgctxt "field-label-42"
+msgid "Dependency"
+msgstr "Dependencia"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_process_dependency__dependency_type
+msgctxt "field-label-43"
+msgid "Dependency Type"
+msgstr "Tipo Dependencia"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__description
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__description
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__description
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_category__description
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_process_dependency__description
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_scenario__description
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__description
+msgctxt "field-label-44"
+msgid "Description"
+msgstr "Descripción"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_process_dependency__direction
+msgctxt "field-label-45"
+msgid "Direction"
+msgstr "Dirección"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_business_process__display_name
+#: model:ir.model.fields,field_description:grcbit_bia.field_data_inventory__display_name
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__display_name
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__display_name
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__display_name
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_data_relation__display_name
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__display_name
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_category__display_name
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_it_relation__display_name
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_line__display_name
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__display_name
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_process_dependency__display_name
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_scenario__display_name
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_state_history__display_name
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_third_party_relation__display_name
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_time_horizon__display_name
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__display_name
+#: model:ir.model.fields,field_description:grcbit_bia.field_it_inventory__display_name
+#: model:ir.model.fields,field_description:grcbit_bia.field_third_party__display_name
+msgctxt "field-label-46"
+msgid "Display Name"
+msgstr "Nombre Mostrar"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__due_date
+msgctxt "field-label-47"
+msgid "Due Date"
+msgstr "Fecha Vencimiento"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__end_date
+msgctxt "field-label-48"
+msgid "End Date"
+msgstr "Fecha Final"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__evaluator_id
+msgctxt "field-label-49"
+msgid "Evaluator"
+msgstr "Evaluador"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__evidence
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__evidence
+msgctxt "field-label-50"
+msgid "Evidence"
+msgstr "Evidencia"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__exclusions
+msgctxt "field-label-51"
+msgid "Exclusions"
+msgstr "Exclusiones"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__financial_amount
+msgctxt "field-label-52"
+msgid "Financial Amount"
+msgstr "Importe Financiero"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__first_unacceptable_assessment_id
+msgctxt "field-label-53"
+msgid "First Unacceptable Assessment"
+msgstr "Primera Evaluación Inaceptable"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__message_follower_ids
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__message_follower_ids
+msgctxt "field-label-54"
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__message_partner_ids
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__message_partner_ids
+msgctxt "field-label-55"
+msgid "Followers (Partners)"
+msgstr "Seguidores (Contactos)"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_state_history__from_state
+msgctxt "field-label-56"
+msgid "From State"
+msgstr "Estado Inicial"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_category__guidance
+msgctxt "field-label-57"
+msgid "Guidance"
+msgstr "Orientación"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__has_message
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__has_message
+msgctxt "field-label-58"
+msgid "Has Message"
+msgstr "Tiene Un Mensaje"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__history_ids
+msgctxt "field-label-59"
+msgid "History"
+msgstr "Historial"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__horizon_ids
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__horizon_id
+msgctxt "field-label-60"
+msgid "Horizon"
+msgstr "Horizonte"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__horizon_hours
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_time_horizon__hours
+msgctxt "field-label-61"
+msgid "Hours"
+msgstr "Horas"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_business_process__id
+#: model:ir.model.fields,field_description:grcbit_bia.field_data_inventory__id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_data_relation__id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_category__id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_it_relation__id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_line__id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_process_dependency__id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_scenario__id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_state_history__id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_third_party_relation__id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_time_horizon__id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__id
+#: model:ir.model.fields,field_description:grcbit_bia.field_it_inventory__id
+#: model:ir.model.fields,field_description:grcbit_bia.field_third_party__id
+msgctxt "field-label-62"
+msgid "ID"
+msgstr "ID"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__activity_exception_icon
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__activity_exception_icon
+msgctxt "field-label-63"
+msgid "Icon"
+msgstr "Icono"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__impact_level_id
+msgctxt "field-label-64"
+msgid "Impact Level"
+msgstr "Nivel Impacto"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_scenario__initial_capacity_percentage
+msgctxt "field-label-65"
+msgid "Initial Capacity Percentage"
+msgstr "Porcentaje Capacidad Inicial"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__is_current
+msgctxt "field-label-66"
+msgid "Is Current"
+msgstr "Vigente"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__message_is_follower
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__message_is_follower
+msgctxt "field-label-67"
+msgid "Is Follower"
+msgstr "Es Un Seguidor"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__is_relevant
+msgctxt "field-label-68"
+msgid "Is Relevant"
+msgstr "Relevante"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_scenario__is_total_interruption
+msgctxt "field-label-69"
+msgid "Is Total Interruption"
+msgstr "Interrupción Total"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__is_unacceptable
+msgctxt "field-label-70"
+msgid "Is Unacceptable"
+msgstr "Inaceptable"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_it_relation__it_inventory_id
+msgctxt "field-label-71"
+msgid "It Inventory"
+msgstr "Inventario TI"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__it_relation_ids
+msgctxt "field-label-72"
+msgid "It Relation"
+msgstr "Relación TI"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_time_horizon__label
+msgctxt "field-label-73"
+msgid "Label"
+msgstr "Etiqueta"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__last_test_date
+msgctxt "field-label-74"
+msgid "Last Test Date"
+msgstr "Fecha Última Prueba"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__write_uid
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__write_uid
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__write_uid
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_data_relation__write_uid
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__write_uid
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_category__write_uid
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_it_relation__write_uid
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__write_uid
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_process_dependency__write_uid
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_scenario__write_uid
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_state_history__write_uid
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_third_party_relation__write_uid
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_time_horizon__write_uid
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__write_uid
+msgctxt "field-label-75"
+msgid "Last Updated by"
+msgstr "Usuario Última Actualización"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__write_date
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__write_date
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__write_date
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_data_relation__write_date
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__write_date
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_category__write_date
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_it_relation__write_date
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__write_date
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_process_dependency__write_date
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_scenario__write_date
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_state_history__write_date
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_third_party_relation__write_date
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_time_horizon__write_date
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__write_date
+msgctxt "field-label-76"
+msgid "Last Updated on"
+msgstr "Fecha Última Actualización"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__limitations
+msgctxt "field-label-77"
+msgid "Limitations"
+msgstr "Limitaciones"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__mbco_percentage
+msgctxt "field-label-78"
+msgid "MBCO (%)"
+msgstr "MBCO (%)"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__minimum_capacity
+msgctxt "field-label-79"
+msgid "MBCO Capacity"
+msgstr "Capacidad MBCO"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__minimum_service_description
+msgctxt "field-label-80"
+msgid "MBCO Description"
+msgstr "Descripción MBCO"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__mtpd_value
+msgctxt "field-label-81"
+msgid "MTPD / MAO"
+msgstr "MTPD / MAO"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__maximum_backlog
+msgctxt "field-label-82"
+msgid "Maximum Backlog"
+msgstr "Trabajo Pendiente Máximo"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__maximum_duration_hours
+msgctxt "field-label-83"
+msgid "Maximum Duration Hours"
+msgstr "Horas Duración Máxima"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__maximum_duration_unit
+msgctxt "field-label-84"
+msgid "Maximum Duration Unit"
+msgstr "Unidad Duración Máxima"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__maximum_duration_value
+msgctxt "field-label-85"
+msgid "Maximum Duration Value"
+msgstr "Duración Máxima"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__maximum_impact_level_id
+msgctxt "field-label-86"
+msgid "Maximum Impact Level"
+msgstr "Nivel Impacto Máximo"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__maximum_impact_score
+msgctxt "field-label-87"
+msgid "Maximum Impact Score"
+msgstr "Puntuación Impacto Máximo"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__message_has_error
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__message_has_error
+msgctxt "field-label-88"
+msgid "Message Delivery error"
+msgstr "Error Envío Mensaje"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__message_ids
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__message_ids
+msgctxt "field-label-89"
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__methodology
+msgctxt "field-label-90"
+msgid "Methodology"
+msgstr "Metodología"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__minimum_capacity_override
+msgctxt "field-label-91"
+msgid "Minimum Capacity Override"
+msgstr "Capacidad Mínima Alterna"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_data_relation__minimum_requirement
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_it_relation__minimum_requirement
+msgctxt "field-label-92"
+msgid "Minimum Requirement"
+msgstr "Requisito Mínimo"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_third_party_relation__minimum_service_level
+msgctxt "field-label-93"
+msgid "Minimum Service Level"
+msgstr "Nivel Servicio Mínimo"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__mtpd_hours
+msgctxt "field-label-94"
+msgid "Mtpd Hours"
+msgstr "Horas MTPD"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__mtpd_unit
+msgctxt "field-label-95"
+msgid "Mtpd Unit"
+msgstr "Unidad MTPD"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__my_activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__my_activity_date_deadline
+msgctxt "field-label-96"
+msgid "My Activity Deadline"
+msgstr "Fecha Límite Mi Actividad"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__name
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__name
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__name
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_category__name
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__name
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_scenario__name
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__name
+msgctxt "field-label-97"
+msgid "Name"
+msgstr "Nombre"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__activity_date_deadline
+msgctxt "field-label-98"
+msgid "Next Activity Deadline"
+msgstr "Fecha Límite Siguiente Actividad"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__activity_summary
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__activity_summary
+msgctxt "field-label-99"
+msgid "Next Activity Summary"
+msgstr "Resumen Siguiente Actividad"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__activity_type_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__activity_type_id
+msgctxt "field-label-100"
+msgid "Next Activity Type"
+msgstr "Tipo Siguiente Actividad"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__next_review_date
+msgctxt "field-label-101"
+msgid "Next Review Date"
+msgstr "Fecha Próxima Revisión"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__next_version_ids
+msgctxt "field-label-102"
+msgid "Next Version"
+msgstr "Versión Siguiente"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__normal_capacity
+msgctxt "field-label-103"
+msgid "Normal Capacity"
+msgstr "Capacidad Normal"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__normal_recovery_hours
+msgctxt "field-label-104"
+msgid "Normal Recovery Hours"
+msgstr "Horas Recuperación Normal"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__normal_recovery_unit
+msgctxt "field-label-105"
+msgid "Normal Recovery Unit"
+msgstr "Unidad Recuperación Normal"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__normal_recovery_value
+msgctxt "field-label-106"
+msgid "Normal Recovery Value"
+msgstr "Tiempo Recuperación Normal"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_data_relation__notes
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__notes
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_state_history__notes
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_third_party_relation__notes
+msgctxt "field-label-107"
+msgid "Notes"
+msgstr "Notas"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__message_needaction_counter
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__message_needaction_counter
+msgctxt "field-label-108"
+msgid "Number of Actions"
+msgstr "Número Acciones"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__message_has_error_counter
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__message_has_error_counter
+msgctxt "field-label-109"
+msgid "Number of errors"
+msgstr "Número Errores"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__objectives_justification
+msgctxt "field-label-110"
+msgid "Objectives Justification"
+msgstr "Justificación Objetivos"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__operating_schedule
+msgctxt "field-label-111"
+msgid "Operating Schedule"
+msgstr "Horario Operación"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__owner_id
+msgctxt "field-label-112"
+msgid "Owner"
+msgstr "Responsable"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__participant_ids
+msgctxt "field-label-113"
+msgid "Participant"
+msgstr "Participante"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__period_type
+msgctxt "field-label-114"
+msgid "Period Type"
+msgstr "Tipo Periodo"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__previous_version_id
+msgctxt "field-label-115"
+msgid "Previous Version"
+msgstr "Versión Anterior"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__priority
+msgctxt "field-label-116"
+msgid "Priority"
+msgstr "Prioridad"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__procedure_document
+msgctxt "field-label-117"
+msgid "Procedure Document"
+msgstr "Documento Procedimiento"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__procedure_filename
+msgctxt "field-label-118"
+msgid "Procedure Filename"
+msgstr "Nombre Archivo Procedimiento"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__process_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__process_id
+msgctxt "field-label-119"
+msgid "Process"
+msgstr "Proceso"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__quantity
+msgctxt "field-label-120"
+msgid "Quantity"
+msgstr "Cantidad"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__rto_value
+msgctxt "field-label-121"
+msgid "RTO"
+msgstr "RTO"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_data_relation__recovery_priority
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_it_relation__recovery_priority
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_third_party_relation__recovery_priority
+msgctxt "field-label-122"
+msgid "Recovery Priority"
+msgstr "Prioridad Recuperación"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__rejection_reason
+msgctxt "field-label-123"
+msgid "Rejection Reason"
+msgstr "Motivo Rechazo"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_process_dependency__related_process_id
+msgctxt "field-label-124"
+msgid "Related Process"
+msgstr "Proceso Relacionado"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_data_relation__required_by_hours
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_it_relation__required_by_hours
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__required_by_hours
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_third_party_relation__required_by_hours
+msgctxt "field-label-125"
+msgid "Required By Hours"
+msgstr "Horas Requeridas"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_data_relation__required_by_unit
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_it_relation__required_by_unit
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__required_by_unit
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_third_party_relation__required_by_unit
+msgctxt "field-label-126"
+msgid "Required By Unit"
+msgstr "Unidad Tiempo Requerido"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_data_relation__required_by_value
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_it_relation__required_by_value
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__required_by_value
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_third_party_relation__required_by_value
+msgctxt "field-label-127"
+msgid "Required By Value"
+msgstr "Tiempo Requerido"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_category__requires_financial_value
+msgctxt "field-label-128"
+msgid "Requires Financial Value"
+msgstr "Requiere Valor Financiero"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__resource_ids
+msgctxt "field-label-129"
+msgid "Resource"
+msgstr "Recurso"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__resource_type
+msgctxt "field-label-130"
+msgid "Resource Type"
+msgstr "Tipo Recurso"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__responsible_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__responsible_id
+msgctxt "field-label-131"
+msgid "Responsible"
+msgstr "Responsable"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__activity_user_id
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__activity_user_id
+msgctxt "field-label-132"
+msgid "Responsible User"
+msgstr "Usuario Responsable"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__review_interval_months
+msgctxt "field-label-133"
+msgid "Review Interval Months"
+msgstr "Intervalo Revisión Meses"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_data_relation__role
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_it_relation__role
+msgctxt "field-label-134"
+msgid "Role"
+msgstr "Rol"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__rto_hours
+msgctxt "field-label-135"
+msgid "Rto Hours"
+msgstr "Horas RTO"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__rto_override_hours
+msgctxt "field-label-136"
+msgid "Rto Override Hours"
+msgstr "Horas RTO Alterno"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__rto_override_unit
+msgctxt "field-label-137"
+msgid "Rto Override Unit"
+msgstr "Unidad RTO Alterno"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__rto_override_value
+msgctxt "field-label-138"
+msgid "Rto Override Value"
+msgstr "RTO Alterno"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__rto_unit
+msgctxt "field-label-139"
+msgid "Rto Unit"
+msgstr "Unidad RTO"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__message_has_sms_error
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__message_has_sms_error
+msgctxt "field-label-140"
+msgid "SMS Delivery error"
+msgstr "Error Envío SMS"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__scenario_ids
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__scenario_id
+msgctxt "field-label-141"
+msgid "Scenario"
+msgstr "Escenario"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_scenario__scenario_type
+msgctxt "field-label-142"
+msgid "Scenario Type"
+msgstr "Tipo Escenario"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__scope
+msgctxt "field-label-143"
+msgid "Scope"
+msgstr "Alcance"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__sequence
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_category__sequence
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__sequence
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_process_dependency__sequence
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_scenario__sequence
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_time_horizon__sequence
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__sequence
+msgctxt "field-label-144"
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_third_party_relation__service
+msgctxt "field-label-145"
+msgid "Service"
+msgstr "Servicio"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__source
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__source
+msgctxt "field-label-146"
+msgid "Source"
+msgstr "Origen"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_critical_period__start_date
+msgctxt "field-label-147"
+msgid "Start Date"
+msgstr "Fecha Inicio"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__state
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__state
+msgctxt "field-label-148"
+msgid "State"
+msgstr "Estado"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__submitted_date
+msgctxt "field-label-149"
+msgid "Submitted Date"
+msgstr "Fecha Envío"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__suggested_mtpd_hours
+msgctxt "field-label-150"
+msgid "Suggested Mtpd Hours"
+msgstr "Horas MTPD Sugeridas"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__suggested_rto_hours
+msgctxt "field-label-151"
+msgid "Suggested Rto Hours"
+msgstr "Horas RTO Sugeridas"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__test_result
+msgctxt "field-label-152"
+msgid "Test Result"
+msgstr "Resultado Prueba"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_workaround__tested
+msgctxt "field-label-153"
+msgid "Tested"
+msgstr "Probado"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_third_party_relation__third_party_id
+msgctxt "field-label-154"
+msgid "Third Party"
+msgstr "Tercero"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__third_party_relation_ids
+msgctxt "field-label-155"
+msgid "Third Party Relation"
+msgstr "Relación Tercero"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_state_history__to_state
+msgctxt "field-label-156"
+msgid "To State"
+msgstr "Estado Final"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_process_dependency__tolerance_hours
+msgctxt "field-label-157"
+msgid "Tolerance Hours"
+msgstr "Horas Tolerancia"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_process_dependency__tolerance_unit
+msgctxt "field-label-158"
+msgid "Tolerance Unit"
+msgstr "Unidad Tolerancia"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_process_dependency__tolerance_value
+msgctxt "field-label-159"
+msgid "Tolerance Value"
+msgstr "Tiempo Tolerancia"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_scenario__trigger_condition
+msgctxt "field-label-160"
+msgid "Trigger Condition"
+msgstr "Condición Activación"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_time_horizon__unit
+msgctxt "field-label-161"
+msgid "Unit"
+msgstr "Unidad"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_minimum_resource__uom
+msgctxt "field-label-162"
+msgid "Uom"
+msgstr "Unidad Medida"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_impact_assessment__impact_score
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_time_horizon__value
+msgctxt "field-label-163"
+msgid "Value"
+msgstr "Valor"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__version
+msgctxt "field-label-164"
+msgid "Version"
+msgstr "Versión"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_action__website_message_ids
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__website_message_ids
+msgctxt "field-label-165"
+msgid "Website Messages"
+msgstr "Mensajes Sitio Web"
+
+#. module: grcbit_bia
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_analysis__workaround_ids
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_it_relation__workaround
+#: model:ir.model.fields,field_description:grcbit_bia.field_grc_bia_process_dependency__workaround
+msgctxt "field-label-166"
+msgid "Workaround"
+msgstr "Procedimiento Alterno"
+
+#. module: grcbit_bia
+#: model_terms:ir.ui.view,arch_db:grcbit_bia.business_process_form_bia
+#: model_terms:ir.ui.view,arch_db:grcbit_bia.data_inventory_form_bia
+#: model_terms:ir.ui.view,arch_db:grcbit_bia.it_inventory_form_bia
+#: model_terms:ir.ui.view,arch_db:grcbit_bia.third_party_form_bia
+msgctxt "field-view-label-0"
+msgid "BIA"
+msgstr "BIA"

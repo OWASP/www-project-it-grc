@@ -45,7 +45,7 @@
       <field name="name">Physical Locations</field>
       <field name="model">physical.location</field>
       <field name="arch" type="xml">
-        <form string="Physical Locations"><sheet><group><field name="name"/><field name="description"/><field name="point_of_contact"/></group><chatter/></sheet></form>
+        <form string="Physical Locations"><sheet><group><field name="name"/><field name="description"/><field name="point_of_contact"/><field name="legacy_point_of_contact" invisible="not legacy_point_of_contact"/></group><chatter/></sheet></form>
       </field>
     </record>
 
@@ -119,6 +119,7 @@
               </group>
               <group>
                 <field name="environment" options="{'no_quick_create': True, 'no_create_edit': True, 'no_create': True}"/>
+                <field name="responsible"/>
                 <field name="users_qty"/>
               </group>
             </group>

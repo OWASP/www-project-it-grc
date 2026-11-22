@@ -36,37 +36,14 @@ msgid "Security Rules"
 msgstr "Reglas Seguridad"
 
 #. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__third_party_id
-msgid "Vendor"
-msgstr "Proveedor"
-
-#. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__it_environment_id
-msgid "Environment"
-msgstr "Entorno"
-
-#. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__user_qty
-msgid "User Quantity"
-msgstr "Cantidad de usuarios"
-
-#. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__use_case_ids
 #: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_system_view_form
 msgid "AI Use Cases"
 msgstr "Casos de uso de IA"
 
 #. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__it_inventory_ids
 #: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_system_view_form
 msgid "IT Inventory"
 msgstr "Inventario de TI"
-
-#. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__business_process_ids
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__business_process_line_ids
-msgid "Business Processes"
-msgstr "Procesos de negocio"
 
 #. module: grcbit_ai
 msgid "Agent"
@@ -81,22 +58,6 @@ msgid "MCP"
 msgstr "MCP"
 
 #. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application_business_process__use_cases
-msgid "Use Cases"
-msgstr "Casos de uso"
-
-#. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__knowledge_source_ids
-msgid "Knowledge Sources"
-msgstr "Fuentes de conocimiento"
-
-#. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__provider
-msgid "Provider"
-msgstr "Proveedor"
-
-#. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__ai_app_ids
 #: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_system_view_form
 msgid "Legacy AI Applications"
 msgstr "Aplicaciones de IA anteriores"
@@ -105,16 +66,6 @@ msgstr "Aplicaciones de IA anteriores"
 #: model:ir.model,name:grcbit_ai.model_ai_application_business_process
 msgid "AI Application Business Process"
 msgstr "Proceso de negocio de aplicación de IA"
-
-#. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__agent_id
-msgid "AI Agent"
-msgstr "Agente de IA"
-
-#. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__mcp_server_id
-msgid "MCP Server"
-msgstr "Servidor MCP"
 
 #. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__allowed_tool_ids
@@ -180,66 +131,6 @@ msgstr "Memoria"
 #: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_agent_view_form
 msgid "Capabilities"
 msgstr "Capacidades"
-
-#. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__name
-msgid "Agent Name"
-msgstr "Nombre del agente"
-
-#. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__agent_type
-msgid "Agent Type"
-msgstr "Tipo de agente"
-
-#. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__role
-msgid "Agent Role"
-msgstr "Rol del agente"
-
-#. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__goal
-msgid "Agent Goal"
-msgstr "Objetivo del agente"
-
-#. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__instructions_summary
-msgid "Instructions Summary"
-msgstr "Resumen de instrucciones"
-
-#. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__autonomy_level
-msgid "Autonomy Level"
-msgstr "Nivel de autonomía"
-
-#. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__human_oversight_required
-msgid "Human Oversight Required"
-msgstr "Requiere supervisión humana"
-
-#. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__memory_enabled
-msgid "Memory Enabled"
-msgstr "Memoria activada"
-
-#. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__memory_type
-msgid "Memory Type"
-msgstr "Tipo de memoria"
-
-#. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__internet_access_enabled
-msgid "Internet Access"
-msgstr "Acceso a Internet"
-
-#. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__code_execution_enabled
-msgid "Code Execution"
-msgstr "Ejecución de código"
-
-#. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__browser_access_enabled
-msgid "Browser Access"
-msgstr "Acceso al navegador"
 
 
 #. module: grcbit_ai
@@ -308,3 +199,1661 @@ msgstr "Fuentes Conocimiento IA"
 #: model_terms:ir.ui.view,arch_db:grcbit_ai.mcp_server_tool_architecture_view_form
 msgid "MCP Tools"
 msgstr "Herramientas MCP"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent_llm_model__agent_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__agent_id
+msgctxt "field-label-0"
+msgid "AI Agent"
+msgstr "Agente IA"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__agent_ids
+msgctxt "field-label-1"
+msgid "AI Agents"
+msgstr "Agentes IA"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__host_ids
+msgctxt "field-label-2"
+msgid "AI Hosts"
+msgstr "Hosts IA"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_risk_factor__ai_system_id
+msgctxt "field-label-3"
+msgid "AI System"
+msgstr "Sistema IA"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__use_case_ids
+msgctxt "field-label-4"
+msgid "AI Use Cases"
+msgstr "Casos Uso IA"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__access_level
+msgctxt "field-label-5"
+msgid "Access Level"
+msgstr "Nivel Acceso"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__message_needaction
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__message_needaction
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__message_needaction
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__message_needaction
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__message_needaction
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__message_needaction
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__message_needaction
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__message_needaction
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__message_needaction
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__message_needaction
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__message_needaction
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__message_needaction
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__message_needaction
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__message_needaction
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__message_needaction
+msgctxt "field-label-6"
+msgid "Action Needed"
+msgstr "Acción Requerida"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__active
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__active
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__active
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__active
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__active
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__active
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__active
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__active
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__active
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_security_rule__active
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__active
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__active
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__active
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__active
+msgctxt "field-label-7"
+msgid "Active"
+msgstr "Activo"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__activity_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__activity_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__activity_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__activity_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__activity_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__activity_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__activity_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__activity_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__activity_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__activity_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__activity_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__activity_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__activity_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__activity_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__activity_ids
+msgctxt "field-label-8"
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__activity_exception_decoration
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__activity_exception_decoration
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__activity_exception_decoration
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__activity_exception_decoration
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__activity_exception_decoration
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__activity_exception_decoration
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__activity_exception_decoration
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__activity_exception_decoration
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__activity_exception_decoration
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__activity_exception_decoration
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__activity_exception_decoration
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__activity_exception_decoration
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__activity_exception_decoration
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__activity_exception_decoration
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__activity_exception_decoration
+msgctxt "field-label-9"
+msgid "Activity Exception Decoration"
+msgstr "Decoración Actividad Excepción"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__activity_state
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__activity_state
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__activity_state
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__activity_state
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__activity_state
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__activity_state
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__activity_state
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__activity_state
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__activity_state
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__activity_state
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__activity_state
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__activity_state
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__activity_state
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__activity_state
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__activity_state
+msgctxt "field-label-10"
+msgid "Activity State"
+msgstr "Estado Actividad"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__activity_type_icon
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__activity_type_icon
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__activity_type_icon
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__activity_type_icon
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__activity_type_icon
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__activity_type_icon
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__activity_type_icon
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__activity_type_icon
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__activity_type_icon
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__activity_type_icon
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__activity_type_icon
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__activity_type_icon
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__activity_type_icon
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__activity_type_icon
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__activity_type_icon
+msgctxt "field-label-11"
+msgid "Activity Type Icon"
+msgstr "Icono Tipo Actividad"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__agent_count
+msgctxt "field-label-12"
+msgid "Agent Count"
+msgstr "Número Agentes"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__goal
+msgctxt "field-label-13"
+msgid "Agent Goal"
+msgstr "Objetivo Agente"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__name
+msgctxt "field-label-14"
+msgid "Agent Name"
+msgstr "Nombre Agente"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__role
+msgctxt "field-label-15"
+msgid "Agent Role"
+msgstr "Rol Agente"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__agent_type
+msgctxt "field-label-16"
+msgid "Agent Type"
+msgstr "Tipo Agente"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application_business_process__application_id
+msgctxt "field-label-17"
+msgid "Application"
+msgstr "Aplicación"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__application_ids
+msgctxt "field-label-18"
+msgid "Applications"
+msgstr "Aplicaciones"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__approval_required
+msgctxt "field-label-19"
+msgid "Approval Required"
+msgstr "Aprobación Requerida"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__approved_for_use
+msgctxt "field-label-20"
+msgid "Approved For Use"
+msgstr "Aprobado Uso"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__asset_identifier
+msgctxt "field-label-21"
+msgid "Asset Identifier"
+msgstr "Identificador Activo"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__message_attachment_count
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__message_attachment_count
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__message_attachment_count
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__message_attachment_count
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__message_attachment_count
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__message_attachment_count
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__message_attachment_count
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__message_attachment_count
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__message_attachment_count
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__message_attachment_count
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__message_attachment_count
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__message_attachment_count
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__message_attachment_count
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__message_attachment_count
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__message_attachment_count
+msgctxt "field-label-22"
+msgid "Attachment Count"
+msgstr "Número Archivos Adjuntos"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__attack_surface_summary
+msgctxt "field-label-23"
+msgid "Attack Surface Summary"
+msgstr "Resumen Superficie Ataque"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__audit_logging_enabled
+msgctxt "field-label-24"
+msgid "Audit Logging Enabled"
+msgstr "Registro Auditoría Activado"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__authentication_type
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__authentication_type
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__auth_type
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_scan__auth_type
+msgctxt "field-label-25"
+msgid "Authentication Type"
+msgstr "Tipo Autenticación"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__autonomous_actions_enabled
+msgctxt "field-label-26"
+msgid "Autonomous Actions Enabled"
+msgstr "Acciones Autónomas Activadas"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__autonomy_level
+msgctxt "field-label-27"
+msgid "Autonomy Level"
+msgstr "Nivel Autonomía"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__base_url
+msgctxt "field-label-28"
+msgid "Base Url"
+msgstr "URL Base"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__browser_access_enabled
+msgctxt "field-label-29"
+msgid "Browser Access"
+msgstr "Acceso Navegador"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__browser_access_enabled
+msgctxt "field-label-30"
+msgid "Browser Access Enabled"
+msgstr "Acceso Navegador Activado"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__business_criticality
+msgctxt "field-label-31"
+msgid "Business Criticality"
+msgstr "Criticidad Negocio"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__owner_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__owner_id
+msgctxt "field-label-32"
+msgid "Business Owner"
+msgstr "Responsable Negocio"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application_business_process__business_process_id
+msgctxt "field-label-33"
+msgid "Business Process"
+msgstr "Proceso Negocio"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__business_process_line_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__business_process_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__business_process_ids
+msgctxt "field-label-34"
+msgid "Business Processes"
+msgstr "Procesos Negocio"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_security_rule__category
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__category
+msgctxt "field-label-35"
+msgid "Category"
+msgstr "Categoría"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_security_rule__code
+msgctxt "field-label-36"
+msgid "Code"
+msgstr "Código"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__code_execution_enabled
+msgctxt "field-label-37"
+msgid "Code Execution"
+msgstr "Ejecución Código"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__code_execution_enabled
+msgctxt "field-label-38"
+msgid "Code Execution Enabled"
+msgstr "Ejecución Código Activada"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__company_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application_business_process__company_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__company_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__company_id
+msgctxt "field-label-39"
+msgid "Company"
+msgstr "Compañía"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__company_id
+msgctxt "field-label-40"
+msgid "Company"
+msgstr "Empresa"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__contract_reference
+msgctxt "field-label-41"
+msgid "Contract Reference"
+msgstr "Referencia Contrato"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_risk_factor__display_name
+msgctxt "field-label-42"
+msgid "Control Category"
+msgstr "Categoria Control"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__conversation_memory_enabled
+msgctxt "field-label-43"
+msgid "Conversation Memory Enabled"
+msgstr "Memoria Conversaciones Activada"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__create_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent_llm_model__create_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__create_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__create_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application_business_process__create_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__create_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__create_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__create_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__create_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__create_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__create_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__create_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_security_rule__create_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__create_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__create_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__create_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__create_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_scan__create_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__create_uid
+msgctxt "field-label-44"
+msgid "Created by"
+msgstr "Usuario Creación"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__create_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent_llm_model__create_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__create_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__create_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application_business_process__create_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__create_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__create_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__create_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__create_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__create_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__create_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__create_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_security_rule__create_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__create_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__create_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__create_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__create_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_scan__create_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__create_date
+msgctxt "field-label-45"
+msgid "Created on"
+msgstr "Fecha Creación"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__criticality
+msgctxt "field-label-46"
+msgid "Criticality"
+msgstr "Criticidad"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__custom_access_description
+msgctxt "field-label-47"
+msgid "Custom Access Description"
+msgstr "Descripción Acceso Personalizado"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__data_classification
+msgctxt "field-label-48"
+msgid "Data Classification"
+msgstr "Clasificación Dato"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__data_inventory_ids
+msgctxt "field-label-49"
+msgid "Data Inventory"
+msgstr "Inventario Datos"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__data_retention_enabled
+msgctxt "field-label-50"
+msgid "Data Retention Enabled"
+msgstr "Conservación Datos Activada"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__data_retention_notes
+msgctxt "field-label-51"
+msgid "Data Retention Notes"
+msgstr "Notas Retención Datos"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__data_used_for_training
+msgctxt "field-label-52"
+msgid "Data Used For Training"
+msgstr "Datos Usados Entrenamiento"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__deployment_model
+msgctxt "field-label-53"
+msgid "Deployment Model"
+msgstr "Modelo Despliegue"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__description
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent_llm_model__description
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__description
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__description
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__description
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__description
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__description
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__description
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__description
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__description
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__description
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_security_rule__description
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__description
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__description
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__description
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__description
+msgctxt "field-label-54"
+msgid "Description"
+msgstr "Descripción"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__display_name
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent_llm_model__display_name
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__display_name
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__display_name
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application_business_process__display_name
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__display_name
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__display_name
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__display_name
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__display_name
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__display_name
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__display_name
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__display_name
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_security_rule__display_name
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__display_name
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__display_name
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__display_name
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__display_name
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_scan__display_name
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__display_name
+msgctxt "field-label-55"
+msgid "Display Name"
+msgstr "Nombre Mostrar"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__email_access_enabled
+msgctxt "field-label-56"
+msgid "Email Access Enabled"
+msgstr "Acceso Correo Electrónico Activado"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__endpoint_url
+msgctxt "field-label-57"
+msgid "Endpoint URL"
+msgstr "URL Punto Conexión"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__it_environment_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__environment
+msgctxt "field-label-58"
+msgid "Environment"
+msgstr "Entorno"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_scan__error_message
+msgctxt "field-label-59"
+msgid "Error"
+msgstr "Error"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__estimated_users
+msgctxt "field-label-60"
+msgid "Estimated Users"
+msgstr "Usuarios Estimados"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__evidence
+msgctxt "field-label-61"
+msgid "Evidence"
+msgstr "Evidencia"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_security_rule__evidence_template
+msgctxt "field-label-62"
+msgid "Evidence Template"
+msgstr "Plantilla Evidencia"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__external_integrations
+msgctxt "field-label-63"
+msgid "External Integrations"
+msgstr "Integraciones Externas"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__filesystem_access
+msgctxt "field-label-64"
+msgid "Filesystem Access"
+msgstr "Acceso Sistema Archivos"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_scan__finding_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_scan__findings_json
+msgctxt "field-label-65"
+msgid "Findings"
+msgstr "Hallazgos"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__message_follower_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__message_follower_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__message_follower_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__message_follower_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__message_follower_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__message_follower_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__message_follower_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__message_follower_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__message_follower_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__message_follower_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__message_follower_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__message_follower_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__message_follower_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__message_follower_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__message_follower_ids
+msgctxt "field-label-66"
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__message_partner_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__message_partner_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__message_partner_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__message_partner_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__message_partner_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__message_partner_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__message_partner_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__message_partner_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__message_partner_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__message_partner_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__message_partner_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__message_partner_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__message_partner_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__message_partner_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__message_partner_ids
+msgctxt "field-label-67"
+msgid "Followers (Partners)"
+msgstr "Seguidores (Contactos)"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__has_message
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__has_message
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__has_message
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__has_message
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__has_message
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__has_message
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__has_message
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__has_message
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__has_message
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__has_message
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__has_message
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__has_message
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__has_message
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__has_message
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__has_message
+msgctxt "field-label-68"
+msgid "Has Message"
+msgstr "Tiene Un Mensaje"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__host_type
+msgctxt "field-label-69"
+msgid "Host Type"
+msgstr "Tipo Host"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__hosting_type
+msgctxt "field-label-70"
+msgid "Hosting Type"
+msgstr "Tipo Alojamiento"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__human_approval_required
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__human_approval_required
+msgctxt "field-label-71"
+msgid "Human Approval Required"
+msgstr "Se Requiere Aprobación Humana"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__human_oversight_required
+msgctxt "field-label-72"
+msgid "Human Oversight Required"
+msgstr "Requiere Supervisión Humana"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent_llm_model__id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application_business_process__id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__id
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__id
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__id
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_security_rule__id
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__id
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__id
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__id
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__id
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_scan__id
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__id
+#: model:ir.model.fields,field_description:grcbit_ai.field_risk_factor__id
+msgctxt "field-label-73"
+msgid "ID"
+msgstr "ID"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__it_inventory_ids
+msgctxt "field-label-74"
+msgid "IT Inventory"
+msgstr "Inventario TI"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__activity_exception_icon
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__activity_exception_icon
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__activity_exception_icon
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__activity_exception_icon
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__activity_exception_icon
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__activity_exception_icon
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__activity_exception_icon
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__activity_exception_icon
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__activity_exception_icon
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__activity_exception_icon
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__activity_exception_icon
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__activity_exception_icon
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__activity_exception_icon
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__activity_exception_icon
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__activity_exception_icon
+msgctxt "field-label-75"
+msgid "Icon"
+msgstr "Icono"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__identity_type
+msgctxt "field-label-76"
+msgid "Identity Type"
+msgstr "Tipo Identidad"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__inbound_api_enabled
+msgctxt "field-label-77"
+msgid "Inbound Api Enabled"
+msgstr "API Entrante Activada"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__incident_response_defined
+msgctxt "field-label-78"
+msgid "Incident Response Defined"
+msgstr "Respuesta Incidentes Definida"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__instructions_summary
+msgctxt "field-label-79"
+msgid "Instructions Summary"
+msgstr "Resumen Instrucciones"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__name
+msgctxt "field-label-80"
+msgid "Integration Name"
+msgstr "Nombre"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__integration_type
+msgctxt "field-label-81"
+msgid "Integration Type"
+msgstr "Tipo Integración"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__integration_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__integration_ids
+msgctxt "field-label-82"
+msgid "Integrations"
+msgstr "Integraciones"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__internet_access_enabled
+msgctxt "field-label-83"
+msgid "Internet Access"
+msgstr "Acceso Internet"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__message_is_follower
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__message_is_follower
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__message_is_follower
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__message_is_follower
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__message_is_follower
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__message_is_follower
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__message_is_follower
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__message_is_follower
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__message_is_follower
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__message_is_follower
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__message_is_follower
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__message_is_follower
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__message_is_follower
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__message_is_follower
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__message_is_follower
+msgctxt "field-label-84"
+msgid "Is Follower"
+msgstr "Es Un Seguidor"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__knowledge_source_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__knowledge_source_ids
+msgctxt "field-label-85"
+msgid "Knowledge Sources"
+msgstr "Fuentes Conocimiento"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent_llm_model__llm_model_id
+msgctxt "field-label-86"
+msgid "LLM Model"
+msgstr "Modelo LLM"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__llm_model_line_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__llm_model_ids
+msgctxt "field-label-87"
+msgid "LLM Models"
+msgstr "Modelos LLM"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__last_review_date
+msgctxt "field-label-88"
+msgid "Last Review Date"
+msgstr "Fecha Última Revisión"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__last_scan_date
+msgctxt "field-label-89"
+msgid "Last Scan"
+msgstr "Último Análisis"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__write_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent_llm_model__write_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__write_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__write_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application_business_process__write_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__write_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__write_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__write_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__write_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__write_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__write_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__write_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_security_rule__write_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__write_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__write_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__write_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__write_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_scan__write_uid
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__write_uid
+msgctxt "field-label-90"
+msgid "Last Updated by"
+msgstr "Usuario Última Actualización"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__write_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent_llm_model__write_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__write_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__write_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application_business_process__write_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__write_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__write_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__write_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__write_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__write_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__write_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__write_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_security_rule__write_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__write_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__write_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__write_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__write_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_scan__write_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__write_date
+msgctxt "field-label-91"
+msgid "Last Updated on"
+msgstr "Fecha Última Actualización"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__ai_app_ids
+msgctxt "field-label-92"
+msgid "Legacy AI Applications"
+msgstr "Aplicaciones IA Anteriores"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__mcp_client_capability_ids
+msgctxt "field-label-93"
+msgid "MCP Client Capabilities"
+msgstr "Capacidades Cliente MCP"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__mcp_server_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__server_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__server_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__server_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_scan__server_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__server_id
+msgctxt "field-label-94"
+msgid "MCP Server"
+msgstr "Servidor MCP"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__mcp_server_ids
+msgctxt "field-label-95"
+msgid "MCP Servers"
+msgstr "Servidores MCP"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__mcp_tool_ids
+msgctxt "field-label-96"
+msgid "MCP Tools"
+msgstr "Herramientas MCP"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__protocol_version
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_scan__protocol_version
+msgctxt "field-label-97"
+msgid "MCP Version"
+msgstr "Versión MCP"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_security_rule__match_mode
+msgctxt "field-label-98"
+msgid "Match Mode"
+msgstr "Modo Coincidencia"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_security_rule__match_type
+msgctxt "field-label-99"
+msgid "Match Type"
+msgstr "Tipo Coincidencia"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__matched_patterns
+msgctxt "field-label-100"
+msgid "Matched Patterns"
+msgstr "Patrones Coincidentes"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_security_rule__max_findings
+msgctxt "field-label-101"
+msgid "Max Findings"
+msgstr "Máximo Hallazgos"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__memory_enabled
+msgctxt "field-label-102"
+msgid "Memory Enabled"
+msgstr "Memoria Activada"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__memory_type
+msgctxt "field-label-103"
+msgid "Memory Type"
+msgstr "Tipo Memoria"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__message_has_error
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__message_has_error
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__message_has_error
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__message_has_error
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__message_has_error
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__message_has_error
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__message_has_error
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__message_has_error
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__message_has_error
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__message_has_error
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__message_has_error
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__message_has_error
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__message_has_error
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__message_has_error
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__message_has_error
+msgctxt "field-label-104"
+msgid "Message Delivery error"
+msgstr "Error Envío Mensaje"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__message_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__message_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__message_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__message_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__message_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__message_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__message_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__message_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__message_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__message_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__message_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__message_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__message_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__message_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__message_ids
+msgctxt "field-label-105"
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__mfa_enabled
+msgctxt "field-label-106"
+msgid "Mfa Enabled"
+msgstr "MFA Activada"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__model_names
+msgctxt "field-label-107"
+msgid "Model Names"
+msgstr "Nombres Modelos"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__model_provider
+msgctxt "field-label-108"
+msgid "Model Provider"
+msgstr "Proveedor Modelo"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__multi_agent_enabled
+msgctxt "field-label-109"
+msgid "Multi Agent Enabled"
+msgstr "Modo Multiagente Activado"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__my_activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__my_activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__my_activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__my_activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__my_activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__my_activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__my_activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__my_activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__my_activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__my_activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__my_activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__my_activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__my_activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__my_activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__my_activity_date_deadline
+msgctxt "field-label-110"
+msgid "My Activity Deadline"
+msgstr "Fecha Límite Mi Actividad"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__name
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__name
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application_business_process__name
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__name
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__name
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__name
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__name
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__name
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__name
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__name
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__name
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__name
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__name
+msgctxt "field-label-111"
+msgid "Name"
+msgstr "Nombre"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__network_exposure
+msgctxt "field-label-112"
+msgid "Network Exposure"
+msgstr "Exposición Red"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__activity_date_deadline
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__activity_date_deadline
+msgctxt "field-label-113"
+msgid "Next Activity Deadline"
+msgstr "Fecha Límite Siguiente Actividad"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__activity_summary
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__activity_summary
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__activity_summary
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__activity_summary
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__activity_summary
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__activity_summary
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__activity_summary
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__activity_summary
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__activity_summary
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__activity_summary
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__activity_summary
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__activity_summary
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__activity_summary
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__activity_summary
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__activity_summary
+msgctxt "field-label-114"
+msgid "Next Activity Summary"
+msgstr "Resumen Siguiente Actividad"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__activity_type_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__activity_type_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__activity_type_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__activity_type_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__activity_type_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__activity_type_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__activity_type_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__activity_type_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__activity_type_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__activity_type_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__activity_type_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__activity_type_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__activity_type_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__activity_type_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__activity_type_id
+msgctxt "field-label-115"
+msgid "Next Activity Type"
+msgstr "Tipo Siguiente Actividad"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__next_review_date
+msgctxt "field-label-116"
+msgid "Next Review Date"
+msgstr "Fecha Próxima Revisión"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__next_scan_date
+msgctxt "field-label-117"
+msgid "Next Scan"
+msgstr "Próximo Análisis"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__notes
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__notes
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__notes
+msgctxt "field-label-118"
+msgid "Notes"
+msgstr "Notas"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__message_needaction_counter
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__message_needaction_counter
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__message_needaction_counter
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__message_needaction_counter
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__message_needaction_counter
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__message_needaction_counter
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__message_needaction_counter
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__message_needaction_counter
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__message_needaction_counter
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__message_needaction_counter
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__message_needaction_counter
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__message_needaction_counter
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__message_needaction_counter
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__message_needaction_counter
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__message_needaction_counter
+msgctxt "field-label-119"
+msgid "Number of Actions"
+msgstr "Número Acciones"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__message_has_error_counter
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__message_has_error_counter
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__message_has_error_counter
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__message_has_error_counter
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__message_has_error_counter
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__message_has_error_counter
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__message_has_error_counter
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__message_has_error_counter
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__message_has_error_counter
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__message_has_error_counter
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__message_has_error_counter
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__message_has_error_counter
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__message_has_error_counter
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__message_has_error_counter
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__message_has_error_counter
+msgctxt "field-label-120"
+msgid "Number of errors"
+msgstr "Número Errores"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__object_name
+msgctxt "field-label-121"
+msgid "Object Name"
+msgstr "Nombre Objeto"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__outbound_internet_access
+msgctxt "field-label-122"
+msgid "Outbound Internet Access"
+msgstr "Acceso Saliente Internet"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__owner_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__owner_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__owner_id
+msgctxt "field-label-123"
+msgid "Owner"
+msgstr "Responsable"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_security_rule__patterns
+msgctxt "field-label-124"
+msgid "Patterns"
+msgstr "Patrones"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__privileged_access
+msgctxt "field-label-125"
+msgid "Privileged Access"
+msgstr "Acceso Privilegiado"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__processes_credentials
+msgctxt "field-label-126"
+msgid "Processes Credentials"
+msgstr "Procesa Credenciales"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__processes_personal_data
+msgctxt "field-label-127"
+msgid "Processes Personal Data"
+msgstr "Procesa Datos Personales"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__product
+msgctxt "field-label-128"
+msgid "Product"
+msgstr "Producto"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__production_access
+msgctxt "field-label-129"
+msgid "Production Access"
+msgstr "Acceso Producción"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__prompt_guardrails_enabled
+msgctxt "field-label-130"
+msgid "Prompt Guardrails Enabled"
+msgstr "Salvaguardas Prompts Activadas"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__prompt_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__prompts_count
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_scan__prompts_count
+msgctxt "field-label-131"
+msgid "Prompts"
+msgstr "Prompts"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__provider
+msgctxt "field-label-132"
+msgid "Provider"
+msgstr "Proveedor"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__purpose
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__purpose
+msgctxt "field-label-133"
+msgid "Purpose"
+msgstr "Objetivo"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__rag_data_sources
+msgctxt "field-label-134"
+msgid "Rag Data Sources"
+msgstr "Fuentes Datos RAG"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__rag_enabled
+msgctxt "field-label-135"
+msgid "Rag Enabled"
+msgstr "RAG Activado"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__rbac_enabled
+msgctxt "field-label-136"
+msgid "Rbac Enabled"
+msgstr "RBAC Activado"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_security_rule__recommendation
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__recommendation
+msgctxt "field-label-137"
+msgid "Recommendation"
+msgstr "Recomendación"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__remediation_notes
+msgctxt "field-label-138"
+msgid "Remediation Notes"
+msgstr "Notas Corrección"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__remediation_owner_id
+msgctxt "field-label-139"
+msgid "Remediation Owner"
+msgstr "Responsable Corrección"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__remediation_status
+msgctxt "field-label-140"
+msgid "Remediation Status"
+msgstr "Estado Corrección"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__resource_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__resources_count
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_scan__resources_count
+msgctxt "field-label-141"
+msgid "Resources"
+msgstr "Recursos"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__activity_user_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__activity_user_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__activity_user_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__activity_user_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__activity_user_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__activity_user_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__activity_user_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__activity_user_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__activity_user_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__activity_user_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__activity_user_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__activity_user_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__activity_user_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__activity_user_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__activity_user_id
+msgctxt "field-label-142"
+msgid "Responsible User"
+msgstr "Usuario Responsable"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__retention_days
+msgctxt "field-label-143"
+msgid "Retention Days"
+msgstr "Días Conservación"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__retention_policy
+msgctxt "field-label-144"
+msgid "Retention Policy"
+msgstr "Política Retención"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_risk_factor__risk_assessment_type
+msgctxt "field-label-145"
+msgid "Risk Assessment Type"
+msgstr "Tipo Evaluación Riesgo"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__risk_level
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__risk_level
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_scan__risk_level
+msgctxt "field-label-146"
+msgid "Risk Level"
+msgstr "Nivel Riesgo"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__risk_score
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__risk_score
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_scan__risk_score
+msgctxt "field-label-147"
+msgid "Risk Score"
+msgstr "Puntuación Riesgo"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_security_rule__risk_weight
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__risk_weight
+msgctxt "field-label-148"
+msgid "Risk Weight"
+msgstr "Peso Riesgo"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__code
+msgctxt "field-label-149"
+msgid "Rule Code"
+msgstr "Código Regla"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__message_has_sms_error
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__message_has_sms_error
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__message_has_sms_error
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__message_has_sms_error
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__message_has_sms_error
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__message_has_sms_error
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__message_has_sms_error
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__message_has_sms_error
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__message_has_sms_error
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__message_has_sms_error
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__message_has_sms_error
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__message_has_sms_error
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__message_has_sms_error
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__message_has_sms_error
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__message_has_sms_error
+msgctxt "field-label-150"
+msgid "SMS Delivery error"
+msgstr "Error Envío SMS"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__scan_id
+msgctxt "field-label-151"
+msgid "Scan"
+msgstr "Análisis"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__scan_date
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_scan__scan_date
+msgctxt "field-label-152"
+msgid "Scan Date"
+msgstr "Fecha Análisis"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__scan_frequency
+msgctxt "field-label-153"
+msgid "Scan Frequency"
+msgstr "Frecuencia Análisis"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__scan_history_ids
+msgctxt "field-label-154"
+msgid "Scan History"
+msgstr "Historial Análisis"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_security_rule__search_scope
+msgctxt "field-label-155"
+msgid "Search Scope"
+msgstr "Ámbito Búsqueda"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__security_monitoring_enabled
+msgctxt "field-label-156"
+msgid "Security Monitoring Enabled"
+msgstr "Supervisión Seguridad Activada"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__rule_id
+msgctxt "field-label-157"
+msgid "Security Rule"
+msgstr "Regla Seguridad"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_security_rule__sequence
+msgctxt "field-label-158"
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_security_rule__server_condition
+msgctxt "field-label-159"
+msgid "Server Condition"
+msgstr "Condición Servidor"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__server_status
+msgctxt "field-label-160"
+msgid "Server Status"
+msgstr "Estado Servidor"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_security_rule__severity
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__severity
+msgctxt "field-label-161"
+msgid "Severity"
+msgstr "Gravedad"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__source_it_inventory_id
+msgctxt "field-label-162"
+msgid "Source It Inventory"
+msgstr "Inventario TI Origen"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__source_type
+msgctxt "field-label-163"
+msgid "Source Type"
+msgstr "Tipo Origen"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__sso_enabled
+msgctxt "field-label-164"
+msgid "Sso Enabled"
+msgstr "SSO Activado"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__status
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_scan__status
+msgctxt "field-label-165"
+msgid "Status"
+msgstr "Estatus"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__status
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__status
+msgctxt "field-label-166"
+msgid "Status"
+msgstr "Estatus Implementación Control"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_security_rule__stop_after_match
+msgctxt "field-label-167"
+msgid "Stop After Match"
+msgstr "Detener Tras Una Coincidencia"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__system_prompt_managed
+msgctxt "field-label-168"
+msgid "System Prompt Managed"
+msgstr "Prompt Sistema Gestionado"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_security_rule__tags
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__tags
+msgctxt "field-label-169"
+msgid "Tags"
+msgstr "Etiquetas"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_security_rule__target
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__target
+msgctxt "field-label-170"
+msgid "Target"
+msgstr "Objetivo"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__target_it_inventory_ids
+msgctxt "field-label-171"
+msgid "Target IT Inventory"
+msgstr "Inventario TI Destino"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__target_it_inventory_id
+msgctxt "field-label-172"
+msgid "Target System"
+msgstr "Sistema Destino"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__technical_owner_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__technical_owner_id
+msgctxt "field-label-173"
+msgid "Technical Owner"
+msgstr "Responsable Técnico"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__third_party_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__third_party_id
+msgctxt "field-label-174"
+msgid "Third Party"
+msgstr "Tercero"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_security_rule__title
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__title
+msgctxt "field-label-175"
+msgid "Title"
+msgstr "Título"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__tool_type
+msgctxt "field-label-176"
+msgid "Tool Type"
+msgstr "Tipo Herramienta"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__tool_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__tools_count
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_scan__tools_count
+msgctxt "field-label-177"
+msgid "Tools"
+msgstr "Herramientas"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__transport
+msgctxt "field-label-178"
+msgid "Transport"
+msgstr "Transporte"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application_business_process__use_cases
+msgctxt "field-label-179"
+msgid "Use Cases"
+msgstr "Casos Uso"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__user_qty
+msgctxt "field-label-180"
+msgid "User Quantity"
+msgstr "Cantidad Usuarios"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__user_scope
+msgctxt "field-label-181"
+msgid "User Scope"
+msgstr "Ámbito Usuarios"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__vector_store_used
+msgctxt "field-label-182"
+msgid "Vector Store Used"
+msgstr "Almacén Vectorial Usado"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__third_party_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__third_party_id
+msgctxt "field-label-183"
+msgid "Vendor"
+msgstr "Proveedor"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__version
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__version
+msgctxt "field-label-184"
+msgid "Version"
+msgstr "Versión"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__webhook_enabled
+msgctxt "field-label-185"
+msgid "Webhook Enabled"
+msgstr "Webhook Activado"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__website_message_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_app__website_message_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__website_message_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__website_message_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__website_message_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__website_message_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__website_message_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__website_message_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__website_message_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_client_capability__website_message_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__website_message_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_finding__website_message_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_prompt__website_message_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_resource__website_message_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__website_message_ids
+msgctxt "field-label-186"
+msgid "Website Messages"
+msgstr "Mensajes Sitio Web"
+
+#. module: grcbit_ai
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_application_view_form
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_host_view_form
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_knowledge_source_view_form
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_system_view_form
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.mcp_server_tool_architecture_view_form
+msgctxt "field-view-label-0"
+msgid "Description"
+msgstr "Descripción"
+
+#. module: grcbit_ai
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_knowledge_source_view_form
+msgctxt "field-view-label-1"
+msgid "Notes"
+msgstr "Notas"
+
+#. module: grcbit_ai
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_application_view_form
+msgctxt "field-view-label-2"
+msgid "Purpose"
+msgstr "Propósito"
+
+#. module: grcbit_ai
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_application_view_form
+msgctxt "field-view-label-3"
+msgid "Use Cases"
+msgstr "Casos Uso"
