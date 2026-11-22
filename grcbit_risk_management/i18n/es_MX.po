@@ -19,8 +19,12 @@ msgstr ""
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_cybersecurity_concept__description
 #: model:ir.model.fields,help:grcbit_risk_management.field_cybersecurity_concept__name
-msgid " Cybersecurity concepts is an attribute to view controls from the perspective of the association of controls to cybersecurity concepts."
-msgstr "Los conceptos de ciberseguridad permiten ver los controles según su asociación con esos conceptos."
+msgid ""
+" Cybersecurity concepts is an attribute to view controls from the "
+"perspective of the association of controls to cybersecurity concepts."
+msgstr ""
+"Los conceptos de ciberseguridad permiten ver los controles según su "
+"asociación con esos conceptos."
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__control_line__control_periodicity__1m
@@ -134,8 +138,12 @@ msgstr "Acción Necesaria"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design__activity_control_ids
-msgid "Actions established through policies and procedures that help ensure that management objectives are achieved."
-msgstr "Acciones definidas mediante políticas y procedimientos para asegurar que se cumplan los objetivos de la dirección."
+msgid ""
+"Actions established through policies and procedures that help ensure that "
+"management objectives are achieved."
+msgstr ""
+"Acciones definidas mediante políticas y procedimientos para asegurar que se "
+"cumplan los objetivos de la dirección."
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__active
@@ -164,8 +172,12 @@ msgstr "Icono tipo actividad"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_residual_risk_level__residual_risk_level_id
-msgid "Amount of risk that remains after actions have been taken to reduce or eliminate it."
-msgstr "Riesgo que permanece después de aplicar acciones para reducirlo o eliminarlo."
+msgid ""
+"Amount of risk that remains after actions have been taken to reduce or "
+"eliminate it."
+msgstr ""
+"Riesgo que permanece después de aplicar acciones para reducirlo o "
+"eliminarlo."
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__control_design__state__approved
@@ -193,8 +205,13 @@ msgstr "Número de adjuntos"
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design__control_type_id
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_type__name
-msgid "Attribute to view controls from the perspective of when and how the control modifies the risk with regard to the occurrence of an information security event."
-msgstr "Atributo para ver los controles según cuándo y cómo modifican el riesgo ante un evento de seguridad de la información."
+msgid ""
+"Attribute to view controls from the perspective of when and how the control "
+"modifies the risk with regard to the occurrence of an information security "
+"event."
+msgstr ""
+"Atributo para ver los controles según cuándo y cómo modifican el riesgo ante"
+" un evento de seguridad de la información."
 
 #. module: grcbit_risk_management
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.grcbit_risk_management_data_inventory_form_inherit_impact_category
@@ -212,14 +229,23 @@ msgstr "CONFIRMAR"
 #: model:ir.model.fields,help:grcbit_risk_management.field_impact_level__value
 #: model:ir.model.fields,help:grcbit_risk_management.field_inherent_risk_level__impact_level_id
 #: model:ir.model.fields,help:grcbit_risk_management.field_risk_factor__impact_level_id
-msgid "Classification system that categorizes the potential impact of a security breach on the confidentiality, integrity, or availability of information."
-msgstr "Sistema de clasificación del impacto potencial de un incidente de seguridad sobre la confidencialidad, la integridad o la disponibilidad de la información."
+msgid ""
+"Classification system that categorizes the potential impact of a security "
+"breach on the confidentiality, integrity, or availability of information."
+msgstr ""
+"Sistema de clasificación del impacto potencial de un incidente de seguridad "
+"sobre la confidencialidad, la integridad o la disponibilidad de la "
+"información."
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design__risk_factor_id
 #: model:ir.model.fields,help:grcbit_risk_management.field_risk_factor__name
-msgid "Collective name for circumstances affecting the likelihood or impact of a security risk."
-msgstr "Nombre colectivo de las circunstancias que afectan la probabilidad o el impacto de un riesgo de seguridad."
+msgid ""
+"Collective name for circumstances affecting the likelihood or impact of a "
+"security risk."
+msgstr ""
+"Nombre colectivo de las circunstancias que afectan la probabilidad o el "
+"impacto de un riesgo de seguridad."
 
 #. module: grcbit_risk_management
 #. odoo-python
@@ -310,8 +336,13 @@ msgstr "Tipo de control"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_type__description
-msgid "Control type is an attribute to view controls from the perspective of when and how the control modifies the risk with regard to the occurrence of an information security event."
-msgstr "El tipo de control permite ver los controles según cuándo y cómo modifican el riesgo ante un evento de seguridad de la información."
+msgid ""
+"Control type is an attribute to view controls from the perspective of when "
+"and how the control modifies the risk with regard to the occurrence of an "
+"information security event."
+msgstr ""
+"El tipo de control permite ver los controles según cuándo y cómo modifican "
+"el riesgo ante un evento de seguridad de la información."
 
 #. module: grcbit_risk_management
 #: model_terms:ir.actions.act_window,help:grcbit_risk_management.action_company_product_service
@@ -337,8 +368,12 @@ msgstr "Concepto de ciberseguridad"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design__cybersecurity_concept_id
-msgid "Cybersecurity concepts is an attribute to view controls from the perspective of the association of controls to cybersecurity concepts."
-msgstr "Los conceptos de ciberseguridad permiten ver los controles según su asociación con esos conceptos."
+msgid ""
+"Cybersecurity concepts is an attribute to view controls from the perspective"
+" of the association of controls to cybersecurity concepts."
+msgstr ""
+"Los conceptos de ciberseguridad permiten ver los controles según su "
+"asociación con esos conceptos."
 
 #. module: grcbit_risk_management
 #. odoo-python
@@ -372,8 +407,12 @@ msgstr "Días"
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_impact_category__description
 #: model:ir.model.fields,help:grcbit_risk_management.field_impact_category__name
-msgid "Defines a specific type of business consequence that may result from the disruption or unavailability"
-msgstr "Define un tipo de consecuencia de negocio que puede resultar de la interrupción o la indisponibilidad."
+msgid ""
+"Defines a specific type of business consequence that may result from the "
+"disruption or unavailability"
+msgstr ""
+"Define un tipo de consecuencia de negocio que puede resultar de la "
+"interrupción o la indisponibilidad."
 
 #. module: grcbit_risk_management
 #. odoo-python
@@ -480,8 +519,14 @@ msgstr "Duración de la interrupción."
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_risk_factor__consequence
-msgid "Effect (change or non-change), usually associated with an event or condition or with the system and usually allowed, facilitated, caused, prevented, changed, or contributed to by the event, condition, or system."
-msgstr "Efecto (cambio o ausencia de cambio), normalmente asociado a un evento, una condición o el sistema, y que ese evento, condición o sistema permite, facilita, causa, previene, cambia o al que contribuye."
+msgid ""
+"Effect (change or non-change), usually associated with an event or condition"
+" or with the system and usually allowed, facilitated, caused, prevented, "
+"changed, or contributed to by the event, condition, or system."
+msgstr ""
+"Efecto (cambio o ausencia de cambio), normalmente asociado a un evento, una "
+"condición o el sistema, y que ese evento, condición o sistema permite, "
+"facilita, causa, previene, cambia o al que contribuye."
 
 #. module: grcbit_risk_management
 #: model:res.groups,name:grcbit_risk_management.group_control_effectiveness_evaluation
@@ -716,8 +761,12 @@ msgstr "Implementado"
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design__security_property_id
 #: model:ir.model.fields,help:grcbit_risk_management.field_security_property__description
 #: model:ir.model.fields,help:grcbit_risk_management.field_security_property__name
-msgid "Information security properties is an attribute to view controls from the perspective of which characteristic of information the control safeguards."
-msgstr "Las propiedades de seguridad de la información permiten ver qué característica de la información protege el control."
+msgid ""
+"Information security properties is an attribute to view controls from the "
+"perspective of which characteristic of information the control safeguards."
+msgstr ""
+"Las propiedades de seguridad de la información permiten ver qué "
+"característica de la información protege el control."
 
 #. module: grcbit_risk_management
 #. odoo-python
@@ -751,8 +800,12 @@ msgstr "Última actualización el"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_residual_risk_level__inherent_risk_level_id
-msgid "Level of risk an entity faces before taking actions to change its likelihood or impact."
-msgstr "Nivel de riesgo que enfrenta una entidad antes de tomar acciones para cambiar su probabilidad o su impacto."
+msgid ""
+"Level of risk an entity faces before taking actions to change its likelihood"
+" or impact."
+msgstr ""
+"Nivel de riesgo que enfrenta una entidad antes de tomar acciones para "
+"cambiar su probabilidad o su impacto."
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_inherent_risk_level__probability_level_id
@@ -760,8 +813,12 @@ msgstr "Nivel de riesgo que enfrenta una entidad antes de tomar acciones para ca
 #: model:ir.model.fields,help:grcbit_risk_management.field_probability_level__name
 #: model:ir.model.fields,help:grcbit_risk_management.field_probability_level__value
 #: model:ir.model.fields,help:grcbit_risk_management.field_risk_factor__probability_level_id
-msgid "Likelihood that a threat will be able to exploit a vulnerability in a given period of time."
-msgstr "Probabilidad de que una amenaza explote una vulnerabilidad en un periodo determinado."
+msgid ""
+"Likelihood that a threat will be able to exploit a vulnerability in a given "
+"period of time."
+msgstr ""
+"Probabilidad de que una amenaza explote una vulnerabilidad en un periodo "
+"determinado."
 
 #. module: grcbit_risk_management
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_factor_print_template
@@ -775,16 +832,25 @@ msgstr "Logotipo"
 #: model:ir.model.fields,help:grcbit_risk_management.field_risk_level__description
 #: model:ir.model.fields,help:grcbit_risk_management.field_risk_level__name
 #: model:ir.model.fields,help:grcbit_risk_management.field_risk_level__value
-msgid "Measure of how much risk someone is willing to take on in order to achieve a certain reward."
-msgstr "Medida del riesgo que alguien está dispuesto a asumir para obtener un resultado."
+msgid ""
+"Measure of how much risk someone is willing to take on in order to achieve a"
+" certain reward."
+msgstr ""
+"Medida del riesgo que alguien está dispuesto a asumir para obtener un "
+"resultado."
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design_criteria__description
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design_criteria__name
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_evaluation_criteria__description
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_evaluation_criteria__name
-msgid "Measure that maintains and/or modifies risk. Controls include, but are not limited to, any process, policy, device, practice or other conditions."
-msgstr "Medida que mantiene o modifica el riesgo. Los controles incluyen, entre otros, cualquier proceso, política, dispositivo, práctica u otras condiciones."
+msgid ""
+"Measure that maintains and/or modifies risk. Controls include, but are not "
+"limited to, any process, policy, device, practice or other conditions."
+msgstr ""
+"Medida que mantiene o modifica el riesgo. Los controles incluyen, entre "
+"otros, cualquier proceso, política, dispositivo, práctica u otras "
+"condiciones."
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__message_has_error
@@ -898,8 +964,13 @@ msgstr "Capacidad Operacional"
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design__operational_capability_id
 #: model:ir.model.fields,help:grcbit_risk_management.field_operational_capability__description
 #: model:ir.model.fields,help:grcbit_risk_management.field_operational_capability__name
-msgid "Operational capabilities is an attribute to view controls from the practitioner's perspective of information security operational aspects and capabilities."
-msgstr "Las capacidades operativas permiten ver los controles desde la operación y las capacidades de seguridad de la información."
+msgid ""
+"Operational capabilities is an attribute to view controls from the "
+"practitioner's perspective of information security operational aspects and "
+"capabilities."
+msgstr ""
+"Las capacidades operativas permiten ver los controles desde la operación y "
+"las capacidades de seguridad de la información."
 
 #. module: grcbit_risk_management
 #: model:ir.model,name:grcbit_risk_management.model_organizational_profile
@@ -924,13 +995,11 @@ msgstr "Nivel Probabilidad"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_risk_factor__quantification
-msgid "Process that measures and evaluates the potential impact of a risk on a business, often in terms of dollars."
-msgstr "Proceso que mide y evalúa el impacto potencial de un riesgo en el negocio."
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__company_product_service__type_product_service__product
-msgid "Product"
-msgstr "Producto"
+msgid ""
+"Process that measures and evaluates the potential impact of a risk on a "
+"business, often in terms of dollars."
+msgstr ""
+"Proceso que mide y evalúa el impacto potencial de un riesgo en el negocio."
 
 #. module: grcbit_risk_management
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_company_product_service
@@ -1089,13 +1158,14 @@ msgstr "Propiedad Seguridad"
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design__security_domain_id
 #: model:ir.model.fields,help:grcbit_risk_management.field_security_domain__description
 #: model:ir.model.fields,help:grcbit_risk_management.field_security_domain__name
-msgid "Security domains is an attribute to view controls from the perspective of four information security domains: Governance and Ecosystem, Asset Management, Threat and Vulnerability Management, and Protective Processes."
-msgstr "Los dominios de seguridad permiten ver los controles desde cuatro dominios: gobierno y ecosistema, gestión de activos, gestión de amenazas y vulnerabilidades, y procesos de protección."
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__company_product_service__type_product_service__service
-msgid "Service"
-msgstr "Servicio"
+msgid ""
+"Security domains is an attribute to view controls from the perspective of "
+"four information security domains: Governance and Ecosystem, Asset "
+"Management, Threat and Vulnerability Management, and Protective Processes."
+msgstr ""
+"Los dominios de seguridad permiten ver los controles desde cuatro dominios: "
+"gobierno y ecosistema, gestión de activos, gestión de amenazas y "
+"vulnerabilidades, y procesos de protección."
 
 #. module: grcbit_risk_management
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.company_product_service_search_view
@@ -1276,8 +1346,12 @@ msgstr "Valor"
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_risk_classification__description
 #: model:ir.model.fields,help:grcbit_risk_management.field_risk_classification__name
-msgid "Way to classify risks based on different activities an organization or business may perform."
-msgstr "Forma de clasificar los riesgos según las actividades que realiza la organización."
+msgid ""
+"Way to classify risks based on different activities an organization or "
+"business may perform."
+msgstr ""
+"Forma de clasificar los riesgos según las actividades que realiza la "
+"organización."
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_impact_category__website_message_ids
@@ -1322,8 +1396,11 @@ msgstr "¿Qué es el control?"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_control_design__description
-msgid "What the control is. Why the control should be implemented. How the control should be implemented."
-msgstr "Qué es el control, por qué debe implementarse y cómo debe implementarse."
+msgid ""
+"What the control is. Why the control should be implemented. How the control "
+"should be implemented."
+msgstr ""
+"Qué es el control, por qué debe implementarse y cómo debe implementarse."
 
 #. module: grcbit_risk_management
 #: model:ir.model,name:grcbit_risk_management.model_activity_control
@@ -1685,8 +1762,12 @@ msgstr "Tipo de fuente de amenaza"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,help:grcbit_risk_management.field_risk_factor__taxonomy_threat_ids
-msgid "Threat sources that can be considered by organizations in identifying assumptions for risk assessments"
-msgstr "Fuentes de amenaza que la organización puede considerar al definir supuestos de la evaluación de riesgos."
+msgid ""
+"Threat sources that can be considered by organizations in identifying "
+"assumptions for risk assessments"
+msgstr ""
+"Fuentes de amenaza que la organización puede considerar al definir supuestos"
+" de la evaluación de riesgos."
 
 #. module: grcbit_risk_management
 #: model:ir.model,name:grcbit_risk_management.model_adversarial_threat_events
@@ -2284,7 +2365,8 @@ msgstr "No se encontró el CVE solicitado."
 #. module: grcbit_risk_management
 #: code:addons/grcbit_risk_management/models/vulnerability.py:0
 msgid "Could not download the CVE information. Please try again later."
-msgstr "No se pudo descargar la información CVE. Inténtelo de nuevo más tarde."
+msgstr ""
+"No se pudo descargar la información CVE. Inténtelo de nuevo más tarde."
 
 #. module: grcbit_risk_management
 #: code:addons/grcbit_risk_management/models/vulnerability.py:0
@@ -2299,7 +2381,9 @@ msgstr "El servicio CVE devolvió un registro inválido."
 #. module: grcbit_risk_management
 #: code:addons/grcbit_risk_management/models/vulnerability.py:0
 msgid "The CVE service returned an invalid or mismatched record."
-msgstr "El servicio CVE devolvió un registro inválido o que no corresponde al CVE solicitado."
+msgstr ""
+"El servicio CVE devolvió un registro inválido o que no corresponde al CVE "
+"solicitado."
 
 #. module: grcbit_risk_management
 #: code:addons/grcbit_risk_management/models/vulnerability.py:0
@@ -2385,7 +2469,8 @@ msgstr "Marcar obsoleto"
 #. module: grcbit_risk_management
 #: code:addons/grcbit_risk_management/models/cvss_risk_factor.py:0
 msgid "A risk factor can be linked to only one assessment subject."
-msgstr "Un factor de riesgo solo puede estar vinculado a un objeto de evaluación."
+msgstr ""
+"Un factor de riesgo solo puede estar vinculado a un objeto de evaluación."
 
 #. module: grcbit_risk_management
 #: code:addons/grcbit_risk_management/models/cvss_risk_factor.py:0
@@ -2394,8 +2479,11 @@ msgstr "El objeto de evaluación debe coincidir con el tipo de evaluación."
 
 #. module: grcbit_risk_management
 #: code:addons/grcbit_risk_management/models/risk_management.py:0
-msgid "Your user must have an employee linked to the current company to approve."
-msgstr "Su usuario debe tener un empleado vinculado en la compañía actual para aprobar."
+msgid ""
+"Your user must have an employee linked to the current company to approve."
+msgstr ""
+"Su usuario debe tener un empleado vinculado en la compañía actual para "
+"aprobar."
 
 #. module: grcbit_risk_management
 #: code:addons/grcbit_risk_management/models/risk_management.py:0
@@ -2416,7 +2504,6 @@ msgstr "Ubicaciones Físicas"
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor__risk_assessment_type__physical_location
 msgid "Physical Location"
 msgstr "Ubicación Física"
-
 
 #. module: grcbit_risk_management
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_metric
@@ -2701,18 +2788,6 @@ msgid "Activity Type Icon"
 msgstr "Icono Tipo Actividad"
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__scope_description
-msgctxt "field-label-8"
-msgid "Alcance organizacional / SGSI"
-msgstr "Alcance Organizacional / SGSI"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__environmental_context
-msgctxt "field-label-9"
-msgid "Ambiente y cambio climático"
-msgstr "Ambiente Y Cambio Climático"
-
-#. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__approved_date
 msgctxt "field-label-10"
 msgid "Approval Date"
@@ -2735,12 +2810,6 @@ msgstr "Aprobador"
 msgctxt "field-label-13"
 msgid "Approved Comment"
 msgstr "Comentario Implementado"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__approved_by_id
-msgctxt "field-label-14"
-msgid "Aprobado por"
-msgstr "Aprobador"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_evidence__attachment
@@ -2837,18 +2906,6 @@ msgid "CVSS Version"
 msgstr "Versión CVSS"
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_issue__category
-msgctxt "field-label-27"
-msgid "Categoría"
-msgstr "Categoría"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__risk_classification
-msgctxt "field-label-28"
-msgid "Categoría de riesgo"
-msgstr "Categoría Riesgo"
-
-#. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__color
 msgctxt "field-label-29"
 msgid "Color"
@@ -2891,12 +2948,6 @@ msgstr "Comunicación / Seguimiento"
 msgctxt "field-label-35"
 msgid "Confidentiality (C)"
 msgstr "Confidencial (C)"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__risk_consequence
-msgctxt "field-label-36"
-msgid "Consecuencia"
-msgstr "Consecuencia Riesgo"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__consequence
@@ -2966,12 +3017,6 @@ msgstr "Nombre"
 msgctxt "field-label-47"
 msgid "Control Type"
 msgstr "Tipo Control"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__existing_controls
-msgctxt "field-label-48"
-msgid "Controles existentes y evidencia"
-msgstr "Controles Existentes Y Evidencia"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_activity_control__create_uid
@@ -3050,12 +3095,6 @@ msgid "Criticality"
 msgstr "Criticidad"
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__issue_ids
-msgctxt "field-label-52"
-msgid "Cuestiones internas y externas"
-msgstr "Cuestiones Internas Y Externas"
-
-#. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cybersecurity_concept__name
 msgctxt "field-label-53"
 msgid "Cybersecurity Concept"
@@ -3066,28 +3105,6 @@ msgstr "Concepto Ciberseguridad"
 msgctxt "field-label-54"
 msgid "Data Asset"
 msgstr "Activo Datos"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__dependencies
-msgctxt "field-label-55"
-msgid "Dependencias e interfaces"
-msgstr "Dependencias E Interfaces"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__objective_description
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__description
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__risk_description
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_issue__description
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_requirement__description
-msgctxt "field-label-56"
-msgid "Descripción"
-msgstr "Descripción"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__description
-msgctxt "field-label-57"
-msgid "Descripción general"
-msgstr "Descripción"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_activity_control__description
@@ -3184,18 +3201,6 @@ msgid "Effectiveness Evaluation"
 msgstr "Evaluación Eficacia"
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__business_compliance
-msgctxt "field-label-66"
-msgid "Entorno legal, regulatorio y contractual"
-msgstr "Cumplimiento Negocio"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__business_geopolitical
-msgctxt "field-label-67"
-msgid "Entorno político, económico y social"
-msgstr "Geopolítico Negocio"
-
-#. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__estimated_date
 msgctxt "field-label-68"
 msgid "Estimated Implementation Date"
@@ -3212,31 +3217,6 @@ msgstr "Guía Evidencia"
 msgctxt "field-label-70"
 msgid "Evidence Pending"
 msgstr "Evidencia Pendiente"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_issue__name
-msgctxt "field-label-71"
-msgid "Factor"
-msgstr "Factor"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__approved_date
-msgctxt "field-label-72"
-msgid "Fecha de aprobación"
-msgstr "Fecha Aprobación"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__review_date
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__review_date
-msgctxt "field-label-73"
-msgid "Fecha de revisión"
-msgstr "Fecha Revisión"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__target_date
-msgctxt "field-label-74"
-msgid "Fecha objetivo"
-msgstr "Fecha Objetivo"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__message_follower_ids
@@ -3289,18 +3269,6 @@ msgstr "Seguidores"
 msgctxt "field-label-76"
 msgid "Followers (Partners)"
 msgstr "Seguidores (Socios)"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__source
-msgctxt "field-label-77"
-msgid "Fuente / causa"
-msgstr "Fuente / Causa"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__business_corporate
-msgctxt "field-label-78"
-msgid "Gobierno, estructura, cultura y capacidades"
-msgstr "Corporativo Negocio"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__has_message
@@ -3416,12 +3384,6 @@ msgid "Impact Level"
 msgstr "Nivel Impacto"
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__impact
-msgctxt "field-label-85"
-msgid "Impacto"
-msgstr "Impacto"
-
-#. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_issue__impact
 msgctxt "field-label-86"
 msgid "Impacto en el SGSI / negocio"
@@ -3438,12 +3400,6 @@ msgstr "Fecha Implementación"
 msgctxt "field-label-88"
 msgid "Implemented Comment"
 msgstr "Comentario Implementación"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__indicator
-msgctxt "field-label-89"
-msgid "Indicador"
-msgstr "Indicador"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_stakeholder__influence
@@ -3510,22 +3466,10 @@ msgid "Issue Count"
 msgstr "Número Cuestiones"
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_issue__issue_type
-msgctxt "field-label-97"
-msgid "Issue Type"
-msgstr "Tipo Cuestión"
-
-#. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_requirement__justification
 msgctxt "field-label-98"
 msgid "Justificación"
 msgstr "Justificación"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__acceptance_justification
-msgctxt "field-label-99"
-msgid "Justificación de aceptación"
-msgstr "Justificación Aceptación"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__is_key_control
@@ -3617,12 +3561,6 @@ msgid "Maximum Score"
 msgstr "Puntuación Máxima"
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__business_market
-msgctxt "field-label-105"
-msgid "Mercado, clientes y competencia"
-msgstr "Mercado Negocio"
-
-#. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__message_has_error
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__message_has_error
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__message_has_error
@@ -3675,12 +3613,6 @@ msgid "Messages"
 msgstr "Mensajes"
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__target
-msgctxt "field-label-108"
-msgid "Meta / criterio de logro"
-msgstr "Meta / Criterio Logro"
-
-#. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_level__min_score
 msgctxt "field-label-109"
 msgid "Minimum Score"
@@ -3721,12 +3653,6 @@ msgstr "Fecha Límite Mi Actividad"
 msgctxt "field-label-111"
 msgid "Name"
 msgstr "Nombre"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_stakeholder__needs_expectations
-msgctxt "field-label-112"
-msgid "Necesidades y expectativas"
-msgstr "Necesidades Y Expectativas"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__activity_date_deadline
@@ -3813,22 +3739,6 @@ msgid "Next Review Date"
 msgstr "Próxima Revisión"
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__risk_level
-msgctxt "field-label-117"
-msgid "Nivel de riesgo"
-msgstr "Nivel Riesgo"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__objective_name
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__name
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__risk_name
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_issue_category__name
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__name
-msgctxt "field-label-118"
-msgid "Nombre"
-msgstr "Nombre"
-
-#. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__message_needaction_counter
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__message_needaction_counter
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__message_needaction_counter
@@ -3881,55 +3791,16 @@ msgid "Number of errors"
 msgstr "Número Errores"
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__objective_ids
-msgctxt "field-label-121"
-msgid "Objetivos"
-msgstr "Objetivos"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__company_objective_id
-msgctxt "field-label-122"
-msgid "Objetivos afectados"
-msgstr "Objetivo Afectado"
-
-#. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_operational_capability__name
 msgctxt "field-label-123"
 msgid "Operational Capability"
 msgstr "Capacidad Operacional"
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_requirement__stakeholder_id
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_stakeholder__name
-msgctxt "field-label-124"
-msgid "Parte interesada"
-msgstr "Parte Interesada"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__stakeholder_ids
-msgctxt "field-label-125"
-msgid "Partes interesadas"
-msgstr "Partes Interesadas"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__profile_id
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__profile_id
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__profile_id
-msgctxt "field-label-126"
-msgid "Perfil organizacional"
-msgstr "Perfil Organizacional"
-
-#. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__physical_location_id
 msgctxt "field-label-127"
 msgid "Physical Location"
 msgstr "Ubicación Física"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__treatment_plan
-msgctxt "field-label-128"
-msgid "Plan de tratamiento"
-msgstr "Plan Tratamiento"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_activity_control__policy
@@ -3950,12 +3821,6 @@ msgid "Privileges Required (PR)"
 msgstr "Privilegio Requerido (PR)"
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__likelihood
-msgctxt "field-label-132"
-msgid "Probabilidad"
-msgstr "Probabilidad"
-
-#. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_inherent_risk_level__probability_level_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_probability_level__name
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__probability_level_id
@@ -3970,36 +3835,12 @@ msgid "Product"
 msgstr "Producto"
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__product_service_ids
-msgctxt "field-label-135"
-msgid "Productos y servicios"
-msgstr "Productos Y Servicios"
-
-#. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_issue__profile_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_requirement__profile_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_stakeholder__profile_id
 msgctxt "field-label-136"
 msgid "Profile"
 msgstr "Perfil"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__owner_id
-msgctxt "field-label-137"
-msgid "Propietario del riesgo"
-msgstr "Propietario Riesgo"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__purpose
-msgctxt "field-label-138"
-msgid "Propósito y dirección estratégica"
-msgstr "Propósito Y Dirección Estratégica"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__next_review_date
-msgctxt "field-label-139"
-msgid "Próxima revisión"
-msgstr "Próxima Revisión"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__can_write
@@ -4044,18 +3885,6 @@ msgid "Requirement Type"
 msgstr "Tipo Requisito"
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_requirement__name
-msgctxt "field-label-147"
-msgid "Requisito"
-msgstr "Requisito"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__requirement_ids
-msgctxt "field-label-148"
-msgid "Requisitos aplicables"
-msgstr "Requisitos Aplicables"
-
-#. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__residual_risk_level_id
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_residual_risk_level__residual_risk_level_name
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__residual_risk
@@ -4075,12 +3904,6 @@ msgstr "Valor Riesgo Residual"
 msgctxt "field-label-151"
 msgid "Residual count"
 msgstr "Contador Residual"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__owner_id
-msgctxt "field-label-152"
-msgid "Responsable"
-msgstr "Responsable"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_activity_control__responsible_id
@@ -4120,12 +3943,6 @@ msgstr "Usuario Responsable"
 msgctxt "field-label-155"
 msgid "Review Date"
 msgstr "Fecha Revisión"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__risk_ids
-msgctxt "field-label-156"
-msgid "Riesgos"
-msgstr "Riesgos"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__risk_assessment_type
@@ -4284,22 +4101,10 @@ msgid "Subsequent System Integrity (SI)"
 msgstr "Integridad Sistema Subsecuente (SI)"
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__technology_context
-msgctxt "field-label-178"
-msgid "Tecnología, innovación y ciberamenazas"
-msgstr "Tecnología, Innovación Y Ciberamenazas"
-
-#. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__third_party_id
 msgctxt "field-label-179"
 msgid "Third Party"
 msgstr "Tercero"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__type_product_service
-msgctxt "field-label-180"
-msgid "Tipo"
-msgstr "Tipo"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__treatment_option
@@ -4313,19 +4118,6 @@ msgstr "Opción Tratamiento"
 msgctxt "field-label-182"
 msgid "User Interaction (UI)"
 msgstr "Interacción Usuario (UI)"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__legacy_approver_login
-msgctxt "field-label-183"
-msgid "Usuario aprobador anterior"
-msgstr "Usuario Aprobador Anterior"
-
-#. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__legacy_owner_login
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__legacy_owner_login
-msgctxt "field-label-184"
-msgid "Usuario responsable anterior"
-msgstr "Usuario Responsable Anterior"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__impact_value
@@ -4408,3 +4200,637 @@ msgstr "Riesgo"
 msgctxt "field-view-label-1"
 msgid "Strategic Risk"
 msgstr "Riesgo Estratégico"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__company_risk__treatment_option__accept
+msgctxt "org-context-0"
+msgid "Accept"
+msgstr "Aceptar"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__acceptance_justification
+msgctxt "org-context-1"
+msgid "Acceptance Justification"
+msgstr "Justificación Aceptación"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__company_objective__status__achieved
+msgctxt "org-context-2"
+msgid "Achieved"
+msgstr "Logrado"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__company_objective__status__active
+msgctxt "org-context-3"
+msgid "Active"
+msgstr "Activo"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__company_objective_id
+msgctxt "org-context-4"
+msgid "Affected Objectives"
+msgstr "Objetivos Afectados"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__organizational_requirement__status__applicable
+msgctxt "org-context-5"
+msgid "Applicable"
+msgstr "Aplicable"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__requirement_ids
+msgctxt "org-context-6"
+msgid "Applicable Requirements"
+msgstr "Requisitos Aplicables"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__approved_date
+msgctxt "org-context-7"
+msgid "Approval Date"
+msgstr "Fecha Aprobación"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__organizational_profile__state__approved
+msgctxt "org-context-8"
+msgid "Approved"
+msgstr "Aprobado"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__approved_by_id
+msgctxt "org-context-9"
+msgid "Approved By"
+msgstr "Aprobado"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__organizational_stakeholder__stakeholder_type__regulator
+msgctxt "org-context-10"
+msgid "Authority"
+msgstr "Autoridad"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__company_risk__treatment_option__avoid
+msgctxt "org-context-11"
+msgid "Avoid"
+msgstr "Evitar"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__company_objective__status__cancelled
+msgctxt "org-context-12"
+msgid "Cancelled"
+msgstr "Cancelado"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_issue__category
+msgctxt "org-context-13"
+msgid "Category"
+msgstr "Categoría"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__organizational_stakeholder__stakeholder_type__community
+msgctxt "org-context-14"
+msgid "Community"
+msgstr "Comunidad"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__risk_consequence
+msgctxt "org-context-15"
+msgid "Consequence"
+msgstr "Consecuencia"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__organizational_requirement__requirement_type__contractual
+msgctxt "org-context-16"
+msgid "Contractual"
+msgstr "Contractual"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__company_product_service__criticality__critical
+msgctxt "org-context-17"
+msgid "Critical"
+msgstr "Crítica"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__organizational_stakeholder__stakeholder_type__customer
+msgctxt "org-context-18"
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__dependencies
+msgctxt "org-context-19"
+msgid "Dependencies and Interfaces"
+msgstr "Dependencias E Interfaces"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_issue__description
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_requirement__description
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__objective_description
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__description
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__risk_description
+msgctxt "org-context-20"
+msgid "Description"
+msgstr "Descripción"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__organizational_profile__state__draft
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__company_objective__status__draft
+msgctxt "org-context-21"
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__environmental_context
+msgctxt "org-context-22"
+msgid "Environment and Climate Change"
+msgstr "Ambiente Y Cambio Climático"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__existing_controls
+msgctxt "org-context-23"
+msgid "Existing Controls and Evidence"
+msgstr "Controles Existentes Y Evidencia"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__organizational_issue__issue_type__external
+msgctxt "org-context-24"
+msgid "External"
+msgstr "Externa"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_issue__name
+msgctxt "org-context-25"
+msgid "Factor"
+msgstr "Factor"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_issue__issue_type
+msgctxt "org-context-26"
+msgid "Factor Type"
+msgstr "Tipo Factor"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__description
+msgctxt "org-context-27"
+msgid "General Description"
+msgstr "Descripción General"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__business_corporate
+msgctxt "org-context-28"
+msgid "Governance, Structure, Culture and Capabilities"
+msgstr "Gobierno, Estructura, Cultura Y Capacidades"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__organizational_issue__relevance__high
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__organizational_stakeholder__influence__high
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__company_product_service__criticality__high
+msgctxt "org-context-29"
+msgid "High"
+msgstr "Alta"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__impact
+msgctxt "org-context-30"
+msgid "Impact"
+msgstr "Impacto"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__organizational_profile__state__review
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__organizational_requirement__status__review
+msgctxt "org-context-31"
+msgid "In Review"
+msgstr "En revisión"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__indicator
+msgctxt "org-context-32"
+msgid "Indicator"
+msgstr "Indicador"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__stakeholder_ids
+msgctxt "org-context-33"
+msgid "Interested Parties"
+msgstr "Partes Interesadas"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_stakeholder__name
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_requirement__stakeholder_id
+msgctxt "org-context-34"
+msgid "Interested Party"
+msgstr "Parte Interesada"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__organizational_issue__issue_type__internal
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__organizational_requirement__requirement_type__internal
+msgctxt "org-context-35"
+msgid "Internal"
+msgstr "Interno"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__issue_ids
+msgctxt "org-context-36"
+msgid "Internal and External Factors"
+msgstr "Cuestiones Internas Y Externas"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__organizational_requirement__requirement_type__legal
+msgctxt "org-context-37"
+msgid "Legal"
+msgstr "Legal"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__business_compliance
+msgctxt "org-context-38"
+msgid "Legal, Regulatory and Contractual Environment"
+msgstr "Entorno Legal, Regulatorio Y Contractual"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__organizational_issue__relevance__low
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__organizational_stakeholder__influence__low
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__company_product_service__criticality__low
+msgctxt "org-context-39"
+msgid "Low"
+msgstr "Baja"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__business_market
+msgctxt "org-context-40"
+msgid "Market, Customers and Competition"
+msgstr "Mercado, Clientes Y Competencia"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__organizational_issue__relevance__medium
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__organizational_stakeholder__influence__medium
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__company_product_service__criticality__medium
+msgctxt "org-context-41"
+msgid "Medium"
+msgstr "Media"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__company_risk__treatment_option__mitigate
+msgctxt "org-context-42"
+msgid "Mitigate"
+msgstr "Mitigar"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__name
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_issue_category__name
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__objective_name
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__name
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__risk_name
+msgctxt "org-context-43"
+msgid "Name"
+msgstr "Nombre"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_stakeholder__needs_expectations
+msgctxt "org-context-44"
+msgid "Needs and Expectations"
+msgstr "Necesidades Y Expectativas"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__next_review_date
+msgctxt "org-context-45"
+msgid "Next Review Date"
+msgstr "Próxima Revisión"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__organizational_requirement__status__not_applicable
+msgctxt "org-context-46"
+msgid "Not Applicable"
+msgstr "No aplicable"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__objective_ids
+msgctxt "org-context-47"
+msgid "Objectives"
+msgstr "Objetivos"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__organizational_profile__state__obsolete
+msgctxt "org-context-48"
+msgid "Obsolete"
+msgstr "Obsoleto"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__scope_description
+msgctxt "org-context-49"
+msgid "Organizational / ISMS Scope"
+msgstr "Alcance Organizacional / SGSI"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__profile_id
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__profile_id
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__profile_id
+msgctxt "org-context-50"
+msgid "Organizational Profile"
+msgstr "Perfil Organizacional"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__organizational_stakeholder__stakeholder_type__other
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__organizational_requirement__requirement_type__other
+msgctxt "org-context-51"
+msgid "Other"
+msgstr "Otro"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__organizational_stakeholder__stakeholder_type__employee
+msgctxt "org-context-52"
+msgid "Personnel"
+msgstr "Personal"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__business_geopolitical
+msgctxt "org-context-53"
+msgid "Political, Economic and Social Environment"
+msgstr "Entorno Político, Económico Y Social"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__legacy_approver_login
+msgctxt "org-context-54"
+msgid "Previous Approver Login"
+msgstr "Usuario Aprobador Anterior"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__legacy_owner_login
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__legacy_owner_login
+msgctxt "org-context-55"
+msgid "Previous Responsible Login"
+msgstr "Usuario Responsable Anterior"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__likelihood
+msgctxt "org-context-56"
+msgid "Probability"
+msgstr "Probabilidad"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__company_product_service__type_product_service__product
+msgctxt "org-context-57"
+msgid "Product"
+msgstr "Producto"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__product_service_ids
+msgctxt "org-context-58"
+msgid "Products and Services"
+msgstr "Productos Y Servicios"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__purpose
+msgctxt "org-context-59"
+msgid "Purpose and Strategic Direction"
+msgstr "Propósito Y Dirección Estratégica"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__organizational_requirement__requirement_type__regulatory
+msgctxt "org-context-60"
+msgid "Regulatory"
+msgstr "Regulatorio"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_requirement__name
+msgctxt "org-context-61"
+msgid "Requirement"
+msgstr "Requisito"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__owner_id
+msgctxt "org-context-62"
+msgid "Responsible"
+msgstr "Responsable"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__review_date
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__review_date
+msgctxt "org-context-63"
+msgid "Review Date"
+msgstr "Fecha Revisión"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__risk_classification
+msgctxt "org-context-64"
+msgid "Risk Category"
+msgstr "Categoría Riesgo"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__risk_level
+msgctxt "org-context-65"
+msgid "Risk Level"
+msgstr "Nivel Riesgo"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__owner_id
+msgctxt "org-context-66"
+msgid "Risk Owner"
+msgstr "Propietario Riesgo"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__risk_ids
+msgctxt "org-context-67"
+msgid "Risks"
+msgstr "Riesgos"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__company_product_service__type_product_service__service
+msgctxt "org-context-68"
+msgid "Service"
+msgstr "Servicio"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__company_risk__treatment_option__transfer
+msgctxt "org-context-69"
+msgid "Share / Transfer"
+msgstr "Compartir / transferir"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__organizational_stakeholder__stakeholder_type__shareholder
+msgctxt "org-context-70"
+msgid "Shareholder / Management"
+msgstr "Accionista / dirección"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__source
+msgctxt "org-context-71"
+msgid "Source / Cause"
+msgstr "Fuente / Causa"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__organizational_requirement__requirement_type__standard
+msgctxt "org-context-72"
+msgid "Standard / Framework"
+msgstr "Norma / marco"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__organizational_stakeholder__stakeholder_type__supplier
+msgctxt "org-context-73"
+msgid "Supplier / Third Party"
+msgstr "Proveedor / tercero"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__target
+msgctxt "org-context-74"
+msgid "Target / Achievement Criteria"
+msgstr "Meta / Criterio Logro"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_objective__target_date
+msgctxt "org-context-75"
+msgid "Target Date"
+msgstr "Fecha Objetivo"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__technology_context
+msgctxt "org-context-76"
+msgid "Technology, Innovation and Cyber Threats"
+msgstr "Tecnología, Innovación Y Ciberamenazas"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__treatment_plan
+msgctxt "org-context-77"
+msgid "Treatment Plan"
+msgstr "Plan Tratamiento"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_company_product_service__type_product_service
+msgctxt "org-context-78"
+msgid "Type"
+msgstr "Tipo"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.organizational_profile_form
+msgctxt "org-context-view-0"
+msgid "Submit for Review"
+msgstr "Enviar a revisión"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.organizational_profile_form
+msgctxt "org-context-view-1"
+msgid "Approve"
+msgstr "Aprobar"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.organizational_profile_form
+msgctxt "org-context-view-2"
+msgid "Reset to Draft"
+msgstr "Volver a borrador"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.organizational_profile_form
+msgctxt "org-context-view-3"
+msgid "Mark Obsolete"
+msgstr "Marcar obsoleto"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.organizational_profile_form
+msgctxt "org-context-view-4"
+msgid "Context"
+msgstr "Contexto"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.organizational_profile_form
+msgctxt "org-context-view-5"
+msgid "Objectives"
+msgstr "Objetivos"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.organizational_profile_form
+msgctxt "org-context-view-6"
+msgid "Risks"
+msgstr "Riesgos"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.organizational_profile_form
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.company_risk_form
+msgctxt "org-context-view-7"
+msgid "No active combination exists in the inherent risk matrix."
+msgstr "No existe una combinación activa en la matriz de riesgo inherente."
+
+#. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/organizational_context.py:0
+msgctxt "org-context-error-84"
+msgid ""
+"Your user must have an employee linked to the current company to approve."
+msgstr ""
+"Su usuario debe tener un empleado vinculado en la compañía actual para "
+"aprobar."
+
+#. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/organizational_context.py:0
+msgctxt "org-context-error-85"
+msgid "The next review date cannot be earlier than the review date."
+msgstr "La próxima revisión no puede ser anterior a la fecha de revisión."
+
+#. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/organizational_context.py:0
+msgctxt "org-context-error-86"
+msgid ""
+"The interested party must belong to the same profile as its requirements."
+msgstr ""
+"La parte interesada debe pertenecer al mismo perfil que sus requisitos."
+
+#. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/organizational_context.py:0
+msgctxt "org-context-error-87"
+msgid "The interested party must belong to the same profile."
+msgstr "La parte interesada debe pertenecer al mismo perfil."
+
+#. module: grcbit_risk_management
+#. odoo-python
+#: code:addons/grcbit_risk_management/models/organizational_context.py:0
+msgctxt "org-context-error-88"
+msgid "Acceptance justification is required when accepting the risk."
+msgstr "La justificación de aceptación es obligatoria al aceptar el riesgo."
+
+#. module: grcbit_risk_management
+#: model:organizational.issue.category,name:grcbit_risk_management.issue_category_governance
+msgctxt "org-context-category-0"
+msgid "Governance and Organization"
+msgstr "Gobierno y organización"
+
+#. module: grcbit_risk_management
+#: model:organizational.issue.category,name:grcbit_risk_management.issue_category_market
+msgctxt "org-context-category-1"
+msgid "Market and Customers"
+msgstr "Mercado y clientes"
+
+#. module: grcbit_risk_management
+#: model:organizational.issue.category,name:grcbit_risk_management.issue_category_legal
+msgctxt "org-context-category-2"
+msgid "Legal / Regulatory / Contractual"
+msgstr "Legal / regulatorio / contractual"
+
+#. module: grcbit_risk_management
+#: model:organizational.issue.category,name:grcbit_risk_management.issue_category_technology
+msgctxt "org-context-category-3"
+msgid "Technology and Threats"
+msgstr "Tecnología y amenazas"
+
+#. module: grcbit_risk_management
+#: model:organizational.issue.category,name:grcbit_risk_management.issue_category_people
+msgctxt "org-context-category-4"
+msgid "People and Culture"
+msgstr "Personas y cultura"
+
+#. module: grcbit_risk_management
+#: model:organizational.issue.category,name:grcbit_risk_management.issue_category_environment
+msgctxt "org-context-category-5"
+msgid "Environment / Climate Change"
+msgstr "Ambiente / cambio climático"
+
+#. module: grcbit_risk_management
+#: model:organizational.issue.category,name:grcbit_risk_management.issue_category_economic
+msgctxt "org-context-category-6"
+msgid "Economic / Geopolitical"
+msgstr "Económico / geopolítico"
+
+#. module: grcbit_risk_management
+#: model:organizational.issue.category,name:grcbit_risk_management.issue_category_other
+msgctxt "org-context-category-7"
+msgid "Other"
+msgstr "Otro"

@@ -738,8 +738,14 @@ msgstr "#Gobernanza_y_ecosistema"
 
 #. module: grcbit_iso27001
 #: model_terms:security.domain,description:grcbit_iso27001.government_ecosystem_domain
-msgid "Includes “Information System Security Governance &amp; Risk Management” and “Ecosystem cybersecurity management” (including internal and external stakeholders)."
-msgstr "Incluye la gobernanza y la gestión de riesgos de seguridad de los sistemas de información y la gestión de la ciberseguridad del ecosistema, incluidas las partes interesadas internas y externas."
+msgid ""
+"Includes “Information System Security Governance &amp; Risk Management” and "
+"“Ecosystem cybersecurity management” (including internal and external "
+"stakeholders)."
+msgstr ""
+"Incluye la gobernanza y la gestión de riesgos de seguridad de los sistemas "
+"de información y la gestión de la ciberseguridad del ecosistema, incluidas "
+"las partes interesadas internas y externas."
 
 #. module: grcbit_iso27001
 #: model:security.domain,name:grcbit_iso27001.protection_domain
@@ -748,8 +754,14 @@ msgstr "#Protección"
 
 #. module: grcbit_iso27001
 #: model_terms:security.domain,description:grcbit_iso27001.protection_domain
-msgid "Includes “IT Security Architecture”, “IT Security Administration”, “Identity and access management”, “IT Security Maintenance” and “Physical and environmental security”."
-msgstr "Incluye la arquitectura de seguridad de TI, la administración de seguridad de TI, la gestión de identidades y accesos, el mantenimiento de la seguridad de TI y la seguridad física y ambiental."
+msgid ""
+"Includes “IT Security Architecture”, “IT Security Administration”, “Identity"
+" and access management”, “IT Security Maintenance” and “Physical and "
+"environmental security”."
+msgstr ""
+"Incluye la arquitectura de seguridad de TI, la administración de seguridad "
+"de TI, la gestión de identidades y accesos, el mantenimiento de la seguridad"
+" de TI y la seguridad física y ambiental."
 
 #. module: grcbit_iso27001
 #: model:security.domain,name:grcbit_iso27001.defense_domain
@@ -759,7 +771,8 @@ msgstr "#Defensa"
 #. module: grcbit_iso27001
 #: model_terms:security.domain,description:grcbit_iso27001.defense_domain
 msgid "Includes “Detection” and “Computer Security Incident Management”."
-msgstr "Incluye la detección y la gestión de incidentes de seguridad informática."
+msgstr ""
+"Incluye la detección y la gestión de incidentes de seguridad informática."
 
 #. module: grcbit_iso27001
 #: model:security.domain,name:grcbit_iso27001.resilience_domain
@@ -778,8 +791,16 @@ msgstr "#Gestión_de_activos"
 
 #. module: grcbit_iso27001
 #: model_terms:operational.capability,description:grcbit_iso27001.asset_management_capability
-msgid "The data, personnel, devices, systems, and facilities that enable the organization to achieve business purposes are identified and managed consistent with their relative importance to organizational objectives and the organization’s risk strategy."
-msgstr "Los datos, el personal, los dispositivos, los sistemas y las instalaciones que permiten a la organización alcanzar sus objetivos de negocio se identifican y gestionan según su importancia para los objetivos organizacionales y la estrategia de riesgos."
+msgid ""
+"The data, personnel, devices, systems, and facilities that enable the "
+"organization to achieve business purposes are identified and managed "
+"consistent with their relative importance to organizational objectives and "
+"the organization’s risk strategy."
+msgstr ""
+"Los datos, el personal, los dispositivos, los sistemas y las instalaciones "
+"que permiten a la organización alcanzar sus objetivos de negocio se "
+"identifican y gestionan según su importancia para los objetivos "
+"organizacionales y la estrategia de riesgos."
 
 #. module: grcbit_iso27001
 #: model:operational.capability,name:grcbit_iso27001.information_protection_capability
@@ -788,8 +809,12 @@ msgstr "#Protección_de_la_información"
 
 #. module: grcbit_iso27001
 #: model_terms:operational.capability,description:grcbit_iso27001.information_protection_capability
-msgid "Information protection applies security solutions and other technologies, as well as processes and policies, to secure information."
-msgstr "La protección de la información aplica soluciones de seguridad y otras tecnologías, así como procesos y políticas, para proteger la información."
+msgid ""
+"Information protection applies security solutions and other technologies, as"
+" well as processes and policies, to secure information."
+msgstr ""
+"La protección de la información aplica soluciones de seguridad y otras "
+"tecnologías, así como procesos y políticas, para proteger la información."
 
 #. module: grcbit_iso27001
 #: model:operational.capability,name:grcbit_iso27001.human_resources_security_capability
@@ -798,8 +823,17 @@ msgstr "#Seguridad_de_recursos_humanos"
 
 #. module: grcbit_iso27001
 #: model_terms:operational.capability,description:grcbit_iso27001.human_resources_security_capability
-msgid "Include Screening, Terms and conditions of employment, Information security awareness, education and training, Disciplinary process, Responsibilities after termination or change of employment, Confidentiality or non-disclosure agreements, Disciplinary process."
-msgstr "Incluye la verificación de antecedentes, los términos y condiciones de empleo, la concienciación, educación y formación en seguridad de la información, el proceso disciplinario, las responsabilidades después de la terminación o cambio de empleo, los acuerdos de confidencialidad o de no divulgación y el proceso disciplinario."
+msgid ""
+"Include Screening, Terms and conditions of employment, Information security "
+"awareness, education and training, Disciplinary process, Responsibilities "
+"after termination or change of employment, Confidentiality or non-disclosure"
+" agreements, Disciplinary process."
+msgstr ""
+"Incluye la verificación de antecedentes, los términos y condiciones de "
+"empleo, la concienciación, educación y formación en seguridad de la "
+"información, el proceso disciplinario, las responsabilidades después de la "
+"terminación o cambio de empleo, los acuerdos de confidencialidad o de no "
+"divulgación y el proceso disciplinario."
 
 #. module: grcbit_iso27001
 #: model:operational.capability,name:grcbit_iso27001.physic_security_capability
@@ -808,8 +842,21 @@ msgstr "#Seguridad_física"
 
 #. module: grcbit_iso27001
 #: model_terms:operational.capability,description:grcbit_iso27001.physic_security_capability
-msgid "Include physical security perimeter, physical entry, securing offices, rooms, and facilities, security monitoring, physical and environmental threats, working in secure areas, clear desk and clear screen policy, equipment siting and protection, security of assets off-premises, storage media, supporting utilities, cabling security, equipment maintenance, disposal or  re-use of equipment."
-msgstr "Incluye el perímetro de seguridad física, el acceso físico, la protección de oficinas, salas e instalaciones, la vigilancia de seguridad, las amenazas físicas y ambientales, el trabajo en áreas seguras, la política de escritorio y pantalla despejados, la ubicación y protección de equipos, la seguridad de los activos fuera de las instalaciones, los medios de almacenamiento, los servicios de apoyo, la seguridad del cableado, el mantenimiento y la eliminación o reutilización de equipos."
+msgid ""
+"Include physical security perimeter, physical entry, securing offices, "
+"rooms, and facilities, security monitoring, physical and environmental "
+"threats, working in secure areas, clear desk and clear screen policy, "
+"equipment siting and protection, security of assets off-premises, storage "
+"media, supporting utilities, cabling security, equipment maintenance, "
+"disposal or  re-use of equipment."
+msgstr ""
+"Incluye el perímetro de seguridad física, el acceso físico, la protección de"
+" oficinas, salas e instalaciones, la vigilancia de seguridad, las amenazas "
+"físicas y ambientales, el trabajo en áreas seguras, la política de "
+"escritorio y pantalla despejados, la ubicación y protección de equipos, la "
+"seguridad de los activos fuera de las instalaciones, los medios de "
+"almacenamiento, los servicios de apoyo, la seguridad del cableado, el "
+"mantenimiento y la eliminación o reutilización de equipos."
 
 #. module: grcbit_iso27001
 #: model:operational.capability,name:grcbit_iso27001.systems_networks_security_capability
@@ -818,8 +865,22 @@ msgstr "#Seguridad_de_sistemas_y_redes"
 
 #. module: grcbit_iso27001
 #: model_terms:operational.capability,description:grcbit_iso27001.systems_networks_security_capability
-msgid "Protection of the underlying networking infrastructure from unauthorized access, misuse, or theft. It involves creating a secure infrastructure for devices, applications, users, and applications to work in a secure manner. Network security combines multiple layers of defenses at the edge and in the network. Each network security layer implements policies and controls. Authorized users gain access to network resources, but malicious actors are blocked from carrying out exploits and threats."
-msgstr "Protección de la infraestructura de red subyacente frente al acceso no autorizado, el uso indebido o el robo. Implica crear una infraestructura segura para que dispositivos, aplicaciones y usuarios trabajen de forma segura. La seguridad de red combina varias capas de defensa en el perímetro y en la red. Cada capa aplica políticas y controles. Los usuarios autorizados acceden a los recursos de red, mientras se impide que actores maliciosos ejecuten ataques y amenazas."
+msgid ""
+"Protection of the underlying networking infrastructure from unauthorized "
+"access, misuse, or theft. It involves creating a secure infrastructure for "
+"devices, applications, users, and applications to work in a secure manner. "
+"Network security combines multiple layers of defenses at the edge and in the"
+" network. Each network security layer implements policies and controls. "
+"Authorized users gain access to network resources, but malicious actors are "
+"blocked from carrying out exploits and threats."
+msgstr ""
+"Protección de la infraestructura de red subyacente frente al acceso no "
+"autorizado, el uso indebido o el robo. Implica crear una infraestructura "
+"segura para que dispositivos, aplicaciones y usuarios trabajen de forma "
+"segura. La seguridad de red combina varias capas de defensa en el perímetro "
+"y en la red. Cada capa aplica políticas y controles. Los usuarios "
+"autorizados acceden a los recursos de red, mientras se impide que actores "
+"maliciosos ejecuten ataques y amenazas."
 
 #. module: grcbit_iso27001
 #: model:operational.capability,name:grcbit_iso27001.apps_security_capability
@@ -828,8 +889,15 @@ msgstr "#Seguridad_de_aplicaciones"
 
 #. module: grcbit_iso27001
 #: model_terms:operational.capability,description:grcbit_iso27001.apps_security_capability
-msgid "Application security is the process of developing, adding, and testing security features within applications to prevent security vulnerabilities against threats such as unauthorized access and modification."
-msgstr "La seguridad de aplicaciones es el proceso de desarrollar, incorporar y probar funciones de seguridad en las aplicaciones para prevenir vulnerabilidades ante amenazas como el acceso y la modificación no autorizados."
+msgid ""
+"Application security is the process of developing, adding, and testing "
+"security features within applications to prevent security vulnerabilities "
+"against threats such as unauthorized access and modification."
+msgstr ""
+"La seguridad de aplicaciones es el proceso de desarrollar, incorporar y "
+"probar funciones de seguridad en las aplicaciones para prevenir "
+"vulnerabilidades ante amenazas como el acceso y la modificación no "
+"autorizados."
 
 #. module: grcbit_iso27001
 #: model:operational.capability,name:grcbit_iso27001.secure_settings_capability
@@ -838,8 +906,17 @@ msgstr "#Configuración_segura"
 
 #. module: grcbit_iso27001
 #: model_terms:operational.capability,description:grcbit_iso27001.secure_settings_capability
-msgid "Secure configuration refers to security measures that are implemented when building and installing computers and network devices to reduce unnecessary cyber vulnerabilities. Security misconfigurations are one of the most common gaps that criminal hackers look to exploit."
-msgstr "La configuración segura se refiere a las medidas de seguridad implementadas al crear e instalar computadoras y dispositivos de red para reducir vulnerabilidades cibernéticas innecesarias. Las configuraciones de seguridad incorrectas son una de las brechas más comunes que los atacantes buscan explotar."
+msgid ""
+"Secure configuration refers to security measures that are implemented when "
+"building and installing computers and network devices to reduce unnecessary "
+"cyber vulnerabilities. Security misconfigurations are one of the most common"
+" gaps that criminal hackers look to exploit."
+msgstr ""
+"La configuración segura se refiere a las medidas de seguridad implementadas "
+"al crear e instalar computadoras y dispositivos de red para reducir "
+"vulnerabilidades cibernéticas innecesarias. Las configuraciones de seguridad"
+" incorrectas son una de las brechas más comunes que los atacantes buscan "
+"explotar."
 
 #. module: grcbit_iso27001
 #: model:operational.capability,name:grcbit_iso27001.identity_access_mngmt_capability
@@ -848,8 +925,16 @@ msgstr "#Gestión_de_identidades_y_accesos"
 
 #. module: grcbit_iso27001
 #: model_terms:operational.capability,description:grcbit_iso27001.identity_access_mngmt_capability
-msgid "Access to physical and logical assets and associated facilities is limited to authorized users, processes, and devices, and is managed consistent with the assessed risk of unauthorized access to authorized activities and transactions."
-msgstr "El acceso a los activos físicos y lógicos y a las instalaciones asociadas se limita a usuarios, procesos y dispositivos autorizados, y se gestiona de acuerdo con el riesgo evaluado de acceso no autorizado a actividades y transacciones autorizadas."
+msgid ""
+"Access to physical and logical assets and associated facilities is limited "
+"to authorized users, processes, and devices, and is managed consistent with "
+"the assessed risk of unauthorized access to authorized activities and "
+"transactions."
+msgstr ""
+"El acceso a los activos físicos y lógicos y a las instalaciones asociadas se"
+" limita a usuarios, procesos y dispositivos autorizados, y se gestiona de "
+"acuerdo con el riesgo evaluado de acceso no autorizado a actividades y "
+"transacciones autorizadas."
 
 #. module: grcbit_iso27001
 #: model:operational.capability,name:grcbit_iso27001.threat_vulnerability_mngmt_capability
@@ -858,8 +943,15 @@ msgstr "#Gestión_de_amenazas_y_vulnerabilidades"
 
 #. module: grcbit_iso27001
 #: model_terms:operational.capability,description:grcbit_iso27001.threat_vulnerability_mngmt_capability
-msgid "Vulnerability management is a continuous, proactive, and often automated process that keeps your computer systems, networks, and enterprise applications safe from cyberattacks and data breaches."
-msgstr "La gestión de vulnerabilidades es un proceso continuo, proactivo y con frecuencia automatizado que protege los sistemas informáticos, las redes y las aplicaciones empresariales frente a ciberataques y filtraciones de datos."
+msgid ""
+"Vulnerability management is a continuous, proactive, and often automated "
+"process that keeps your computer systems, networks, and enterprise "
+"applications safe from cyberattacks and data breaches."
+msgstr ""
+"La gestión de vulnerabilidades es un proceso continuo, proactivo y con "
+"frecuencia automatizado que protege los sistemas informáticos, las redes y "
+"las aplicaciones empresariales frente a ciberataques y filtraciones de "
+"datos."
 
 #. module: grcbit_iso27001
 #: model:operational.capability,name:grcbit_iso27001.continuity_capability
@@ -868,8 +960,14 @@ msgstr "#Continuidad"
 
 #. module: grcbit_iso27001
 #: model_terms:operational.capability,description:grcbit_iso27001.continuity_capability
-msgid "Refers to proper planning that ensures smooth running or speedy recovery of operations after major natural/man-made disasters or cybersecurity events."
-msgstr "Se refiere a una planificación adecuada que garantiza el funcionamiento continuo o la recuperación rápida de las operaciones después de grandes desastres naturales o causados por el ser humano, o de eventos de ciberseguridad."
+msgid ""
+"Refers to proper planning that ensures smooth running or speedy recovery of "
+"operations after major natural/man-made disasters or cybersecurity events."
+msgstr ""
+"Se refiere a una planificación adecuada que garantiza el funcionamiento "
+"continuo o la recuperación rápida de las operaciones después de grandes "
+"desastres naturales o causados por el ser humano, o de eventos de "
+"ciberseguridad."
 
 #. module: grcbit_iso27001
 #: model:operational.capability,name:grcbit_iso27001.supplier_relationshio_security_capability
@@ -878,8 +976,12 @@ msgstr "#Seguridad_de_relaciones_con_proveedores"
 
 #. module: grcbit_iso27001
 #: model_terms:operational.capability,description:grcbit_iso27001.supplier_relationshio_security_capability
-msgid "Ensure protection of the organisation’s assets that are accessible by suppliers."
-msgstr "Garantizar la protección de los activos de la organización a los que pueden acceder los proveedores."
+msgid ""
+"Ensure protection of the organisation’s assets that are accessible by "
+"suppliers."
+msgstr ""
+"Garantizar la protección de los activos de la organización a los que pueden "
+"acceder los proveedores."
 
 #. module: grcbit_iso27001
 #: model:operational.capability,name:grcbit_iso27001.compliance_legal_capability
@@ -888,8 +990,18 @@ msgstr "#Aspectos_legales_y_cumplimiento"
 
 #. module: grcbit_iso27001
 #: model_terms:operational.capability,description:grcbit_iso27001.compliance_legal_capability
-msgid "Standards and regulatory requirements set forth by some agency, law or authority group. Organizations must achieve compliance by  establishing risk-based controls that protect the confidentiality, integrity and availability (CIA) of information. The information must be protected, whether stored, processed, integrated or transferred."
-msgstr "Normas y requisitos regulatorios establecidos por una agencia, ley o autoridad. Las organizaciones deben cumplirlos mediante controles basados en riesgos que protejan la confidencialidad, integridad y disponibilidad de la información. La información debe protegerse cuando se almacena, procesa, integra o transfiere."
+msgid ""
+"Standards and regulatory requirements set forth by some agency, law or "
+"authority group. Organizations must achieve compliance by  establishing "
+"risk-based controls that protect the confidentiality, integrity and "
+"availability (CIA) of information. The information must be protected, "
+"whether stored, processed, integrated or transferred."
+msgstr ""
+"Normas y requisitos regulatorios establecidos por una agencia, ley o "
+"autoridad. Las organizaciones deben cumplirlos mediante controles basados en"
+" riesgos que protejan la confidencialidad, integridad y disponibilidad de la"
+" información. La información debe protegerse cuando se almacena, procesa, "
+"integra o transfiere."
 
 #. module: grcbit_iso27001
 #: model:operational.capability,name:grcbit_iso27001.security_information_mngmt_capability
@@ -898,8 +1010,12 @@ msgstr "#Gestión_de_eventos_de_seguridad_de_la_información"
 
 #. module: grcbit_iso27001
 #: model_terms:operational.capability,description:grcbit_iso27001.security_information_mngmt_capability
-msgid "Anomalous activity is detected and the potential impact of events is understood."
-msgstr "Se detecta la actividad anómala y se comprende el posible impacto de los eventos."
+msgid ""
+"Anomalous activity is detected and the potential impact of events is "
+"understood."
+msgstr ""
+"Se detecta la actividad anómala y se comprende el posible impacto de los "
+"eventos."
 
 #. module: grcbit_iso27001
 #: model:operational.capability,name:grcbit_iso27001.security_information_assurance_capability
@@ -908,8 +1024,13 @@ msgstr "#Aseguramiento_de_la_seguridad_de_la_información"
 
 #. module: grcbit_iso27001
 #: model_terms:operational.capability,description:grcbit_iso27001.security_information_assurance_capability
-msgid "Practice of managing information-related risks and the steps involved to protect information systems such as computer and network systems."
-msgstr "Práctica de gestionar los riesgos relacionados con la información y las medidas necesarias para proteger los sistemas de información, como los sistemas informáticos y de red."
+msgid ""
+"Practice of managing information-related risks and the steps involved to "
+"protect information systems such as computer and network systems."
+msgstr ""
+"Práctica de gestionar los riesgos relacionados con la información y las "
+"medidas necesarias para proteger los sistemas de información, como los "
+"sistemas informáticos y de red."
 
 #. module: grcbit_iso27001
 #: model:operational.capability,name:grcbit_iso27001.government_capability
@@ -918,8 +1039,15 @@ msgstr "#Gobernanza"
 
 #. module: grcbit_iso27001
 #: model_terms:operational.capability,description:grcbit_iso27001.government_capability
-msgid "The policies, procedures, and processes to manage and monitor the organization’s regulatory, legal, risk, environmental, and operational requirements are understood and inform the management of cybersecurity risk."
-msgstr "Se comprenden las políticas, procedimientos y procesos para gestionar y supervisar los requisitos regulatorios, legales, de riesgo, ambientales y operativos de la organización, y estos orientan la gestión del riesgo de ciberseguridad."
+msgid ""
+"The policies, procedures, and processes to manage and monitor the "
+"organization’s regulatory, legal, risk, environmental, and operational "
+"requirements are understood and inform the management of cybersecurity risk."
+msgstr ""
+"Se comprenden las políticas, procedimientos y procesos para gestionar y "
+"supervisar los requisitos regulatorios, legales, de riesgo, ambientales y "
+"operativos de la organización, y estos orientan la gestión del riesgo de "
+"ciberseguridad."
 
 #. module: grcbit_iso27001
 #: model:control.type,name:grcbit_iso27001.preventive_control
@@ -928,8 +1056,12 @@ msgstr "#Preventivo"
 
 #. module: grcbit_iso27001
 #: model_terms:control.type,description:grcbit_iso27001.preventive_control
-msgid "The control that is intended to prevent the occurrence of an information security incident."
-msgstr "Control diseñado para prevenir que ocurra un incidente de seguridad de la información."
+msgid ""
+"The control that is intended to prevent the occurrence of an information "
+"security incident."
+msgstr ""
+"Control diseñado para prevenir que ocurra un incidente de seguridad de la "
+"información."
 
 #. module: grcbit_iso27001
 #: model:control.type,name:grcbit_iso27001.detective_control
@@ -939,7 +1071,8 @@ msgstr "#Detectivo"
 #. module: grcbit_iso27001
 #: model_terms:control.type,description:grcbit_iso27001.detective_control
 msgid "The control acts when an information security incident occurs."
-msgstr "El control actúa cuando ocurre un incidente de seguridad de la información."
+msgstr ""
+"El control actúa cuando ocurre un incidente de seguridad de la información."
 
 #. module: grcbit_iso27001
 #: model:control.type,name:grcbit_iso27001.corrective_control
@@ -949,7 +1082,9 @@ msgstr "#Correctivo"
 #. module: grcbit_iso27001
 #: model_terms:control.type,description:grcbit_iso27001.corrective_control
 msgid "The control acts after an information security incident occurs."
-msgstr "El control actúa después de que ocurre un incidente de seguridad de la información."
+msgstr ""
+"El control actúa después de que ocurre un incidente de seguridad de la "
+"información."
 
 #. module: grcbit_iso27001
 #: model:cybersecurity.concept,name:grcbit_iso27001.identify_concept
@@ -958,8 +1093,25 @@ msgstr "#Identificar"
 
 #. module: grcbit_iso27001
 #: model_terms:cybersecurity.concept,description:grcbit_iso27001.identify_concept
-msgid "Develop an organizational understanding to manage cybersecurity risk to systems, people, assets, data, and capabilities. Understanding the business context, the resources that support critical functions, and the related cybersecurity risks enables an organization to focus and prioritize its efforts, consistent with its risk management strategy and business needs. Examples of outcome Categories within this Function include: Asset Management; Business Environment; Governance; Risk Assessment; and Risk Management Strategy."
-msgstr "Desarrollar una comprensión organizacional para gestionar el riesgo de ciberseguridad de los sistemas, las personas, los activos, los datos y las capacidades. Comprender el contexto empresarial, los recursos que respaldan las funciones críticas y los riesgos de ciberseguridad relacionados permite a una organización enfocar y priorizar sus esfuerzos de acuerdo con su estrategia de gestión de riesgos y necesidades de negocio. Algunos ejemplos de categorías de resultados de esta función son: gestión de activos; entorno empresarial; gobernanza; evaluación de riesgos; y estrategia de gestión de riesgos."
+msgid ""
+"Develop an organizational understanding to manage cybersecurity risk to "
+"systems, people, assets, data, and capabilities. Understanding the business "
+"context, the resources that support critical functions, and the related "
+"cybersecurity risks enables an organization to focus and prioritize its "
+"efforts, consistent with its risk management strategy and business needs. "
+"Examples of outcome Categories within this Function include: Asset "
+"Management; Business Environment; Governance; Risk Assessment; and Risk "
+"Management Strategy."
+msgstr ""
+"Desarrollar una comprensión organizacional para gestionar el riesgo de "
+"ciberseguridad de los sistemas, las personas, los activos, los datos y las "
+"capacidades. Comprender el contexto empresarial, los recursos que respaldan "
+"las funciones críticas y los riesgos de ciberseguridad relacionados permite "
+"a una organización enfocar y priorizar sus esfuerzos de acuerdo con su "
+"estrategia de gestión de riesgos y necesidades de negocio. Algunos ejemplos "
+"de categorías de resultados de esta función son: gestión de activos; entorno"
+" empresarial; gobernanza; evaluación de riesgos; y estrategia de gestión de "
+"riesgos."
 
 #. module: grcbit_iso27001
 #: model:cybersecurity.concept,name:grcbit_iso27001.protect_concept
@@ -968,8 +1120,21 @@ msgstr "#Proteger"
 
 #. module: grcbit_iso27001
 #: model_terms:cybersecurity.concept,description:grcbit_iso27001.protect_concept
-msgid "Develop and implement appropriate safeguards to ensure delivery of critical services. The Protect Function supports the ability to limit or contain the impact of a potential cybersecurity event. Examples of outcome Categories within this Function include: Identity Management and Access Control; Awareness and Training; Data Security; Information Protection Processes and Procedures; Maintenance; and Protective Technology"
-msgstr "Desarrollar e implementar salvaguardas apropiadas para garantizar la prestación de servicios críticos. La función Proteger respalda la capacidad de limitar o contener el impacto de un posible evento de ciberseguridad. Algunos ejemplos de categorías de resultados de esta función son: gestión de identidades y control de acceso; concienciación y capacitación; seguridad de los datos; procesos y procedimientos de protección de la información; mantenimiento; y tecnologías de protección."
+msgid ""
+"Develop and implement appropriate safeguards to ensure delivery of critical "
+"services. The Protect Function supports the ability to limit or contain the "
+"impact of a potential cybersecurity event. Examples of outcome Categories "
+"within this Function include: Identity Management and Access Control; "
+"Awareness and Training; Data Security; Information Protection Processes and "
+"Procedures; Maintenance; and Protective Technology"
+msgstr ""
+"Desarrollar e implementar salvaguardas apropiadas para garantizar la "
+"prestación de servicios críticos. La función Proteger respalda la capacidad "
+"de limitar o contener el impacto de un posible evento de ciberseguridad. "
+"Algunos ejemplos de categorías de resultados de esta función son: gestión de"
+" identidades y control de acceso; concienciación y capacitación; seguridad "
+"de los datos; procesos y procedimientos de protección de la información; "
+"mantenimiento; y tecnologías de protección."
 
 #. module: grcbit_iso27001
 #: model:cybersecurity.concept,name:grcbit_iso27001.detect_concept
@@ -978,8 +1143,18 @@ msgstr "#Detectar"
 
 #. module: grcbit_iso27001
 #: model_terms:cybersecurity.concept,description:grcbit_iso27001.detect_concept
-msgid "Develop and implement appropriate activities to identify the occurrence of a cybersecurity event. The Detect Function enables timely discovery of cybersecurity events. Examples of outcome Categories within this Function include: Anomalies and Events; Security Continuous Monitoring; and Detection Processes."
-msgstr "Desarrollar e implementar actividades apropiadas para identificar la ocurrencia de un evento de ciberseguridad. La función Detectar permite descubrir oportunamente los eventos de ciberseguridad. Algunos ejemplos de categorías de resultados de esta función son: anomalías y eventos; monitoreo continuo de seguridad; y procesos de detección."
+msgid ""
+"Develop and implement appropriate activities to identify the occurrence of a"
+" cybersecurity event. The Detect Function enables timely discovery of "
+"cybersecurity events. Examples of outcome Categories within this Function "
+"include: Anomalies and Events; Security Continuous Monitoring; and Detection"
+" Processes."
+msgstr ""
+"Desarrollar e implementar actividades apropiadas para identificar la "
+"ocurrencia de un evento de ciberseguridad. La función Detectar permite "
+"descubrir oportunamente los eventos de ciberseguridad. Algunos ejemplos de "
+"categorías de resultados de esta función son: anomalías y eventos; monitoreo"
+" continuo de seguridad; y procesos de detección."
 
 #. module: grcbit_iso27001
 #: model:cybersecurity.concept,name:grcbit_iso27001.reply_concept
@@ -988,8 +1163,19 @@ msgstr "#Responder"
 
 #. module: grcbit_iso27001
 #: model_terms:cybersecurity.concept,description:grcbit_iso27001.reply_concept
-msgid "Develop and implement appropriate activities to take action regarding a detected cybersecurity incident. The Respond Function supports the ability to contain the impact of a potential cybersecurity incident. Examples of outcome Categories within this Function include: Response Planning; Communications; Analysis; Mitigation; and Improvements."
-msgstr "Desarrollar e implementar actividades apropiadas para actuar ante un incidente de ciberseguridad detectado. La función Responder respalda la capacidad de contener el impacto de un posible incidente de ciberseguridad. Algunos ejemplos de categorías de resultados de esta función son: planificación de respuestas; comunicaciones; análisis; mitigación; y mejoras."
+msgid ""
+"Develop and implement appropriate activities to take action regarding a "
+"detected cybersecurity incident. The Respond Function supports the ability "
+"to contain the impact of a potential cybersecurity incident. Examples of "
+"outcome Categories within this Function include: Response Planning; "
+"Communications; Analysis; Mitigation; and Improvements."
+msgstr ""
+"Desarrollar e implementar actividades apropiadas para actuar ante un "
+"incidente de ciberseguridad detectado. La función Responder respalda la "
+"capacidad de contener el impacto de un posible incidente de ciberseguridad. "
+"Algunos ejemplos de categorías de resultados de esta función son: "
+"planificación de respuestas; comunicaciones; análisis; mitigación; y "
+"mejoras."
 
 #. module: grcbit_iso27001
 #: model:cybersecurity.concept,name:grcbit_iso27001.recover_concept
@@ -998,8 +1184,20 @@ msgstr "#Recuperar"
 
 #. module: grcbit_iso27001
 #: model_terms:cybersecurity.concept,description:grcbit_iso27001.recover_concept
-msgid "Develop and implement appropriate activities to maintain plans for resilience and to restore any capabilities or services that were impaired due to a cybersecurity incident. The Recover Function supports timely recovery to normal operations to reduce the impact from a cybersecurity incident. Examples of outcome Categories within this Function include: Recovery Planning; Improvements; and Communications."
-msgstr "Desarrollar e implementar actividades apropiadas para mantener planes de resiliencia y restaurar las capacidades o los servicios afectados por un incidente de ciberseguridad. La función Recuperar respalda la recuperación oportuna de las operaciones normales para reducir el impacto de un incidente de ciberseguridad. Algunos ejemplos de categorías de resultados de esta función son: planificación de la recuperación; mejoras; y comunicaciones."
+msgid ""
+"Develop and implement appropriate activities to maintain plans for "
+"resilience and to restore any capabilities or services that were impaired "
+"due to a cybersecurity incident. The Recover Function supports timely "
+"recovery to normal operations to reduce the impact from a cybersecurity "
+"incident. Examples of outcome Categories within this Function include: "
+"Recovery Planning; Improvements; and Communications."
+msgstr ""
+"Desarrollar e implementar actividades apropiadas para mantener planes de "
+"resiliencia y restaurar las capacidades o los servicios afectados por un "
+"incidente de ciberseguridad. La función Recuperar respalda la recuperación "
+"oportuna de las operaciones normales para reducir el impacto de un incidente"
+" de ciberseguridad. Algunos ejemplos de categorías de resultados de esta "
+"función son: planificación de la recuperación; mejoras; y comunicaciones."
 
 #. module: grcbit_iso27001
 #: model:security.property,name:grcbit_iso27001.confidentiality_property
@@ -1008,8 +1206,17 @@ msgstr "#Confidencialidad"
 
 #. module: grcbit_iso27001
 #: model_terms:security.property,description:grcbit_iso27001.confidentiality_property
-msgid "Ensure parties cannot access data they're not authorized to access. Confidentiality defines a continuum, from privileged insiders with access to much of the company's data, to outsiders authorized to view only information the public is authorized or permitted to view."
-msgstr "Asegurar que las partes no puedan acceder a datos para los que no tienen autorización. La confidencialidad abarca un continuo que va desde personas internas privilegiadas con acceso a gran parte de los datos de la empresa hasta personas externas autorizadas a consultar únicamente la información cuyo acceso está permitido al público."
+msgid ""
+"Ensure parties cannot access data they're not authorized to access. "
+"Confidentiality defines a continuum, from privileged insiders with access to"
+" much of the company's data, to outsiders authorized to view only "
+"information the public is authorized or permitted to view."
+msgstr ""
+"Asegurar que las partes no puedan acceder a datos para los que no tienen "
+"autorización. La confidencialidad abarca un continuo que va desde personas "
+"internas privilegiadas con acceso a gran parte de los datos de la empresa "
+"hasta personas externas autorizadas a consultar únicamente la información "
+"cuyo acceso está permitido al público."
 
 #. module: grcbit_iso27001
 #: model:security.property,name:grcbit_iso27001.integrity_property
@@ -1018,8 +1225,18 @@ msgstr "#Integridad"
 
 #. module: grcbit_iso27001
 #: model_terms:security.property,description:grcbit_iso27001.integrity_property
-msgid "Ensure all information contained within company databases is complete and accurate, and has not been tampered with. Integrity applies to everything from preventing adversaries from intentionally altering data, to preventing well-intentioned users from intentionally or unintentionally altering data in unauthorized ways."
-msgstr "Asegurar que toda la información de las bases de datos de la empresa esté completa y sea exacta, y que no haya sido manipulada. La integridad abarca desde prevenir que los adversarios alteren datos intencionalmente hasta evitar que usuarios bienintencionados los modifiquen de forma no autorizada, intencional o accidentalmente."
+msgid ""
+"Ensure all information contained within company databases is complete and "
+"accurate, and has not been tampered with. Integrity applies to everything "
+"from preventing adversaries from intentionally altering data, to preventing "
+"well-intentioned users from intentionally or unintentionally altering data "
+"in unauthorized ways."
+msgstr ""
+"Asegurar que toda la información de las bases de datos de la empresa esté "
+"completa y sea exacta, y que no haya sido manipulada. La integridad abarca "
+"desde prevenir que los adversarios alteren datos intencionalmente hasta "
+"evitar que usuarios bienintencionados los modifiquen de forma no autorizada,"
+" intencional o accidentalmente."
 
 #. module: grcbit_iso27001
 #: model:security.property,name:grcbit_iso27001.availability_property
@@ -1028,8 +1245,15 @@ msgstr "#Disponibilidad"
 
 #. module: grcbit_iso27001
 #: model_terms:security.property,description:grcbit_iso27001.availability_property
-msgid "Ensure that users can access the information they're authorized to access, when they need it. Availability dictates that information security measures and policies should never interfere with authorized data access."
-msgstr "Asegurar que los usuarios puedan acceder a la información para la que están autorizados cuando la necesiten. La disponibilidad establece que las medidas y políticas de seguridad de la información nunca deben interferir con el acceso autorizado a los datos."
+msgid ""
+"Ensure that users can access the information they're authorized to access, "
+"when they need it. Availability dictates that information security measures "
+"and policies should never interfere with authorized data access."
+msgstr ""
+"Asegurar que los usuarios puedan acceder a la información para la que están "
+"autorizados cuando la necesiten. La disponibilidad establece que las medidas"
+" y políticas de seguridad de la información nunca deben interferir con el "
+"acceso autorizado a los datos."
 
 #. module: grcbit_iso27001
 #: model:control.category,name:grcbit_iso27001.organizational_control
@@ -1038,8 +1262,12 @@ msgstr "Controles organizacionales"
 
 #. module: grcbit_iso27001
 #: model_terms:control.category,description:grcbit_iso27001.organizational_control
-msgid "Policies, responsibilities and practices for managing information security across the organization."
-msgstr "Políticas, responsabilidades y prácticas para gestionar la seguridad de la información en toda la organización."
+msgid ""
+"Policies, responsibilities and practices for managing information security "
+"across the organization."
+msgstr ""
+"Políticas, responsabilidades y prácticas para gestionar la seguridad de la "
+"información en toda la organización."
 
 #. module: grcbit_iso27001
 #: model:control.category,name:grcbit_iso27001.personal_control
@@ -1048,8 +1276,11 @@ msgstr "Controles de personas"
 
 #. module: grcbit_iso27001
 #: model_terms:control.category,description:grcbit_iso27001.personal_control
-msgid "Information security practices concerning people and their responsibilities."
-msgstr "Prácticas de seguridad de la información relacionadas con las personas y sus responsabilidades."
+msgid ""
+"Information security practices concerning people and their responsibilities."
+msgstr ""
+"Prácticas de seguridad de la información relacionadas con las personas y sus"
+" responsabilidades."
 
 #. module: grcbit_iso27001
 #: model:control.category,name:grcbit_iso27001.physical_control
@@ -1058,7 +1289,8 @@ msgstr "Controles físicos"
 
 #. module: grcbit_iso27001
 #: model_terms:control.category,description:grcbit_iso27001.physical_control
-msgid "Measures for protecting locations, equipment and other physical assets."
+msgid ""
+"Measures for protecting locations, equipment and other physical assets."
 msgstr "Medidas para proteger ubicaciones, equipos y otros activos físicos."
 
 #. module: grcbit_iso27001
@@ -1069,7 +1301,8 @@ msgstr "Controles tecnológicos"
 #. module: grcbit_iso27001
 #: model_terms:control.category,description:grcbit_iso27001.technological_control
 msgid "Technical measures for protecting information, systems and networks."
-msgstr "Medidas técnicas para proteger la información, los sistemas y las redes."
+msgstr ""
+"Medidas técnicas para proteger la información, los sistemas y las redes."
 
 #. module: grcbit_iso27001
 #: model:ir.model,name:grcbit_iso27001.model_isms_raci
@@ -1091,7 +1324,6 @@ msgstr "KPI SGSI"
 #: model_terms:ir.ui.view,arch_db:grcbit_iso27001.organizational_profile_isms_form
 msgid "ISMS Scope"
 msgstr "Alcance SGSI"
-
 
 #. module: grcbit_iso27001
 #: model:ir.ui.menu,name:grcbit_iso27001.menu_control_attribute
@@ -1216,12 +1448,6 @@ msgid "Activity Type Icon"
 msgstr "Icono Tipo Actividad"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_organizational_profile__it_asset_ids
-msgctxt "field-label-6"
-msgid "Activos de TI"
-msgstr "Activos TI"
-
-#. module: grcbit_iso27001
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_data_inventory__owner
 msgctxt "field-label-7"
 msgid "Asset Owner"
@@ -1319,12 +1545,6 @@ msgstr "Fecha Creación"
 msgctxt "field-label-18"
 msgid "Cybersecurity Concept"
 msgstr "Concepto Ciberseguridad"
-
-#. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_organizational_profile__data_inventory_ids
-msgctxt "field-label-19"
-msgid "Datos e información"
-msgstr "Datos E Información"
 
 #. module: grcbit_iso27001
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__description
@@ -1614,12 +1834,6 @@ msgid "Physical Locations"
 msgstr "Ubicaciones Físicas"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_organizational_profile__process_ids
-msgctxt "field-label-55"
-msgid "Procesos"
-msgstr "Procesos"
-
-#. module: grcbit_iso27001
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__profile_id
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_raci__profile_id
 msgctxt "field-label-56"
@@ -1709,12 +1923,6 @@ msgid "Target"
 msgstr "Meta"
 
 #. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_organizational_profile__third_party_ids
-msgctxt "field-label-69"
-msgid "Terceros / vendors"
-msgstr "Terceros / Vendors"
-
-#. module: grcbit_iso27001
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__website_message_ids
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_people__website_message_ids
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__website_message_ids
@@ -1722,3 +1930,27 @@ msgstr "Terceros / Vendors"
 msgctxt "field-label-70"
 msgid "Website Messages"
 msgstr "Mensajes Sitio Web"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_organizational_profile__it_asset_ids
+msgctxt "field-label-iso-scope-0"
+msgid "IT Assets"
+msgstr "Activos TI"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_organizational_profile__process_ids
+msgctxt "field-label-iso-scope-1"
+msgid "Business Processes"
+msgstr "Procesos"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_organizational_profile__third_party_ids
+msgctxt "field-label-iso-scope-2"
+msgid "Third Parties / Vendors"
+msgstr "Terceros / Proveedores"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_organizational_profile__data_inventory_ids
+msgctxt "field-label-iso-scope-3"
+msgid "Data and Information"
+msgstr "Datos Información"

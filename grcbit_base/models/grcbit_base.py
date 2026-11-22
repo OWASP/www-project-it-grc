@@ -89,6 +89,9 @@ class DataInventory(models.Model):
     data_inventory_business_process_ids = fields.One2many('data.inventory.business.process', 'data_inventory_id', string='Business Process', tracking=True)
     data_inventory_third_party_ids = fields.One2many('data.inventory.third.party', 'data_inventory_id', string='Supplier', tracking=True)
     physical_location_ids = fields.Many2many('physical.location', string='Physical Locations')
+    data_inventory_physical_location_ids = fields.One2many(
+        'data.inventory.physical.location', 'data_inventory_id', string='Physical Locations',
+    )
     data_inventory_security_requirement_ids = fields.One2many('data.inventory.security.requirement','data_inventory_id', string='Security Requirement', tracking=True)
     data_inventory_it_inventory_ids = fields.One2many('data.inventory.it.inventory','data_inventory_id', string='IT Inventory', tracking=True)
     attachment = fields.Many2many('ir.attachment', string=_("Attachment"), required=True, tracking=True)
@@ -97,6 +100,31 @@ class DataInventory(models.Model):
         'UNIQUE (name)',
         _("The data inventory name already exists."),
     )
+
+    def _sync_physical_location_links(self):
+        Link = self.env['data.inventory.physical.location'].with_context(skip_location_sync=True)
+        for inventory in self:
+            links = inventory.data_inventory_physical_location_ids
+            locations = inventory.physical_location_ids
+            retained = links.filtered(lambda link: link.physical_location_id in locations)
+            (links - retained).with_context(skip_location_sync=True).unlink()
+            missing = locations - retained.mapped('physical_location_id')
+            if missing:
+                Link.create([{'data_inventory_id': inventory.id, 'physical_location_id': location.id}
+                             for location in missing])
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        records = super().create(vals_list)
+        if not self.env.context.get('skip_location_sync'):
+            records._sync_physical_location_links()
+        return records
+
+    def write(self, vals):
+        result = super().write(vals)
+        if 'physical_location_ids' in vals and not self.env.context.get('skip_location_sync'):
+            self._sync_physical_location_links()
+        return result
 
     @api.model
     def get_data(self):
@@ -184,6 +212,57 @@ class DataInventoryThirdParty(models.Model):
     def action_open_related_record(self):
         self.ensure_one()
         return _open_related_record(self.third_party_id)
+
+
+class DataInventoryPhysicalLocation(models.Model):
+    _name = 'data.inventory.physical.location'
+    _description = 'Data Inventory Physical Location'
+    _rec_name = 'physical_location_id'
+
+    data_inventory_id = fields.Many2one('data.inventory', required=True, ondelete='cascade', index=True)
+    physical_location_id = fields.Many2one('physical.location', string='Physical Location',
+                                           required=True, ondelete='cascade', index=True)
+    description = fields.Text(string='Description')
+    _unique_location = models.Constraint(
+        'UNIQUE (data_inventory_id, physical_location_id)',
+        'The physical location is already associated with this data asset.',
+    )
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        links = super().create(vals_list)
+        if not self.env.context.get('skip_location_sync'):
+            for link in links:
+                link.data_inventory_id.with_context(skip_location_sync=True).write({
+                    'physical_location_ids': [(4, link.physical_location_id.id)],
+                })
+        return links
+
+    def write(self, vals):
+        if not {'data_inventory_id', 'physical_location_id'} & vals.keys():
+            return super().write(vals)
+        old_pairs = [(link.data_inventory_id, link.physical_location_id) for link in self]
+        result = super().write(vals)
+        if not self.env.context.get('skip_location_sync'):
+            for inventory, location in old_pairs:
+                inventory.with_context(skip_location_sync=True).write({'physical_location_ids': [(3, location.id)]})
+            for link in self:
+                link.data_inventory_id.with_context(skip_location_sync=True).write({
+                    'physical_location_ids': [(4, link.physical_location_id.id)],
+                })
+        return result
+
+    def unlink(self):
+        pairs = [(link.data_inventory_id, link.physical_location_id) for link in self]
+        result = super().unlink()
+        if not self.env.context.get('skip_location_sync'):
+            for inventory, location in pairs:
+                inventory.with_context(skip_location_sync=True).write({'physical_location_ids': [(3, location.id)]})
+        return result
+
+    def action_open_related_record(self):
+        self.ensure_one()
+        return _open_related_record(self.physical_location_id)
 
 class DataInventoryItInventory(models.Model):
     _name = 'data.inventory.it.inventory'
