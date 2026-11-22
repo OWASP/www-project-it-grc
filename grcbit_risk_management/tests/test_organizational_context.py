@@ -52,16 +52,20 @@ class TestOrganizationalContext(TransactionCase):
                 issue.issue_type = 'internal'
             with form.objective_ids.new() as objective:
                 objective.objective_name = 'Objective'
+                objective.objective_description = 'Objective description'
             with form.product_service_ids.new() as product:
                 product.name = 'Service'
                 product.type_product_service = 'service'
+                product.description = 'Service description'
             with form.risk_ids.new() as risk:
                 risk.risk_name = 'Strategic risk'
         profile = form.record
         self.assertEqual(profile.issue_count, 1)
         self.assertEqual(profile.risk_count, 1)
         self.assertEqual(profile.objective_ids.objective_name, 'Objective')
+        self.assertEqual(profile.objective_ids.objective_description, 'Objective description')
         self.assertEqual(profile.product_service_ids.name, 'Service')
+        self.assertEqual(profile.product_service_ids.description, 'Service description')
         arch = etree.fromstring(self.env.ref('grcbit_risk_management.organizational_profile_form').arch_db)
         self.assertEqual(
             set(arch.xpath('//notebook/page/@name')),
@@ -193,12 +197,29 @@ class TestOrganizationalContext(TransactionCase):
             self.assertEqual(risk_arch.xpath("//field[@name='risk_level' and @readonly='1']")[0].get('readonly'), '1')
         self.assertNotIn('legacy_residual_risk', self.env['company.risk']._fields)
         profile_arch = etree.fromstring(self.env.ref('grcbit_risk_management.organizational_profile_form').arch_db)
-        for field_name in ('target', 'target_date', 'indicator', 'status'):
+        for field_name in ('target', 'indicator'):
             objective_field = profile_arch.xpath(
                 "//page[@name='objectives']//form//field[@name='%s']" % field_name,
             )
             self.assertEqual(len(objective_field), 1)
             self.assertEqual(objective_field[0].get('invisible'), 'not is_isms_objective')
+        for field_name in ('target_date', 'status'):
+            self.assertFalse(profile_arch.xpath(
+                "//page[@name='objectives']//field[@name='%s']" % field_name,
+            ))
+            standalone_arch = etree.fromstring(self.env.ref('grcbit_risk_management.company_objective_form').arch_db)
+            self.assertEqual(
+                standalone_arch.xpath("//field[@name='%s']/@invisible" % field_name),
+                ['not is_isms_objective'],
+            )
+        for relation, field_name in (
+            ('objective_ids', 'objective_description'),
+            ('product_service_ids', 'description'),
+        ):
+            for subview in ('list', 'form'):
+                self.assertTrue(profile_arch.xpath(
+                    "//field[@name='%s']/%s//field[@name='%s']" % (relation, subview, field_name),
+                ))
 
     def test_accepting_risk_requires_justification(self):
         Risk = self.env['company.risk']
