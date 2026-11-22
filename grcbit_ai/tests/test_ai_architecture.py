@@ -1,5 +1,11 @@
+from importlib.util import module_from_spec, spec_from_file_location
+from pathlib import Path
+from unittest.mock import patch
+
 from lxml import etree
-from odoo.exceptions import UserError, ValidationError
+from psycopg2 import IntegrityError
+from odoo.addons.grcbit_base.field_label_migration import migrate_field_labels
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 from odoo.tests.common import new_test_user
@@ -15,26 +21,14 @@ class TestAiArchitecture(TransactionCase):
     def test_system_is_the_pivot_for_assets(self):
         application = self.env["ai.application"].create({"name": "Application"})
         agent = self.env["ai.agent"].create({"name": "Agent"})
-        host = self.env["ai.host"].create({"name": "Host", "product": "Test"})
-        integration = self.env["ai.integration"].create({
-            "name": "Integration", "integration_type": "rest_api", "agent_id": agent.id,
-        })
         source = self.env["ai.knowledge.source"].create({"name": "Knowledge"})
         llm = self.env["llm.model"].create({"name": "Model"})
-        server = self.env["mcp.server"].create({"name": "MCP"})
-        mcp_integration = self.env["ai.integration"].create({
-            "name": "Agent MCP", "integration_type": "mcp",
-            "agent_id": agent.id, "mcp_server_id": server.id,
-        })
         self.system.write({
             "application_ids": [(4, application.id)], "agent_ids": [(4, agent.id)],
-            "host_ids": [(4, host.id)], "integration_ids": [(4, integration.id), (4, mcp_integration.id)],
             "knowledge_source_ids": [(4, source.id)],
-            "mcp_server_ids": [(4, server.id)],
         })
-        self.assertEqual(self.system.host_ids, host)
-        self.assertIn(mcp_integration, self.system.integration_ids)
-        self.assertFalse(self.env["ai.system"]._fields["integration_ids"].check_company)
+        self.assertEqual(self.system.application_ids, application)
+        self.assertEqual(self.system.agent_ids, agent)
         self.assertEqual(self.system.knowledge_source_ids, source)
         agent.write({
             "llm_model_line_ids": [(0, 0, {
@@ -49,7 +43,7 @@ class TestAiArchitecture(TransactionCase):
         for model, names in {
             "ai.host": ("ai_system_id", "vendor", "environment"),
             "ai.application": ("ai_system_id", "ai_host_id", "agent_ids"),
-            "ai.agent": ("ai_system_id", "ai_host_id", "application_ids", "integration_ids"),
+            "ai.agent": ("ai_system_id", "ai_host_id", "application_ids"),
             "ai.integration": (
                 "ai_system_id", "ai_application_id", "ai_agent_id", "business_process_ids",
                 "company_id", "third_party_id", "enabled", "allowed_tool_ids",
@@ -77,13 +71,120 @@ class TestAiArchitecture(TransactionCase):
             "name": "Support System", "description": "Support infrastructure",
             "environment": self.env.ref("grcbit_base.it_environment_production").id,
         })
-        self.system.write({"use_case_ids": [(4, use_case.id)], "it_inventory_ids": [(4, inventory.id)]})
+        self.system.write({
+            "use_case_ids": [(4, use_case.id)],
+            "it_inventory_line_ids": [(0, 0, {
+                "it_inventory_id": inventory.id, "description": "Supports the assistant",
+            })],
+        })
         self.assertEqual(self.system.use_case_ids.business_process_ids, process)
-        self.assertEqual(self.system.it_inventory_ids, inventory)
+        line = self.system.it_inventory_line_ids
+        self.assertEqual(line.it_inventory_id, inventory)
+        self.assertEqual(line.description, "Supports the assistant")
+        self.assertEqual(line.company_id, self.system.company_id)
+        with self.assertRaises(IntegrityError), self.cr.savepoint():
+            self.env["ai.system.it.inventory"].create({
+                "system_id": self.system.id, "it_inventory_id": inventory.id,
+            })
         self.assertNotIn("ai_host_id", use_case._fields)
         self.assertNotIn("it_component_ids", self.system._fields)
         with self.assertRaises(ValidationError):
             self.system.user_qty = -1
+
+    def test_system_fields(self):
+        employee = self.env["hr.employee"].create({"name": "Technical owner"})
+        environment = self.env.ref("grcbit_base.it_environment_production")
+        self.system.write({
+            "owner_id": employee.id, "technical_owner": employee.id,
+            "purpose": "Assist support staff", "it_environment_id": environment.id,
+        })
+        self.assertEqual(self.system._fields["owner_id"].string, "Business Owner")
+        self.assertEqual(self.system.technical_owner, employee)
+        self.assertEqual(self.system.purpose, "Assist support staff")
+        self.assertEqual(self.system.it_environment_id, environment)
+        for field in (
+            "third_party_id", "criticality", "host_ids", "integration_ids",
+            "llm_model_ids", "mcp_server_ids", "mcp_tool_ids",
+            "mcp_client_capability_ids", "ai_app_ids", "it_inventory_ids",
+        ):
+            self.assertNotIn(field, self.system._fields)
+
+    def test_system_field_translations(self):
+        for lang in ("es_ES", "es_MX"):
+            self.env["res.lang"]._activate_lang(lang)
+        migrate_field_labels(self.cr, "grcbit_ai")
+        self.env.invalidate_all()
+        expected = {
+            "owner_id": "Responsable Negocio",
+            "technical_owner": "Responsable Técnico",
+            "purpose": "Objetivo",
+            "it_environment_id": "Entorno",
+            "it_inventory_line_ids": "Inventario TI",
+        }
+        for lang in ("es_ES", "es_MX"):
+            labels = self.env["ai.system"].with_context(lang=lang).fields_get(list(expected))
+            for name, value in expected.items():
+                with self.subTest(lang=lang, field=name):
+                    self.assertEqual(labels[name]["string"], value)
+
+    def test_upgrade_preserves_inventory_links(self):
+        inventory = self.env["it.inventory"].create({
+            "name": "Migrated inventory", "description": "Infrastructure",
+            "environment": self.env.ref("grcbit_base.it_environment_production").id,
+        })
+        self.env.flush_all()
+        self.cr.execute("""
+            CREATE TABLE ai_system_it_inventory_rel (system_id integer, it_inventory_id integer)
+        """)
+        self.cr.execute(
+            "INSERT INTO ai_system_it_inventory_rel VALUES (%s, %s)",
+            (self.system.id, inventory.id),
+        )
+        migrations = Path(__file__).resolve().parents[1] / "migrations/19.0.1.11.0"
+        for filename in ("pre-migration.py", "post-migration.py"):
+            spec = spec_from_file_location("ai_inventory_" + filename, migrations / filename)
+            migration = module_from_spec(spec)
+            spec.loader.exec_module(migration)
+            if filename == "post-migration.py":
+                with patch.object(migration, "migrate_field_labels"):
+                    migration.migrate(self.cr, "19.0.1.10.0")
+                    migration.migrate(self.cr, "19.0.1.10.0")
+            else:
+                migration.migrate(self.cr, "19.0.1.10.0")
+        self.env.invalidate_all()
+        lines = self.system.it_inventory_line_ids
+        self.assertEqual(len(lines), 1)
+        self.assertEqual(lines.it_inventory_id, inventory)
+        self.assertEqual(lines.company_id, self.system.company_id)
+
+    def test_inventory_links_respect_system_company(self):
+        other_company = self.env["res.company"].create({"name": "Other inventory company"})
+        other_system = self.env["ai.system"].create({
+            "name": "Other system", "company_id": other_company.id,
+        })
+        inventory = self.env["it.inventory"].create({
+            "name": "Shared inventory", "description": "Infrastructure",
+            "environment": self.env.ref("grcbit_base.it_environment_production").id,
+        })
+        line = self.env["ai.system.it.inventory"].create({
+            "system_id": other_system.id, "it_inventory_id": inventory.id,
+        })
+        user = new_test_user(
+            self.env, login="ai_inventory_company_user",
+            groups="base.group_user,grcbit_ai.group_ai",
+            company_id=self.system.company_id.id,
+            company_ids=[(6, 0, self.system.company_id.ids)],
+        )
+        with self.assertRaises(AccessError):
+            line.with_user(user).read(["description"])
+        other_inventory = self.env["it.inventory"].create({
+            "name": "Other inventory", "description": "Infrastructure",
+            "environment": self.env.ref("grcbit_base.it_environment_production").id,
+        })
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            self.env["ai.system.it.inventory"].with_user(user).create({
+                "system_id": other_system.id, "it_inventory_id": other_inventory.id,
+            })
 
     def test_shared_agent_and_company_specific_assets(self):
         agent = self.env["ai.agent"].create({"name": "Shared agent"})
@@ -230,7 +331,17 @@ class TestAiArchitecture(TransactionCase):
     def test_views_and_menus(self):
         form = etree.fromstring(self.env.ref("grcbit_ai.ai_system_view_form").arch_db)
         self.assertTrue(form.xpath("//page[@name='use_cases']/field[@name='use_case_ids']"))
-        self.assertTrue(form.xpath("//page[@name='it_inventory']/field[@name='it_inventory_ids']"))
+        inventory = form.xpath("//page[@name='it_inventory']/field[@name='it_inventory_line_ids']")[0]
+        for mode in ("list", "form"):
+            for name in ("it_inventory_id", "description"):
+                self.assertTrue(inventory.xpath("./%s//field[@name='%s']" % (mode, name)))
+        for page in ("hosts", "integrations", "models", "mcp", "legacy_applications"):
+            self.assertFalse(form.xpath("//page[@name='%s']" % page))
+        use_case = etree.fromstring(self.env["ai.use.case"].get_view(view_type="form")["arch"])
+        self.assertEqual(
+            set(use_case.xpath("//sheet//field/@name")),
+            {"name", "description", "business_process_ids"},
+        )
         root = self.env.ref("grcbit_ai.mcp_server_menu_root")
         menus = root.child_id.sorted(lambda menu: (menu.sequence, menu.id))
         self.assertEqual(menus[0], self.env.ref("grcbit_ai.ai_system_menu"))

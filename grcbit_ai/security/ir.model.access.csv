@@ -16,6 +16,8 @@ access_mcp_security_rule_user,mcp.security.rule.user,model_mcp_security_rule,grc
 access_mcp_security_rule_admin,mcp.security.rule.admin,model_mcp_security_rule,grcbit_ai.group_ai_admin,1,1,1,1
 access_ai_system_user,ai.system.user,model_ai_system,grcbit_ai.group_ai,1,1,1,0
 access_ai_system_admin,ai.system.admin,model_ai_system,grcbit_ai.group_ai_admin,1,1,1,1
+access_ai_system_it_inventory_user,ai.system.it.inventory.user,model_ai_system_it_inventory,grcbit_ai.group_ai,1,1,1,1
+access_ai_system_it_inventory_admin,ai.system.it.inventory.admin,model_ai_system_it_inventory,grcbit_ai.group_ai_admin,1,1,1,1
 access_ai_application_user,ai.application.user,model_ai_application,grcbit_ai.group_ai,1,1,1,0
 access_ai_application_admin,ai.application.admin,model_ai_application,grcbit_ai.group_ai_admin,1,1,1,1
 access_ai_application_business_process_user,ai.application.business.process.user,model_ai_application_business_process,grcbit_ai.group_ai,1,1,1,0
