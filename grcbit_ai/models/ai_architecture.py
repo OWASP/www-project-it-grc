@@ -17,17 +17,15 @@ class AiSystem(models.Model):
         "res.company", required=True, default=lambda self: self.env.company,
         index=True, tracking=True,
     )
-    owner_id = fields.Many2one("hr.employee", check_company=True, tracking=True)
-    third_party_id = fields.Many2one("third.party", ondelete="set null", tracking=True)
+    owner_id = fields.Many2one("hr.employee", string="Business Owner", check_company=True, tracking=True)
+    technical_owner = fields.Many2one("hr.employee", string="Technical Owner", check_company=True, tracking=True)
+    purpose = fields.Text()
+    it_environment_id = fields.Many2one("it.environment", string="Environment", ondelete="set null")
     user_qty = fields.Integer(string="User Quantity", default=0)
     status = fields.Selection(
         [("draft", "Draft"), ("active", "Active"), ("restricted", "Restricted"),
          ("retired", "Retired")],
         required=True, default="draft", tracking=True,
-    )
-    criticality = fields.Selection(
-        [("low", "Low"), ("medium", "Medium"), ("high", "High"), ("critical", "Critical")],
-        required=True, default="medium", tracking=True,
     )
     application_ids = fields.Many2many(
         "ai.application", "ai_system_application_rel", "system_id", "application_id",
@@ -37,42 +35,16 @@ class AiSystem(models.Model):
         "ai.agent", "ai_system_agent_rel", "system_id", "agent_id",
         string="AI Agents",
     )
-    host_ids = fields.Many2many(
-        "ai.host", "ai_system_host_rel", "system_id", "host_id",
-        string="AI Hosts", check_company=True,
-    )
-    integration_ids = fields.Many2many(
-        "ai.integration", "ai_system_integration_rel", "system_id", "integration_id",
-        string="Integrations",
-    )
     use_case_ids = fields.Many2many(
         "ai.use.case", "ai_system_use_case_rel", "system_id", "use_case_id",
         string="AI Use Cases",
     )
-    it_inventory_ids = fields.Many2many(
-        "it.inventory", "ai_system_it_inventory_rel", "system_id", "it_inventory_id",
-        string="IT Inventory",
-    )
-    llm_model_ids = fields.Many2many(
-        "llm.model", "ai_system_llm_model_rel", "system_id", "llm_model_id",
-        string="LLM Models",
+    it_inventory_line_ids = fields.One2many(
+        "ai.system.it.inventory", "system_id", string="IT Inventory",
     )
     knowledge_source_ids = fields.Many2many(
         "ai.knowledge.source", "ai_system_knowledge_source_rel",
         "system_id", "knowledge_source_id", string="Knowledge Sources", check_company=True,
-    )
-    mcp_server_ids = fields.Many2many(
-        "mcp.server", "ai_system_mcp_server_rel", "system_id", "server_id", string="MCP Servers",
-    )
-    mcp_tool_ids = fields.Many2many(
-        "mcp.server.tool", "ai_system_mcp_tool_rel", "system_id", "tool_id", string="MCP Tools",
-    )
-    mcp_client_capability_ids = fields.Many2many(
-        "mcp.client.capability", "ai_system_mcp_capability_rel",
-        "system_id", "capability_id", string="MCP Client Capabilities",
-    )
-    ai_app_ids = fields.Many2many(
-        "ai.app", "ai_system_ai_app_rel", "system_id", "app_id", string="Legacy AI Applications",
     )
 
     @api.constrains("user_qty")
@@ -80,6 +52,22 @@ class AiSystem(models.Model):
         for system in self:
             if system.user_qty < 0:
                 raise ValidationError(_("User Quantity cannot be negative."))
+
+
+class AiSystemItInventory(models.Model):
+    _name = "ai.system.it.inventory"
+    _description = "AI System IT Inventory"
+    _order = "system_id, it_inventory_id"
+
+    system_id = fields.Many2one("ai.system", required=True, ondelete="cascade", index=True)
+    company_id = fields.Many2one(related="system_id.company_id", store=True, readonly=True, index=True)
+    it_inventory_id = fields.Many2one("it.inventory", required=True, ondelete="restrict", index=True)
+    description = fields.Text()
+
+    _system_it_inventory_unique = models.Constraint(
+        "UNIQUE(system_id, it_inventory_id)",
+        "An IT system can only be linked once to the same AI System.",
+    )
 
 
 class AiApplication(models.Model):

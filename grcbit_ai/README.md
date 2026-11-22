@@ -5,10 +5,15 @@ rules and scanner messages. Activate Spanish in Odoo and select it in the
 user's preferences. On an existing installation, upgrade `grcbit_ai` to load
 the updated translations for active languages.
 
-AI Systems link applications, agents, hosts, integrations, use cases, IT
-inventory, models, knowledge sources and MCP assets. Agent MCP connections
-link an agent directly to its MCP server; MCP scans retain their operational
-server, tool and finding relationships.
+AI Systems link applications, agents, use cases, IT inventory and knowledge
+sources. IT inventory links have their own descriptions. Agents retain their
+integrations and model associations; MCP scans retain their operational server,
+tool and finding relationships.
+
+Upgrading to 19.0.1.11.0 preserves existing AI System IT inventory links as
+description-bearing rows. The vendor, criticality and direct system associations
+with hosts, integrations, models, MCP assets and legacy applications are no
+longer exposed; the associated records themselves are not deleted.
 
 Before upgrading an existing installation, back up the database. Upgrading from
 19.0.1.3.0 moves existing system associations and assigned MCP connection

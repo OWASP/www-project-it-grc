@@ -88,6 +88,7 @@ msgstr "Hosts IA"
 
 #. module: grcbit_ai
 #: model:ir.model,name:grcbit_ai.model_ai_use_case
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_use_case_view_form
 msgid "AI Use Case"
 msgstr "Caso de uso de IA"
 
@@ -2070,6 +2071,7 @@ msgstr "Criticidad Negocio"
 #. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__owner_id
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__owner_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__owner_id
 msgctxt "field-label-32"
 msgid "Business Owner"
 msgstr "Responsable Negocio"
@@ -2245,6 +2247,7 @@ msgstr "Modelo Despliegue"
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__description
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__description
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__description
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system_it_inventory__description
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__description
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__description
 #: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__description
@@ -2296,6 +2299,7 @@ msgstr "URL Punto Conexión"
 
 #. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__it_environment_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__it_environment_id
 #: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__environment
 msgctxt "field-label-57"
 msgid "Environment"
@@ -2455,7 +2459,8 @@ msgid "ID"
 msgstr "ID"
 
 #. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__it_inventory_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__it_inventory_line_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system_it_inventory__it_inventory_id
 msgctxt "field-label-73"
 msgid "IT Inventory"
 msgstr "Inventario TI"
@@ -2949,7 +2954,6 @@ msgstr "Acceso Saliente Internet"
 
 #. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__owner_id
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__owner_id
 #: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__owner_id
 msgctxt "field-label-122"
 msgid "Owner"
@@ -3014,6 +3018,7 @@ msgstr "Proveedor"
 #. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__purpose
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__purpose
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__purpose
 msgctxt "field-label-132"
 msgid "Purpose"
 msgstr "Objetivo"
@@ -3292,6 +3297,7 @@ msgstr "Sistema Destino"
 #. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__technical_owner_id
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__technical_owner_id
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__technical_owner
 msgctxt "field-label-171"
 msgid "Technical Owner"
 msgstr "Responsable Técnico"
