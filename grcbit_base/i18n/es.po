@@ -126,7 +126,7 @@ msgstr "Justificación de negocio"
 #. module: grcbit_base
 #: model_terms:ir.ui.view,arch_db:grcbit_base.data_inventory_form
 msgid "Business Process"
-msgstr "Proceso de negocio"
+msgstr "Proceso Negocio"
 
 #. module: grcbit_base
 #: model:ir.ui.menu,name:grcbit_base.menu_business_process
@@ -274,7 +274,7 @@ msgstr "ISMS"
 #. module: grcbit_base
 #: model_terms:ir.ui.view,arch_db:grcbit_base.data_inventory_form
 msgid "IT Asset"
-msgstr "Activo de TI"
+msgstr "Activo TI"
 
 #. module: grcbit_base
 #: model_terms:ir.ui.view,arch_db:grcbit_base.it_inventory_form
@@ -668,6 +668,7 @@ msgstr "Abrir Ubicación Física"
 #. module: grcbit_base
 #: model:ir.actions.act_window,name:grcbit_base.physical_location_action
 #: model:ir.ui.menu,name:grcbit_base.menu_physical_location
+#: model_terms:ir.ui.view,arch_db:grcbit_base.data_inventory_form
 #: model_terms:ir.ui.view,arch_db:grcbit_base.physical_location_view
 #: model_terms:ir.ui.view,arch_db:grcbit_base.physical_location_form
 msgid "Physical Locations"
@@ -686,8 +687,24 @@ msgstr "Módulos GRC"
 
 #. module: grcbit_base
 #: model:ir.ui.menu,name:grcbit_base.menu_asset_management
+msgctxt "menu-asset-management"
 msgid "Asset Management"
-msgstr "Gestión de Activos"
+msgstr "Gestión Activos"
+
+#. module: grcbit_base
+#: model_terms:ir.ui.view,arch_db:grcbit_base.data_inventory_form
+msgid "Open Business Process"
+msgstr "Abrir Proceso Negocio"
+
+#. module: grcbit_base
+#: model_terms:ir.ui.view,arch_db:grcbit_base.data_inventory_form
+msgid "Open IT System"
+msgstr "Abrir Sistema TI"
+
+#. module: grcbit_base
+#: model_terms:ir.ui.view,arch_db:grcbit_base.data_inventory_form
+msgid "Open Vendor"
+msgstr "Abrir Proveedor"
 
 #. module: grcbit_base
 #: model:ir.ui.menu,name:grcbit_base.menu_data_classification
