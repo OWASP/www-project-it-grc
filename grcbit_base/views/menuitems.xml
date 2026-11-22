@@ -3,7 +3,7 @@
   <data>
     <menuitem name="GRC Modules" id="menu_root" sequence="1" />
     <!-- ASSET MANAGEMET MENU -->
-    <menuitem name="Asset Registers" id="menu_asset_management" parent="menu_root"  sequence="2" />
+    <menuitem name="Asset Management" id="menu_asset_management" parent="menu_root"  sequence="2" />
     <menuitem name="Data Classifications" id="menu_data_classification" parent="menu_asset_management" action="data_classification_action" sequence="5"/>
     <menuitem name="IT Systems" id="menu_it_inventory" parent="menu_asset_management" action="it_inventory_action" sequence="2" />
     <menuitem name="Data Assets" id="menu_data_inventory" parent="menu_asset_management" action="data_inventory_action" sequence="1" />

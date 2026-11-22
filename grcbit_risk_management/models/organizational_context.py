@@ -134,7 +134,6 @@ class OrganizationalIssue(models.Model):
         default=lambda self: self.env.ref("grcbit_risk_management.issue_category_other", raise_if_not_found=False),
     )
     description = fields.Text(string="Description")
-    relevance = fields.Selection([("low", "Low"), ("medium", "Medium"), ("high", "High")], default="medium")
     active = fields.Boolean(default=True)
 
 
@@ -152,6 +151,7 @@ class OrganizationalStakeholder(models.Model):
     ], default="other", required=True)
     needs_expectations = fields.Text(string="Needs and Expectations")
     influence = fields.Selection([("low", "Low"), ("medium", "Medium"), ("high", "High")], default="medium")
+    impact = fields.Selection([("low", "Low"), ("medium", "Medium"), ("high", "High")], string="Impact")
     active = fields.Boolean(default=True)
 
     def write(self, vals):
@@ -178,7 +178,6 @@ class OrganizationalRequirement(models.Model):
     ], required=True, default="other")
     stakeholder_id = fields.Many2one("organizational.stakeholder", string="Interested Party")
     description = fields.Text(string="Description")
-    status = fields.Selection([("applicable", "Applicable"), ("review", "In Review"), ("not_applicable", "Not Applicable")], default="review")
     active = fields.Boolean(default=True)
 
     @api.constrains("profile_id", "stakeholder_id")
@@ -200,6 +199,7 @@ class CompanyObjective(models.Model):
     profile_id = fields.Many2one("organizational.profile", string="Organizational Profile", ondelete="set null", index=True)
     owner_id = fields.Many2one("hr.employee", string="Responsible", tracking=True)
     legacy_owner_login = fields.Char(string="Previous Responsible Login", readonly=True, copy=False)
+    is_isms_objective = fields.Boolean(string="ISMS Objective", default=False, tracking=True)
     target = fields.Char(string="Target / Achievement Criteria")
     target_date = fields.Date(string="Target Date")
     indicator = fields.Char(string="Indicator")
@@ -218,8 +218,6 @@ class CompanyProductService(models.Model):
     description = fields.Text(string="Description", tracking=True)
     type_product_service = fields.Selection([("product", "Product"), ("service", "Service")], string="Type", required=True, tracking=True)
     profile_id = fields.Many2one("organizational.profile", string="Organizational Profile", ondelete="set null", index=True)
-    criticality = fields.Selection([("low", "Low"), ("medium", "Medium"), ("high", "High"), ("critical", "Critical")], default="medium")
-    dependencies = fields.Text(string="Dependencies and Interfaces")
     active = fields.Boolean(default=True)
 
 

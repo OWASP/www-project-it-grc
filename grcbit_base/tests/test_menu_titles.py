@@ -30,3 +30,19 @@ class TestMenuTitles(TransactionCase):
                     for view_id in view_ids:
                         view = self.env.ref('grcbit_base.' + view_id).with_context(lang=lang)
                         self.assertEqual(etree.fromstring(view.arch_db.encode()).get('string'), expected)
+
+    def test_asset_management_menu_translation(self):
+        self.env['res.lang']._activate_lang('es_ES')
+        self.env['res.lang']._activate_lang('es_MX')
+        self.env['ir.module.module']._get('grcbit_base')._update_translations(
+            ['es_ES', 'es_MX'], overwrite=True,
+        )
+        for lang, expected in (
+            ('en_US', 'Asset Management'),
+            ('es_ES', 'Gestión de Activos'),
+            ('es_MX', 'Gestión de Activos'),
+        ):
+            self.assertEqual(
+                self.env.ref('grcbit_base.menu_asset_management').with_context(lang=lang).name,
+                expected,
+            )

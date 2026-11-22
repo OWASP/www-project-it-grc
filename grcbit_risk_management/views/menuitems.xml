@@ -2,7 +2,7 @@
 <odoo>
   <data>
     <!-- RISK METRICS -->
-    <menuitem name="Risk Management Modules" id="menu_risk_metric" parent="grcbit_base.menu_root" sequence="3"/>
+    <menuitem name="Risk Management" id="menu_risk_metric" parent="grcbit_base.menu_root" sequence="3"/>
 
     <menuitem name="Contexts" id="menu_risk_context" parent="menu_risk_metric"  sequence="1" />
     <menuitem name="Organizational Profiles" id="menu_organizational_profile" parent="menu_risk_context" action="organizational_profile_action" sequence="2"/>
