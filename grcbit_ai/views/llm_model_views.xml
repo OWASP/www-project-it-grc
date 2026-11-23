@@ -25,18 +25,24 @@
                         <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                         <field name="active" invisible="1"/>
                         <group>
-                            <field name="name"/>
-                            <field name="provider" options="{'no_create': True, 'no_create_edit': True}"/>
-                            <field name="version"/>
-                            <field name="hosting_type"/>
-                            <field name="approved_for_use"/>
-                            <field name="contract_reference"/>
+                            <group>
+                                <field name="name"/>
+                                <field name="provider" options="{'no_create': True, 'no_create_edit': True}"/>
+                                <field name="version"/>
+                            </group>
+                            <group>
+                                <field name="hosting_type"/>
+                                <field name="approved_for_use"/>
+                                <field name="contract_reference"/>
+                            </group>
+                        </group>
+                        <group>
                             <field name="data_used_for_training"/>
                             <field name="data_retention_notes"/>
                             <field name="description"/>
                         </group>
+                        <chatter/>
                     </sheet>
-                    <chatter/>
                 </form>
             </field>
         </record>

@@ -44,19 +44,22 @@
                                 class="oe_highlight" icon="fa-wrench"/>
                     </header>
                     <sheet>
+                        <div class="o_grcbit_ai_full_width"/>
                         <group>
-                            <field name="server_id"/>
-                            <field name="scan_date"/>
-                            <field name="status"/>
-                        </group>
-                        <group>
-                            <field name="protocol_version"/>
-                            <field name="auth_type"/>
-                            <field name="tools_count"/>
-                            <field name="resources_count"/>
-                            <field name="prompts_count"/>
-                            <field name="risk_score"/>
-                            <field name="risk_level"/>
+                            <group>
+                                <field name="server_id"/>
+                                <field name="scan_date"/>
+                                <field name="status"/>
+                                <field name="protocol_version"/>
+                                <field name="auth_type"/>
+                            </group>
+                            <group>
+                                <field name="tools_count"/>
+                                <field name="resources_count"/>
+                                <field name="prompts_count"/>
+                                <field name="risk_score"/>
+                                <field name="risk_level"/>
+                            </group>
                         </group>
                         <field name="findings_json"/>
                         <group string="Findings by Rule">
@@ -89,7 +92,6 @@
                                 invisible="not id"/>
                     </header>
                     <sheet>
-                       <div class="o_grcbit_ai_full_width"/>
                         <div class="o_grcbit_ai_full_width"/>
                         <group>
                             <group string="Server">
@@ -153,15 +155,19 @@
                                         <sheet>
                                             <div class="o_grcbit_ai_full_width"/>
                                             <group>
-                                                <field name="scan_date"/>
-                                                <field name="status"/>
-                                                <field name="protocol_version"/>
-                                                <field name="auth_type"/>
-                                                <field name="tools_count"/>
-                                                <field name="resources_count"/>
-                                                <field name="prompts_count"/>
-                                                <field name="risk_score"/>
-                                                <field name="risk_level"/>
+                                                <group>
+                                                    <field name="scan_date"/>
+                                                    <field name="status"/>
+                                                    <field name="protocol_version"/>
+                                                    <field name="auth_type"/>
+                                                </group>
+                                                <group>
+                                                    <field name="tools_count"/>
+                                                    <field name="resources_count"/>
+                                                    <field name="prompts_count"/>
+                                                    <field name="risk_score"/>
+                                                    <field name="risk_level"/>
+                                                </group>
                                             </group>
                                             <field name="findings_json"/>
                                             <group string="Findings by Rule">

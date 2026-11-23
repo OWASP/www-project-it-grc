@@ -62,6 +62,8 @@ AI integrations can be shared by multiple agents. Removing an integration from
 an agent only removes that association; removing an LLM model from an agent
 deletes its usage entry, not the model itself. Existing integration-agent links
 are preserved when upgrading `grcbit_ai`.
+AI forms use the available screen width, including related-record dialogs;
+field groups stack on smaller screens.
 
 Assets that enable the organization to achieve business purposes are identified and managed consistent with their relative importance to organizational objectives and the organization’s risk strategy.
 

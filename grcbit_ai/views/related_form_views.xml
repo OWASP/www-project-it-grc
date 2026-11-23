@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ai_system_it_inventory_view_form" model="ir.ui.view">
+        <field name="name">ai.system.it.inventory.form</field>
+        <field name="model">ai.system.it.inventory</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="o_grcbit_ai_full_width"/>
+                    <group>
+                        <group><field name="system_id"/></group>
+                        <group><field name="it_inventory_id"/></group>
+                    </group>
+                    <group><field name="description"/></group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="ai_system_agent_view_form" model="ir.ui.view">
+        <field name="name">ai.system.agent.form</field>
+        <field name="model">ai.system.agent</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="o_grcbit_ai_full_width"/>
+                    <group>
+                        <group><field name="system_id"/></group>
+                        <group><field name="ai_agent_id"/></group>
+                    </group>
+                    <group><field name="function"/></group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="ai_agent_llm_model_view_form" model="ir.ui.view">
+        <field name="name">ai.agent.llm.model.form</field>
+        <field name="model">ai.agent.llm.model</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="o_grcbit_ai_full_width"/>
+                    <group>
+                        <group><field name="agent_id"/></group>
+                        <group><field name="llm_model_id"/></group>
+                    </group>
+                    <group><field name="description"/></group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="mcp_server_resource_view_form" model="ir.ui.view">
+        <field name="name">mcp.server.resource.form</field>
+        <field name="model">mcp.server.resource</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="o_grcbit_ai_full_width"/>
+                    <group>
+                        <group><field name="name"/><field name="active"/></group>
+                        <group><field name="server_id"/></group>
+                    </group>
+                    <group><field name="description"/></group>
+                    <chatter/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="mcp_server_prompt_view_form" model="ir.ui.view">
+        <field name="name">mcp.server.prompt.form</field>
+        <field name="model">mcp.server.prompt</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="o_grcbit_ai_full_width"/>
+                    <group>
+                        <group><field name="name"/><field name="active"/></group>
+                        <group><field name="server_id"/></group>
+                    </group>
+                    <group><field name="description"/></group>
+                    <chatter/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="mcp_client_capability_view_form" model="ir.ui.view">
+        <field name="name">mcp.client.capability.form</field>
+        <field name="model">mcp.client.capability</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="o_grcbit_ai_full_width"/>
+                    <group><field name="name"/><field name="active"/><field name="description"/></group>
+                    <chatter/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="ai_app_view_form" model="ir.ui.view">
+        <field name="name">ai.app.form</field>
+        <field name="model">ai.app</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="o_grcbit_ai_full_width"/>
+                    <group><field name="name"/><field name="active"/><field name="description"/></group>
+                    <chatter/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

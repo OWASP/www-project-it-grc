@@ -429,6 +429,38 @@ class TestAiArchitecture(TransactionCase):
             list_view = arch.xpath("//field[@name='%s']/list" % name)[0]
             self.assertNotEqual(list_view.get("delete"), "0")
 
+    def test_ai_form_sheets_use_full_width(self):
+        for xml_id in (
+            "ai_system_view_form", "ai_use_case_view_form", "ai_application_view_form",
+            "ai_agent_view_form", "ai_integration_view_form", "ai_knowledge_source_view_form",
+            "mcp_server_tool_architecture_view_form", "ai_host_view_form",
+            "llm_model_view_form", "mcp_server_view_form", "mcp_server_scan_view_form",
+            "mcp_server_finding_view_form", "rule_view_form",
+            "ai_system_it_inventory_view_form", "ai_system_agent_view_form",
+            "ai_agent_llm_model_view_form", "mcp_server_resource_view_form",
+            "mcp_server_prompt_view_form", "mcp_client_capability_view_form",
+            "ai_app_view_form",
+        ):
+            arch = etree.fromstring(self.env.ref("grcbit_ai." + xml_id).arch_db)
+            self.assertEqual(len(arch.xpath("./sheet/div[@class='o_grcbit_ai_full_width']")), 1, xml_id)
+            self.assertFalse(arch.xpath("./chatter"), xml_id)
+
+    def test_host_and_llm_fields_use_two_columns(self):
+        host = etree.fromstring(self.env.ref("grcbit_ai.ai_host_view_form").arch_db)
+        for page in ("Business Context", "Network & Identity", "AI Capabilities", "Data"):
+            self.assertEqual(len(host.xpath("./sheet/notebook/page[@string=$name]/group/group", name=page)), 2)
+        llm = etree.fromstring(self.env.ref("grcbit_ai.llm_model_view_form").arch_db)
+        self.assertEqual(len(llm.xpath("./sheet/group[1]/group")), 2)
+
+    def test_embedded_ai_forms_use_full_width(self):
+        for xml_id in ("ai_system_view_form", "ai_agent_view_form", "mcp_server_view_form"):
+            arch = etree.fromstring(self.env.ref("grcbit_ai." + xml_id).arch_db)
+            for form in arch.xpath(".//field/form"):
+                self.assertTrue(form.xpath(
+                    "./div[@class='o_grcbit_ai_full_width'] | "
+                    "./sheet/div[@class='o_grcbit_ai_full_width']"
+                ), xml_id)
+
     def test_agent_governance_fields_and_form_sections(self):
         agent = self.env["ai.agent"].create({"name": "Governance Agent"})
         self.assertEqual(agent.agent_type, "assistant")

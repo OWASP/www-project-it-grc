@@ -6,7 +6,7 @@
     'author': 'grc4ciso',
     'website': 'https://grc4ciso.com/',
     'category': 'grc4ciso',
-    'version': '19.0.1.13.0',
+    'version': '19.0.1.13.1',
     'depends': ['base', 'mail', 'hr', 'grcbit_base', 'grcbit_risk_management'],
     'external_dependencies': {'python': ['requests']},
     'data': [
@@ -21,6 +21,7 @@
         'views/llm_model_views.xml',
         'views/ai_host_views.xml',
         'views/ai_architecture_views.xml',
+        'views/related_form_views.xml',
         'views/risk_factor_views.xml',
     ],
     'assets': {

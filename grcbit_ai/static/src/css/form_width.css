@@ -2,6 +2,16 @@
     max-width: none;
 }
 
+.o_form_view .o_form_renderer:has(> .o_grcbit_ai_full_width) {
+    max-width: none;
+}
+
+.modal-dialog:has(.o_form_renderer > .o_grcbit_ai_full_width),
+.modal-dialog:has(.o_form_sheet > .o_grcbit_ai_full_width) {
+    width: calc(100% - 2rem);
+    max-width: none;
+}
+
 .o_form_view .o_form_sheet_bg:has(> .o_form_sheet > .o_grcbit_ai_full_width) {
     max-width: none;
 }
