@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <record id="ai_system_it_inventory_view_form" model="ir.ui.view">
-        <field name="name">ai.system.it.inventory.form</field>
-        <field name="model">ai.system.it.inventory</field>
+    <record id="ai_system_application_view_form" model="ir.ui.view">
+        <field name="name">ai.system.application.form</field>
+        <field name="model">ai.system.application</field>
         <field name="arch" type="xml">
             <form>
                 <sheet>
                     <div class="o_grcbit_ai_full_width"/>
                     <group>
                         <group><field name="system_id"/></group>
-                        <group><field name="it_inventory_id"/></group>
+                        <group><field name="application_id"/></group>
                     </group>
                     <group><field name="description"/></group>
                 </sheet>

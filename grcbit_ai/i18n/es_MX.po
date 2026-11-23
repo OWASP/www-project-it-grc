@@ -5,6 +5,18 @@ msgstr ""
 "Language: es_MX\n"
 
 #. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__risk_id
+msgctxt "field-label-ai-use-case-risk"
+msgid "Risk"
+msgstr "Riesgo"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__application_line_ids
+msgctxt "field-label-ai-system-applications"
+msgid "AI Applications"
+msgstr "Aplicaciones IA"
+
+#. module: grcbit_ai
 #: model_terms:ir.ui.view,arch_db:grcbit_ai.it_inventory_form_inherit_ai
 #: model:ir.ui.menu,name:grcbit_ai.mcp_server_menu
 #: model:ir.actions.act_window,name:grcbit_ai.mcp_server_action
@@ -171,6 +183,7 @@ msgstr "Sistemas IA"
 #: model:ir.ui.menu,name:grcbit_ai.ai_application_menu
 #: model:ir.actions.act_window,name:grcbit_ai.ai_application_action
 #: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_application_view_list
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_system_view_form
 msgid "AI Applications"
 msgstr "Aplicaciones IA"
 
@@ -623,6 +636,7 @@ msgstr "Clasificación Dato"
 
 #. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__data_inventory_ids
+#: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__data_inventory_ids
 msgctxt "field-label-49"
 msgid "Data Inventory"
 msgstr "Inventario Datos"

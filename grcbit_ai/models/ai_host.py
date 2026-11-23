@@ -158,3 +158,9 @@ class AiUseCase(models.Model):
         'business.process', 'ai_use_case_business_process_rel', 'use_case_id',
         'business_process_id', string='Business Processes',
     )
+    risk_id = fields.Many2one('risk.level', string='Risk', ondelete='restrict')
+    risk_value = fields.Integer(related='risk_id.value')
+    data_inventory_ids = fields.Many2many(
+        'data.inventory', 'ai_use_case_data_inventory_rel', 'use_case_id',
+        'data_inventory_id', string='Data Inventory',
+    )

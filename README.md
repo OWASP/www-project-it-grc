@@ -64,6 +64,12 @@ deletes its usage entry, not the model itself. Existing integration-agent links
 are preserved when upgrading `grcbit_ai`.
 AI forms use the available screen width, including related-record dialogs;
 field groups stack on smaller screens.
+AI use cases can reference a risk level and data assets. AI system application
+links carry a description specific to that system. On upgrade, existing
+application links are preserved; removed AI system IT inventory links and their
+descriptions are retained in the database table `ai_system_it_inventory_archive`.
+For upgrades from before 19.0.1.11.0, older inventory links remain in
+`ai_system_it_inventory_legacy`.
 
 Assets that enable the organization to achieve business purposes are identified and managed consistent with their relative importance to organizational objectives and the organization’s risk strategy.
 

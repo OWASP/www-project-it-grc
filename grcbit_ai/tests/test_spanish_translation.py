@@ -31,9 +31,13 @@ class TestSpanishTranslation(TransactionCase):
         self.assertEqual(host_labels["third_party_id"]["string"], "Proveedor")
         self.assertEqual(host_labels["it_environment_id"]["string"], "Entorno")
         system = self.env["ai.system"].with_user(self.user).with_context(**context)
-        system_fields = system.fields_get(["use_case_ids", "it_inventory_line_ids"])
+        system_fields = system.fields_get(["use_case_ids"])
         self.assertEqual(system_fields["use_case_ids"]["string"], "Casos Uso IA")
-        self.assertEqual(system_fields["it_inventory_line_ids"]["string"], "Inventario TI")
+        use_case_fields = self.env["ai.use.case"].with_user(self.user).with_context(**context).fields_get(
+            ["risk_id", "data_inventory_ids"],
+        )
+        self.assertEqual(use_case_fields["risk_id"]["string"], "Riesgo")
+        self.assertEqual(use_case_fields["data_inventory_ids"]["string"], "Inventario Datos")
         llm = self.env["llm.model"].with_user(self.user).with_context(**context)
         provider_field = llm.fields_get(["provider", "hosting_type"])
         self.assertEqual(provider_field["provider"]["string"], "Proveedor")

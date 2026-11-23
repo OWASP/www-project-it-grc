@@ -47,6 +47,10 @@
                                         <field name="name"/>
                                         <field name="description"/>
                                         <field name="business_process_ids" widget="many2many_tags"/>
+                                        <field name="risk_value" column_invisible="1"/>
+                                        <field name="risk_id" widget="risk_level_many2one" class="risk_level_badge" options="{'no_create': True}"
+                                               decoration-success="risk_value == 1" decoration-primary="risk_value == 2" decoration-info="risk_value == 3" decoration-warning="risk_value == 4" decoration-danger="risk_value == 5"/>
+                                        <field name="data_inventory_ids" widget="many2many_tags" options="{'no_create': True}"/>
                                     </list>
                                     <form>
                                         <div class="o_grcbit_ai_full_width"/>
@@ -54,27 +58,28 @@
                                             <field name="name"/>
                                             <field name="description"/>
                                             <field name="business_process_ids" widget="many2many_tags"/>
+                                            <field name="risk_value" invisible="1"/>
+                                            <field name="risk_id" widget="risk_level_many2one" class="risk_level_badge" options="{'no_create': True}"
+                                                   decoration-success="risk_value == 1" decoration-primary="risk_value == 2" decoration-info="risk_value == 3" decoration-warning="risk_value == 4" decoration-danger="risk_value == 5"/>
+                                            <field name="data_inventory_ids" widget="many2many_tags" options="{'no_create': True}"/>
                                         </group>
                                     </form>
                                 </field>
                             </page>
-                            <page name="it_inventory" string="IT Inventory">
-                                <field name="it_inventory_line_ids">
+                            <page name="applications" string="AI Applications">
+                                <field name="application_line_ids">
                                     <list editable="bottom" open_form_view="1">
-                                        <field name="it_inventory_id" options="{'no_create': True}"/>
+                                        <field name="application_id" options="{'no_create': True}"/>
                                         <field name="description"/>
                                     </list>
                                     <form>
                                         <div class="o_grcbit_ai_full_width"/>
                                         <group>
-                                            <field name="it_inventory_id" options="{'no_create': True}"/>
+                                            <field name="application_id" options="{'no_create': True}"/>
                                             <field name="description"/>
                                         </group>
                                     </form>
                                 </field>
-                            </page>
-                            <page name="applications" string="Applications">
-                                <field name="application_ids" widget="many2many_tags"/>
                             </page>
                             <page name="agents" string="AI Agents">
                                 <field name="agent_line_ids">
@@ -112,6 +117,10 @@
                             <field name="name"/>
                             <field name="description"/>
                             <field name="business_process_ids" widget="many2many_tags"/>
+                            <field name="risk_value" invisible="1"/>
+                            <field name="risk_id" widget="risk_level_many2one" class="risk_level_badge" options="{'no_create': True}"
+                                   decoration-success="risk_value == 1" decoration-primary="risk_value == 2" decoration-info="risk_value == 3" decoration-warning="risk_value == 4" decoration-danger="risk_value == 5"/>
+                            <field name="data_inventory_ids" widget="many2many_tags" options="{'no_create': True}"/>
                         </group>
                         <chatter/>
                     </sheet>

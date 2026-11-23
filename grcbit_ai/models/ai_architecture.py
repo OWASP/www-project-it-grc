@@ -26,9 +26,8 @@ class AiSystem(models.Model):
          ("retired", "Retired")],
         required=True, default="draft", tracking=True,
     )
-    application_ids = fields.Many2many(
-        "ai.application", "ai_system_application_rel", "system_id", "application_id",
-        string="Applications",
+    application_line_ids = fields.One2many(
+        "ai.system.application", "system_id", string="AI Applications",
     )
     agent_line_ids = fields.One2many(
         "ai.system.agent", "system_id", string="AI Agents",
@@ -37,26 +36,23 @@ class AiSystem(models.Model):
         "ai.use.case", "ai_system_use_case_rel", "system_id", "use_case_id",
         string="AI Use Cases",
     )
-    it_inventory_line_ids = fields.One2many(
-        "ai.system.it.inventory", "system_id", string="IT Inventory",
-    )
     knowledge_source_ids = fields.Many2many(
         "ai.knowledge.source", "ai_system_knowledge_source_rel",
         "system_id", "knowledge_source_id", string="Knowledge Sources", check_company=True,
     )
 
-class AiSystemItInventory(models.Model):
-    _name = "ai.system.it.inventory"
-    _description = "AI System IT Inventory"
-    _order = "system_id, it_inventory_id"
+class AiSystemApplication(models.Model):
+    _name = "ai.system.application"
+    _description = "AI System Application"
+    _order = "system_id, application_id"
 
     system_id = fields.Many2one("ai.system", required=True, ondelete="cascade", index=True)
-    it_inventory_id = fields.Many2one("it.inventory", required=True, ondelete="restrict", index=True)
+    application_id = fields.Many2one("ai.application", required=True, ondelete="restrict", index=True)
     description = fields.Text()
 
-    _system_it_inventory_unique = models.Constraint(
-        "UNIQUE(system_id, it_inventory_id)",
-        "An IT system can only be linked once to the same AI System.",
+    _system_application_unique = models.Constraint(
+        "UNIQUE(system_id, application_id)",
+        "An AI application can only be linked once to the same AI System.",
     )
 
 

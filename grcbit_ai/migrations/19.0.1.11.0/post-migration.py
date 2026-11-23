@@ -2,8 +2,9 @@ from odoo.addons.grcbit_base.field_label_migration import migrate_field_labels
 
 
 def migrate(cr, version):
-    cr.execute("SELECT to_regclass('ai_system_it_inventory_legacy')")
-    if cr.fetchone()[0]:
+    cr.execute("SELECT to_regclass('ai_system_it_inventory_legacy'), to_regclass('ai_system_it_inventory')")
+    legacy, target = cr.fetchone()
+    if legacy and target:
         cr.execute("""
             INSERT INTO ai_system_it_inventory
                 (system_id, it_inventory_id, create_uid, create_date, write_uid, write_date)

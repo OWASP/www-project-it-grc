@@ -24,11 +24,12 @@ class TestAiArchitecture(TransactionCase):
         source = self.env["ai.knowledge.source"].create({"name": "Knowledge"})
         llm = self.env["llm.model"].create({"name": "Model"})
         self.system.write({
-            "application_ids": [(4, application.id)],
+            "application_line_ids": [(0, 0, {"application_id": application.id, "description": "Support UI"})],
             "agent_line_ids": [(0, 0, {"ai_agent_id": agent.id, "function": "Support"})],
             "knowledge_source_ids": [(4, source.id)],
         })
-        self.assertEqual(self.system.application_ids, application)
+        self.assertEqual(self.system.application_line_ids.application_id, application)
+        self.assertEqual(self.system.application_line_ids.description, "Support UI")
         self.assertEqual(self.system.agent_line_ids.ai_agent_id, agent)
         self.assertEqual(self.system.agent_line_ids.function, "Support")
         self.assertEqual(self.system.knowledge_source_ids, source)
@@ -63,33 +64,29 @@ class TestAiArchitecture(TransactionCase):
                 self.assertNotIn(name, self.env[model]._fields)
         self.assertNotIn("ai.agent.mcp.connection", self.env)
 
-    def test_use_case_and_it_inventory(self):
+    def test_use_case_risk_and_data_inventory(self):
         process = self.env["business.process"].create({"process_name": "Support"})
+        data = self.env["data.inventory"].create({
+            "name": "Support data", "description": "Support",
+            "data_classification_id": self.env.ref("grcbit_base.data_classification_public").id,
+        })
+        risk = self.env.ref("grcbit_risk_management.risk_level_1")
         use_case = self.env["ai.use.case"].create({
             "name": "Support Assistant", "description": "Help users",
             "business_process_ids": [(4, process.id)],
+            "risk_id": risk.id, "data_inventory_ids": [(4, data.id)],
         })
-        inventory = self.env["it.inventory"].create({
-            "name": "Support System", "description": "Support infrastructure",
-            "environment": self.env.ref("grcbit_base.it_environment_production").id,
-        })
-        self.system.write({
-            "use_case_ids": [(4, use_case.id)],
-            "it_inventory_line_ids": [(0, 0, {
-                "it_inventory_id": inventory.id, "description": "Supports the assistant",
-            })],
-        })
+        self.system.write({"use_case_ids": [(4, use_case.id)]})
         self.assertEqual(self.system.use_case_ids.business_process_ids, process)
-        line = self.system.it_inventory_line_ids
-        self.assertEqual(line.it_inventory_id, inventory)
-        self.assertEqual(line.description, "Supports the assistant")
-        self.assertNotIn("company_id", line._fields)
-        with self.assertRaises(IntegrityError), self.cr.savepoint():
-            self.env["ai.system.it.inventory"].create({
-                "system_id": self.system.id, "it_inventory_id": inventory.id,
-            })
+        self.assertEqual(use_case.risk_id, risk)
+        self.assertEqual(use_case.risk_value, risk.value)
+        self.assertEqual(use_case.data_inventory_ids, data)
+        user = new_test_user(self.env, login="ai_use_case_risk_user", groups="base.group_user,grcbit_ai.group_ai")
+        self.assertIn(risk, self.env["risk.level"].with_user(user).search([]))
+        self.assertEqual(use_case.with_user(user).risk_id.name, risk.name)
         self.assertNotIn("ai_host_id", use_case._fields)
         self.assertNotIn("it_component_ids", self.system._fields)
+        self.assertNotIn("it_inventory_line_ids", self.system._fields)
         self.assertNotIn("user_qty", self.system._fields)
 
     def test_system_fields(self):
@@ -120,7 +117,6 @@ class TestAiArchitecture(TransactionCase):
             "technical_owner": "Responsable Técnico",
             "purpose": "Objetivo",
             "it_environment_id": "Entorno",
-            "it_inventory_line_ids": "Inventario TI",
         }
         for lang in ("es_ES", "es_MX"):
             labels = self.env["ai.system"].with_context(lang=lang).fields_get(list(expected))
@@ -128,34 +124,28 @@ class TestAiArchitecture(TransactionCase):
                 with self.subTest(lang=lang, field=name):
                     self.assertEqual(labels[name]["string"], value)
 
-    def test_upgrade_preserves_inventory_links(self):
-        inventory = self.env["it.inventory"].create({
-            "name": "Migrated inventory", "description": "Infrastructure",
-            "environment": self.env.ref("grcbit_base.it_environment_production").id,
-        })
+    def test_upgrade_preserves_application_links(self):
+        application = self.env["ai.application"].create({"name": "Migrated application"})
         self.env.flush_all()
         self.cr.execute("""
-            CREATE TABLE ai_system_it_inventory_rel (system_id integer, it_inventory_id integer)
+            CREATE TABLE IF NOT EXISTS ai_system_application_rel (system_id integer, application_id integer)
         """)
         self.cr.execute(
-            "INSERT INTO ai_system_it_inventory_rel VALUES (%s, %s)",
-            (self.system.id, inventory.id),
+            "INSERT INTO ai_system_application_rel VALUES (%s, %s)",
+            (self.system.id, application.id),
         )
-        migrations = Path(__file__).resolve().parents[1] / "migrations/19.0.1.11.0"
+        migrations = Path(__file__).resolve().parents[1] / "migrations/19.0.1.14.0"
         for filename in ("pre-migration.py", "post-migration.py"):
-            spec = spec_from_file_location("ai_inventory_" + filename, migrations / filename)
+            spec = spec_from_file_location("ai_application_" + filename, migrations / filename)
             migration = module_from_spec(spec)
             spec.loader.exec_module(migration)
+            migration.migrate(self.cr, "19.0.1.13.1")
             if filename == "post-migration.py":
-                with patch.object(migration, "migrate_field_labels"):
-                    migration.migrate(self.cr, "19.0.1.10.0")
-                    migration.migrate(self.cr, "19.0.1.10.0")
-            else:
-                migration.migrate(self.cr, "19.0.1.10.0")
+                migration.migrate(self.cr, "19.0.1.13.1")
         self.env.invalidate_all()
-        lines = self.system.it_inventory_line_ids
+        lines = self.system.application_line_ids
         self.assertEqual(len(lines), 1)
-        self.assertEqual(lines.it_inventory_id, inventory)
+        self.assertEqual(lines.application_id, application)
         self.assertEqual(lines.system_id, self.system)
 
     def test_upgrade_preserves_system_agent_links(self):
@@ -198,17 +188,14 @@ class TestAiArchitecture(TransactionCase):
         self.assertEqual(integration.agent_ids, agent)
         self.env["ai.integration"].create({"name": "New integration", "integration_type": "mcp"})
 
-    def test_inventory_links_respect_system_company(self):
+    def test_application_links_respect_system_company(self):
         other_company = self.env["res.company"].create({"name": "Other inventory company"})
         other_system = self.env["ai.system"].create({
             "name": "Other system", "company_id": other_company.id,
         })
-        inventory = self.env["it.inventory"].create({
-            "name": "Shared inventory", "description": "Infrastructure",
-            "environment": self.env.ref("grcbit_base.it_environment_production").id,
-        })
-        line = self.env["ai.system.it.inventory"].create({
-            "system_id": other_system.id, "it_inventory_id": inventory.id,
+        application = self.env["ai.application"].create({"name": "Shared application"})
+        line = self.env["ai.system.application"].create({
+            "system_id": other_system.id, "application_id": application.id,
         })
         user = new_test_user(
             self.env, login="ai_inventory_company_user",
@@ -218,13 +205,14 @@ class TestAiArchitecture(TransactionCase):
         )
         with self.assertRaises(AccessError):
             line.with_user(user).read(["description"])
-        other_inventory = self.env["it.inventory"].create({
-            "name": "Other inventory", "description": "Infrastructure",
-            "environment": self.env.ref("grcbit_base.it_environment_production").id,
-        })
+        other_application = self.env["ai.application"].create({"name": "Other application"})
         with self.assertRaises(AccessError), self.cr.savepoint():
-            self.env["ai.system.it.inventory"].with_user(user).create({
-                "system_id": other_system.id, "it_inventory_id": other_inventory.id,
+            self.env["ai.system.application"].with_user(user).create({
+                "system_id": other_system.id, "application_id": other_application.id,
+            })
+        with self.assertRaises(IntegrityError), self.cr.savepoint():
+            self.env["ai.system.application"].create({
+                "system_id": other_system.id, "application_id": application.id,
             })
 
     def test_shared_agent_and_company_specific_assets(self):
@@ -238,9 +226,10 @@ class TestAiArchitecture(TransactionCase):
         other_system.agent_line_ids = [(0, 0, {"ai_agent_id": agent.id})]
         self.assertIn(agent, self.system.agent_line_ids.ai_agent_id & other_system.agent_line_ids.ai_agent_id)
         application = self.env["ai.application"].create({"name": "Shared application"})
-        self.system.application_ids = [(4, application.id)]
-        other_system.application_ids = [(4, application.id)]
-        self.assertIn(application, self.system.application_ids & other_system.application_ids)
+        self.system.application_line_ids = [(0, 0, {"application_id": application.id, "description": "First"})]
+        other_system.application_line_ids = [(0, 0, {"application_id": application.id, "description": "Second"})]
+        self.assertEqual(self.system.application_line_ids.application_id, other_system.application_line_ids.application_id)
+        self.assertEqual(other_system.application_line_ids.description, "Second")
 
     def test_application_fields_defaults_and_constraints(self):
         application = self.env["ai.application"].create({"name": "Governed application"})
@@ -436,7 +425,7 @@ class TestAiArchitecture(TransactionCase):
             "mcp_server_tool_architecture_view_form", "ai_host_view_form",
             "llm_model_view_form", "mcp_server_view_form", "mcp_server_scan_view_form",
             "mcp_server_finding_view_form", "rule_view_form",
-            "ai_system_it_inventory_view_form", "ai_system_agent_view_form",
+            "ai_system_application_view_form", "ai_system_agent_view_form",
             "ai_agent_llm_model_view_form", "mcp_server_resource_view_form",
             "mcp_server_prompt_view_form", "mcp_client_capability_view_form",
             "ai_app_view_form",
@@ -500,16 +489,21 @@ class TestAiArchitecture(TransactionCase):
     def test_views_and_menus(self):
         form = etree.fromstring(self.env.ref("grcbit_ai.ai_system_view_form").arch_db)
         self.assertTrue(form.xpath("//page[@name='use_cases']/field[@name='use_case_ids']"))
-        inventory = form.xpath("//page[@name='it_inventory']/field[@name='it_inventory_line_ids']")[0]
+        applications = form.xpath("//page[@name='applications' and @string='AI Applications']/field[@name='application_line_ids']")[0]
         for mode in ("list", "form"):
-            for name in ("it_inventory_id", "description"):
-                self.assertTrue(inventory.xpath("./%s//field[@name='%s']" % (mode, name)))
-        for page in ("hosts", "integrations", "models", "mcp", "legacy_applications"):
+            for name in ("application_id", "description"):
+                self.assertTrue(applications.xpath("./%s//field[@name='%s']" % (mode, name)))
+        use_cases = form.xpath("//page[@name='use_cases']/field[@name='use_case_ids']")[0]
+        self.assertEqual(use_cases.xpath("./list/@open_form_view"), ["1"])
+        for mode in ("list", "form"):
+            self.assertTrue(use_cases.xpath("./%s//field[@name='risk_id' and @widget='risk_level_many2one']" % mode))
+            self.assertTrue(use_cases.xpath("./%s//field[@name='data_inventory_ids']" % mode))
+        for page in ("hosts", "integrations", "models", "mcp", "legacy_applications", "it_inventory"):
             self.assertFalse(form.xpath("//page[@name='%s']" % page))
         use_case = etree.fromstring(self.env["ai.use.case"].get_view(view_type="form")["arch"])
         self.assertEqual(
             set(use_case.xpath("//sheet//field/@name")),
-            {"name", "description", "business_process_ids"},
+            {"name", "description", "business_process_ids", "risk_id", "risk_value", "data_inventory_ids"},
         )
         root = self.env.ref("grcbit_ai.mcp_server_menu_root")
         menus = root.child_id.sorted(lambda menu: (menu.sequence, menu.id))
