@@ -2034,3 +2034,8 @@ msgstr "Cumplimiento"
 msgctxt "field-view-label-1"
 msgid "Description"
 msgstr "Descripción"
+
+#. module: grcbit_compliance
+#: code:addons/grcbit_compliance/models/data_inventory_compliance.py:0
+msgid "A compliance version is required."
+msgstr "Se requiere una versión de cumplimiento."
