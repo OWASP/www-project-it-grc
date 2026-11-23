@@ -59,7 +59,7 @@ class TestAiHostInventory(TransactionCase):
         server = self.env["mcp.server"].create({"name": "MCP"})
         integration = self.env["ai.integration"].create({
             "name": "MCP integration", "integration_type": "mcp",
-            "agent_id": agent.id, "mcp_server_id": server.id,
+            "agent_ids": [(4, agent.id)], "mcp_server_id": server.id,
             "authentication_type": "none", "identity_type": "service_account",
         })
         self.assertEqual(integration.identity_type, "service_account")

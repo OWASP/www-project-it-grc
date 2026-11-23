@@ -41,7 +41,7 @@ class TestAiArchitecture(TransactionCase):
         self.assertEqual(agent.llm_model_line_ids.llm_model_id, llm)
         self.assertEqual(agent.llm_model_line_ids.description, "Used for support responses")
         self.assertEqual(self.env["ai.agent"]._fields["llm_model_line_ids"].type, "one2many")
-        self.assertEqual(self.env["ai.agent"]._fields["integration_ids"].type, "one2many")
+        self.assertEqual(self.env["ai.agent"]._fields["integration_ids"].type, "many2many")
         for model, names in {
             "ai.host": ("ai_system_id", "vendor", "environment"),
             "ai.application": ("ai_system_id", "ai_host_id", "agent_ids"),
@@ -177,6 +177,26 @@ class TestAiArchitecture(TransactionCase):
                 migration.migrate(self.cr, "19.0.1.11.0")
         self.env.invalidate_all()
         self.assertEqual(self.system.agent_line_ids.ai_agent_id, agent)
+
+    def test_upgrade_preserves_integration_agent_links(self):
+        agent = self.env["ai.agent"].create({"name": "Migrated agent"})
+        integration = self.env["ai.integration"].create({
+            "name": "Migrated integration", "integration_type": "mcp",
+        })
+        self.env.flush_all()
+        self.cr.execute("ALTER TABLE ai_integration ADD COLUMN agent_id integer NOT NULL DEFAULT %s", (agent.id,))
+        self.cr.execute("ALTER TABLE ai_integration ALTER COLUMN agent_id DROP DEFAULT")
+        migrations = Path(__file__).resolve().parents[1] / "migrations/19.0.1.13.0"
+        for filename in ("pre-migration.py", "post-migration.py"):
+            spec = spec_from_file_location("ai_integration_migration_" + filename, migrations / filename)
+            migration = module_from_spec(spec)
+            spec.loader.exec_module(migration)
+            migration.migrate(self.cr, "19.0.1.12.0")
+            migration.migrate(self.cr, "19.0.1.12.0")
+        self.env.invalidate_all()
+        self.assertIn(integration, agent.integration_ids)
+        self.assertEqual(integration.agent_ids, agent)
+        self.env["ai.integration"].create({"name": "New integration", "integration_type": "mcp"})
 
     def test_inventory_links_respect_system_company(self):
         other_company = self.env["res.company"].create({"name": "Other inventory company"})
@@ -314,22 +334,46 @@ class TestAiArchitecture(TransactionCase):
         integration_model = self.env["ai.integration"]
         integration = integration_model.create({
             "name": "Agent MCP", "integration_type": "mcp", "access_level": "execute",
-            "agent_id": agent.id, "mcp_server_id": server.id,
+            "agent_ids": [(4, agent.id)], "mcp_server_id": server.id,
             "purpose": "Run approved support actions",
             "production_access": True,
         })
         self.assertEqual(integration.access_level, "execute")
-        self.assertEqual(integration.agent_id, agent)
+        self.assertEqual(integration.agent_ids, agent)
         self.assertTrue(integration.production_access)
-        self.assertFalse(integration_model._fields["agent_id"].check_company)
-        self.assertTrue(integration_model._fields["agent_id"].required)
+        self.assertFalse(integration_model._fields["agent_ids"].check_company)
         expected_fields = {
-            "name", "description", "active", "agent_id", "integration_type",
+            "name", "description", "active", "agent_ids", "integration_type",
             "mcp_server_id", "target_it_inventory_id", "purpose", "access_level",
             "custom_access_description", "identity_type", "authentication_type",
             "production_access", "human_approval_required", "notes",
         }
         self.assertLessEqual(expected_fields, set(integration_model._fields))
+
+    def test_agent_links_can_be_removed_without_deleting_shared_records(self):
+        user = new_test_user(
+            self.env, login="ai_agent_links_user", groups="base.group_user,grcbit_ai.group_ai",
+        )
+        agents = self.env["ai.agent"].create([{"name": "First"}, {"name": "Second"}])
+        integration = self.env["ai.integration"].create({
+            "name": "Shared integration", "integration_type": "mcp",
+        })
+        llm = self.env["llm.model"].create({"name": "Shared model"})
+        agents.write({"integration_ids": [(4, integration.id)]})
+        agents[0].write({"llm_model_line_ids": [(0, 0, {"llm_model_id": llm.id})]})
+        line = agents[0].llm_model_line_ids
+        self.assertEqual(integration.agent_ids, agents)
+        agents[0].with_user(user).write({
+            "integration_ids": [(3, integration.id)],
+            "llm_model_line_ids": [(2, line.id)],
+        })
+        self.assertEqual(integration.agent_ids, agents[1])
+        self.assertTrue(integration.exists())
+        self.assertTrue(llm.exists())
+        self.assertFalse(line.exists())
+        agents[1].unlink()
+        self.assertTrue(integration.exists())
+        self.assertFalse(integration.agent_ids)
 
     def test_mcp_scanner_sync_preserves_governance_fields(self):
         server = self.env["mcp.server"].create({"name": "Scanner MCP"})
@@ -374,13 +418,16 @@ class TestAiArchitecture(TransactionCase):
         self.assertTrue(arch.xpath("//page[@name='llm_models']/field[@name='llm_model_line_ids']"))
         self.assertTrue(arch.xpath("//page[@name='integrations']/field[@name='integration_ids']"))
         integration_arch = etree.fromstring(self.env.ref("grcbit_ai.ai_integration_view_form").arch_db)
-        agent_field = integration_arch.xpath("//field[@name='agent_id']")[0]
-        self.assertEqual(agent_field.get("required"), "1")
+        agent_field = integration_arch.xpath("//field[@name='agent_ids']")[0]
+        self.assertIsNone(agent_field.get("required"))
         self.assertIsNone(agent_field.get("invisible"))
-        self.assertTrue(self.env["ai.integration"]._fields["agent_id"].required)
+        self.assertEqual(self.env["ai.integration"]._fields["agent_ids"].type, "many2many")
         integration_tab = arch.xpath("//page[@name='integrations']/field[@name='integration_ids']/form")
         self.assertTrue(integration_tab)
         self.assertTrue(integration_tab[0].xpath(".//field[@name='notes']"))
+        for name in ("llm_model_line_ids", "integration_ids"):
+            list_view = arch.xpath("//field[@name='%s']/list" % name)[0]
+            self.assertNotEqual(list_view.get("delete"), "0")
 
     def test_agent_governance_fields_and_form_sections(self):
         agent = self.env["ai.agent"].create({"name": "Governance Agent"})

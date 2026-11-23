@@ -476,8 +476,9 @@ class AiAgent(models.Model):
     llm_model_line_ids = fields.One2many(
         "ai.agent.llm.model", "agent_id", string="LLM Models",
     )
-    integration_ids = fields.One2many(
-        "ai.integration", "agent_id", string="Integrations",
+    integration_ids = fields.Many2many(
+        "ai.integration", "ai_agent_integration_rel", "agent_id", "integration_id",
+        string="Integrations",
     )
 
 
@@ -539,15 +540,11 @@ class AiIntegration(models.Model):
     )
 
     # Source
-    agent_id = fields.Many2one(
-        "ai.agent",
-        string="AI Agent",
-        required=True,
-        ondelete="cascade",
-        index=True,
-        tracking=True,
+    agent_ids = fields.Many2many(
+        "ai.agent", "ai_agent_integration_rel", "integration_id", "agent_id",
+        string="AI Agents",
         help=(
-            "AI Agent that uses this integration to access an external "
+            "AI Agents that use this integration to access an external "
             "system, service, tool, data source, or other capability."
         ),
     )

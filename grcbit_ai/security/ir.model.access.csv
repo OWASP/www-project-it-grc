@@ -24,7 +24,7 @@ access_ai_application_user,ai.application.user,model_ai_application,grcbit_ai.gr
 access_ai_application_admin,ai.application.admin,model_ai_application,grcbit_ai.group_ai_admin,1,1,1,1
 access_ai_agent_user,ai.agent.user,model_ai_agent,grcbit_ai.group_ai,1,1,1,0
 access_ai_agent_admin,ai.agent.admin,model_ai_agent,grcbit_ai.group_ai_admin,1,1,1,1
-access_ai_agent_llm_model_user,ai.agent.llm.model.user,model_ai_agent_llm_model,grcbit_ai.group_ai,1,1,1,0
+access_ai_agent_llm_model_user,ai.agent.llm.model.user,model_ai_agent_llm_model,grcbit_ai.group_ai,1,1,1,1
 access_ai_agent_llm_model_admin,ai.agent.llm.model.admin,model_ai_agent_llm_model,grcbit_ai.group_ai_admin,1,1,1,1
 access_ai_integration_user,ai.integration.user,model_ai_integration,grcbit_ai.group_ai,1,1,1,0
 access_ai_integration_admin,ai.integration.admin,model_ai_integration,grcbit_ai.group_ai_admin,1,1,1,1

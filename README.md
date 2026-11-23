@@ -58,6 +58,11 @@ Before installing or upgrading `grcbit_risk_management`, install the Python
 packages `packaging` and `cvss>=3.0` in the Odoo environment (alongside its
 existing `json2table` and `requests` dependencies).
 
+AI integrations can be shared by multiple agents. Removing an integration from
+an agent only removes that association; removing an LLM model from an agent
+deletes its usage entry, not the model itself. Existing integration-agent links
+are preserved when upgrading `grcbit_ai`.
+
 Assets that enable the organization to achieve business purposes are identified and managed consistent with their relative importance to organizational objectives and the organization’s risk strategy.
 
 Understanding the organization’s assets (e.g., data, hardware, software, systems, facilities, services, people), suppliers, and related cybersecurity risks enables an organization to prioritize its efforts consistent with its risk management strategy and the mission needs.
