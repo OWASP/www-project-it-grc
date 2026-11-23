@@ -30,6 +30,7 @@ msgstr ""
 
 #. module: grcbit_compliance
 #: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_print_template
+#: model:ir.ui.menu,name:grcbit_compliance.menu_compliance
 msgid "Compliance"
 msgstr ""
 
@@ -160,11 +161,6 @@ msgstr ""
 msgid "requirement"
 msgstr ""
 
-
-#. module: grcbit_compliance
-#: model:ir.ui.menu,name:grcbit_compliance.menu_compliance
-msgid "Compliance Records"
-msgstr "Compliance Records"
 
 #. module: grcbit_compliance
 #: model:ir.ui.menu,name:grcbit_compliance.menu_compliance_version

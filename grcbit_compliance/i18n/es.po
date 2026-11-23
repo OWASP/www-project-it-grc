@@ -19,6 +19,7 @@ msgstr ""
 #. module: grcbit_compliance
 #: model_terms:ir.ui.view,arch_db:grcbit_compliance.compliance_print_template
 #: model_terms:ir.ui.view,arch_db:grcbit_compliance.grcbit_compliance_data_inventory_form_inherit
+#: model:ir.ui.menu,name:grcbit_compliance.menu_compliance
 msgid "Compliance"
 msgstr "Cumplimiento"
 
@@ -1709,11 +1710,6 @@ msgstr "SAMM-O3 Gestión operativa"
 msgid "Manage data, backups, resilience, changes, capacity, and retirement securely."
 msgstr "Gestionar de forma segura datos, respaldos, resiliencia, cambios, capacidad y retiro."
 
-
-#. module: grcbit_compliance
-#: model:ir.ui.menu,name:grcbit_compliance.menu_compliance
-msgid "Compliance Records"
-msgstr "Registros Cumplimiento"
 
 #. module: grcbit_compliance
 #: model:ir.ui.menu,name:grcbit_compliance.menu_compliance_version

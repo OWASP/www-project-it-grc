@@ -40,6 +40,7 @@ msgstr "Este tipo de coincidencia requiere una condición del servidor."
 
 #. module: grcbit_ai
 #: model:ir.module.category,name:grcbit_ai.module_grcbit_ai model:res.groups,name:grcbit_ai.group_ai model:res.groups.privilege,name:grcbit_ai.privilege_grcbit_ai
+#: model:ir.ui.menu,name:grcbit_ai.mcp_server_menu_root
 msgid "AI"
 msgstr "IA"
 
@@ -1775,11 +1776,6 @@ msgstr "Memoria"
 #: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_agent_view_form
 msgid "Capabilities"
 msgstr "Capacidades"
-
-#. module: grcbit_ai
-#: model:ir.ui.menu,name:grcbit_ai.mcp_server_menu_root
-msgid "AI Resources"
-msgstr "Recursos IA"
 
 #. module: grcbit_ai
 #: model:ir.ui.menu,name:grcbit_ai.mcp_menu_group

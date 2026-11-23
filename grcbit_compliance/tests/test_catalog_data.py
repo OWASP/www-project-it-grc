@@ -15,6 +15,11 @@ class TestComplianceCatalogData(TransactionCase):
             ['es_ES', 'es_MX'],
         )
 
+    def test_compliance_menu_name(self):
+        menu = self.env.ref('grcbit_compliance.menu_compliance')
+        for lang, name in (('en_US', 'Compliance'), ('es_ES', 'Cumplimiento'), ('es_MX', 'Cumplimiento')):
+            self.assertEqual(menu.with_context(lang=lang).name, name)
+
     def test_catalog_records_relations_and_translations(self):
         data_dir = Path(__file__).resolve().parents[1] / 'data'
         catalogs = (

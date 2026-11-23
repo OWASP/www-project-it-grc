@@ -262,7 +262,7 @@
 
     <!--   MENUITEMS   -->
     <!-- COMPLIANCE -->
-    <menuitem name="Compliance Records" id="menu_compliance" parent="grcbit_base.menu_root" sequence="6"/>
+    <menuitem name="Compliance" id="menu_compliance" parent="grcbit_base.menu_root" sequence="6"/>
     <menuitem name="Compliance Versions" id="menu_compliance_version" parent="menu_compliance" action="compliance_version_action" sequence="2" />
     <menuitem name="Compliance Requirements" id="menu_compliance_control_objective" parent="menu_compliance" action="compliance_control_objective_action" sequence="3" />
   </data>

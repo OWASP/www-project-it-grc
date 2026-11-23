@@ -154,8 +154,8 @@ msgstr "Modelos LLM"
 
 #. module: grcbit_ai
 #: model:ir.ui.menu,name:grcbit_ai.mcp_server_menu_root
-msgid "AI Resources"
-msgstr "Recursos IA"
+msgid "AI"
+msgstr "IA"
 
 #. module: grcbit_ai
 #: model:ir.ui.menu,name:grcbit_ai.ai_agent_menu_group

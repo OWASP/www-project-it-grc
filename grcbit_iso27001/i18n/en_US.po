@@ -213,6 +213,7 @@ msgid "ID ISO Control"
 msgstr ""
 
 #. module: grcbit_iso27001
+#: model:ir.ui.menu,name:grcbit_iso27001.menu_control_attribute
 msgid "ISMS"
 msgstr ""
 
@@ -389,11 +390,6 @@ msgstr ""
 msgid "Title"
 msgstr ""
 
-
-#. module: grcbit_iso27001
-#: model:ir.ui.menu,name:grcbit_iso27001.menu_control_attribute
-msgid "ISMS Modules"
-msgstr "ISMS Modules"
 
 #. module: grcbit_iso27001
 #: model:ir.ui.menu,name:grcbit_iso27001.menu_statement_applicability

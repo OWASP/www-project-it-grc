@@ -13,6 +13,11 @@ class TestCatalogData(TransactionCase):
             ['es_ES', 'es_MX'],
         )
 
+    def test_isms_menu_name(self):
+        menu = self.env.ref('grcbit_iso27001.menu_control_attribute')
+        for lang in ('en_US', 'es_ES', 'es_MX'):
+            self.assertEqual(menu.with_context(lang=lang).name, 'ISMS')
+
     def test_control_display_names_for_incomplete_records(self):
         for model, code_field, view in (
             ('control.category', 'id_control_category', 'control_category_form'),

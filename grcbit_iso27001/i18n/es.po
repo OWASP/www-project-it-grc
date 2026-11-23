@@ -337,6 +337,7 @@ msgid "ID ISO Control"
 msgstr "Control ISO ID"
 
 #. module: grcbit_iso27001
+#: model:ir.ui.menu,name:grcbit_iso27001.menu_control_attribute
 msgid "ISMS"
 msgstr "ISMS"
 
@@ -1324,11 +1325,6 @@ msgstr "KPI SGSI"
 #: model_terms:ir.ui.view,arch_db:grcbit_iso27001.organizational_profile_isms_form
 msgid "ISMS Scope"
 msgstr "Alcance SGSI"
-
-#. module: grcbit_iso27001
-#: model:ir.ui.menu,name:grcbit_iso27001.menu_control_attribute
-msgid "ISMS Modules"
-msgstr "Módulos SGSI"
 
 #. module: grcbit_iso27001
 #: model:ir.ui.menu,name:grcbit_iso27001.menu_statement_applicability
