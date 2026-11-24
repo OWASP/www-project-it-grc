@@ -61,15 +61,15 @@ class TestComplianceDashboard(TransactionCase):
 
     def test_weighted_score_and_duplicate_control(self):
         row = self.dashboard(version_id=self.version.id)['rows'][0]
-        self.assertEqual((row['percentage'], row['covered'], row['total']), (50, 4, 5))
+        self.assertEqual((row['percentage'], row['covered'], row['total']), (20, 1, 5))
         self.controls[3].write({'compliance_control_ids': [Command.link(self.requirements[0].id)]})
         row = self.dashboard(version_id=self.version.id)['rows'][0]
-        self.assertEqual((row['percentage'], row['covered'], row['total']), (65, 4, 5))
+        self.assertEqual((row['percentage'], row['covered'], row['total']), (40, 2, 5))
         self.controls[3].active = False
         row = self.env['compliance.version'].with_context(active_test=False).get_executive_compliance_dashboard(
             version_id=self.version.id,
         )['rows'][0]
-        self.assertEqual((row['percentage'], row['covered'], row['total']), (30, 3, 5))
+        self.assertEqual((row['percentage'], row['covered'], row['total']), (0, 0, 5))
 
     def test_filters_and_empty_versions(self):
         data = self.dashboard()
@@ -79,8 +79,8 @@ class TestComplianceDashboard(TransactionCase):
         self.assertNotIn(self.not_applicable.id, ids)
         self.assertNotIn(self.archived.id, ids)
         self.assertIsNone(self.dashboard(version_id=self.empty.id)['rows'][0]['percentage'])
-        self.assertEqual(self.dashboard(version_id=self.version.id, progress='medium')['rows'][0]['percentage'], 50)
-        self.assertFalse(self.dashboard(version_id=self.version.id, progress='low')['rows'])
+        self.assertEqual(self.dashboard(version_id=self.version.id, progress='low')['rows'][0]['percentage'], 20)
+        self.assertFalse(self.dashboard(version_id=self.version.id, progress='medium')['rows'])
         self.assertEqual(self.dashboard(version_id=self.empty.id, progress='empty')['rows'][0]['id'], self.empty.id)
         self.controls.write({'state': 'approved'})
         self.assertEqual(self.dashboard(version_id=self.version.id, progress='high')['rows'][0]['percentage'], 80)
@@ -99,10 +99,10 @@ class TestComplianceDashboard(TransactionCase):
         self.env['ir.rule'].create({
             'name': 'Dashboard visible controls',
             'model_id': self.env['ir.model']._get_id('control.design'),
-            'domain_force': repr([('id', '=', self.controls[0].id)]),
+            'domain_force': repr([('id', '=', self.controls[3].id)]),
             'groups': [Command.link(self.env.ref('grcbit_base.group_guest').id)],
         })
         row = self.env['compliance.version'].with_user(user).get_executive_compliance_dashboard(
             version_id=self.version.id,
         )['rows'][0]
-        self.assertEqual((row['percentage'], row['covered'], row['total']), (5, 1, 5))
+        self.assertEqual((row['percentage'], row['covered'], row['total']), (20, 1, 5))

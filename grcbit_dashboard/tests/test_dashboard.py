@@ -49,7 +49,11 @@ class TestRiskDashboard(TransactionCase):
             texts = {text.strip() for text in template.xpath('//text()') if text.strip()}
             texts -= {'%', '/', '100%'}
             texts.update(template.xpath('//@aria-label'))
-            texts.update(('Not assessed / unknown', 'Unable to load the compliance dashboard.'))
+            texts.update((
+                'Not assessed / unknown', 'Unable to load the compliance dashboard.',
+                'Unable to load the ISMS dashboard.', 'Control status', 'Control coverage',
+                'Control design', 'Control effectiveness',
+            ))
             for source in texts:
                 self.assertTrue(translations.get(source), (language, source))
 

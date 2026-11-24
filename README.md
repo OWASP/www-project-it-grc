@@ -19,9 +19,9 @@ The platform has the following functionalities:
 Install `grcbit_dashboard` to open the executive dashboard from the GRC menu.
 The compliance chart shows active, applicable versions, with filters for version
 and compliance level. For each active requirement under an active objective, it
-uses the highest status weight among its linked active controls: draft 25%,
-designed 50%, implemented 75% and approved 100%. Unlinked requirements score
-zero. The percentage is the sum of those weights divided by the number of
+counts only active, approved control designs: requirements with at least one
+such linked control score 100%, and all other requirements score zero. The
+percentage is the sum of those scores divided by the number of
 requirements; a version without requirements is shown as not assessed. Results
 reflect the records accessible to the current user, not an audit of effectiveness.
 Circular indicators show each version's percentage, with colors ranging from
@@ -33,6 +33,15 @@ including both existing relationship types. Risks without a known residual
 level are shown separately rather than treated as low risk. The dashboard uses
 the current user's access rights and reads the existing risk calculations.
 The risk filters are below the heat map so the matrix stays visible on shorter screens.
+When `grcbit_iso27001` is installed, an ISMS section shows the average status,
+coverage, design and effectiveness of active applicable statements by active
+ISO control category. Archived ISO controls are excluded. Categories with no
+applicable statements are not assessed. The dashboard reads the stored statement
+metrics and respects the user's access to statements, ISO controls and categories.
+The existing compliance module already depends on ISO 27001; this dashboard
+change adds no new module dependency.
+Those stored metrics can include linked control designs that the user cannot
+read; they are not recalculated against the user's design access.
 
 ## ISO control coverage
 

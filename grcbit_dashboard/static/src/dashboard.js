@@ -21,10 +21,15 @@ export class ExecutiveDashboard extends Component {
             complianceData: null,
             complianceLoading: true,
             complianceError: false,
+            ismsFilters: { category: "" },
+            ismsData: null,
+            ismsLoading: true,
+            ismsError: false,
         });
         this.requestId = 0;
         this.complianceRequestId = 0;
-        onWillStart(() => Promise.all([this.load(), this.loadCompliance()]));
+        this.ismsRequestId = 0;
+        onWillStart(() => Promise.all([this.load(), this.loadCompliance(), this.loadIsms()]));
     }
 
     async load() {
@@ -86,6 +91,44 @@ export class ExecutiveDashboard extends Component {
     onComplianceFilterChange(event) {
         this.state.complianceFilters[event.target.name] = event.target.value;
         this.loadCompliance();
+    }
+
+    async loadIsms() {
+        const requestId = ++this.ismsRequestId;
+        this.state.ismsLoading = true;
+        this.state.ismsError = false;
+        try {
+            const data = await this.orm.call("risk.factor", "get_executive_isms_dashboard", [], {
+                category_id: Number(this.state.ismsFilters.category) || false,
+            });
+            if (requestId === this.ismsRequestId) {
+                this.state.ismsData = data;
+            }
+        } catch (error) {
+            if (requestId === this.ismsRequestId) {
+                this.state.ismsData = null;
+                this.state.ismsError = true;
+                this.notification.add(_t("Unable to load the ISMS dashboard."), { type: "danger" });
+            }
+        } finally {
+            if (requestId === this.ismsRequestId) {
+                this.state.ismsLoading = false;
+            }
+        }
+    }
+
+    onIsmsFilterChange(event) {
+        this.state.ismsFilters[event.target.name] = event.target.value;
+        this.loadIsms();
+    }
+
+    get ismsMetrics() {
+        return [
+            { key: "control_status", label: _t("Control status") },
+            { key: "control_coverage_percentage", label: _t("Control coverage") },
+            { key: "iso_control_design", label: _t("Control design") },
+            { key: "iso_control_effectiveness", label: _t("Control effectiveness") },
+        ];
     }
 
     complianceColor(percentage) {

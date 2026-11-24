@@ -1,12 +1,16 @@
 import { expect, test } from "@odoo/hoot";
-import { queryAll, queryOne } from "@odoo/hoot-dom";
+import { queryAll, queryOne, select } from "@odoo/hoot-dom";
+import { animationFrame } from "@odoo/hoot-mock";
 import { allowTranslations, mountWithCleanup } from "@web/../tests/web_test_helpers";
 import { ExecutiveDashboard } from "../src/dashboard";
 
 test("heat map colors remain visible and compliance gauges reflect their scores", async () => {
     allowTranslations();
     const orm = {
-        async call(model) {
+        async call(model, method) {
+            if (method === "get_executive_isms_dashboard") {
+                return { available: false };
+            }
             if (model === "risk.factor") {
                 return {
                     options: { classifications: [], assessment_types: [], company_risks: [] },
@@ -37,7 +41,7 @@ test("heat map colors remain visible and compliance gauges reflect their scores"
 
     expect(".o_grc_heatmap tbody tr").toHaveCount(3);
     const heatmap = queryOne(".o_grc_heatmap");
-    const riskTitle = queryOne(".o_grc_dashboard h2");
+    const riskTitle = queryOne(".o_grc_dashboard > h2");
     const classificationFilter = queryOne("select[name='classification']");
     const riskExplanation = [...queryAll(".o_grc_dashboard > p")]
         .find((paragraph) => paragraph.textContent.includes("Number of active risk factors"));
@@ -85,7 +89,7 @@ test("heat map colors remain visible and compliance gauges reflect their scores"
     const complianceTitle = queryOne(".o_grc_dashboard section h2");
     const versionFilter = queryOne("select[name='version']");
     const complianceExplanation = [...complianceSection.querySelectorAll("p")]
-        .find((paragraph) => paragraph.textContent.includes("Active requirements are scored"));
+        .find((paragraph) => paragraph.textContent.includes("Active requirements linked"));
     expect(complianceTitle.textContent).toBe("Compliance");
     expect(Boolean(complianceTitle.compareDocumentPosition(versionFilter) & Node.DOCUMENT_POSITION_FOLLOWING))
         .toBe(true);
@@ -98,7 +102,10 @@ test("heat map colors remain visible and compliance gauges reflect their scores"
 test("the five-level heat map fits in a short desktop viewport before its filters", async () => {
     allowTranslations();
     const orm = {
-        async call(model) {
+        async call(model, method) {
+            if (method === "get_executive_isms_dashboard") {
+                return { available: false };
+            }
             if (model === "risk.factor") {
                 return {
                     options: {
@@ -131,7 +138,10 @@ test("the five-level heat map fits in a short desktop viewport before its filter
 test("risk heat map does not collapse in an Odoo action with many compliance versions", async () => {
     allowTranslations();
     const orm = {
-        async call(model) {
+        async call(model, method) {
+            if (method === "get_executive_isms_dashboard") {
+                return { available: false };
+            }
             if (model === "risk.factor") {
                 return {
                     options: { classifications: [], assessment_types: [], company_risks: [] },
@@ -162,4 +172,55 @@ test("risk heat map does not collapse in an Odoo action with many compliance ver
     expect(dashboard.scrollHeight > dashboard.clientHeight).toBe(true);
     dashboard.scrollTop = dashboard.scrollHeight;
     expect(dashboard.scrollTop > 0).toBe(true);
+});
+
+test("ISMS section shows four averages per category after its filter", async () => {
+    allowTranslations();
+    const calls = [];
+    const orm = {
+        async call(model, method, args, kwargs) {
+            if (method === "get_executive_isms_dashboard") {
+                calls.push(kwargs.category_id);
+                const rows = [
+                    { id: 1, name: "Category A", total: 2, control_status: 12.5,
+                        control_coverage_percentage: 50, iso_control_design: 30, iso_control_effectiveness: 40 },
+                    { id: 2, name: "Category B", total: 0, control_status: null,
+                        control_coverage_percentage: null, iso_control_design: null, iso_control_effectiveness: null },
+                ];
+                return {
+                    available: true,
+                    options: [{ id: 1, name: "Category A" }, { id: 2, name: "Category B" }],
+                    rows: kwargs.category_id ? rows.filter((row) => row.id === kwargs.category_id) : rows,
+                };
+            }
+            if (model === "risk.factor") {
+                return { options: { classifications: [], assessment_types: [], company_risks: [] }, levels: [], counts: [], total: 0 };
+            }
+            return { options: [], rows: [] };
+        },
+    };
+    await mountWithCleanup(ExecutiveDashboard, {
+        env: { services: { orm, notification: { add() {} } } },
+        noMainContainer: true,
+    });
+    const section = queryOne(".o_grc_isms");
+    const title = section.querySelector("h2");
+    const filter = section.querySelector("select[name='category']");
+    const chart = section.querySelector(".o_grc_compliance_chart");
+    const explanation = [...section.querySelectorAll("p")]
+        .find((paragraph) => paragraph.textContent.includes("Each gauge averages"));
+    expect(title.textContent).toBe("ISMS ISO27002 Controls");
+    expect(Boolean(title.compareDocumentPosition(filter) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
+    expect(Boolean(filter.compareDocumentPosition(chart) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
+    expect(Boolean(chart.compareDocumentPosition(explanation) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
+    expect(section.querySelectorAll(".o_grc_isms_category").length).toBe(2);
+    expect([...chart.querySelectorAll("[role='progressbar']")].map((node) => node.getAttribute("aria-valuenow")))
+        .toEqual(["12.5", "50", "30", "40"]);
+    expect(section.querySelectorAll(".o_grc_compliance_gauge_empty").length).toBe(4);
+    expect(filter.options.length).toBe(3);
+    await select("2", { target: filter });
+    await animationFrame();
+    expect(calls).toEqual([false, 2]);
+    expect(section.querySelectorAll(".o_grc_isms_category").length).toBe(1);
+    expect(section.querySelector(".o_grc_isms_category h3").textContent).toBe("Category B");
 });
