@@ -129,8 +129,8 @@ msgstr "Cumplimiento alto"
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
 #. odoo-javascript
-msgid "Active requirements are scored using the highest status of their linked active controls: Draft 25%, Designed 50%, Implemented 75%, Approved 100%. Unlinked requirements score 0%."
-msgstr "Los requisitos activos se valoran según el estado más avanzado de sus controles activos vinculados: Borrador 25 %, Diseñado 50 %, Implementado 75 %, Aprobado 100 %. Los requisitos sin controles vinculados valen 0 %."
+msgid "Active requirements linked to at least one active, approved control score 100%. All other requirements score 0%."
+msgstr "Los requisitos activos vinculados al menos a un control activo y aprobado obtienen 100 %. Los demás requisitos obtienen 0 %."
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
@@ -189,8 +189,8 @@ msgstr "Sin evaluar"
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
 #. odoo-javascript
-msgid "requirements linked to controls"
-msgstr "requisitos vinculados a controles"
+msgid "requirements linked to approved controls"
+msgstr "requisitos vinculados a controles aprobados"
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
@@ -243,3 +243,76 @@ msgstr "Nombre Mostrar"
 msgctxt "field-label-2"
 msgid "ID"
 msgstr "ID"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
+msgid "ISMS ISO27002 Controls"
+msgstr "Controles ISO27002 del SGSI"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
+msgid "Control category"
+msgstr "Categoría de control"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.js:0
+#. odoo-javascript
+msgid "Control status"
+msgstr "Estado del control"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.js:0
+#. odoo-javascript
+msgid "Control coverage"
+msgstr "Cobertura del control"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.js:0
+#. odoo-javascript
+msgid "Control design"
+msgstr "Diseño del control"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.js:0
+#. odoo-javascript
+msgid "Control effectiveness"
+msgstr "Eficacia del control"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
+msgid "No active control categories are available."
+msgstr "No hay categorías de control activas disponibles."
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
+msgid "applicable statements"
+msgstr "declaraciones aplicables"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
+msgid "Each gauge averages the corresponding statement percentage for active, applicable statements whose ISO control and category are active. Categories without applicable statements are not assessed."
+msgstr "Cada indicador muestra el promedio del porcentaje correspondiente de las declaraciones activas y aplicables cuyo control ISO y categoría están activos. Las categorías sin declaraciones aplicables no se evalúan."
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
+msgid "Coverage is 100% when an ISO control has an active, non-obsolete design; otherwise it is 0%. Status averages design workflow scores of 25%, 50%, 75% and 100%. Design and effectiveness average criterion levels 1 to 5 as 20% to 100%; missing criteria score 0%."
+msgstr "La cobertura es 100 % cuando un control ISO tiene un diseño activo y no obsoleto; de lo contrario, es 0 %. El estado promedia las puntuaciones de flujo de los diseños: 25 %, 50 %, 75 % y 100 %. Diseño y eficacia promedian los niveles de criterio de 1 a 5 como 20 % a 100 %; los criterios faltantes valen 0 %."
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
+msgid "Loading ISMS controls..."
+msgstr "Cargando controles del SGSI..."
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.js:0
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
+msgid "Unable to load the ISMS dashboard."
+msgstr "No se pudo cargar el tablero del SGSI."

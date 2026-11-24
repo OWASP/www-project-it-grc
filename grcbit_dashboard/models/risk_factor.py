@@ -9,6 +9,40 @@ class RiskFactor(models.Model):
     _inherit = 'risk.factor'
 
     @api.model
+    def get_executive_isms_dashboard(self, category_id=False):
+        if 'statement.applicability' not in self.env:
+            return {'available': False}
+
+        categories = self.env['control.category'].with_context(active_test=False).search(
+            [('active', '=', True)], order='id_control_category, id',
+        )
+        options = [{'id': category.id, 'name': category.display_name} for category in categories]
+        if category_id and category_id not in categories.ids:
+            raise ValidationError(_("The selected dashboard filter is not available."))
+        if category_id:
+            categories = categories.filtered(lambda category: category.id == category_id)
+
+        controls = self.env['iso.control'].with_context(active_test=False).search([
+            ('active', '=', True), ('control_category_id', 'in', categories.ids),
+        ])
+        statements = self.env['statement.applicability'].with_context(active_test=False).search([
+            ('active', '=', True), ('is_applicable', '=', True), ('name', 'in', controls.ids),
+        ])
+        metrics = ('control_status', 'control_coverage_percentage', 'iso_control_design', 'iso_control_effectiveness')
+        grouped = {category.id: [] for category in categories}
+        for statement in statements:
+            grouped[statement.control_category_id.id].append(statement)
+
+        rows = []
+        for category in categories:
+            items = grouped[category.id]
+            row = {'id': category.id, 'name': category.display_name, 'total': len(items)}
+            for metric in metrics:
+                row[metric] = round(sum(item[metric] for item in items) / len(items), 2) if items else None
+            rows.append(row)
+        return {'available': True, 'options': options, 'rows': rows}
+
+    @api.model
     def get_executive_risk_dashboard(self, classification_id=False, assessment_type=False, company_risk_id=False):
         company_risks = self.env['company.risk']
         classifications = self.env['risk.classification']

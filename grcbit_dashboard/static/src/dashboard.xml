@@ -105,18 +105,62 @@
                   <div t-else="" class="o_grc_compliance_gauge o_grc_compliance_gauge_empty">
                     <span class="o_grc_compliance_gauge_value">Not assessed</span>
                   </div>
-                  <small><t t-esc="row.covered"/> / <t t-esc="row.total"/> requirements linked to controls</small>
+                  <small><t t-esc="row.covered"/> / <t t-esc="row.total"/> requirements linked to approved controls</small>
                 </article>
               </t>
             </div>
           </div>
         </t>
-        <p>Active requirements are scored using the highest status of their linked active controls: Draft 25%, Designed 50%, Implemented 75%, Approved 100%. Unlinked requirements score 0%.</p>
+        <p>Active requirements linked to at least one active, approved control score 100%. All other requirements score 0%.</p>
         <p>The percentage is the average across all active requirements under active objectives.</p>
         <p t-if="state.complianceLoading" role="status">Loading compliance...</p>
         <div t-if="state.complianceError" role="alert">
           <p>Unable to load the compliance dashboard.</p>
           <button class="btn btn-primary" t-on-click="loadCompliance">Retry</button>
+        </div>
+      </section>
+      <section t-if="state.ismsLoading || state.ismsError || state.ismsData?.available" class="mt-5 o_grc_isms"
+               t-att-aria-busy="state.ismsLoading ? 'true' : 'false'">
+        <h2 class="h4">ISMS ISO27002 Controls</h2>
+        <t t-if="state.ismsData?.available">
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <label>Control category
+              <select class="form-select" name="category" t-att-value="state.ismsFilters.category" t-on-change="onIsmsFilterChange">
+                <option value="">All</option>
+                <t t-foreach="state.ismsData.options" t-as="option" t-key="option.id">
+                  <option t-att-value="option.id" t-esc="option.name"/>
+                </t>
+              </select>
+            </label>
+          </div>
+          <p t-if="!state.ismsData.rows.length">No active control categories are available.</p>
+          <div t-foreach="state.ismsData.rows" t-as="row" t-key="row.id" class="mb-4 o_grc_isms_category">
+            <h3 class="h5" t-esc="row.name"/>
+            <p><t t-esc="row.total"/> applicable statements</p>
+            <div class="o_grc_compliance_chart">
+              <t t-foreach="ismsMetrics" t-as="metric" t-key="metric.key">
+                <article class="o_grc_compliance_card">
+                  <strong t-esc="metric.label"/>
+                  <div t-if="row[metric.key] !== null" class="o_grc_compliance_gauge" role="progressbar"
+                       t-att-aria-label="row.name + ': ' + metric.label" aria-valuemin="0" aria-valuemax="100"
+                       t-att-aria-valuenow="row[metric.key]"
+                       t-att-style="'--o-grc-compliance-color: ' + complianceColor(row[metric.key]) + '; --o-grc-compliance-value: ' + row[metric.key] + '%'">
+                    <span class="o_grc_compliance_gauge_value"><t t-esc="row[metric.key]"/>%</span>
+                  </div>
+                  <div t-else="" class="o_grc_compliance_gauge o_grc_compliance_gauge_empty">
+                    <span class="o_grc_compliance_gauge_value">Not assessed</span>
+                  </div>
+                </article>
+              </t>
+            </div>
+          </div>
+        </t>
+        <p>Each gauge averages the corresponding statement percentage for active, applicable statements whose ISO control and category are active. Categories without applicable statements are not assessed.</p>
+        <p>Coverage is 100% when an ISO control has an active, non-obsolete design; otherwise it is 0%. Status averages design workflow scores of 25%, 50%, 75% and 100%. Design and effectiveness average criterion levels 1 to 5 as 20% to 100%; missing criteria score 0%.</p>
+        <p t-if="state.ismsLoading" role="status">Loading ISMS controls...</p>
+        <div t-if="state.ismsError" role="alert">
+          <p>Unable to load the ISMS dashboard.</p>
+          <button class="btn btn-primary" t-on-click="loadIsms">Retry</button>
         </div>
       </section>
     </div>

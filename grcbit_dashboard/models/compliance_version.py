@@ -34,16 +34,14 @@ class ComplianceVersion(models.Model):
             totals[version] += 1
 
         scores = dict.fromkeys(requirement_versions, 0)
-        weights = {'design': 25, 'in_progress': 50, 'implemented': 75, 'approved': 100}
         controls = self.env['control.design'].with_context(active_test=False).search([
-            ('active', '=', True), ('compliance_control_ids', 'in', requirements.ids),
+            ('active', '=', True), ('state', '=', 'approved'),
+            ('compliance_control_ids', 'in', requirements.ids),
         ])
         for control in controls:
-            if control.state not in weights:
-                raise ValidationError(_("A control has an unsupported status for compliance scoring."))
             for requirement in control.compliance_control_ids:
                 if requirement.id in scores:
-                    scores[requirement.id] = max(scores[requirement.id], weights[control.state])
+                    scores[requirement.id] = 100
 
         weighted_totals = dict.fromkeys(totals, 0)
         covered = dict.fromkeys(totals, 0)
