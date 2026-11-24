@@ -31,6 +31,7 @@ class TestCatalogData(TransactionCase):
         for xmlid in (
             'menu_control_category', 'menu_control_type', 'menu_security_property',
             'menu_cybersecurity_concept', 'menu_opertaional_capability', 'menu_isms_issue_category',
+            'menu_security_domain',
         ):
             self.assertEqual(self.env.ref('grcbit_iso27001.' + xmlid).parent_id, group)
         issue_menu = self.env.ref('grcbit_iso27001.menu_isms_issue_category')
@@ -110,25 +111,73 @@ class TestCatalogData(TransactionCase):
         design = self.env['control.design']
         for field in fields:
             self.assertFalse(design._fields[field].required)
-        self.assertEqual(design._fields['iso_control_id'].comodel_name, 'control.category')
+        self.assertEqual(design._fields['iso_control_id'].comodel_name, 'iso.control')
         for lang, label in (
-            ('en_US', 'Control Category (ISO27001)'),
-            ('es_ES', 'Categoría de control (ISO27001)'),
-            ('es_MX', 'Categoría de control (ISO27001)'),
+            ('en_US', 'ISO Controls'),
+            ('es_ES', 'Controles ISO'),
+            ('es_MX', 'Controles ISO'),
         ):
             self.assertEqual(design.with_context(lang=lang).fields_get(['iso_control_id'])['iso_control_id']['string'], label)
         arch = etree.fromstring(self.env.ref('grcbit_iso27001.control_design_iso_control_form').arch_db)
         page = arch.xpath("//page[@name='control_attributes']")[0]
         self.assertEqual(set(page.xpath(".//field/@name")), set(fields))
+        iso_page = arch.xpath("//page[@name='iso_control']")[0]
+        self.assertTrue(iso_page.xpath(".//field[@name='iso_control_id']/list/button[@name='action_view_details']"))
+        iso_list = etree.fromstring(self.env.ref('grcbit_iso27001.iso_control_view').arch_db)
+        self.assertEqual(iso_list.xpath("//field[@name='control']/@optional"), ['hide'])
         employee = self.env['hr.employee'].create({'name': 'Control owner'})
-        category = self.env.ref('grcbit_iso27001.organizational_control')
+        control = self.env.ref('grcbit_iso27001.catalog_iso_control_001')
         record = design.create({
             'name': 'Control without attributes',
             'description': 'Description',
             'responsible_id': employee.id,
-            'iso_control_id': [(6, 0, category.ids)],
+            'iso_control_id': [(6, 0, control.ids)],
         })
-        self.assertEqual(record.iso_control_id, category)
+        self.assertEqual(record.iso_control_id, control)
+        self.assertEqual(control.action_view_details()['res_id'], control.id)
+
+    def test_statement_metrics_follow_iso_assignments(self):
+        iso = self.env.ref('grcbit_iso27001.catalog_iso_control_001')
+        other = self.env.ref('grcbit_iso27001.catalog_iso_control_002')
+        statements = self.env['statement.applicability']
+        first = statements.create({'name': iso.id, 'is_applicable': True})
+        second = statements.create({'name': other.id, 'is_applicable': True})
+        employee = self.env['hr.employee'].create({'name': 'ISO control owner'})
+        level2 = self.env.ref('grcbit_risk_management.control_design_criteria_2')
+        level4 = self.env.ref('grcbit_risk_management.control_design_criteria_4')
+        evaluation = self.env.ref('grcbit_risk_management.control_evaluation_criteria_5')
+        design = self.env['control.design'].create({
+            'name': 'ISO coverage test', 'description': 'Test', 'responsible_id': employee.id,
+            'iso_control_id': [(6, 0, iso.ids)], 'control_design_criteria_id': level2.id,
+        })
+        self.assertEqual((first.control_coverage_percentage, first.control_status, first.iso_control_design, first.iso_control_effectiveness), (100, 25, 40, 0))
+        self.assertEqual(second.control_coverage_percentage, 0)
+        another = self.env['control.design'].create({
+            'name': 'Second ISO coverage test', 'description': 'Test', 'responsible_id': employee.id,
+            'iso_control_id': [(6, 0, (iso | other).ids)],
+            'control_design_criteria_id': level4.id, 'control_evaluation_criteria_id': evaluation.id,
+        })
+        self.assertEqual((first.control_status, first.iso_control_design, first.iso_control_effectiveness), (25, 60, 50))
+        self.assertEqual(second.control_coverage_percentage, 100)
+        design.write({'state': 'in_progress'})
+        self.assertEqual(first.control_status, 37.5)
+        level2.level = 6
+        self.assertEqual(first.iso_control_design, 90)
+        another.active = False
+        self.assertEqual((first.control_status, first.iso_control_design, first.iso_control_effectiveness), (50, 100, 0))
+        self.assertEqual(second.control_coverage_percentage, 0)
+        first.is_applicable = False
+        self.assertEqual((first.control_coverage_percentage, first.control_status, first.iso_control_design), (0, 0, 0))
+        first.is_applicable = True
+        design.iso_control_id = [(5, 0, 0)]
+        self.assertEqual((first.control_coverage_percentage, first.control_status), (0, 0))
+        design.iso_control_id = [(4, iso.id)]
+        html, _ = self.env['ir.actions.report']._render_qweb_html(
+            'grcbit_iso27001.statement_applicability_print_template', [first.id],
+        )
+        self.assertIn(b'ISO coverage test', html)
+        design.unlink()
+        self.assertEqual(first.control_coverage_percentage, 0)
 
     def test_existing_catalog_columns_support_translations(self):
         tables = (

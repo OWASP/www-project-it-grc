@@ -100,6 +100,10 @@ class IsoControl(models.Model):
     other_information = fields.Html(string=_('Other Information'), translate=True)
     attachment = fields.Many2many('ir.attachment', string=_("Attachment"))
     active = fields.Boolean(default=True)
+    control_design_ids = fields.Many2many(
+        'control.design', 'control_design_iso_control_assignment_rel',
+        'iso_control_id', 'control_design_id', string='Control Designs',
+    )
     _name_uniq = models.Constraint(
         'UNIQUE (name)',
         _("The ISO control name already exists."),
@@ -132,6 +136,23 @@ class IsoControl(models.Model):
         for i in self:
             i.display_name = ' '.join(part for part in (i.id_iso_control, i.name) if part)
 
+    def _get_covering_designs(self):
+        self.ensure_one()
+        return self.with_context(active_test=False).control_design_ids.filtered(
+            lambda design: design.active and design.state != 'obsolete'
+        )
+
+    def action_view_details(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': self.env._("ISO Control"),
+            'res_model': self._name,
+            'res_id': self.id,
+            'views': [(self.env.ref('grcbit_iso27001.iso_control_form').id, 'form')],
+            'target': 'new',
+        }
+
 class StatementApplicability(models.Model):
     _name = 'statement.applicability'
     _inherit = ["mail.thread", "mail.activity.mixin"]
@@ -142,9 +163,10 @@ class StatementApplicability(models.Model):
     #is_admin = fields.Boolean(string="Admin", compute="get_is_admin")
     is_applicable = fields.Boolean(string=_('Is Applicable?'), required=True)
     reason_selection = fields.Text(string=_('Reason for Selection'), help="Reason for including or excluding any of the SoA controls in the ISMS.")
-    control_design_id = fields.Many2many('control.design',string=_('Control'), help="Related controls to ensure the protection of confidentiality, integrity and availability (CIA).")
-    control_status = fields.Integer(string=_('Control Status'), aggregator='avg', help="Related controls implementation status.", readonly=True)
-    control_real_status = fields.Integer(string=_('Real Status'), aggregator='avg', help="Real implementation status of controls.")
+    control_status = fields.Float(string='Control Status', compute='_compute_control_metrics', store=True, aggregator='avg', help="Average implementation status of covering control designs.")
+    control_coverage_percentage = fields.Float(string='Control Coverage', compute='_compute_control_metrics', store=True, aggregator='avg', help="100% when an applicable ISO control has a covering control design, otherwise 0%.")
+    iso_control_design = fields.Float(string='ISO Control Design', compute='_compute_control_metrics', store=True, aggregator='avg', help="Average design criterion of covering control designs, with levels 1-5 mapped to 20-100%.")
+    iso_control_effectiveness = fields.Float(string='ISO Control Effectiveness', compute='_compute_control_metrics', store=True, aggregator='avg', help="Average effectiveness criterion of covering control designs, with levels 1-5 mapped to 20-100%.")
     control_category_id = fields.Many2one('control.category', string=_("Control Category"), related="name.control_category_id", store=True)
 
     attachment = fields.Many2many('ir.attachment', string=_("Attachment"))
@@ -163,22 +185,27 @@ class StatementApplicability(models.Model):
         else:
             self.is_admin = False
     '''
-    @api.onchange('control_design_id','control_design_id.state')
-    def _status_control(self):
-        status = 0
-        for i in self.control_design_id:
-            if i.state == 'design':
-                status += 25
-            if i.state == 'in_progress':
-                status += 50
-            if i.state == 'implemented':
-                status += 75
-            if i.state == 'approved':
-                status += 100
-        if len(self.control_design_id) > 0:
-            self.sudo().control_status = status / len(self.control_design_id)
-        else:
-            self.sudo().control_status = 0
+    @api.depends(
+        'name', 'is_applicable', 'name.control_design_ids',
+        'name.control_design_ids.active', 'name.control_design_ids.state',
+        'name.control_design_ids.control_design_criteria_id.level',
+        'name.control_design_ids.control_evaluation_criteria_id.level',
+    )
+    def _compute_control_metrics(self):
+        state_scores = {'design': 25, 'in_progress': 50, 'implemented': 75, 'approved': 100}
+        for statement in self:
+            designs = statement.name._get_covering_designs() if statement.is_applicable and statement.name else self.env['control.design']
+            count = len(designs)
+            statement.control_coverage_percentage = 100 if count else 0
+            statement.control_status = sum(state_scores.get(design.state, 0) for design in designs) / count if count else 0
+            statement.iso_control_design = sum(
+                min(100, max(0, design.control_design_criteria_id.level * 20))
+                for design in designs
+            ) / count if count else 0
+            statement.iso_control_effectiveness = sum(
+                min(100, max(0, design.control_evaluation_criteria_id.level * 20))
+                for design in designs
+            ) / count if count else 0
 
     def get_iso_contol(self, category_id):
         iso_control = self.env['iso.control'].search([])
@@ -195,7 +222,7 @@ class StatementApplicability(models.Model):
         return len(data)
     
     def get_is_status_avg(self, category_id):
-        statement_applicability = self.env['statement.applicability'].search([])
+        statement_applicability = self.env['statement.applicability'].search([('is_applicable', '=', True)])
         data = []
         percentage = 0
         total = 0

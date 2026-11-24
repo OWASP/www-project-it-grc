@@ -69,8 +69,23 @@ msgstr "Atributos de control"
 
 #. module: grcbit_iso27001
 #: model:ir.model.fields,help:grcbit_iso27001.field_control_design__iso_control_id
-msgid "Related ISO 27001 control categories"
-msgstr "Categorías relacionadas de controles ISO 27001"
+msgid "Related ISO 27001 controls"
+msgstr "Controles ISO 27001 relacionados"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__control_coverage_percentage
+msgid "Control Coverage"
+msgstr "Cobertura de control"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__iso_control_design
+msgid "ISO Control Design"
+msgstr "Diseño del control ISO"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__iso_control_effectiveness
+msgid "ISO Control Effectiveness"
+msgstr "Eficacia del control ISO"
 
 #. module: grcbit_iso27001
 msgid "#Control_Type"
@@ -1383,6 +1398,7 @@ msgstr "Declaraciones Aplicabilidad"
 #. module: grcbit_iso27001
 #: model:ir.ui.menu,name:grcbit_iso27001.menu_iso_control
 #: model:ir.actions.act_window,name:grcbit_iso27001.iso_control_action
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_design__iso_control_id
 #: model_terms:ir.ui.view,arch_db:grcbit_iso27001.iso_control_view
 #: model_terms:ir.ui.view,arch_db:grcbit_iso27001.iso_control_form
 msgid "ISO Controls"
@@ -1537,11 +1553,6 @@ msgstr "Control"
 msgctxt "field-label-12"
 msgid "Control Category"
 msgstr "Categoría Control"
-
-#. module: grcbit_iso27001
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_design__iso_control_id
-msgid "Control Category (ISO27001)"
-msgstr "Categoría de control (ISO27001)"
 
 #. module: grcbit_iso27001
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__control_status

@@ -97,7 +97,7 @@
           <field name="cybersecurity_concept_id" widget="many2many_tags_open" options="{'color_field': 'color', 'no_create': True, 'no_create_edit': True}" optional="hide"/>
           <field name="operational_capability_id" widget="many2many_tags_open" options="{'color_field': 'color', 'no_create': True, 'no_create_edit': True}" optional="hide"/>
           <field name="security_domain_id" widget="many2many_tags_open" options="{'color_field': 'color', 'no_create': True, 'no_create_edit': True}" optional="hide"/>
-          <field options="{'no_create': True, 'no_create_edit': True}" name="iso_control_id" optional="True"/>
+          <field options="{'no_create': True, 'no_create_edit': True}" name="iso_control_id" widget="many2many_tags_open" optional="hide"/>
         </xpath>
       </field>
     </record>
@@ -118,10 +118,17 @@
       <field name="model">control.design</field>
       <field name="inherit_id" ref="grcbit_risk_management.control_design_form"/>
       <field name="arch" type="xml">
-        <xpath expr="//group[@name='control_classification']" position="inside">
-          <field name="iso_control_id" widget="many2many_tags_open" options="{'no_quick_create': True, 'no_create_edit': True, 'no_create': True}" readonly="not draft_control"/>
-        </xpath>
         <xpath expr="//notebook" position="inside">
+          <page name="iso_control" string="ISO Control">
+            <field name="iso_control_id" mode="list" readonly="not draft_control" options="{'no_create': True, 'no_create_edit': True}">
+              <list>
+                <field name="id_iso_control"/>
+                <field name="name"/>
+                <field name="control_category_id"/>
+                <button name="action_view_details" type="object" string="View Details" icon="fa-external-link"/>
+              </list>
+            </field>
+          </page>
           <page name="control_attributes" string="Control Attribute">
             <group>
               <field name="control_type_id" widget="many2many_tags_open" options="{'color_field': 'color', 'no_create': True, 'no_create_edit': True}" readonly="not draft_control"/>

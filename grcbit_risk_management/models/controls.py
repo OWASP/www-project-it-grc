@@ -312,31 +312,24 @@ class ControlDesing(models.Model):
         self.write({'state': 'design', 'active': True})
         self.design_date = ''
         self.implementation_date = ''
-        self._status_control(self.id)
 
     def action_design(self):
         self.state = 'in_progress'
         self.design_date = date.today()
-        self._status_control(self.id)
 
     def action_implemented(self):
         self.sudo().state = 'implemented'
         self.sudo().implementation_date = fields.Date.context_today(self)
-        self.sudo()._status_control(self.id)
 
     def action_approved(self):
         self.state = 'approved'
-        self._status_control(self.id)
 
     def action_rejected(self):
         self.state = 'in_progress'
         self.rejected_date = date.today()
-        self._status_control(self.id)
 
     def action_obsolete(self):
         self.write({'state': 'obsolete', 'active': False})
-        for control in self:
-            control._status_control(control.id)
 
     def write(self, vals):
         if 'next_review_date' in vals and any(record.state != 'implemented' for record in self):
@@ -361,21 +354,3 @@ class ControlDesing(models.Model):
         result = super().unlink()
         risk_factors._recompute_residual_risk()
         return result
-
-    def _status_control(self, statement):
-        if 'statement.applicability' not in self.env:
-            return
-        statement_record = self.env['statement.applicability'].search([('control_design_id','=',statement)]) 
-        for s in statement_record:
-            status = 0
-            for i in s.control_design_id:
-                state = self.env['control.design'].search([('id','=',i.id)]).state
-                if state == 'design':
-                    status += 25
-                if state == 'in_progress':
-                    status += 50
-                if state == 'implemented':
-                    status += 75
-                if state == 'approved':
-                    status += 100
-            s.sudo().write({'control_status': status / len(s.control_design_id) if s.control_design_id else 0})

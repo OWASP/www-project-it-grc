@@ -30,7 +30,8 @@
                 </div>
               </div>
               <br />
-              <t i-if="len(o.control_design_id) &#62; 0">
+              <t t-set="designs" t-value="o.name._get_covering_designs()"/>
+              <t t-if="designs">
                 <table  class="table table-bordered" style="font-size:12px;">
                   <thead>
                     <tr><th colspan="5">Control</th></tr>
@@ -43,7 +44,7 @@
                     </tr>
                   </thead>
                   <tbody>
-                    <t t-foreach="o.control_design_id" t-as="r"> 
+                    <t t-foreach="designs" t-as="r">
                       <tr>
                         <td width="20%"><span t-esc="r.control_id"/></td>
                         <td width="20%"><span t-esc="r.name"/></td>
