@@ -29,7 +29,7 @@ class DataClassification(models.Model):
     _description = 'Data Classification'
     
 
-    name = fields.Char(string=_('Data Classification'), required=True, help="Categorizing data based on its sensitivity, importance, and predefined criteria.", tracking=True, translate=True)
+    name = fields.Char(string=_('Classification'), required=True, help="Categorizing data based on its sensitivity, importance, and predefined criteria.", tracking=True, translate=True)
     description = fields.Text(string=_('Description'), required=True, help="Categorizing data based on its sensitivity, importance, and predefined criteria.", tracking=True, translate=True)
     color = fields.Integer(compute='_compute_color')
     active = fields.Boolean(default=True)

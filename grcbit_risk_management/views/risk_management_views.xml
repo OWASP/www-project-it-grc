@@ -94,6 +94,9 @@
               </group>
             </group>
 	    <notebook>
+        <page name="threat_model" string="Threat Model">
+          <field name="threat_model" nolabel="1"/>
+        </page>
 		    <page name='company_risk' string='Strategic Risk'>
 			    <field name='risk_factor_company_risk_ids' string='Company Risk'>
 				    <list>

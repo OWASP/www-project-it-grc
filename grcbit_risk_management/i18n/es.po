@@ -4847,3 +4847,9 @@ msgstr "Impacto"
 msgctxt "field-label-193"
 msgid "ISMS Objective"
 msgstr "Objetivo SGSI"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__threat_model
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_factor_form
+msgid "Threat Model"
+msgstr "Modelo de amenazas"

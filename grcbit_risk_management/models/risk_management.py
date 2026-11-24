@@ -168,6 +168,7 @@ class RiskFactor(models.Model):
     company_risk_ids = fields.Many2many('company.risk', string=_("Company Risk"), tracking=True)
     # cause = fields.Text(string=_('Cause'), required=True)
     consequence = fields.Text(string=_('Consequence'), required=True, help="Effect (change or non-change), usually associated with an event or condition or with the system and usually allowed, facilitated, caused, prevented, changed, or contributed to by the event, condition, or system.")
+    threat_model = fields.Html(string='Threat Model')
     impact_level_id = fields.Many2one('impact.level', string=_('Impact Level'), required=True, tracking=True, help="Classification system that categorizes the potential impact of a security breach on the confidentiality, integrity, or availability of information.")
     probability_level_id = fields.Many2one('probability.level', string=_('Probability Level'), required=True, tracking=True, help="Likelihood that a threat will be able to exploit a vulnerability in a given period of time.")
     responsible = fields.Many2one('hr.employee', string=_('Risk Owner'), required=True, tracking=True)

@@ -17,11 +17,6 @@ msgid "Threat catalog entries require an IT system, process, vendor, AI system, 
 msgstr "Las amenazas requieren evaluación de sistema TI, proceso, proveedor, sistema IA o ubicación física."
 
 #. module: grcbit_threat_model
-#: model_terms:ir.ui.view,arch_db:grcbit_threat_model.threat_risk_factor_formview_inh
-msgid "Threat Model"
-msgstr "Modelo de amenazas"
-
-#. module: grcbit_threat_model
 #: model_terms:ir.ui.view,arch_db:grcbit_threat_model.threat_catalog_views
 msgid "Threat Model Catalog"
 msgstr "Catálogo de modelos de amenazas"

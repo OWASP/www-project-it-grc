@@ -3,6 +3,7 @@ from odoo.exceptions import ValidationError
 from odoo.tests import TransactionCase
 from odoo.tools import file_open
 from odoo.tools.translate import PoFileReader
+from lxml import etree
 
 
 CATALOG_MODELS = (
@@ -154,8 +155,20 @@ class TestThreatModel(TransactionCase):
             rows = list(PoFileReader(source))
         self.assertTrue(any(
             row["type"] == "model_terms"
-            and row["imd_name"] == "threat_risk_factor_formview_inh"
-            and row["src"] == "Threat Model"
-            and row["value"] == "Modelo de amenazas"
+            and row["src"] == "Threat Model Catalog"
+            and row["value"] == "Catálogo de modelos de amenazas"
             for row in rows
         ))
+
+    def test_threat_model_tab_contains_editor_and_catalog(self):
+        view = self.env["risk.factor"].get_view(
+            self.env.ref("grcbit_risk_management.risk_factor_form").id, "form"
+        )
+        arch = etree.fromstring(view["arch"])
+        pages = arch.xpath("//page[@name='threat_model']")
+        self.assertEqual(len(pages), 1)
+        self.assertFalse(pages[0].get("invisible"))
+        self.assertEqual(len(pages[0].xpath("./field[@name='threat_model']")), 1)
+        groups = pages[0].xpath("./group[field[@name='threat_event_ids'] and field[@name='threat_scenario_ids']]")
+        self.assertEqual(len(groups), 1)
+        self.assertIn("risk_assessment_type not in", groups[0].get("invisible"))

@@ -6,6 +6,46 @@ from odoo.tests import TransactionCase
 
 
 class TestRiskViews(TransactionCase):
+    def test_threat_model_editor_and_control_text(self):
+        risk = self.env['risk.factor'].create({
+            'name': 'Threat model test',
+            'consequence': 'Consequence',
+            'impact_level_id': self.env.ref('grcbit_risk_management.impact_level_1').id,
+            'probability_level_id': self.env.ref('grcbit_risk_management.probability_level_1').id,
+            'responsible': self.env['hr.employee'].create({'name': 'Risk owner'}).id,
+            'quantification': 1,
+            'threat_model': '<p>Threat <strong>scenario</strong></p>',
+        })
+        risk.invalidate_recordset(['threat_model'])
+        self.assertIn('<strong>scenario</strong>', risk.threat_model)
+        view = self.env['risk.factor'].get_view(
+            self.env.ref('grcbit_risk_management.risk_factor_form').id, 'form'
+        )
+        arch = etree.fromstring(view['arch'])
+        self.assertEqual(len(arch.xpath("//page[@name='threat_model']/field[@name='threat_model']")), 1)
+        control = self.env['control.design'].create({
+            'name': 'Text control test',
+            'description': 'Purpose',
+            'responsible_id': risk.responsible.id,
+            'control': 'First line\n' + 'Long control description ' * 30,
+        })
+        control.invalidate_recordset(['control'])
+        self.assertEqual(control.control, 'First line\n' + 'Long control description ' * 30)
+        self.assertEqual(control._fields['control'].type, 'text')
+
+    def test_threat_model_spanish_label(self):
+        for lang in ('es_ES', 'es_MX'):
+            self.env['res.lang']._activate_lang(lang)
+        self.env['ir.module.module']._get('grcbit_risk_management')._update_translations(
+            ['es_ES', 'es_MX'], overwrite=True,
+        )
+        for lang in ('es_ES', 'es_MX'):
+            field = self.env['risk.factor'].with_context(lang=lang).fields_get(['threat_model'])
+            self.assertEqual(field['threat_model']['string'], 'Modelo de amenazas')
+            view = self.env.ref('grcbit_risk_management.risk_factor_form').with_context(lang=lang)
+            page = etree.fromstring(view.arch_db.encode()).xpath("//page[@name='threat_model']")[0]
+            self.assertEqual(page.get('string'), 'Modelo de amenazas')
+
     def test_cve_views_show_it_inventory(self):
         for view_id in ('cve_view', 'cve_form'):
             arch = etree.fromstring(self.env.ref(f'grcbit_risk_management.{view_id}').arch_db.encode())

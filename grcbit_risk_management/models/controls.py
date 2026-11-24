@@ -173,7 +173,7 @@ class ControlDesing(models.Model):
     control_line_ids = fields.One2many('control.line', 'control_design_id', string='Control Guide')
     estimated_date = fields.Date(string='Estimated Implementation Date', help="Implementation control estimated date.")
     description = fields.Text(string='Purpose', required=True, help="What the control is. Why the control should be implemented. How the control should be implemented.")
-    control = fields.Char(string="Control", help="What the control is")
+    control = fields.Text(string="Control", help="What the control is")
     evidence_guide = fields.Text(string='Evidence Guide')
     responsible_id = fields.Many2one('hr.employee', string='Responsible', required=True, tracking=True)
     is_key_control = fields.Boolean(string='Key Control', tracking=True)

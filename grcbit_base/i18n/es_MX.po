@@ -4351,11 +4351,15 @@ msgid "Created on"
 msgstr "Fecha Creación"
 
 #. module: grcbit_base
-#: model:ir.model.fields,field_description:grcbit_base.field_data_classification__name
 #: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__data_classification_id
 msgctxt "field-label-16"
 msgid "Data Classification"
 msgstr "Clasificación Dato"
+
+#. module: grcbit_base
+#: model:ir.model.fields,field_description:grcbit_base.field_data_classification__name
+msgid "Classification"
+msgstr "Clasificación"
 
 #. module: grcbit_base
 #: model:ir.model.fields,field_description:grcbit_base.field_data_inventory_business_process__data_inventory_id

@@ -7,6 +7,16 @@ from odoo.tests import TransactionCase
 
 
 class TestMenuTitles(TransactionCase):
+    def test_classification_field_label(self):
+        for lang in ('es_ES', 'es_MX'):
+            self.env['res.lang']._activate_lang(lang)
+        self.env['ir.module.module']._get('grcbit_base')._update_translations(
+            ['es_ES', 'es_MX'], overwrite=True,
+        )
+        for lang, expected in (('en_US', 'Classification'), ('es_ES', 'Clasificación'), ('es_MX', 'Clasificación')):
+            label = self.env['data.classification'].with_context(lang=lang).fields_get(['name'])['name']['string']
+            self.assertEqual(label, expected)
+
     def test_asset_menu_titles_match_actions_and_views(self):
         cases = (
             ('menu_data_classification', 'data_classification_action',
