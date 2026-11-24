@@ -165,6 +165,10 @@ class TestRiskViews(TransactionCase):
                     self.assertTrue(options.get('no_create'))
                     self.assertTrue(options.get('no_create_edit'))
 
+    def test_control_design_risk_factors_are_limited_to_approved(self):
+        field = self.env['control.design']._fields['risk_factor_id']
+        self.assertEqual(field.domain, [('state', '=', 'approved')])
+
     def test_profile_tab_and_menu_titles_in_spanish(self):
         labels = {
             'issues': ('Factors', 'Factores'),

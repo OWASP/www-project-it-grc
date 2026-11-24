@@ -190,7 +190,13 @@ class ControlDesing(models.Model):
         copy=False, 
         default='New'
     )
-    risk_factor_id = fields.Many2many('risk.factor', string='Risk Factor', tracking=True, help="Collective name for circumstances affecting the likelihood or impact of a security risk.")
+    risk_factor_id = fields.Many2many(
+        'risk.factor',
+        string='Risk Factor',
+        tracking=True,
+        domain=[('state', '=', 'approved')],
+        help="Collective name for circumstances affecting the likelihood or impact of a security risk.",
+    )
     display_name = fields.Char(string='Control', compute='_compute_display_name')
     name = fields.Char(string='Control Title', required=True, help="Short name of the control")
     control_line_ids = fields.One2many('control.line', 'control_design_id', string='Control Guide')
