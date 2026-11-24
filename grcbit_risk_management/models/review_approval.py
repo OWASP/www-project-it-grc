@@ -17,7 +17,8 @@ class ReviewApprovalMixin(models.AbstractModel):
 
     def _transition_values(self, state):
         if state not in (self._review_state(), 'approved', 'obsolete'):
-            return {'approved_by_id': False, 'approved_date': False} if state == 'draft' else {}
+            initial_state = 'draft' if self._name == 'risk.factor' else 'design'
+            return {'approved_by_id': False, 'approved_date': False} if state == initial_state else {}
         employee = self.env.user.employee_id
         if not employee:
             raise UserError(self.env._("Your user must have an employee linked to the current company to change this status."))

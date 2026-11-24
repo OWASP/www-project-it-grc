@@ -150,13 +150,13 @@ class ControlDesing(models.Model):
     _rec_name = 'display_name'
 
     state = fields.Selection([
-        ('draft','Draft'),                             #25 %
-        ('designed','Designed'),                       #50 %
+        ('design','Design'),                           #25 %
+        ('in_progress','In Progress'),                 #50 %
         ('implemented','Implemented'),                 #75 %
         ('approved','Approved'),                       #100%
         ('obsolete','Obsolete')],
         string='Status', 
-        default='draft', 
+        default='design',
         readonly=True, 
         copy=False,
         tracking=True,
@@ -205,16 +205,44 @@ class ControlDesing(models.Model):
     implemented_comment = fields.Text(string="Implemented Comment")
     approved_comment = fields.Text(string="Approved Comment")
 
+    @api.model
+    def _get_view(self, view_id=None, view_type='form', **options):
+        arch, view = super()._get_view(view_id=view_id, view_type=view_type, **options)
+        if view_type in ('form', 'list'):
+            if not arch.xpath(".//field[@name='state' and not(ancestor::field)]"):
+                from lxml import etree
+                arch.insert(0, etree.Element('field', name='state', **{
+                    'invisible' if view_type == 'form' else 'column_invisible': '1',
+                }))
+            for field in arch.xpath(".//field[not(ancestor::field)]"):
+                name = field.get('name')
+                if name == 'state':
+                    continue
+                if name in ('estimated_date', 'control_evidence_ids'):
+                    condition = "state != 'in_progress'"
+                elif name == 'control_evaluation_criteria_id':
+                    condition = "state != 'implemented'"
+                else:
+                    condition = "state != 'design'"
+                readonly = field.get('readonly')
+                field.set('readonly', f"({readonly}) or {condition}" if readonly else condition)
+        return arch, view
+
     @api.depends('state')
+    @api.depends_context('uid')
     def edit_now(self):
+        manager = (
+            self.env.user.has_group('grcbit_base.group_grc_admin')
+            or self.env.user.has_group('grcbit_base.group_grc_consultant')
+        )
         for rec in self:
             is_approval = self.env.user.has_group('grcbit_risk_management.group_control_approval')
-            if  is_approval == True and rec.state == 'implemented':
+            if (manager or is_approval) and rec.state == 'implemented':
                 rec.can_write = True
             else:
                 rec.can_write = False
             is_draft = self.env.user.has_group('grcbit_risk_management.group_control_draft')
-            if is_draft == True and rec.state == 'draft':
+            if (manager or is_draft) and rec.state == 'design':
                 rec.draft_control = True
             else:
                 rec.draft_control = False
@@ -222,7 +250,13 @@ class ControlDesing(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        defaults = self.default_get(['state', 'control_design_criteria_id', 'control_evaluation_criteria_id'])
         for vals in vals_list:
+            state = vals.get('state', defaults.get('state', 'design'))
+            if state == 'in_progress' and not vals.get('control_design_criteria_id', defaults.get('control_design_criteria_id')):
+                raise ValidationError(self.env._("Design evaluation is required to start implementation."))
+            if state == 'approved' and not vals.get('control_evaluation_criteria_id', defaults.get('control_evaluation_criteria_id')):
+                raise ValidationError(self.env._("Effectiveness evaluation is required for approval."))
             vals['control_id'] = self.env['ir.sequence'].next_by_code('control.id.sequence')
         controls = super().create(vals_list)
         controls.mapped('risk_factor_id')._recompute_residual_risk()
@@ -237,18 +271,20 @@ class ControlDesing(models.Model):
         values = super()._transition_values(state)
         if state == 'approved':
             values['approve_date'] = values['approved_date']
-        elif state == 'draft':
+        elif state == 'design' and self:
             values['approve_date'] = False
+            values['control_design_criteria_id'] = False
+            values['control_evaluation_criteria_id'] = False
         return values
 
     def action_draft(self):
-        self.write({'state': 'draft', 'active': True})
+        self.write({'state': 'design', 'active': True})
         self.design_date = ''
         self.implementation_date = ''
         self._status_control(self.id)
 
     def action_design(self):
-        self.state = 'designed'
+        self.state = 'in_progress'
         self.design_date = date.today()
         self._status_control(self.id)
 
@@ -258,18 +294,13 @@ class ControlDesing(models.Model):
         self.sudo()._status_control(self.id)
 
     def action_approved(self):
-        if not self.control_design_criteria_id:
-            raise ValidationError("You should evaluate Design Criteria")
-        else:
-            if not self.control_evaluation_criteria_id:
-                raise ValidationError("You should evaluate Implementation Criteria")
-            else:
-                self.state = 'approved'
-                self._status_control(self.id)
+        self.state = 'approved'
+        self._status_control(self.id)
 
     def action_rejected(self):
-        self.state = 'designed'
+        self.state = 'in_progress'
         self.rejected_date = date.today()
+        self._status_control(self.id)
 
     def action_obsolete(self):
         self.write({'state': 'obsolete', 'active': False})
@@ -277,6 +308,15 @@ class ControlDesing(models.Model):
             control._status_control(control.id)
 
     def write(self, vals):
+        state = vals.get('state')
+        if state == 'in_progress':
+            for record in self.filtered(lambda item: item.state == 'design'):
+                if not vals.get('control_design_criteria_id', record.control_design_criteria_id.id):
+                    raise ValidationError(self.env._("Design evaluation is required to start implementation."))
+        if state == 'approved':
+            for record in self.filtered(lambda item: item.state != 'approved'):
+                if not vals.get('control_evaluation_criteria_id', record.control_evaluation_criteria_id.id):
+                    raise ValidationError(self.env._("Effectiveness evaluation is required for approval."))
         risk_factors = self.mapped('risk_factor_id')
         result = super().write(vals)
         if {'active', 'state', 'control_evaluation_criteria_id', 'risk_factor_id'} & vals.keys():
@@ -297,9 +337,9 @@ class ControlDesing(models.Model):
             status = 0
             for i in s.control_design_id:
                 state = self.env['control.design'].search([('id','=',i.id)]).state
-                if state == 'draft':
+                if state == 'design':
                     status += 25
-                if state == 'designed':
+                if state == 'in_progress':
                     status += 50
                 if state == 'implemented':
                     status += 75

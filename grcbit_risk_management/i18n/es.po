@@ -181,6 +181,7 @@ msgstr ""
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__control_design__state__approved
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.control_design_form
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor__state__approved
 msgid "Approved"
 msgstr "Aprobado"
@@ -446,6 +447,12 @@ msgid "Design"
 msgstr "Diseñar"
 
 #. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__control_design__state__design
+msgctxt "control-design-state"
+msgid "Design"
+msgstr "Diseño"
+
+#. module: grcbit_risk_management
 #: model:ir.actions.act_window,name:grcbit_risk_management.control_design_criteria_action
 #: model:ir.model,name:grcbit_risk_management.model_control_design_criteria
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_control_design_criteria
@@ -462,7 +469,6 @@ msgid "Design Evaluation"
 msgstr "Evaluación Diseño"
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__control_design__state__designed
 msgid "Designed"
 msgstr "Diseñado"
 
@@ -505,7 +511,6 @@ msgid "Disruption duration time unit."
 msgstr "Unidad de tiempo de la duración de la interrupción."
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__control_design__state__draft
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor__state__draft
 #: model:res.groups,name:grcbit_risk_management.group_control_draft
 #: model:res.groups.privilege,name:grcbit_risk_management.privilege_control_draft
@@ -2449,6 +2454,7 @@ msgstr "Obsoleto"
 
 #. module: grcbit_risk_management
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_factor_form
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.control_design_form
 msgid "Submit for Review"
 msgstr "Enviar a revisión"
 
@@ -4899,3 +4905,28 @@ msgstr "La información de revisión y aprobación se establece mediante las tra
 #: code:addons/grcbit_risk_management/models/review_approval.py:0
 msgid "The next review date cannot be changed in an approved or obsolete record."
 msgstr "La próxima fecha de revisión no puede modificarse en un registro aprobado u obsoleto."
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__control_design__state__in_progress
+msgid "In Progress"
+msgstr "En curso"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.control_design_form
+msgid "Start Implementation"
+msgstr "Iniciar implementación"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.control_design_form
+msgid "Return to Design"
+msgstr "Volver a diseño"
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/controls.py:0
+msgid "Design evaluation is required to start implementation."
+msgstr "Se requiere evaluar el diseño para iniciar la implementación."
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/controls.py:0
+msgid "Effectiveness evaluation is required for approval."
+msgstr "Se requiere evaluar la eficacia para aprobar."

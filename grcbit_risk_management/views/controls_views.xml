@@ -18,7 +18,7 @@
           <field name="name" />
           <field name="control"/>
           <field name="description" optional="hide"/>
-          <field name="estimated_date" invisible="state not in ('draft', 'designed', 'implemented')" />
+          <field name="estimated_date" />
           <field name="control_design_criteria_id" optional="True" />
           <field name="control_evaluation_criteria_id" optional="True" />
           <field name="risk_factor_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}" />
@@ -53,11 +53,11 @@
         <form string="Control Designs">
         <header>
               <field name="state" widget="statusbar"/>
-              <button name="action_draft" string="SET TO DRAFT" type="object" class="btn-primary" groups="grcbit_base.group_grc_admin,grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_draft"/>
-              <button name="action_design" string="CONFIRM" type="object" invisible="state not in ('draft',)" class="btn-success" groups="grcbit_base.group_grc_admin, grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_draft"/>
-              <button name="action_implemented" string="CONFIRM" type="object" invisible="state not in ('designed',)" class="btn-success" groups="grcbit_base.group_grc_admin, grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_draft"/>
-              <button name="action_approved" string="CONFIRM" type="object" invisible="state not in ('implemented',)" class="btn-success" groups="grcbit_base.group_grc_admin, grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_approval"/>
-              <button name="action_rejected" string="REJECT" type="object" invisible="state not in ('implemented',)" class="btn-success" groups="grcbit_base.group_grc_admin, grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_approval"/>
+              <button name="action_draft" string="Return to Design" type="object" invisible="state == 'design'" class="btn-primary" groups="grcbit_base.group_grc_admin,grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_draft"/>
+              <button name="action_design" string="Start Implementation" type="object" invisible="state != 'design'" class="btn-success" groups="grcbit_base.group_grc_admin, grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_draft"/>
+              <button name="action_implemented" string="Submit for Review" type="object" invisible="state != 'in_progress'" class="btn-success" groups="grcbit_base.group_grc_admin, grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_draft"/>
+              <button name="action_approved" string="Approved" type="object" invisible="state != 'implemented'" class="btn-success" groups="grcbit_base.group_grc_admin, grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_approval"/>
+              <button name="action_rejected" string="REJECT" type="object" invisible="state != 'implemented'" class="btn-danger" groups="grcbit_base.group_grc_admin, grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_approval"/>
               <button name="action_obsolete" string="Mark Obsolete" type="object" invisible="state == 'obsolete'" groups="grcbit_base.group_grc_admin,grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_approval"/>
   		      </header>
 		      <sheet>
@@ -67,7 +67,7 @@
                 <field name="risk_factor_id" widget="many2many_tags_open" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}" readonly="not draft_control"/>
                 <field name="name" readonly="not draft_control" />
                 <field name="control" readonly="not draft_control" />
-	              <field name="estimated_date" readonly="state not in ('designed',)"/>
+	              <field name="estimated_date" readonly="state != 'in_progress'"/>
                 <field name="responsible_id" widget="many2one_avatar_user" readonly="not draft_control" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}"/>
               </group>
               <group name="control_classification"/>
@@ -113,7 +113,7 @@
                 </field>
               </page>
               <page string="Control Evidence" name="control_evidence_page">
-                <field name="control_evidence_ids" mode="list" readonly="state != 'designed'" >
+                <field name="control_evidence_ids" mode="list" readonly="state != 'in_progress'" >
                   <form>
                     <group>
                       <field name="active" invisible="1" />
@@ -135,7 +135,7 @@
               <page string="Control Evaluation" name="control_evaluation_page">
                 <group>
                     <field name="can_write" invisible="1"/>
-                    <field name="control_design_criteria_id" readonly="not can_write"/>
+                    <field name="control_design_criteria_id" readonly="not draft_control"/>
                     <field name="control_evaluation_criteria_id" readonly="not can_write"/>
 		    <!--
                     <field name="design_date" readonly="1" force_save="1" />

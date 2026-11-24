@@ -54,10 +54,10 @@
                           </t>
                         </td>
                         <td width="20%">
-                          <t t-if="r.state == 'draft'">
+                          <t t-if="r.state == 'design'">
                             <span style="text-align:center;">25%</span>
                           </t>
-                          <t t-if="r.state == 'designed'">
+                          <t t-if="r.state == 'in_progress'">
                             <span style="text-align:center;">50%</span>
                           </t>
                           <t t-if="r.state == 'implemented'">

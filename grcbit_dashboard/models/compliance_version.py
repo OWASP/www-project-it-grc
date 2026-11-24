@@ -34,7 +34,7 @@ class ComplianceVersion(models.Model):
             totals[version] += 1
 
         scores = dict.fromkeys(requirement_versions, 0)
-        weights = {'draft': 25, 'designed': 50, 'implemented': 75, 'approved': 100}
+        weights = {'design': 25, 'in_progress': 50, 'implemented': 75, 'approved': 100}
         controls = self.env['control.design'].with_context(active_test=False).search([
             ('active', '=', True), ('compliance_control_ids', 'in', requirements.ids),
         ])

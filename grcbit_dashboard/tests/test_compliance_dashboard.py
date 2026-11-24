@@ -39,6 +39,8 @@ class TestComplianceDashboard(TransactionCase):
         values = {
             'description': 'Dashboard control',
             'responsible_id': employee.id,
+            'control_design_criteria_id': cls.env.ref('grcbit_risk_management.control_design_criteria_1').id,
+            'control_evaluation_criteria_id': cls.env.ref('grcbit_risk_management.control_evaluation_criteria_1').id,
             **{
                 field: [Command.link(cls.env[model].create({
                     'name': 'Dashboard compliance test', 'description': 'Test',
@@ -50,7 +52,7 @@ class TestComplianceDashboard(TransactionCase):
             dict(values, name=f'Dashboard control {state}', state=state,
                  compliance_control_ids=[Command.link(requirement.id)])
             for state, requirement in zip(
-                ('draft', 'designed', 'implemented', 'approved'), cls.requirements
+                ('design', 'in_progress', 'implemented', 'approved'), cls.requirements
             )
         ])
 

@@ -913,12 +913,16 @@ msgstr "Control"
 #. module: grcbit_iso27001
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__display_name
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_control_category__name
-#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_design__iso_control_id
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_iso_control__control_category_id
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__control_category_id
 msgctxt "field-label-12"
 msgid "Control Category"
 msgstr "Categoría Control"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_control_design__iso_control_id
+msgid "Control Category (ISO27001)"
+msgstr "Categoría de control (ISO27001)"
 
 #. module: grcbit_iso27001
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_statement_applicability__control_status

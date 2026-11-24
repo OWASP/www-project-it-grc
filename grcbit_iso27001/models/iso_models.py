@@ -148,9 +148,9 @@ class StatementApplicability(models.Model):
     def _status_control(self):
         status = 0
         for i in self.control_design_id:
-            if i.state == 'draft':
+            if i.state == 'design':
                 status += 25
-            if i.state == 'designed':
+            if i.state == 'in_progress':
                 status += 50
             if i.state == 'implemented':
                 status += 75

@@ -32,6 +32,8 @@ class TestReviewApproval(TransactionCase):
         }
         cls.control_values = {
             'name': 'Workflow control', 'description': 'Purpose', 'responsible_id': cls.owner.id,
+            'control_design_criteria_id': cls.env.ref('grcbit_risk_management.control_design_criteria_1').id,
+            'control_evaluation_criteria_id': cls.env.ref('grcbit_risk_management.control_evaluation_criteria_1').id,
         }
 
     def test_workflows_and_readonly_fields(self):
@@ -46,7 +48,8 @@ class TestReviewApproval(TransactionCase):
                 if model == 'control.design':
                     record.action_design()
                     with Form(record, view='grcbit_risk_management.control_design_form') as form:
-                        form.next_review_date = today + timedelta(days=11)
+                        with self.assertRaises(AssertionError):
+                            form.next_review_date = today + timedelta(days=11)
                 record.write({'state': review_state})
                 self.assertEqual(record.review_by_ids, self.employee)
                 self.assertEqual(record.review_date, today)
@@ -100,11 +103,11 @@ class TestReviewApproval(TransactionCase):
                 self.assertEqual(records[0].review_by_ids, first)
                 self.assertEqual(records[0].review_date, first_review_date)
                 self.assertEqual(records[1].sudo().review_by_ids, self.employee)
-                records.write({'state': 'draft'})
+                records.write({'state': 'draft' if model == 'risk.factor' else 'design'})
                 records.with_user(self.user).write({'state': review_state})
                 self.assertEqual(set(records[0].review_by_ids.ids), set((first | self.employee).ids))
                 records.action_obsolete()
-                records.write({'state': 'draft', 'active': True})
+                records.write({'state': 'draft' if model == 'risk.factor' else 'design', 'active': True})
                 records.with_user(self.user).action_obsolete()
                 for record in records:
                     self.assertEqual(set(record.obsoleted_by_ids.ids), set((first | self.employee).ids))
@@ -123,7 +126,7 @@ class TestReviewApproval(TransactionCase):
                 for state in (review_state, 'approved', 'obsolete'):
                     with self.assertRaises(UserError), self.env.cr.savepoint():
                         record.write({'state': state})
-                    self.assertEqual(record.state, 'draft')
+                    self.assertEqual(record.state, 'draft' if model == 'risk.factor' else 'design')
                 created = self.env[model].with_user(self.user).create({**values, 'state': 'approved'})
                 self.assertEqual(created.approved_by_id, self.employee)
                 self.assertTrue(created.approved_date)

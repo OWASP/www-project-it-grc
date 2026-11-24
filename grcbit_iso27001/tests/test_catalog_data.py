@@ -45,6 +45,12 @@ class TestCatalogData(TransactionCase):
         for field in fields:
             self.assertFalse(design._fields[field].required)
         self.assertEqual(design._fields['iso_control_id'].comodel_name, 'control.category')
+        for lang, label in (
+            ('en_US', 'Control Category (ISO27001)'),
+            ('es_ES', 'Categoría de control (ISO27001)'),
+            ('es_MX', 'Categoría de control (ISO27001)'),
+        ):
+            self.assertEqual(design.with_context(lang=lang).fields_get(['iso_control_id'])['iso_control_id']['string'], label)
         arch = etree.fromstring(self.env.ref('grcbit_iso27001.control_design_iso_control_form').arch_db)
         page = arch.xpath("//page[@name='control_attributes']")[0]
         self.assertEqual(set(page.xpath(".//field/@name")), set(fields))

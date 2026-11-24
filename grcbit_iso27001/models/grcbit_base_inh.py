@@ -61,6 +61,6 @@ class ControlDesignIso(models.Model):
         'control_design_control_category_rel',
         'control_design_id',
         'control_category_id',
-        string='Control Category',
+        string='Control Category (ISO27001)',
         help="Related ISO 27001 control categories",
     )

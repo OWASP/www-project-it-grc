@@ -101,9 +101,9 @@ class TestControlEffectiveness(TransactionCase):
             lambda item: item.level == 2
         ).id})
         self.assertEqual(risk.residual_risk, 'Critical')
-        controls[0].write({'state': 'designed'})
+        controls[0].write({'state': 'in_progress'})
         self.assertEqual(risk.residual_risk, 'Critical')
-        controls[1].write({'state': 'designed'})
+        controls[1].write({'state': 'in_progress'})
         self.assertEqual(risk.residual_risk, 'Moderate')
         risk.write({
             'impact_level_id': self.env.ref('grcbit_risk_management.impact_level_4').id,
