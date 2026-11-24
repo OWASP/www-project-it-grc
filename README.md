@@ -34,6 +34,17 @@ level are shown separately rather than treated as low risk. The dashboard uses
 the current user's access rights and reads the existing risk calculations.
 The risk filters are below the heat map so the matrix stays visible on shorter screens.
 
+## ISO control coverage
+
+Assign individual ISO controls to a control design in its ISO Control tab.
+Existing category and statement-to-design links are not converted on upgrade;
+assign the ISO controls manually. For each applicable statement, coverage is
+100% when at least one active, non-obsolete design covers its ISO control and
+0% otherwise. Control status averages the covering designs' workflow scores
+(25%, 50%, 75%, 100%); design and effectiveness average their criterion levels
+(1-5 mapped to 20-100%). A missing criterion contributes 0%. Non-applicable
+statements and statements without covering designs score 0%.
+
 ## **Asset Management**
 
 The Risk Register button on a business process, IT inventory item or vendor

@@ -17,9 +17,10 @@
           <field name="name"/>
           <field name="is_applicable" widget="boolean_toggle" />
           <field name="reason_selection" />
-          <field options="{'no_create': True, 'no_create_edit': True}" name="control_design_id" widget="many2many_tags_open"  />
-          <field name="control_status" widget="percentpie" force_save="1"/>
-          <field name="control_real_status" widget="percentpie" force_save="1"/>
+          <field name="control_status" widget="percentpie"/>
+          <field name="control_coverage_percentage" widget="percentpie"/>
+          <field name="iso_control_design" widget="percentpie"/>
+          <field name="iso_control_effectiveness" widget="percentpie"/>
         </list>
       </field>
     </record>
@@ -31,9 +32,10 @@
           <field name="name"/>
           <field name="is_applicable" />
           <field name="reason_selection" />
-          <field options="{'no_create': True, 'no_create_edit': True}" name="control_design_id" />
           <field name="control_status" />
-          <field name="control_real_status" />
+          <field name="control_coverage_percentage" />
+          <field name="iso_control_design" />
+          <field name="iso_control_effectiveness" />
         </search>
       </field>
     </record>
@@ -52,9 +54,10 @@
                 <field name="reason_selection"/>
               </group>
               <group>
-                <field name="control_design_id"  widget="many2many_tags_open" options="{'no_create_edit' : True, 'no_create':True}"  />
-	        <field name="control_status" widget="percentpie" force_save="1"/> 
-                <field name="control_real_status" />
+                <field name="control_status" widget="percentpie"/>
+                <field name="control_coverage_percentage" widget="percentpie"/>
+                <field name="iso_control_design" widget="percentpie"/>
+                <field name="iso_control_effectiveness" widget="percentpie"/>
               </group>
             </group>
             <chatter/>
@@ -78,7 +81,7 @@
           <field name="id_iso_control"/>
           <field name="control_category_id" />
           <field name="name"/>
-          <field name="control" />
+          <field name="control" optional="hide"/>
           <field options="{'color_field': 'color', 'no_create': True, 'no_create_edit': True}" name="control_type_id"  widget="many2many_tags_open" optional="hide" />
           <field options="{'color_field': 'color', 'no_create': True, 'no_create_edit': True}" name="security_property_id"  widget="many2many_tags_open" optional="hide" />
           <field options="{'color_field': 'color', 'no_create': True, 'no_create_edit': True}" name="cybersecurity_concept_id" widget="many2many_tags_open" optional="hide" />
@@ -445,7 +448,7 @@
     <menuitem name="Cybersecurity Concepts" id="menu_cybersecurity_concept" parent="menu_isms_control_attributes" action="cybersecurity_concept_action" sequence="4" />
     <menuitem name="Operational Capabilities" id="menu_opertaional_capability" parent="menu_isms_control_attributes" action="operational_capability_action" sequence="5" />
     <menuitem name="Issue Categories" id="menu_isms_issue_category" parent="menu_isms_control_attributes" action="grcbit_risk_management.organizational_issue_category_action" sequence="6" />
-    <menuitem name="Security Domains" id="menu_security_domain" parent="menu_control_attribute" action="security_domain_action"  sequence="8" />
+    <menuitem name="Security Domains" id="menu_security_domain" parent="menu_isms_control_attributes" action="security_domain_action" sequence="8" />
 
     <!-- <menuitem name="ISMS SoD" id="menu_isms_sod_people" parent="menu_control_attribute" action="isms_people_action" sequence="10"/> -->
   </data>

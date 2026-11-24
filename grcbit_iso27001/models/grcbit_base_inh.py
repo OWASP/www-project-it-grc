@@ -57,10 +57,10 @@ class ControlDesignIso(models.Model):
     security_domain_id = fields.Many2many('security.domain', string='Security Domain')
 
     iso_control_id = fields.Many2many(
-        'control.category',
-        'control_design_control_category_rel',
+        'iso.control',
+        'control_design_iso_control_assignment_rel',
         'control_design_id',
-        'control_category_id',
-        string='Control Category (ISO27001)',
-        help="Related ISO 27001 control categories",
+        'iso_control_id',
+        string='ISO Controls',
+        help="Related ISO 27001 controls",
     )

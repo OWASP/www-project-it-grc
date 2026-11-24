@@ -2,7 +2,6 @@
 <templates xml:space="preserve">
   <t t-name="grcbit_dashboard.ExecutiveDashboard">
     <div class="o_grc_dashboard o_action overflow-auto p-4">
-      <h1>Executive Dashboards</h1>
       <h2 class="h4">Risk Management</h2>
       <t t-if="state.data">
         <div class="d-flex flex-wrap gap-3 mb-4">
