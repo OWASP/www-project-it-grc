@@ -4930,3 +4930,13 @@ msgstr "Se requiere evaluar el diseño para iniciar la implementación."
 #: code:addons/grcbit_risk_management/models/controls.py:0
 msgid "Effectiveness evaluation is required for approval."
 msgstr "Se requiere evaluar la eficacia para aprobar."
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.control_design_form
+msgid "View Details"
+msgstr "Ver detalles"
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/controls.py:0
+msgid "The next review date can only be changed during review."
+msgstr "La próxima fecha de revisión solo puede modificarse durante la revisión."

@@ -2,7 +2,7 @@ from datetime import date
 
 from lxml import etree
 
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests import Form, TransactionCase, new_test_user
 
 
@@ -59,6 +59,8 @@ class TestControlWorkflow(TransactionCase):
             form.name = 'Edited design'
             form.control_design_criteria_id = self.criteria
             with self.assertRaises(AssertionError):
+                form.next_review_date = date(2030, 1, 1)
+            with self.assertRaises(AssertionError):
                 form.control_evaluation_criteria_id = self.evaluation
         self.control.action_design()
         with Form(self.control, view=view) as form:
@@ -75,6 +77,7 @@ class TestControlWorkflow(TransactionCase):
         self.assertEqual(self.control.control_evidence_ids.name, 'Implementation evidence')
         with Form(self.control, view=view) as form:
             form.control_evaluation_criteria_id = self.evaluation
+            form.next_review_date = date(2030, 1, 1)
             with self.assertRaises(AssertionError):
                 form.estimated_date = date(2030, 1, 2)
             with self.assertRaises(AssertionError):
@@ -89,6 +92,61 @@ class TestControlWorkflow(TransactionCase):
         with Form(self.control, view=view) as form:
             with self.assertRaises(AssertionError):
                 form.name = 'Locked'
+
+    def test_next_review_date_is_only_writable_in_review(self):
+        date_value = date(2030, 1, 1)
+        values = {
+            'name': 'New control', 'description': 'Purpose',
+            'responsible_id': self.control.responsible_id.id,
+            'next_review_date': date_value,
+        }
+        with self.assertRaises(UserError), self.env.cr.savepoint():
+            self.env['control.design'].create(values)
+        with self.assertRaises(UserError), self.env.cr.savepoint():
+            self.env['control.design'].with_context(default_next_review_date=date_value).create({
+                key: value for key, value in values.items() if key != 'next_review_date'
+            })
+        with self.assertRaises(UserError), self.env.cr.savepoint():
+            self.control.next_review_date = date_value
+        self.control.control_design_criteria_id = self.criteria
+        self.control.action_design()
+        with self.assertRaises(UserError), self.env.cr.savepoint():
+            self.control.next_review_date = date_value
+        self.control.action_implemented()
+        self.control.next_review_date = date_value
+        self.assertEqual(self.control.next_review_date, date_value)
+        other = self.control.copy()
+        with self.assertRaises(UserError), self.env.cr.savepoint():
+            (self.control | other).write({'next_review_date': date_value})
+        self.assertFalse(other.next_review_date)
+        self.control.control_evaluation_criteria_id = self.evaluation
+        self.control.action_approved()
+        self.assertFalse(self.control.copy().next_review_date)
+        with self.assertRaises(UserError), self.env.cr.savepoint():
+            self.control.next_review_date = date_value
+        self.control.action_obsolete()
+        with self.assertRaises(UserError), self.env.cr.savepoint():
+            self.control.next_review_date = date_value
+
+    def test_activity_and_evidence_details(self):
+        arch = etree.fromstring(self.env['control.design'].get_view(
+            self.env.ref('grcbit_risk_management.control_design_form').id, 'form'
+        )['arch'])
+        self.assertEqual(len(arch.xpath("//page[@name='review_approval']//field[@name='estimated_date']")), 1)
+        for field in ('activity_control_ids', 'control_evidence_ids'):
+            section = arch.xpath("//field[@name='%s']" % field)[0]
+            self.assertFalse(section.xpath(".//field[@name='control_design_id']"))
+            self.assertTrue(section.xpath("./list/button[@name='action_view_details']"))
+        for model, values, view_name in (
+            ('activity.control', {'name': 'Activity', 'responsible_id': self.control.responsible_id.id}, 'control_activity_details_form'),
+            ('control.evidence', {'name': 'Evidence'}, 'control_evidence_details_form'),
+        ):
+            record = self.env[model].create({**values, 'control_design_id': self.control.id})
+            action = record.action_view_details()
+            self.assertEqual((action['res_model'], action['res_id'], action['target']), (model, record.id, 'new'))
+            view = self.env.ref('grcbit_risk_management.' + view_name)
+            self.assertEqual(action['views'], [(view.id, 'form')])
+            self.assertEqual(etree.fromstring(view.arch_db.encode()).get('edit'), '0')
 
     def test_multi_record_requires_all_evaluations(self):
         other = self.control.copy()

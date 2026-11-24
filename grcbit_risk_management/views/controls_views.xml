@@ -1,6 +1,40 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
   <data>
+    <record id="control_activity_details_form" model="ir.ui.view">
+      <field name="name">activity.control.details.form</field>
+      <field name="model">activity.control</field>
+      <field name="priority">99</field>
+      <field name="arch" type="xml">
+        <form string="Control Activity" create="0" edit="0" delete="0">
+          <sheet>
+            <group>
+              <field name="name"/>
+              <field name="description"/>
+              <field name="responsible_id"/>
+              <field name="policy"/>
+              <field name="policy_upload" filename="policy"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+    <record id="control_evidence_details_form" model="ir.ui.view">
+      <field name="name">control.evidence.details.form</field>
+      <field name="model">control.evidence</field>
+      <field name="priority">99</field>
+      <field name="arch" type="xml">
+        <form string="Control Evidence" create="0" edit="0" delete="0">
+          <sheet>
+            <group>
+              <field name="name"/>
+              <field name="comment"/>
+              <field name="attachment" widget="many2many_binary"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
     <!--       CONTROL DESIGN       -->
     <record id="control_design_action" model="ir.actions.act_window">
 	    <field name="name">Control Designs</field>
@@ -67,7 +101,6 @@
                 <field name="risk_factor_id" widget="many2many_tags_open" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}" readonly="not draft_control"/>
                 <field name="name" readonly="not draft_control" />
                 <field name="control" readonly="not draft_control" />
-	              <field name="estimated_date" readonly="state != 'in_progress'"/>
                 <field name="responsible_id" widget="many2one_avatar_user" readonly="not draft_control" options="{'no_quick_create': True, 'no_create_edit' : True, 'no_create':True}"/>
               </group>
               <group name="control_classification"/>
@@ -81,7 +114,8 @@
                   <group>
                     <field name="review_by_ids" widget="many2many_tags" readonly="1"/>
                     <field name="review_date" readonly="1"/>
-                    <field name="next_review_date" readonly="state in ('approved', 'obsolete')"/>
+                    <field name="estimated_date" readonly="state != 'in_progress'"/>
+                    <field name="next_review_date" readonly="state != 'implemented'"/>
                     <field name="approved_by_id" readonly="1"/>
                   </group>
                   <group>
@@ -95,40 +129,44 @@
                 <field name="draft_control" invisible="1"/>
                 <field name="activity_control_ids" mode="list" readonly="not draft_control">
                   <list editable="bottom">
-                    <field name="control_design_id" invisible="1" />
                     <field name="name"/>
                     <field name="description"/>
                     <field name="responsible_id" widget="many2one_avatar_user" />
                     <field name="policy"/>
                     <field name="policy_upload" widget="binary" filename="policy"/>
+                    <button name="action_view_details" type="object" string="View Details" icon="fa-external-link"/>
                   </list>
-		  <form>
-                    <field name="control_design_id" invisible="1" />
-                    <field name="name"/>
-                    <field name="description"/>
-                    <field name="responsible_id" widget="many2one_avatar_user" />
-                    <field name="policy"/>
-                    <field name="policy_upload" widget="binary" filename="policy"/>
-		  </form>
+                  <form string="Control Activity">
+                    <sheet>
+                      <group>
+                        <field name="name"/>
+                        <field name="description"/>
+                        <field name="responsible_id" widget="many2one_avatar_user"/>
+                        <field name="policy"/>
+                        <field name="policy_upload" widget="binary" filename="policy"/>
+                      </group>
+                    </sheet>
+                  </form>
                 </field>
               </page>
               <page string="Control Evidence" name="control_evidence_page">
                 <field name="control_evidence_ids" mode="list" readonly="state != 'in_progress'" >
-                  <form>
-                    <group>
-                      <field name="active" invisible="1" />
-                      <field name="control_design_id" invisible="1" />
-                      <field name="name" />
-                      <field name="comment" />
-                      <field options="{'no_create': True, 'no_create_edit': True}" name="attachment" widget="many2many_binary" />
-                    </group>
-		  </form>
+                  <form string="Control Evidence">
+                    <sheet>
+                      <group>
+                        <field name="active" invisible="1" />
+                        <field name="name" />
+                        <field name="comment" />
+                        <field options="{'no_create': True, 'no_create_edit': True}" name="attachment" widget="many2many_binary" />
+                      </group>
+                    </sheet>
+                  </form>
                   <list editable="bottom">
                     <field name="active" column_invisible="1" />
-                    <field name="control_design_id" invisible="1" />
                     <field name="name" />
                     <field name="comment" />
                     <field options="{'no_create': True, 'no_create_edit': True}" name="attachment" widget="many2many_binary" />
+                    <button name="action_view_details" type="object" string="View Details" icon="fa-external-link"/>
                   </list>
                 </field>      
               </page>

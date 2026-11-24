@@ -44,13 +44,15 @@ class TestReviewApproval(TransactionCase):
             with self.subTest(model=model):
                 record = self.env[model].with_user(self.user).create(values)
                 today = fields.Date.context_today(record)
-                record.next_review_date = today + timedelta(days=10)
+                if model == 'risk.factor':
+                    record.next_review_date = today + timedelta(days=10)
                 if model == 'control.design':
                     record.action_design()
                     with Form(record, view='grcbit_risk_management.control_design_form') as form:
                         with self.assertRaises(AssertionError):
                             form.next_review_date = today + timedelta(days=11)
                 record.write({'state': review_state})
+                record.next_review_date = today + timedelta(days=10)
                 self.assertEqual(record.review_by_ids, self.employee)
                 self.assertEqual(record.review_date, today)
                 data = record.web_read({
@@ -87,7 +89,11 @@ class TestReviewApproval(TransactionCase):
                     record.action_draft()
                 self.assertTrue(record.active)
                 self.assertFalse(record.approved_by_id or record.approved_date)
-                record.next_review_date = today + timedelta(days=20)
+                if model == 'risk.factor':
+                    record.next_review_date = today + timedelta(days=20)
+                else:
+                    with self.assertRaises(UserError), self.env.cr.savepoint():
+                        record.next_review_date = today + timedelta(days=20)
 
     def test_multiple_actors_and_bulk_state_writes(self):
         first = self.admin_employee
@@ -152,8 +158,11 @@ class TestReviewApproval(TransactionCase):
                 self.assertEqual(len(nodes), 1)
                 self.assertIn('1', nodes[0].get('readonly', ''))
             next_date = page[0].xpath(".//field[@name='next_review_date']")[0]
-            self.assertIn('approved', next_date.get('readonly'))
-            self.assertIn('obsolete', next_date.get('readonly'))
+            if model == 'risk.factor':
+                self.assertIn('approved', next_date.get('readonly'))
+                self.assertIn('obsolete', next_date.get('readonly'))
+            else:
+                self.assertIn("state != 'implemented'", next_date.get('readonly'))
 
     def test_control_buttons_follow_workflow(self):
         control = self.env['control.design'].with_user(self.user).create({

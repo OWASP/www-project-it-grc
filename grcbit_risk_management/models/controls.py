@@ -105,6 +105,17 @@ class ControlEvidence(models.Model):
     #responsible_id = fields.Many2one('hr.employee', string='Responsible', required=True, tracking=True)
     active = fields.Boolean(default=True)
 
+    def action_view_details(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': self.env._("Control Evidence"),
+            'res_model': self._name,
+            'res_id': self.id,
+            'views': [(self.env.ref('grcbit_risk_management.control_evidence_details_form').id, 'form')],
+            'target': 'new',
+        }
+
 class SecurityDomain(models.Model):
     _name = 'security.domain'
     _inherit = ["mail.thread", "mail.activity.mixin"]
@@ -139,6 +150,17 @@ class ActivityControl(models.Model):
     responsible_id = fields.Many2one('hr.employee', string='Responsible', required=True)
     policy = fields.Char(string="Policy")
     policy_upload = fields.Binary(string="Policy Document", attachment=True)
+
+    def action_view_details(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': self.env._("Control Activity"),
+            'res_model': self._name,
+            'res_id': self.id,
+            'views': [(self.env.ref('grcbit_risk_management.control_activity_details_form').id, 'form')],
+            'target': 'new',
+        }
     #iso_control_id = fields.Many2many('iso.control', string='ISO Control', help="Related ISO 27001 controls")
 
 class ControlDesing(models.Model):
@@ -173,6 +195,7 @@ class ControlDesing(models.Model):
     name = fields.Char(string='Control Title', required=True, help="Short name of the control")
     control_line_ids = fields.One2many('control.line', 'control_design_id', string='Control Guide')
     estimated_date = fields.Date(string='Estimated Implementation Date', help="Implementation control estimated date.")
+    next_review_date = fields.Date(copy=False)
     description = fields.Text(string='Purpose', required=True, help="What the control is. Why the control should be implemented. How the control should be implemented.")
     control = fields.Text(string="Control", help="What the control is")
     evidence_guide = fields.Text(string='Evidence Guide')
@@ -220,7 +243,7 @@ class ControlDesing(models.Model):
                     continue
                 if name in ('estimated_date', 'control_evidence_ids'):
                     condition = "state != 'in_progress'"
-                elif name == 'control_evaluation_criteria_id':
+                elif name in ('control_evaluation_criteria_id', 'next_review_date'):
                     condition = "state != 'implemented'"
                 else:
                     condition = "state != 'design'"
@@ -250,9 +273,11 @@ class ControlDesing(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        defaults = self.default_get(['state', 'control_design_criteria_id', 'control_evaluation_criteria_id'])
+        defaults = self.default_get(['state', 'control_design_criteria_id', 'control_evaluation_criteria_id', 'next_review_date'])
         for vals in vals_list:
             state = vals.get('state', defaults.get('state', 'design'))
+            if state != 'implemented' and vals.get('next_review_date', defaults.get('next_review_date')):
+                raise UserError(self.env._("The next review date can only be changed during review."))
             if state == 'in_progress' and not vals.get('control_design_criteria_id', defaults.get('control_design_criteria_id')):
                 raise ValidationError(self.env._("Design evaluation is required to start implementation."))
             if state == 'approved' and not vals.get('control_evaluation_criteria_id', defaults.get('control_evaluation_criteria_id')):
@@ -308,6 +333,8 @@ class ControlDesing(models.Model):
             control._status_control(control.id)
 
     def write(self, vals):
+        if 'next_review_date' in vals and any(record.state != 'implemented' for record in self):
+            raise UserError(self.env._("The next review date can only be changed during review."))
         state = vals.get('state')
         if state == 'in_progress':
             for record in self.filtered(lambda item: item.state == 'design'):
