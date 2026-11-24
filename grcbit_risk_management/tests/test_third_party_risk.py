@@ -110,13 +110,13 @@ class TestThirdPartyRisk(TransactionCase):
             'quantification': 1,
         })
         self.assertEqual(risk.state, 'draft')
-        with self.assertRaises(ValidationError), self.cr.savepoint():
-            risk.write({'review_date': '2026-03-02', 'next_review_date': '2026-03-01'})
-        risk.action_submit_review()
         with self.assertRaises(UserError):
-            risk.action_approve()
-        self.assertEqual(risk.state, 'review')
+            risk.action_submit_review()
+        self.assertEqual(risk.state, 'draft')
         employee = self.env['hr.employee'].create({'name': 'Approver', 'user_id': user.id})
+        risk.action_submit_review()
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            risk.write({'next_review_date': '2000-01-01'})
         risk.action_approve()
         self.assertEqual(risk.approved_by_id, employee)
         self.assertTrue(risk.approved_date)
@@ -128,6 +128,8 @@ class TestThirdPartyRisk(TransactionCase):
         self.assertFalse(risk.approved_by_id or risk.approved_date)
 
     def test_approved_form_is_readonly_until_reset(self):
+        if not self.env.user.employee_id:
+            self.env['hr.employee'].create({'name': 'Approver', 'user_id': self.env.uid})
         risk = self.env['risk.factor'].create({
             'name': 'Locked risk', 'consequence': 'Consequence',
             'impact_level_id': self.env.ref('grcbit_risk_management.impact_level_1').id,

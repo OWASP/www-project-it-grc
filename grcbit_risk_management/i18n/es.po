@@ -2443,6 +2443,7 @@ msgstr "En revisión"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor__state__obsolete
+#: model:ir.model.fields.selection,name:grcbit_risk_management.selection__control_design__state__obsolete
 msgid "Obsolete"
 msgstr "Obsoleto"
 
@@ -2463,6 +2464,7 @@ msgstr "Volver a borrador"
 
 #. module: grcbit_risk_management
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_factor_form
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.control_design_form
 msgid "Mark Obsolete"
 msgstr "Marcar obsoleto"
 
@@ -2487,6 +2489,7 @@ msgstr ""
 
 #. module: grcbit_risk_management
 #: code:addons/grcbit_risk_management/models/risk_management.py:0
+#: code:addons/grcbit_risk_management/models/review_approval.py:0
 msgid "The next review cannot be earlier than the review date."
 msgstr "La próxima revisión no puede ser anterior a la fecha de revisión."
 
@@ -2790,6 +2793,7 @@ msgstr "Icono Tipo Actividad"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__approved_date
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__approved_date
 msgctxt "field-label-10"
 msgid "Approval Date"
 msgstr "Fecha Aprobación"
@@ -2802,6 +2806,7 @@ msgstr "Fecha Aprobación"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__approved_by_id
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__approved_by_id
 msgctxt "field-label-12"
 msgid "Approved By"
 msgstr "Aprobador"
@@ -3735,6 +3740,7 @@ msgstr "Tipo Siguiente Actividad"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__next_review_date
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__next_review_date
 msgctxt "field-label-116"
 msgid "Next Review Date"
 msgstr "Próxima Revisión"
@@ -3941,6 +3947,7 @@ msgstr "Usuario Responsable"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__review_date
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__review_date
 msgctxt "field-label-155"
 msgid "Review Date"
 msgstr "Fecha Revisión"
@@ -4853,3 +4860,42 @@ msgstr "Objetivo SGSI"
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_factor_form
 msgid "Threat Model"
 msgstr "Modelo de amenazas"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__review_by_ids
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__review_by_ids
+msgid "Review By"
+msgstr "Revisado por"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__obsoleted_by_ids
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__obsoleted_by_ids
+msgid "Obsoleted By"
+msgstr "Marcado obsoleto por"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__obsoleted_date
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__obsoleted_date
+msgid "Obsoleted Date"
+msgstr "Fecha de obsolescencia"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_factor_form
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.control_design_form
+msgid "Review and Approval"
+msgstr "Revisión y aprobación"
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/review_approval.py:0
+msgid "Your user must have an employee linked to the current company to change this status."
+msgstr "Su usuario debe tener un empleado vinculado a la compañía actual para cambiar este estado."
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/review_approval.py:0
+msgid "Review and approval information is set by workflow transitions."
+msgstr "La información de revisión y aprobación se establece mediante las transiciones del flujo."
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/review_approval.py:0
+msgid "The next review date cannot be changed in an approved or obsolete record."
+msgstr "La próxima fecha de revisión no puede modificarse en un registro aprobado u obsoleto."

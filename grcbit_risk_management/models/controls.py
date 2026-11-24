@@ -143,7 +143,7 @@ class ActivityControl(models.Model):
 
 class ControlDesing(models.Model):
     _name = 'control.design'
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "grcbit.review.approval.mixin"]
 
     _description = 'Control Design'
     _order = 'control_id'
@@ -153,7 +153,8 @@ class ControlDesing(models.Model):
         ('draft','Draft'),                             #25 %
         ('designed','Designed'),                       #50 %
         ('implemented','Implemented'),                 #75 %
-        ('approved','Approved')],                      #100%
+        ('approved','Approved'),                       #100%
+        ('obsolete','Obsolete')],
         string='Status', 
         default='draft', 
         readonly=True, 
@@ -188,6 +189,14 @@ class ControlDesing(models.Model):
     implementation_date = fields.Date(string='Implementation Date', readonly=True)
     approve_date  = fields.Date(string='Approve Date', readonly=True)
     rejected_date = fields.Date(string='Rejected Date', readonly=True)
+    review_by_ids = fields.Many2many(
+        'hr.employee', 'control_design_review_employee_rel', 'control_id', 'employee_id',
+        string='Review By', readonly=True, tracking=True, copy=False,
+    )
+    obsoleted_by_ids = fields.Many2many(
+        'hr.employee', 'control_design_obsoleted_employee_rel', 'control_id', 'employee_id',
+        string='Obsoleted By', readonly=True, tracking=True, copy=False,
+    )
     can_write = fields.Boolean(string="Puede editar Approval", compute="edit_now")
     draft_control = fields.Boolean(string="Puede editar Draft", compute="edit_now")
 
@@ -224,11 +233,18 @@ class ControlDesing(models.Model):
         for i in self:
             i.display_name = i.control_id 
 
+    def _transition_values(self, state):
+        values = super()._transition_values(state)
+        if state == 'approved':
+            values['approve_date'] = values['approved_date']
+        elif state == 'draft':
+            values['approve_date'] = False
+        return values
+
     def action_draft(self):
-        self.state = 'draft'
+        self.write({'state': 'draft', 'active': True})
         self.design_date = ''
         self.implementation_date = ''
-        self.approve_date = ''
         self._status_control(self.id)
 
     def action_design(self):
@@ -238,7 +254,7 @@ class ControlDesing(models.Model):
 
     def action_implemented(self):
         self.sudo().state = 'implemented'
-        self.sudo().implementation_date = date.today()
+        self.sudo().implementation_date = fields.Date.context_today(self)
         self.sudo()._status_control(self.id)
 
     def action_approved(self):
@@ -249,12 +265,16 @@ class ControlDesing(models.Model):
                 raise ValidationError("You should evaluate Implementation Criteria")
             else:
                 self.state = 'approved'
-                self.approve_date = date.today()
                 self._status_control(self.id)
 
     def action_rejected(self):
         self.state = 'designed'
         self.rejected_date = date.today()
+
+    def action_obsolete(self):
+        self.write({'state': 'obsolete', 'active': False})
+        for control in self:
+            control._status_control(control.id)
 
     def write(self, vals):
         risk_factors = self.mapped('risk_factor_id')
@@ -285,4 +305,4 @@ class ControlDesing(models.Model):
                     status += 75
                 if state == 'approved':
                     status += 100
-            s.sudo().write({'control_status':status / len(s.control_design_id)})
+            s.sudo().write({'control_status': status / len(s.control_design_id) if s.control_design_id else 0})

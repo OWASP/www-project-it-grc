@@ -58,6 +58,7 @@
               <button name="action_implemented" string="CONFIRM" type="object" invisible="state not in ('designed',)" class="btn-success" groups="grcbit_base.group_grc_admin, grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_draft"/>
               <button name="action_approved" string="CONFIRM" type="object" invisible="state not in ('implemented',)" class="btn-success" groups="grcbit_base.group_grc_admin, grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_approval"/>
               <button name="action_rejected" string="REJECT" type="object" invisible="state not in ('implemented',)" class="btn-success" groups="grcbit_base.group_grc_admin, grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_approval"/>
+              <button name="action_obsolete" string="Mark Obsolete" type="object" invisible="state == 'obsolete'" groups="grcbit_base.group_grc_admin,grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_approval"/>
   		      </header>
 		      <sheet>
 	  	      <group col="2">
@@ -75,6 +76,21 @@
               <field name="description" readonly="not draft_control"/>
             </group>
             <notebook>
+              <page name="review_approval" string="Review and Approval">
+                <group>
+                  <group>
+                    <field name="review_by_ids" widget="many2many_tags" readonly="1"/>
+                    <field name="review_date" readonly="1"/>
+                    <field name="next_review_date" readonly="state in ('approved', 'obsolete')"/>
+                    <field name="approved_by_id" readonly="1"/>
+                  </group>
+                  <group>
+                    <field name="approved_date" readonly="1"/>
+                    <field name="obsoleted_by_ids" widget="many2many_tags" readonly="1"/>
+                    <field name="obsoleted_date" readonly="1"/>
+                  </group>
+                </group>
+              </page>
               <page string="Control Activity">
                 <field name="draft_control" invisible="1"/>
                 <field name="activity_control_ids" mode="list" readonly="not draft_control">

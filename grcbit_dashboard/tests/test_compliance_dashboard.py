@@ -8,6 +8,8 @@ class TestComplianceDashboard(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        if not cls.env.user.employee_id:
+            cls.env['hr.employee'].create({'name': 'Dashboard reviewer', 'user_id': cls.env.uid})
         cls.version, cls.empty, cls.not_applicable, cls.archived = cls.env['compliance.version'].create([
             {'name': 'Dashboard compliance', 'is_applicable': True},
             {'name': 'Dashboard empty', 'is_applicable': True},

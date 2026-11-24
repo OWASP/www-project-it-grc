@@ -8,6 +8,8 @@ class TestCVSSCalculator(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        if not cls.env.user.employee_id:
+            cls.env['hr.employee'].create({'name': 'CVSS approver', 'user_id': cls.env.uid})
         cls.risk = cls.env['risk.factor'].create({
             'name': 'CVSS risk', 'consequence': 'Consequence',
             'impact_level_id': cls.env['impact.level'].search([], limit=1).id,

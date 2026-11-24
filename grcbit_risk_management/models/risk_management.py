@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api, _
-from odoo.exceptions import UserError, ValidationError
 import logging
 from collections import Counter
 from datetime import date
@@ -154,7 +153,7 @@ class RiskClassification(models.Model):
 
 class RiskFactor(models.Model):
     _name = 'risk.factor'
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "grcbit.review.approval.mixin"]
     _description = 'Risk Factor'
     _order = 'risk_id'
     _rec_name = 'display_name'
@@ -185,10 +184,14 @@ class RiskFactor(models.Model):
         ('draft', 'Draft'), ('review', 'In Review'),
         ('approved', 'Approved'), ('obsolete', 'Obsolete'),
     ], default='draft', required=True, tracking=True, index=True, copy=False)
-    review_date = fields.Date(string="Review Date", tracking=True)
-    next_review_date = fields.Date(string="Next Review Date", tracking=True)
-    approved_by_id = fields.Many2one('hr.employee', string="Approved By", readonly=True, tracking=True, copy=False)
-    approved_date = fields.Date(string="Approval Date", readonly=True, tracking=True, copy=False)
+    review_by_ids = fields.Many2many(
+        'hr.employee', 'risk_factor_review_employee_rel', 'risk_id', 'employee_id',
+        string='Review By', readonly=True, tracking=True, copy=False,
+    )
+    obsoleted_by_ids = fields.Many2many(
+        'hr.employee', 'risk_factor_obsoleted_employee_rel', 'risk_id', 'employee_id',
+        string='Obsoleted By', readonly=True, tracking=True, copy=False,
+    )
     residual_risk_count = fields.Integer(string=_("Residual count"))
     risk_factor_company_risk_ids = fields.One2many('risk.factor.company.risk','risk_factor_id', string='Company Risk')
 
@@ -208,28 +211,16 @@ class RiskFactor(models.Model):
         return arch, view
 
     def action_submit_review(self):
-        self.write({'state': 'review', 'approved_by_id': False, 'approved_date': False})
+        self.write({'state': 'review'})
 
     def action_approve(self):
-        employee = self.env.user.employee_id
-        if not employee:
-            raise UserError(self.env._("Your user must have an employee linked to the current company to approve."))
-        self.write({
-            'state': 'approved', 'approved_by_id': employee.id,
-            'approved_date': fields.Date.context_today(self),
-        })
+        self.write({'state': 'approved'})
 
     def action_reset_draft(self):
-        self.write({'state': 'draft', 'active': True, 'approved_by_id': False, 'approved_date': False})
+        self.write({'state': 'draft', 'active': True})
 
     def action_obsolete(self):
         self.write({'state': 'obsolete', 'active': False})
-
-    @api.constrains('review_date', 'next_review_date')
-    def _check_review_dates(self):
-        for risk in self:
-            if risk.review_date and risk.next_review_date and risk.next_review_date < risk.review_date:
-                raise ValidationError(self.env._("The next review cannot be earlier than the review date."))
 
     @api.depends('inherent_risk', 'residual_risk')
     @api.depends_context('lang')
@@ -249,8 +240,6 @@ class RiskFactor(models.Model):
     def create(self, vals_list):
         for vals in vals_list:
             vals['risk_id'] = self.env['ir.sequence'].next_by_code('risk.id.sequence')
-            if vals.get('state') == 'approved' and not vals.get('approved_date'):
-                vals['approved_date'] = fields.Date.context_today(self)
         return super().create(vals_list)
 
     @api.depends('risk_id', 'name')
@@ -261,8 +250,6 @@ class RiskFactor(models.Model):
             )
 
     def write(self, vals):
-        if vals.get('state') == 'approved' and not vals.get('approved_date'):
-            vals = dict(vals, approved_date=fields.Date.context_today(self))
         result = super().write(vals)
         if {'impact_level_id', 'probability_level_id'} & vals.keys():
             self._compute_inherent_risk()

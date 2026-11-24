@@ -32,6 +32,8 @@ class TestControlEffectiveness(TransactionCase):
                     self.assertEqual(record.residual_risk_level_id.value, residual)
 
     def test_controls_recalculate_residual_with_conservative_tie_break(self):
+        if not self.env.user.employee_id:
+            self.env['hr.employee'].create({'name': 'Reviewer', 'user_id': self.env.uid})
         risk = self.env['risk.factor'].create({
             'name': 'Effectiveness aggregation test',
             'consequence': 'Consequence',

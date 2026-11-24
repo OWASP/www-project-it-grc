@@ -87,13 +87,24 @@
                 <field name="quantification" optional="hide"/>
                 <field name="inherent_risk_value" invisible="1"/><field name="inherent_risk_display" widget="badge" class="risk_level_badge" decoration-success="inherent_risk_value == 1" decoration-primary="inherent_risk_value == 2" decoration-info="inherent_risk_value == 3" decoration-warning="inherent_risk_value == 4" decoration-danger="inherent_risk_value == 5"/>
                 <field name="residual_risk" invisible="1"/><field name="residual_risk_value" invisible="1"/><field name="residual_risk_display" widget="badge" class="risk_level_badge" decoration-success="residual_risk_value == 1" decoration-primary="residual_risk_value == 2" decoration-info="residual_risk_value == 3" decoration-warning="residual_risk_value == 4" decoration-danger="residual_risk_value == 5"/>
-                <field name="review_date"/>
-                <field name="next_review_date"/>
-                <field name="approved_by_id"/>
-                <field name="approved_date"/>
               </group>
             </group>
 	    <notebook>
+        <page name="review_approval" string="Review and Approval">
+          <group>
+            <group>
+              <field name="review_by_ids" widget="many2many_tags" readonly="1"/>
+              <field name="review_date" readonly="1"/>
+              <field name="next_review_date" readonly="state in ('approved', 'obsolete')"/>
+              <field name="approved_by_id" readonly="1"/>
+            </group>
+            <group>
+              <field name="approved_date" readonly="1"/>
+              <field name="obsoleted_by_ids" widget="many2many_tags" readonly="1"/>
+              <field name="obsoleted_date" readonly="1"/>
+            </group>
+          </group>
+        </page>
         <page name="threat_model" string="Threat Model">
           <field name="threat_model" nolabel="1"/>
         </page>
