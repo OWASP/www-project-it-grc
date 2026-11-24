@@ -17,6 +17,52 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__company_objective_ids
+msgid "Company Objectives"
+msgstr "Objetivos de la empresa"
+
+#. module: grcbit_iso27001
+#: code:addons/grcbit_iso27001/models/iso_models.py:0
+#. odoo-python
+msgid "The ISO control sequence is not configured."
+msgstr "La secuencia de controles ISO no está configurada."
+
+#. module: grcbit_iso27001
+#: model:ir.ui.menu,name:grcbit_iso27001.menu_isms_control_attributes
+msgid "Control Attributes"
+msgstr "Atributos de control"
+
+#. module: grcbit_iso27001
+#: model:ir.ui.menu,name:grcbit_iso27001.menu_isms_issue_category
+msgid "Issue Categories"
+msgstr "Categorías de factores"
+
+#. module: grcbit_iso27001
+#: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_raci__raci_assignment_ids
+msgid "RACI Assignments"
+msgstr "Asignaciones RACI"
+
+#. module: grcbit_iso27001
+#: model:isms.raci.assignment,name:grcbit_iso27001.isms_raci_assignment_responsible
+msgid "Responsible (R)"
+msgstr "Responsable (R)"
+
+#. module: grcbit_iso27001
+#: model:isms.raci.assignment,name:grcbit_iso27001.isms_raci_assignment_accountable
+msgid "Accountable (A)"
+msgstr "Responsable final (A)"
+
+#. module: grcbit_iso27001
+#: model:isms.raci.assignment,name:grcbit_iso27001.isms_raci_assignment_consulted
+msgid "Consulted (C)"
+msgstr "Consultado (C)"
+
+#. module: grcbit_iso27001
+#: model:isms.raci.assignment,name:grcbit_iso27001.isms_raci_assignment_informed
+msgid "Informed (I)"
+msgstr "Informado (I)"
+
+#. module: grcbit_iso27001
 #: model_terms:ir.ui.view,arch_db:grcbit_iso27001.control_design_iso_control_form
 msgid "Control Attribute"
 msgstr "Atributos de control"
@@ -1954,3 +2000,973 @@ msgstr "Terceros / Proveedores"
 msgctxt "field-label-iso-scope-3"
 msgid "Data and Information"
 msgstr "Datos Información"
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_001
+msgid "Information Security Topic-Specific Policies"
+msgstr "Políticas específicas de seguridad de la información"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_001
+msgid "The organization shall establish, document, implement, communicate, and periodically review the information security topic-specific policies according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: políticas específicas de seguridad de la información, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_001
+msgid "Establish consistent direction for access control, assets, classification, information transfer, suppliers, cloud services, incidents, continuity, privacy, backups, cryptography, vulnerabilities, and secure development."
+msgstr "Establecer directrices coherentes para el control de acceso, los activos, la clasificación, la transferencia de información, los proveedores, los servicios en la nube, los incidentes, la continuidad, la privacidad, las copias de seguridad, la criptografía, las vulnerabilidades y el desarrollo seguro."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_001
+msgid "Define the owner, scope, rules, responsibilities, exceptions, approval, communication, and review cycle. Maintain separate policies where the risk, audience, or operational context requires them."
+msgstr "Definir el responsable, alcance, reglas, responsabilidades, excepciones, aprobación, comunicación y ciclo de revisión. Mantener políticas separadas cuando el riesgo, el público o el contexto operativo lo requieran."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_001
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_002
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_003
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_004
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_005
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_006
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_007
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_008
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_009
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_010
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_011
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_012
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_013
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_014
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_015
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_016
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_017
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_018
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_019
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_020
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_021
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_022
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_023
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_024
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_025
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_026
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_027
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_028
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_029
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_030
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_031
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_032
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_033
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_034
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_035
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_036
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_037
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_038
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_039
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_040
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_041
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_042
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_043
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_044
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_045
+#: model_terms:iso.control,other_information:grcbit_iso27001.catalog_iso_control_046
+msgid "Baseline record for the GRC4CISO control catalog. Validate scope, ownership, frequency, and expected evidence according to the organization’s context."
+msgstr "Registro base del catálogo de controles GRC4CISO. Validar el alcance, la responsabilidad, la frecuencia y las evidencias esperadas según el contexto de la organización."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_002
+msgid "Inventory of Information and Associated Assets"
+msgstr "Inventario de información y activos asociados"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_002
+msgid "The organization shall establish, document, implement, communicate, and periodically review the inventory of information and associated assets according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: inventario de información y activos asociados, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_002
+msgid "Identify and maintain traceability of information and the assets that store, process, transmit, or support it."
+msgstr "Identificar y mantener la trazabilidad de la información y de los activos que la almacenan, procesan, transmiten o respaldan."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_002
+msgid "Record the owner, custodian, location, classification, criticality, dependencies, lifecycle, and status. Periodically reconcile the inventory with technical sources and process owners."
+msgstr "Registrar el propietario, custodio, ubicación, clasificación, criticidad, dependencias, ciclo de vida y estado. Conciliar periódicamente el inventario con las fuentes técnicas y los responsables de procesos."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_003
+msgid "Acceptable Use Rules"
+msgstr "Reglas de uso aceptable"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_003
+msgid "The organization shall establish, document, implement, communicate, and periodically review the acceptable use rules according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: reglas de uso aceptable, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_003
+msgid "Define permitted and prohibited use of information, devices, systems, networks, and services."
+msgstr "Definir los usos permitidos y prohibidos de la información, los dispositivos, sistemas, redes y servicios."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_003
+msgid "Cover internal and external users, corporate and personal devices, email, internet, cloud services, software, storage, monitoring, exceptions, and consequences of noncompliance."
+msgstr "Incluir usuarios internos y externos, dispositivos corporativos y personales, correo electrónico, internet, servicios en la nube, software, almacenamiento, supervisión, excepciones y consecuencias del incumplimiento."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_004
+msgid "Information Classification, Labeling, and Handling Scheme"
+msgstr "Esquema de clasificación, etiquetado y manejo de la información"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_004
+msgid "The organization shall establish, document, implement, communicate, and periodically review the information classification, labeling, and handling scheme according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: esquema de clasificación, etiquetado y manejo de la información, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_004
+msgid "Apply protection measures proportionate to the value, sensitivity, criticality, and obligations associated with information."
+msgstr "Aplicar medidas de protección proporcionales al valor, sensibilidad, criticidad y obligaciones asociadas a la información."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_004
+msgid "Define classification levels, criteria, labels, and rules for access, transfer, storage, retention, backup, destruction, and declassification."
+msgstr "Definir niveles de clasificación, criterios, etiquetas y reglas de acceso, transferencia, almacenamiento, retención, respaldo, destrucción y desclasificación."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_005
+msgid "Information Transfer Procedure"
+msgstr "Procedimiento de transferencia de información"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_005
+msgid "The organization shall establish, document, implement, communicate, and periodically review the information transfer procedure according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: procedimiento de transferencia de información, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_005
+msgid "Protect information during internal and external transfers."
+msgstr "Proteger la información durante las transferencias internas y externas."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_005
+msgid "Define authorized channels, encryption, authentication, approvals, agreements, recipient verification, logging, error handling, and response to misdirected transfers."
+msgstr "Definir canales autorizados, cifrado, autenticación, aprobaciones, acuerdos, verificación del destinatario, registro, manejo de errores y respuesta a transferencias dirigidas incorrectamente."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_006
+msgid "Legal, Regulatory, and Contractual Requirements Matrix"
+msgstr "Matriz de requisitos legales, normativos y contractuales"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_006
+msgid "The organization shall establish, document, implement, communicate, and periodically review the legal, regulatory, and contractual requirements matrix according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: matriz de requisitos legales, normativos y contractuales, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_006
+msgid "Identify and maintain applicable information security obligations."
+msgstr "Identificar y mantener las obligaciones aplicables de seguridad de la información."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_006
+msgid "Record the jurisdiction, source, requirement, applicability, owner, related controls, evidence, review frequency, and relevant changes."
+msgstr "Registrar la jurisdicción, fuente, requisito, aplicabilidad, responsable, controles relacionados, evidencias, frecuencia de revisión y cambios pertinentes."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_007
+msgid "Supplier Assessment and Monitoring Procedure"
+msgstr "Procedimiento de evaluación y seguimiento de proveedores"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_007
+msgid "The organization shall establish, document, implement, communicate, and periodically review the supplier assessment and monitoring procedure according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: procedimiento de evaluación y seguimiento de proveedores, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_007
+msgid "Manage information security risks arising from suppliers and their supply chains."
+msgstr "Gestionar los riesgos de seguridad de la información derivados de los proveedores y sus cadenas de suministro."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_007
+msgid "Perform pre-contract due diligence, risk-based criticality classification, periodic assessments, monitoring, incident review, evidence collection, subcontractor oversight, and secure termination."
+msgstr "Realizar diligencia debida antes de contratar, clasificación de criticidad basada en riesgos, evaluaciones periódicas, seguimiento, revisión de incidentes, recopilación de evidencias, supervisión de subcontratistas y terminación segura."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_008
+msgid "Security Requirements and Contract Clauses for Third Parties"
+msgstr "Requisitos de seguridad y cláusulas contractuales para terceros"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_008
+msgid "The organization shall establish, document, implement, communicate, and periodically review the security requirements and contract clauses for third parties according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: requisitos de seguridad y cláusulas contractuales para terceros, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_008
+msgid "Include enforceable and verifiable security obligations in third-party relationships."
+msgstr "Incluir obligaciones de seguridad exigibles y verificables en las relaciones con terceros."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_008
+msgid "Address access, confidentiality, privacy, encryption, incident notification, continuity, audit rights, subprocessors, return or destruction of information, and contract termination."
+msgstr "Abordar acceso, confidencialidad, privacidad, cifrado, notificación de incidentes, continuidad, derechos de auditoría, subencargados, devolución o destrucción de información y terminación contractual."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_009
+msgid "Cloud Service Management Procedure"
+msgstr "Procedimiento de gestión de servicios en la nube"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_009
+msgid "The organization shall establish, document, implement, communicate, and periodically review the cloud service management procedure according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: procedimiento de gestión de servicios en la nube, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_009
+msgid "Consistently manage risks throughout the lifecycle of cloud services."
+msgstr "Gestionar de forma coherente los riesgos durante el ciclo de vida de los servicios en la nube."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_009
+msgid "Cover assessment, approval, architecture, shared responsibilities, configuration, identities, logging, data location, backups, monitoring, changes, and service exit."
+msgstr "Incluir evaluación, aprobación, arquitectura, responsabilidades compartidas, configuración, identidades, registros, ubicación de datos, copias de seguridad, supervisión, cambios y salida del servicio."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_010
+msgid "Information Security Incident Management Plan and Procedure"
+msgstr "Plan y procedimiento de gestión de incidentes de seguridad de la información"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_010
+msgid "The organization shall establish, document, implement, communicate, and periodically review the information security incident management plan and procedure according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: plan y procedimiento de gestión de incidentes de seguridad de la información, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_010
+msgid "Prepare for, detect, analyze, contain, eradicate, recover from, and learn from information security incidents."
+msgstr "Prepararse para los incidentes de seguridad de la información y detectarlos, analizarlos, contenerlos, erradicarlos, recuperarse de ellos y aprender de ellos."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_010
+msgid "Define classification criteria, roles, escalation, communications, evidence preservation, notification obligations, playbooks, metrics, exercises, and lessons learned."
+msgstr "Definir criterios de clasificación, roles, escalamiento, comunicaciones, preservación de evidencias, obligaciones de notificación, guías de respuesta, métricas, ejercicios y lecciones aprendidas."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_011
+msgid "Evidence Collection and Preservation Procedure"
+msgstr "Procedimiento de recopilación y preservación de evidencias"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_011
+msgid "The organization shall establish, document, implement, communicate, and periodically review the evidence collection and preservation procedure according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: procedimiento de recopilación y preservación de evidencias, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_011
+msgid "Preserve reliable evidence for investigations, disciplinary actions, and legal or regulatory proceedings."
+msgstr "Preservar evidencias fiables para investigaciones, medidas disciplinarias y procedimientos legales o normativos."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_011
+msgid "Define authorization, identification, acquisition, integrity verification, chain of custody, storage, access, retention, transfer, and disposal, with legal support where appropriate."
+msgstr "Definir autorización, identificación, adquisición, verificación de integridad, cadena de custodia, almacenamiento, acceso, retención, transferencia y eliminación, con apoyo legal cuando corresponda."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_012
+msgid "Business Continuity and ICT Readiness Plans"
+msgstr "Planes de continuidad del negocio y preparación de las TIC"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_012
+msgid "The organization shall establish, document, implement, communicate, and periodically review the business continuity and ict readiness plans according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: planes de continuidad del negocio y preparación de las tic, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_012
+msgid "Maintain or recover prioritized processes and services following disruptions."
+msgstr "Mantener o recuperar los procesos y servicios prioritarios tras una interrupción."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_012
+msgid "Base plans on the business impact analysis; define RTOs, RPOs, dependencies, strategies, contacts, recovery procedures, communications, tests, results, and improvements."
+msgstr "Basar los planes en el análisis de impacto al negocio; definir RTO, RPO, dependencias, estrategias, contactos, procedimientos de recuperación, comunicaciones, pruebas, resultados y mejoras."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_013
+msgid "Documented Operating Procedures"
+msgstr "Procedimientos operativos documentados"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_013
+msgid "The organization shall establish, document, implement, communicate, and periodically review the documented operating procedures according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: procedimientos operativos documentados, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_013
+msgid "Ensure critical operational and security activities are performed consistently, securely, and repeatably."
+msgstr "Asegurar que las actividades operativas y de seguridad críticas se realicen de forma coherente, segura y repetible."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_013
+msgid "Document steps, responsibilities, inputs, outputs, authorizations, segregation of duties, records, exceptions, escalation, version control, and review after significant changes."
+msgstr "Documentar pasos, responsabilidades, entradas, salidas, autorizaciones, segregación de funciones, registros, excepciones, escalamiento, control de versiones y revisión tras cambios significativos."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_014
+msgid "Pre-Employment Screening Procedure and Records"
+msgstr "Procedimiento y registros de verificación previa a la contratación"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_014
+msgid "The organization shall establish, document, implement, communicate, and periodically review the pre-employment screening procedure and records according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: procedimiento y registros de verificación previa a la contratación, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_014
+msgid "Reduce risks associated with personnel and third parties before granting access or assigning sensitive responsibilities."
+msgstr "Reducir los riesgos asociados al personal y a terceros antes de conceder acceso o asignar responsabilidades sensibles."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_014
+msgid "Define role- and risk-based criteria, consent, authorized sources, confidential handling, decisions, exceptions, retention, and applicable legal restrictions."
+msgstr "Definir criterios basados en el rol y el riesgo, consentimiento, fuentes autorizadas, manejo confidencial, decisiones, excepciones, retención y restricciones legales aplicables."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_015
+msgid "Information Security Terms and Conditions of Employment"
+msgstr "Términos y condiciones laborales de seguridad de la información"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_015
+msgid "The organization shall establish, document, implement, communicate, and periodically review the information security terms and conditions of employment according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: términos y condiciones laborales de seguridad de la información, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_015
+msgid "Establish information security obligations from the beginning and throughout the employment relationship."
+msgstr "Establecer obligaciones de seguridad de la información desde el inicio y durante toda la relación laboral."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_015
+msgid "Include responsibilities, policy compliance, asset protection, confidentiality, acceptable use, event reporting, consequences, and post-employment obligations."
+msgstr "Incluir responsabilidades, cumplimiento de políticas, protección de activos, confidencialidad, uso aceptable, reporte de eventos, consecuencias y obligaciones posteriores al empleo."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_016
+msgid "Security Awareness and Training Plan and Records"
+msgstr "Plan y registros de concienciación y capacitación en seguridad"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_016
+msgid "The organization shall establish, document, implement, communicate, and periodically review the security awareness and training plan and records according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: plan y registros de concienciación y capacitación en seguridad, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_016
+msgid "Develop knowledge and behaviors that reduce human-related information security risks."
+msgstr "Desarrollar conocimientos y comportamientos que reduzcan los riesgos de seguridad de la información relacionados con las personas."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_016
+msgid "Define role- and risk-based content, induction, frequency, campaigns, simulations, attendance, assessments, effectiveness metrics, reinforcement, and actions for noncompletion."
+msgstr "Definir contenidos basados en roles y riesgos, inducción, frecuencia, campañas, simulaciones, asistencia, evaluaciones, métricas de eficacia, refuerzo y acciones ante incumplimientos."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_017
+msgid "Disciplinary Process"
+msgstr "Proceso disciplinario"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_017
+msgid "The organization shall establish, document, implement, communicate, and periodically review the disciplinary process according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: proceso disciplinario, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_017
+msgid "Address information security violations consistently, fairly, and with appropriate documentation."
+msgstr "Abordar las infracciones de seguridad de la información de forma coherente, justa y debidamente documentada."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_017
+msgid "Define criteria, investigation steps, Human Resources and Legal involvement, proportionality, approvals, confidentiality, records, appeals, and coordination with incident response."
+msgstr "Definir criterios, pasos de investigación, participación de Recursos Humanos y del área legal, proporcionalidad, aprobaciones, confidencialidad, registros, apelaciones y coordinación con la respuesta a incidentes."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_018
+msgid "Personnel Onboarding, Role Change, and Offboarding Procedure"
+msgstr "Procedimiento de incorporación, cambio de rol y salida del personal"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_018
+msgid "The organization shall establish, document, implement, communicate, and periodically review the personnel onboarding, role change, and offboarding procedure according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: procedimiento de incorporación, cambio de rol y salida del personal, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_018
+msgid "Timely manage access, assets, and obligations when personnel join, change roles, or leave the organization."
+msgstr "Gestionar oportunamente el acceso, los activos y las obligaciones cuando el personal ingresa, cambia de rol o deja la organización."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_018
+msgid "Coordinate Human Resources, managers, IT, and security; use checklists, approvals, effective dates, asset return, access revocation, and closure evidence."
+msgstr "Coordinar Recursos Humanos, gerentes, TI y seguridad; utilizar listas de verificación, aprobaciones, fechas efectivas, devolución de activos, revocación de accesos y evidencias de cierre."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_019
+msgid "Confidentiality or Non-Disclosure Agreements"
+msgstr "Acuerdos de confidencialidad o de no divulgación"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_019
+msgid "The organization shall establish, document, implement, communicate, and periodically review the confidentiality or non-disclosure agreements according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: acuerdos de confidencialidad o de no divulgación, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_019
+msgid "Protect sensitive information through enforceable confidentiality obligations."
+msgstr "Proteger la información sensible mediante obligaciones de confidencialidad exigibles."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_019
+msgid "Define the parties, covered information, permitted use, exclusions, duration, return or destruction, consequences, jurisdiction, and reviews following role or relationship changes."
+msgstr "Definir las partes, información cubierta, uso permitido, exclusiones, duración, devolución o destrucción, consecuencias, jurisdicción y revisiones tras cambios de rol o de relación."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_020
+msgid "Remote Working Policy"
+msgstr "Política de trabajo remoto"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_020
+msgid "The organization shall establish, document, implement, communicate, and periodically review the remote working policy according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: política de trabajo remoto, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_020
+msgid "Protect information and assets when work is performed outside controlled facilities."
+msgstr "Proteger la información y los activos cuando el trabajo se realiza fuera de instalaciones controladas."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_020
+msgid "Cover devices, secure connectivity, authentication, physical privacy, storage, printing, conversations, travel, incident reporting, support, monitoring, and asset return."
+msgstr "Incluir dispositivos, conectividad segura, autenticación, privacidad física, almacenamiento, impresión, conversaciones, viajes, reporte de incidentes, soporte, supervisión y devolución de activos."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_021
+msgid "Security Event Reporting Mechanism"
+msgstr "Mecanismo de reporte de eventos de seguridad"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_021
+msgid "The organization shall establish, document, implement, communicate, and periodically review the security event reporting mechanism according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: mecanismo de reporte de eventos de seguridad, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_021
+msgid "Enable timely reporting of information security events, weaknesses, and suspicious activity."
+msgstr "Permitir el reporte oportuno de eventos, debilidades y actividades sospechosas de seguridad de la información."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_021
+msgid "Provide accessible reporting channels, criteria and examples, minimum information, risk-based availability, reporter protection, acknowledgment, triage, escalation, and feedback."
+msgstr "Proporcionar canales accesibles de reporte, criterios y ejemplos, información mínima, disponibilidad basada en riesgos, protección del informante, acuse de recibo, clasificación inicial, escalamiento y retroalimentación."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_022
+msgid "Definition of Physical Security Perimeters and Secure Areas"
+msgstr "Definición de perímetros de seguridad física y áreas seguras"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_022
+msgid "The organization shall establish, document, implement, communicate, and periodically review the definition of physical security perimeters and secure areas according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: definición de perímetros de seguridad física y áreas seguras, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_022
+msgid "Establish physical barriers proportionate to the sensitivity of people, information, and assets."
+msgstr "Establecer barreras físicas proporcionales a la sensibilidad de las personas, la información y los activos."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_022
+msgid "Identify zones, boundaries, entry points, authorization levels, signage, compensating measures, and reviews following changes in occupancy, threats, or assets."
+msgstr "Identificar zonas, límites, puntos de entrada, niveles de autorización, señalización, medidas compensatorias y revisiones tras cambios en la ocupación, las amenazas o los activos."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_023
+msgid "Physical Access Procedure and Records"
+msgstr "Procedimiento y registros de acceso físico"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_023
+msgid "The organization shall establish, document, implement, communicate, and periodically review the physical access procedure and records according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: procedimiento y registros de acceso físico, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_023
+msgid "Restrict and evidence physical access to facilities and protected areas."
+msgstr "Restringir y dejar evidencia del acceso físico a instalaciones y áreas protegidas."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_023
+msgid "Define authorization, credentials, authentication, schedules, doors, escort requirements, access reviews, lost credentials, emergencies, records, and retention."
+msgstr "Definir autorización, credenciales, autenticación, horarios, puertas, requisitos de acompañamiento, revisiones de acceso, credenciales perdidas, emergencias, registros y retención."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_024
+msgid "Visitor Register"
+msgstr "Registro de visitantes"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_024
+msgid "The organization shall establish, document, implement, communicate, and periodically review the visitor register according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: registro de visitantes, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_024
+msgid "Control and maintain traceability of external persons entering organizational facilities."
+msgstr "Controlar y mantener la trazabilidad de las personas externas que ingresan a las instalaciones de la organización."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_024
+msgid "Record identity, organization, host, purpose, authorized areas, entry and exit times, temporary badge, acceptance of rules, escort, and badge return."
+msgstr "Registrar identidad, organización, anfitrión, propósito, áreas autorizadas, horas de entrada y salida, credencial temporal, aceptación de reglas, acompañamiento y devolución de la credencial."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_025
+msgid "Physical Security Monitoring Procedures"
+msgstr "Procedimientos de supervisión de seguridad física"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_025
+msgid "The organization shall establish, document, implement, communicate, and periodically review the physical security monitoring procedures according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: procedimientos de supervisión de seguridad física, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_025
+msgid "Detect unauthorized access, anomalous behavior, and relevant physical security events."
+msgstr "Detectar accesos no autorizados, comportamientos anómalos y eventos pertinentes de seguridad física."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_025
+msgid "Define CCTV, alarm, and sensor coverage; responsibilities, monitoring, privacy, time synchronization, retention, recording access, testing, and alert response."
+msgstr "Definir cobertura de CCTV, alarmas y sensores; responsabilidades, supervisión, privacidad, sincronización horaria, retención, acceso a grabaciones, pruebas y respuesta a alertas."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_026
+msgid "Physical and Environmental Threat Assessment"
+msgstr "Evaluación de amenazas físicas y ambientales"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_026
+msgid "The organization shall establish, document, implement, communicate, and periodically review the physical and environmental threat assessment according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: evaluación de amenazas físicas y ambientales, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_026
+msgid "Identify threats that could affect facilities, personnel, equipment, and continuity."
+msgstr "Identificar amenazas que podrían afectar instalaciones, personal, equipos y continuidad."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_026
+msgid "Assess fire, flooding, earthquakes, severe weather, power failures, unauthorized access, civil disturbances, and local conditions; document scenarios, controls, residual risk, and actions."
+msgstr "Evaluar incendios, inundaciones, terremotos, fenómenos meteorológicos extremos, fallos eléctricos, accesos no autorizados, disturbios civiles y condiciones locales; documentar escenarios, controles, riesgo residual y acciones."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_027
+msgid "Rules for Working in Secure Areas"
+msgstr "Reglas de trabajo en áreas seguras"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_027
+msgid "The organization shall establish, document, implement, communicate, and periodically review the rules for working in secure areas according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: reglas de trabajo en áreas seguras, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_027
+msgid "Reduce risks during activities performed in areas containing sensitive information or assets."
+msgstr "Reducir los riesgos durante las actividades realizadas en áreas que contienen información o activos sensibles."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_027
+msgid "Define authorization, escort, permitted devices, photography, recording, conversations, unsupervised work, emergencies, housekeeping, reporting, and supervision."
+msgstr "Definir autorización, acompañamiento, dispositivos permitidos, fotografía, grabación, conversaciones, trabajo sin supervisión, emergencias, orden y limpieza, reportes y supervisión."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_028
+msgid "Clear Desk and Clear Screen Policy"
+msgstr "Política de escritorio limpio y pantalla limpia"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_028
+msgid "The organization shall establish, document, implement, communicate, and periodically review the clear desk and clear screen policy according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: política de escritorio limpio y pantalla limpia, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_028
+msgid "Prevent unauthorized exposure of information in physical and digital workspaces."
+msgstr "Evitar la exposición no autorizada de información en espacios de trabajo físicos y digitales."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_028
+msgid "Establish requirements for screen locking, secure storage of documents and media, secure printing, destruction, whiteboards, end-of-day practices, inspections, and justified exceptions."
+msgstr "Establecer requisitos de bloqueo de pantalla, almacenamiento seguro de documentos y soportes, impresión segura, destrucción, pizarras, prácticas al final de la jornada, inspecciones y excepciones justificadas."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_029
+msgid "Secure Equipment Maintenance, Transfer, and Disposal Procedures"
+msgstr "Procedimientos de mantenimiento, traslado y disposición segura de equipos"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_029
+msgid "The organization shall establish, document, implement, communicate, and periodically review the secure equipment maintenance, transfer, and disposal procedures according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: procedimientos de mantenimiento, traslado y disposición segura de equipos, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_029
+msgid "Protect equipment and information during maintenance, movement, repair, return, and disposal."
+msgstr "Proteger los equipos y la información durante el mantenimiento, traslado, reparación, devolución y disposición."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_029
+msgid "Authorize activities, back up and protect data, use approved suppliers, record chain of custody, verify sanitization, control replacement parts, and retain evidence."
+msgstr "Autorizar las actividades, respaldar y proteger los datos, utilizar proveedores aprobados, registrar la cadena de custodia, verificar la sanitización, controlar las piezas de reemplazo y conservar evidencias."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_030
+msgid "Media Destruction or Reuse Records"
+msgstr "Registros de destrucción o reutilización de soportes"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_030
+msgid "The organization shall establish, document, implement, communicate, and periodically review the media destruction or reuse records according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: registros de destrucción o reutilización de soportes, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_030
+msgid "Demonstrate that media was securely sanitized or destroyed before reuse or disposal."
+msgstr "Demostrar que los soportes fueron sanitizados o destruidos de forma segura antes de su reutilización o disposición."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_030
+msgid "Record the asset or media, owner, classification, method, tool or supplier, date, responsible person, witness, verification, certificate, exception, and final destination."
+msgstr "Registrar el activo o soporte, propietario, clasificación, método, herramienta o proveedor, fecha, responsable, testigo, verificación, certificado, excepción y destino final."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_031
+msgid "Secure Configuration Standard"
+msgstr "Estándar de configuración segura"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_031
+msgid "The organization shall establish, document, implement, communicate, and periodically review the secure configuration standard according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: estándar de configuración segura, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_031
+msgid "Reduce exposure through secure and consistent configuration baselines."
+msgstr "Reducir la exposición mediante líneas base de configuración seguras y coherentes."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_031
+msgid "Define hardening requirements by technology, permitted services, parameters, versions, encryption, accounts, logging, exceptions, automation, compliance verification, and baseline updates."
+msgstr "Definir requisitos de endurecimiento por tecnología, servicios permitidos, parámetros, versiones, cifrado, cuentas, registros, excepciones, automatización, verificación de cumplimiento y actualización de líneas base."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_032
+msgid "Identity, Authentication, and Access Management Procedure"
+msgstr "Procedimiento de gestión de identidades, autenticación y accesos"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_032
+msgid "The organization shall establish, document, implement, communicate, and periodically review the identity, authentication, and access management procedure according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: procedimiento de gestión de identidades, autenticación y accesos, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_032
+msgid "Ensure only authorized identities can access appropriate resources."
+msgstr "Asegurar que solo las identidades autorizadas puedan acceder a los recursos apropiados."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_032
+msgid "Cover unique identities, provisioning and deprovisioning, risk-based multifactor authentication, least privilege, segregation, privileged and service accounts, temporary access, reviews, and records."
+msgstr "Incluir identidades únicas, aprovisionamiento y baja, autenticación multifactor basada en riesgos, mínimo privilegio, segregación, cuentas privilegiadas y de servicio, acceso temporal, revisiones y registros."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_033
+msgid "Access and Privilege Matrix"
+msgstr "Matriz de accesos y privilegios"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_033
+msgid "The organization shall establish, document, implement, communicate, and periodically review the access and privilege matrix according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: matriz de accesos y privilegios, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_033
+msgid "Document and authorize access according to roles, responsibilities, and segregation-of-duties requirements."
+msgstr "Documentar y autorizar el acceso según los roles, responsabilidades y requisitos de segregación de funciones."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_033
+msgid "Relate roles, resources, permitted operations, owners, approvers, restrictions, conflicts, elevated privileges, validity periods, and approval evidence."
+msgstr "Relacionar roles, recursos, operaciones permitidas, propietarios, aprobadores, restricciones, conflictos, privilegios elevados, períodos de validez y evidencias de aprobación."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_034
+msgid "Periodic Access Rights Reviews"
+msgstr "Revisiones periódicas de derechos de acceso"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_034
+msgid "The organization shall establish, document, implement, communicate, and periodically review the periodic access rights reviews according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: revisiones periódicas de derechos de acceso, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_034
+msgid "Detect and correct unnecessary, excessive, conflicting, or expired access rights."
+msgstr "Detectar y corregir derechos de acceso innecesarios, excesivos, incompatibles o vencidos."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_034
+msgid "Define risk-based scope and frequency, reviewers, authoritative sources, privileged and orphan-account review, decisions, revocations, exceptions, and closure evidence."
+msgstr "Definir alcance y frecuencia basados en riesgos, revisores, fuentes oficiales, revisión de cuentas privilegiadas y huérfanas, decisiones, revocaciones, excepciones y evidencias de cierre."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_035
+msgid "Vulnerability and Patch Management Procedure"
+msgstr "Procedimiento de gestión de vulnerabilidades y parches"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_035
+msgid "The organization shall establish, document, implement, communicate, and periodically review the vulnerability and patch management procedure according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: procedimiento de gestión de vulnerabilidades y parches, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_035
+msgid "Identify, prioritize, and remediate vulnerabilities within risk-based timeframes."
+msgstr "Identificar, priorizar y corregir vulnerabilidades dentro de plazos basados en riesgos."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_035
+msgid "Maintain inventory and coverage, intelligence sources, authenticated scanning, validation, severity criteria, service levels, patch testing, deployment, exceptions, compensating controls, rescanning, and metrics."
+msgstr "Mantener inventario y cobertura, fuentes de inteligencia, escaneo autenticado, validación, criterios de severidad, niveles de servicio, pruebas de parches, despliegue, excepciones, controles compensatorios, nuevos escaneos y métricas."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_036
+msgid "Malware Protection Procedure"
+msgstr "Procedimiento de protección contra malware"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_036
+msgid "The organization shall establish, document, implement, communicate, and periodically review the malware protection procedure according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: procedimiento de protección contra malware, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_036
+msgid "Prevent, detect, contain, and eradicate malicious code."
+msgstr "Prevenir, detectar, contener y erradicar el código malicioso."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_036
+msgid "Define controls for endpoints, email, web, and cloud services; updates, scanning, blocking, isolation, exceptions, monitoring, response, recovery, and user awareness."
+msgstr "Definir controles para endpoints, correo electrónico, web y servicios en la nube; actualizaciones, escaneo, bloqueo, aislamiento, excepciones, supervisión, respuesta, recuperación y concienciación de usuarios."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_037
+msgid "Backup and Restoration Policy and Testing"
+msgstr "Política y pruebas de copias de seguridad y restauración"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_037
+msgid "The organization shall establish, document, implement, communicate, and periodically review the backup and restoration policy and testing according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: política y pruebas de copias de seguridad y restauración, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_037
+msgid "Ensure timely and complete recovery of information and services."
+msgstr "Asegurar la recuperación oportuna y completa de la información y los servicios."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_037
+msgid "Define scope, frequency, retention, RPO, encryption, immutable or offline copies according to risk, segregation, monitoring, restoration tests, results, and remediation."
+msgstr "Definir alcance, frecuencia, retención, RPO, cifrado, copias inmutables o fuera de línea según el riesgo, segregación, supervisión, pruebas de restauración, resultados y acciones correctivas."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_038
+msgid "Logging, Monitoring, and Log Retention Standard"
+msgstr "Estándar de registro, supervisión y retención de registros"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_038
+msgid "The organization shall establish, document, implement, communicate, and periodically review the logging, monitoring, and log retention standard according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: estándar de registro, supervisión y retención de registros, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_038
+msgid "Generate and retain sufficient records to detect, investigate, and respond to events."
+msgstr "Generar y conservar registros suficientes para detectar, investigar y responder a eventos."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_038
+msgid "Define sources, minimum events, content, time synchronization, centralization, alerts, use cases, protection, access, retention, capacity, review, privacy, and testing."
+msgstr "Definir fuentes, eventos mínimos, contenido, sincronización horaria, centralización, alertas, casos de uso, protección, acceso, retención, capacidad, revisión, privacidad y pruebas."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_039
+msgid "Network Security and Segmentation Procedures"
+msgstr "Procedimientos de seguridad y segmentación de redes"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_039
+msgid "The organization shall establish, document, implement, communicate, and periodically review the network security and segmentation procedures according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: procedimientos de seguridad y segmentación de redes, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_039
+msgid "Protect communications and limit propagation, exposure, and access between network zones."
+msgstr "Proteger las comunicaciones y limitar la propagación, exposición y acceso entre zonas de red."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_039
+msgid "Define architecture, zones, authorized flows, firewalls, remote access, administration, filtering, encryption, wireless networks, rule reviews, monitoring, testing, and documentation."
+msgstr "Definir arquitectura, zonas, flujos autorizados, cortafuegos, acceso remoto, administración, filtrado, cifrado, redes inalámbricas, revisión de reglas, supervisión, pruebas y documentación."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_040
+msgid "Cryptography and Key Management Policy"
+msgstr "Política de criptografía y gestión de claves"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_040
+msgid "The organization shall establish, document, implement, communicate, and periodically review the cryptography and key management policy according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: política de criptografía y gestión de claves, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_040
+msgid "Protect information through appropriate cryptography and secure key lifecycle management."
+msgstr "Proteger la información mediante criptografía apropiada y gestión segura del ciclo de vida de las claves."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_040
+msgid "Define use cases, algorithms, key lengths, protocols, generation, storage, distribution, rotation, backup, recovery, revocation, destruction, responsibilities, and exceptions."
+msgstr "Definir casos de uso, algoritmos, longitudes de clave, protocolos, generación, almacenamiento, distribución, rotación, respaldo, recuperación, revocación, destrucción, responsabilidades y excepciones."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_041
+msgid "Secure Development Standard or Procedure"
+msgstr "Estándar o procedimiento de desarrollo seguro"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_041
+msgid "The organization shall establish, document, implement, communicate, and periodically review the secure development standard or procedure according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: estándar o procedimiento de desarrollo seguro, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_041
+msgid "Integrate security throughout the software development and maintenance lifecycle."
+msgstr "Integrar la seguridad durante todo el ciclo de vida de desarrollo y mantenimiento de software."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_041
+msgid "Define requirements, architecture, threat modeling, coding, review, dependencies, secrets, CI/CD, testing, approval, release, vulnerability handling, training, and metrics."
+msgstr "Definir requisitos, arquitectura, modelado de amenazas, programación, revisión, dependencias, secretos, CI/CD, pruebas, aprobación, publicación, gestión de vulnerabilidades, capacitación y métricas."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_042
+msgid "Application Security Requirements"
+msgstr "Requisitos de seguridad de aplicaciones"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_042
+msgid "The organization shall establish, document, implement, communicate, and periodically review the application security requirements according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: requisitos de seguridad de aplicaciones, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_042
+msgid "Specify verifiable security and privacy controls before applications are built, acquired, or modified."
+msgstr "Especificar controles verificables de seguridad y privacidad antes de crear, adquirir o modificar aplicaciones."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_042
+msgid "Derive requirements from risk, data, users, obligations, and architecture; include authentication, authorization, validation, logging, encryption, resilience, privacy, dependencies, and acceptance criteria."
+msgstr "Derivar requisitos del riesgo, los datos, los usuarios, las obligaciones y la arquitectura; incluir autenticación, autorización, validación, registros, cifrado, resiliencia, privacidad, dependencias y criterios de aceptación."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_043
+msgid "Security Testing Procedure"
+msgstr "Procedimiento de pruebas de seguridad"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_043
+msgid "The organization shall establish, document, implement, communicate, and periodically review the security testing procedure according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: procedimiento de pruebas de seguridad, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_043
+msgid "Identify weaknesses before release and during operation of systems and applications."
+msgstr "Identificar debilidades antes de la publicación y durante la operación de sistemas y aplicaciones."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_043
+msgid "Define SAST, DAST, SCA, configuration review, and manual testing according to risk; include scope, independence, test data, severity, approval criteria, remediation, and retesting."
+msgstr "Definir SAST, DAST, SCA, revisión de configuración y pruebas manuales según el riesgo; incluir alcance, independencia, datos de prueba, severidad, criterios de aprobación, corrección y nuevas pruebas."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_044
+msgid "Change Management Procedure"
+msgstr "Procedimiento de gestión de cambios"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_044
+msgid "The organization shall establish, document, implement, communicate, and periodically review the change management procedure according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: procedimiento de gestión de cambios, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_044
+msgid "Control risks introduced by changes to systems, infrastructure, applications, and configurations."
+msgstr "Controlar los riesgos introducidos por cambios en sistemas, infraestructura, aplicaciones y configuraciones."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_044
+msgid "Record the request, justification, impact, risk, testing, approvals, segregation, implementation and rollback plans, maintenance window, communication, evidence, and post-implementation review."
+msgstr "Registrar la solicitud, justificación, impacto, riesgo, pruebas, aprobaciones, segregación, planes de implementación y reversión, ventana de mantenimiento, comunicación, evidencias y revisión posterior a la implementación."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_045
+msgid "Separation Rules for Development, Testing, and Production Environments"
+msgstr "Reglas de separación de entornos de desarrollo, pruebas y producción"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_045
+msgid "The organization shall establish, document, implement, communicate, and periodically review the separation rules for development, testing, and production environments according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: reglas de separación de entornos de desarrollo, pruebas y producción, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_045
+msgid "Reduce unauthorized changes, data exposure, and conflicts of duties between environments."
+msgstr "Reducir los cambios no autorizados, la exposición de datos y los conflictos de funciones entre entornos."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_045
+msgid "Separate infrastructure, credentials, data, networks, and permissions; restrict promotion, control emergency access, sanitize test data, and record deployments and exceptions."
+msgstr "Separar infraestructura, credenciales, datos, redes y permisos; restringir la promoción entre entornos, controlar el acceso de emergencia, sanitizar los datos de prueba y registrar despliegues y excepciones."
+
+#. module: grcbit_iso27001
+#: model:iso.control,name:grcbit_iso27001.catalog_iso_control_046
+msgid "Information Deletion, Masking, and Data Leakage Prevention Procedure"
+msgstr "Procedimiento de eliminación, enmascaramiento y prevención de fugas de información"
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,control:grcbit_iso27001.catalog_iso_control_046
+msgid "The organization shall establish, document, implement, communicate, and periodically review the information deletion, masking, and data leakage prevention procedure according to applicable risks, requirements, and operational needs."
+msgstr "La organización deberá establecer, documentar, implementar, comunicar y revisar periódicamente: procedimiento de eliminación, enmascaramiento y prevención de fugas de información, de acuerdo con los riesgos, requisitos y necesidades operativas aplicables."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,purpose:grcbit_iso27001.catalog_iso_control_046
+msgid "Prevent exposure, excessive retention, and unauthorized disclosure of sensitive information."
+msgstr "Prevenir la exposición, retención excesiva y divulgación no autorizada de información sensible."
+
+#. module: grcbit_iso27001
+#: model_terms:iso.control,guidance:grcbit_iso27001.catalog_iso_control_046
+msgid "Define retention and secure deletion, anonymization or masking, DLP rules, covered channels and repositories, alerts, exceptions, investigation, metrics, and effectiveness validation."
+msgstr "Definir retención y eliminación segura, anonimización o enmascaramiento, reglas DLP, canales y repositorios cubiertos, alertas, excepciones, investigación, métricas y validación de eficacia."

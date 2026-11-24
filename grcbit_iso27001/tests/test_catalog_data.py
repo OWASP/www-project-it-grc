@@ -18,6 +18,31 @@ class TestCatalogData(TransactionCase):
         for lang in ('en_US', 'es_ES', 'es_MX'):
             self.assertEqual(menu.with_context(lang=lang).name, 'ISMS')
 
+    def test_control_attributes_menu_groups_catalogs(self):
+        parent = self.env.ref('grcbit_iso27001.menu_control_attribute')
+        group = self.env.ref('grcbit_iso27001.menu_isms_control_attributes')
+        self.assertEqual(group.parent_id, parent)
+        for lang, name in (
+            ('en_US', 'Control Attributes'),
+            ('es_ES', 'Atributos de control'),
+            ('es_MX', 'Atributos de control'),
+        ):
+            self.assertEqual(group.with_context(lang=lang).name, name)
+        for xmlid in (
+            'menu_control_category', 'menu_control_type', 'menu_security_property',
+            'menu_cybersecurity_concept', 'menu_opertaional_capability', 'menu_isms_issue_category',
+        ):
+            self.assertEqual(self.env.ref('grcbit_iso27001.' + xmlid).parent_id, group)
+        issue_menu = self.env.ref('grcbit_iso27001.menu_isms_issue_category')
+        self.assertEqual(
+            issue_menu.action,
+            self.env.ref('grcbit_risk_management.organizational_issue_category_action'),
+        )
+        self.assertEqual(
+            self.env.ref('grcbit_risk_management.menu_organizational_issue_category').parent_id,
+            self.env.ref('grcbit_risk_management.menu_risk_context'),
+        )
+
     def test_control_display_names_for_incomplete_records(self):
         for model, code_field, view in (
             ('control.category', 'id_control_category', 'control_category_form'),
@@ -34,7 +59,48 @@ class TestCatalogData(TransactionCase):
                     self.assertEqual(record.display_name or False, expected)
             form = Form(self.env[model], view='grcbit_iso27001.' + view)
             form.name = 'Example'
-            setattr(form, code_field, 'A.1')
+            if model == 'control.category':
+                setattr(form, code_field, 'A.1')
+            else:
+                with self.assertRaises(AssertionError):
+                    form.id_iso_control = 'A.1'
+
+    def test_seeded_iso_controls_and_translations(self):
+        controls = self.env['iso.control']
+        for number in range(1, 47):
+            control = self.env.ref(f'grcbit_iso27001.catalog_iso_control_{number:03d}')
+            controls |= control
+            self.assertTrue(control.id_iso_control.startswith('ISO-'))
+            for field in (
+                'control_category_id', 'control_type_id', 'security_property_id',
+                'cybersecurity_concept_id', 'operational_capability_id', 'security_domain_id',
+            ):
+                self.assertTrue(control[field], (number, field))
+            for field in ('name', 'control', 'purpose', 'guidance', 'other_information'):
+                english = control.with_context(lang='en_US')[field]
+                self.assertTrue(english, (number, field))
+                for lang in ('es_ES', 'es_MX'):
+                    self.assertNotEqual(control.with_context(lang=lang)[field], english, (number, field, lang))
+        self.assertEqual(len(controls), 46)
+        self.assertEqual(len(set(controls.mapped('id_iso_control'))), 46)
+        first = self.env.ref('grcbit_iso27001.catalog_iso_control_001')
+        self.assertEqual(first.control_category_id, self.env.ref('grcbit_iso27001.organizational_control'))
+        self.assertEqual(first.control_type_id, self.env.ref('grcbit_iso27001.preventive_control'))
+        self.assertEqual(
+            set(first.security_property_id.ids),
+            {self.env.ref('grcbit_iso27001.' + xmlid).id for xmlid in (
+                'confidentiality_property', 'integrity_property', 'availability_property',
+            )},
+        )
+
+    def test_iso_control_sequence_skips_existing_ids_and_copies(self):
+        original = self.env.ref('grcbit_iso27001.catalog_iso_control_001')
+        legacy = original.copy({'name': 'Legacy ISO control for sequence test'})
+        occupied = self.env['ir.sequence'].next_by_code('iso.control.sequence')
+        legacy.id_iso_control = occupied
+        copied = original.copy({'name': 'Copied ISO control for sequence test'})
+        self.assertNotIn(copied.id_iso_control, (original.id_iso_control, occupied))
+        self.assertTrue(copied.id_iso_control.startswith('ISO-'))
 
     def test_control_design_attributes_are_optional_and_grouped(self):
         fields = (

@@ -1,3 +1,6 @@
+from importlib.util import module_from_spec, spec_from_file_location
+from pathlib import Path
+
 from lxml import etree
 
 from odoo.tests import Form, TransactionCase
@@ -45,11 +48,30 @@ class TestIsmsProfile(TransactionCase):
             kpi.periodicity = value
             self.assertEqual(kpi.periodicity, value)
 
+    def test_kpi_can_link_multiple_company_objectives(self):
+        profile = self.env['organizational.profile'].create({'name': 'KPI scope'})
+        objectives = self.env['company.objective'].create([
+            {'objective_name': 'First objective'},
+            {'objective_name': 'Second objective'},
+        ])
+        kpi = self.env['isms.kpi'].create({
+            'profile_id': profile.id, 'name': 'KPI',
+            'company_objective_ids': [(6, 0, objectives.ids)],
+        })
+        kpi.invalidate_recordset(['company_objective_ids'])
+        self.assertEqual(kpi.company_objective_ids, objectives)
+        arch, _view = profile._get_view(
+            self.env.ref('grcbit_risk_management.organizational_profile_form').id, 'form',
+        )
+        node = arch.xpath("//field[@name='isms_kpi_ids']")[0]
+        for path in ('./list', './form'):
+            self.assertEqual(node.xpath(path + "//field[@name='company_objective_ids']/@widget"), ['many2many_tags'])
+
     def test_raci_and_kpi_are_linked_to_profile_and_have_detail_views(self):
         employee = self.env['hr.employee'].create({'name': 'ISMS responsible'})
         profile = self.env['organizational.profile'].create({'name': 'ISMS profile'})
         raci = self.env['isms.raci'].create({
-            'profile_id': profile.id, 'responsible': employee.id,
+            'profile_id': profile.id, 'responsible': 'ISMS responsible',
             'role': 'Responsible', 'description': 'Oversight',
         })
         kpi = self.env['isms.kpi'].create({
@@ -71,3 +93,49 @@ class TestIsmsProfile(TransactionCase):
         with Form(profile, view='grcbit_risk_management.organizational_profile_form') as form:
             with self.assertRaises(AssertionError):
                 form.name = 'Edited'
+
+    def test_raci_assignments_allow_multiple_fixed_choices(self):
+        profile = self.env['organizational.profile'].create({'name': 'RACI profile'})
+        assignments = self.env['isms.raci.assignment'].search([])
+        self.assertEqual(
+            set(assignments.mapped('name')),
+            {'Responsible (R)', 'Accountable (A)', 'Consulted (C)', 'Informed (I)'},
+        )
+        raci = self.env['isms.raci'].create({
+            'profile_id': profile.id,
+            'responsible': 'External team',
+            'role': 'Incident response',
+            'raci_assignment_ids': [(6, 0, assignments.ids)],
+        })
+        raci.invalidate_recordset(['responsible', 'raci_assignment_ids'])
+        self.assertEqual(raci.responsible, 'External team')
+        self.assertEqual(raci.raci_assignment_ids, assignments)
+        arch, _view = profile._get_view(
+            self.env.ref('grcbit_risk_management.organizational_profile_form').id, 'form',
+        )
+        node = arch.xpath("//field[@name='isms_raci_ids']")[0]
+        self.assertEqual(node.xpath("./list/field[@name='raci_assignment_ids']/@widget"), ['many2many_tags'])
+        self.assertEqual(node.xpath("./form//field[@name='raci_assignment_ids']/@widget"), ['many2many_checkboxes'])
+
+    def test_raci_responsible_migration_preserves_employee_names(self):
+        path = Path(__file__).resolve().parents[1] / 'migrations/19.0.1.0.14/pre-migration.py'
+        spec = spec_from_file_location('isms_raci_migration', path)
+        migration = module_from_spec(spec)
+        spec.loader.exec_module(migration)
+        cr = self.env.cr
+        cr.execute("CREATE TEMP TABLE hr_employee (id integer PRIMARY KEY, name varchar) ON COMMIT DROP")
+        cr.execute("""
+            CREATE TEMP TABLE isms_raci (
+                id integer PRIMARY KEY,
+                responsible integer NOT NULL REFERENCES hr_employee (id)
+            ) ON COMMIT DROP
+        """)
+        try:
+            cr.execute("INSERT INTO hr_employee VALUES (1, 'Risk owner'), (2, 'External adviser')")
+            cr.execute("INSERT INTO isms_raci VALUES (1, 1), (2, 2)")
+            migration.migrate(cr, '19.0.1.0.13')
+            migration.migrate(cr, '19.0.1.0.13')
+            cr.execute("SELECT id, responsible FROM isms_raci ORDER BY id")
+            self.assertEqual(cr.fetchall(), [(1, 'Risk owner'), (2, 'External adviser')])
+        finally:
+            cr.execute("DROP TABLE pg_temp.isms_raci, pg_temp.hr_employee")

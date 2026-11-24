@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
   <data>
-    <menuitem name="GRC Modules" id="menu_root" sequence="1" />
+    <menuitem name="GRC4CISO" id="menu_root" sequence="1" />
     <!-- ASSET MANAGEMET MENU -->
     <menuitem name="Asset Management" id="menu_asset_management" parent="menu_root"  sequence="2" />
     <menuitem name="Data Classifications" id="menu_data_classification" parent="menu_asset_management" action="data_classification_action" sequence="5"/>

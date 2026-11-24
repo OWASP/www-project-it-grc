@@ -12,179 +12,218 @@ msgstr ""
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "Executive Dashboard"
 msgstr "Tablero ejecutivo"
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "Risk Management"
 msgstr "Gestión de riesgos"
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "Number of active risk factors by inherent and residual risk level."
 msgstr "Número de factores de riesgo activos por nivel de riesgo inherente y residual."
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "Risk classification"
 msgstr "Clasificación de riesgo"
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "Risk assessment type"
 msgstr "Tipo de evaluación de riesgo"
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "Strategic risk"
 msgstr "Riesgo estratégico"
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "All"
 msgstr "Todos"
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "Total risk factors:"
 msgstr "Total de factores de riesgo:"
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "Rows: residual risk. Columns: inherent risk. Colors indicate residual severity."
 msgstr "Filas: riesgo residual. Columnas: riesgo inherente. Los colores indican la severidad residual."
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "Residual / Inherent"
 msgstr "Residual / Inherente"
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.js:0
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "Unknown"
 msgstr "Desconocido"
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.js:0
+#. odoo-javascript
 msgid "Not assessed / unknown"
 msgstr "Sin evaluar / desconocido"
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "Loading dashboard..."
 msgstr "Cargando tablero..."
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.js:0
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "Unable to load the risk dashboard."
 msgstr "No se pudo cargar el tablero de riesgos."
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "Retry"
 msgstr "Reintentar"
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/models/risk_factor.py:0
+#. odoo-python
 msgid "The selected dashboard filter is not available."
 msgstr "El filtro seleccionado del tablero no está disponible."
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "Compliance"
 msgstr "Cumplimiento"
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "Low compliance"
 msgstr "Cumplimiento bajo"
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "High compliance"
 msgstr "Cumplimiento alto"
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "Active requirements are scored using the highest status of their linked active controls: Draft 25%, Designed 50%, Implemented 75%, Approved 100%. Unlinked requirements score 0%."
 msgstr "Los requisitos activos se valoran según el estado más avanzado de sus controles activos vinculados: Borrador 25 %, Diseñado 50 %, Implementado 75 %, Aprobado 100 %. Los requisitos sin controles vinculados valen 0 %."
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "The percentage is the average across all active requirements under active objectives."
 msgstr "El porcentaje es el promedio de todos los requisitos activos de objetivos activos."
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "Compliance version"
 msgstr "Versión de cumplimiento"
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "Compliance level"
 msgstr "Nivel de cumplimiento"
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "Below 50%"
 msgstr "Menos del 50 %"
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "50% to below 75%"
 msgstr "Del 50 % a menos del 75 %"
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "75% to below 100%"
 msgstr "Del 75 % a menos del 100 %"
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "No requirements"
 msgstr "Sin requisitos"
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "No applicable versions match the filters."
 msgstr "Ninguna versión aplicable coincide con los filtros."
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "Not assessed"
 msgstr "Sin evaluar"
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "requirements linked to controls"
 msgstr "requisitos vinculados a controles"
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "Loading compliance..."
 msgstr "Cargando cumplimiento..."
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.js:0
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "Unable to load the compliance dashboard."
 msgstr "No se pudo cargar el tablero de cumplimiento."
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/models/compliance_version.py:0
+#. odoo-python
 msgid "A control has an unsupported status for compliance scoring."
 msgstr "Un control tiene un estado no admitido para calcular el cumplimiento."
 
 
 #. module: grcbit_dashboard
-#: model:ir.ui.menu,name:grcbit_dashboard.menu_executive_dashboard
 #: model:ir.actions.client,name:grcbit_dashboard.action_executive_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
 msgid "Executive Dashboards"
 msgstr "Paneles Ejecutivos"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
+msgid "Risk heat map"
+msgstr "Mapa de calor de riesgos"
 
 #. module: grcbit_dashboard
 #: model:ir.model.fields,field_description:grcbit_dashboard.field_risk_factor__display_name

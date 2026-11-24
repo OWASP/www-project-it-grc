@@ -2,6 +2,7 @@
 
 from odoo import models, fields, api, _
 from odoo.exceptions import ValidationError
+from odoo.tools.convert import convert_file
 import logging
 from datetime import date
 from statistics import mode
@@ -84,8 +85,8 @@ class IsoControl(models.Model):
     _order = 'id ASC'
 
     _rec_name = 'display_name'
-    id_iso_control      = fields.Char(string=_('ID ISO Control'), required=True)
-    name = fields.Char(string=_('Control Title'), required=True)
+    id_iso_control = fields.Char(string=_('ID ISO Control'), required=True, readonly=True, copy=False)
+    name = fields.Char(string=_('Control Title'), required=True, translate=True)
     display_name = fields.Char(string=_('Control Title'), compute='_compute_display_name')
     control_category_id = fields.Many2one('control.category', string=_('Control Category'), required=True)
     control_type_id = fields.Many2many('control.type', string=_('Control Type'), required=True)
@@ -93,10 +94,10 @@ class IsoControl(models.Model):
     cybersecurity_concept_id = fields.Many2many('cybersecurity.concept', string=_('Cybersecurity Concept'), required=True)
     operational_capability_id = fields.Many2many('operational.capability', string=_('Operational Capability'), required=True)
     security_domain_id = fields.Many2many('security.domain', string=_('Security Domain'), required=True)
-    control = fields.Html(string=_('Control'), required=True)
-    purpose = fields.Html(string=_('Purpose'), required=True)
-    guidance = fields.Html(string=_('Guidance'), required=True)
-    other_information = fields.Html(string=_('Other Information'))
+    control = fields.Html(string=_('Control'), required=True, translate=True)
+    purpose = fields.Html(string=_('Purpose'), required=True, translate=True)
+    guidance = fields.Html(string=_('Guidance'), required=True, translate=True)
+    other_information = fields.Html(string=_('Other Information'), translate=True)
     attachment = fields.Many2many('ir.attachment', string=_("Attachment"))
     active = fields.Boolean(default=True)
     _name_uniq = models.Constraint(
@@ -108,7 +109,25 @@ class IsoControl(models.Model):
         _("The ISO control ID already exists."),
     )
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        controls = self.sudo().with_context(active_test=False)
+        for vals in vals_list:
+            while True:
+                code = self.env['ir.sequence'].next_by_code('iso.control.sequence')
+                if not code:
+                    raise ValidationError(_("The ISO control sequence is not configured."))
+                if not controls.search_count([('id_iso_control', '=', code)]):
+                    break
+            vals['id_iso_control'] = code
+        return super().create(vals_list)
+
+    @api.model
+    def _install_control_catalog(self):
+        convert_file(self.env, 'grcbit_iso27001', 'data/iso.control.csv', {}, mode='init', noupdate=True)
+
     @api.depends('id_iso_control','name')
+    @api.depends_context('lang')
     def _compute_display_name(self):
         for i in self:
             i.display_name = ' '.join(part for part in (i.id_iso_control, i.name) if part)

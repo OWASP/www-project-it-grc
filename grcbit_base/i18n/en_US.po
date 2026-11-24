@@ -502,8 +502,8 @@ msgstr "IT Environments"
 
 #. module: grcbit_base
 #: model:ir.ui.menu,name:grcbit_base.menu_root
-msgid "GRC Modules"
-msgstr "GRC Modules"
+msgid "GRC4CISO"
+msgstr "GRC4CISO"
 
 #. module: grcbit_base
 #: model:ir.ui.menu,name:grcbit_base.menu_asset_management

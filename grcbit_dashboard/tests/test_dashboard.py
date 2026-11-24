@@ -1,11 +1,13 @@
 from pathlib import Path
 from importlib.util import module_from_spec, spec_from_file_location
 
+from lxml import etree
+
 from odoo import Command
 from odoo.exceptions import ValidationError
 from odoo.tests import TransactionCase
 from odoo.tests.common import new_test_user
-from odoo.tools.translate import PoFileReader
+from odoo.tools.translate import CodeTranslations, PoFileReader
 
 
 class TestRiskDashboard(TransactionCase):
@@ -29,19 +31,33 @@ class TestRiskDashboard(TransactionCase):
         self.assertIsNone(self.env.cr.fetchone()[0])
 
     def test_spanish_translation_file_is_readable_by_odoo(self):
-        path = Path(__file__).resolve().parents[1] / 'i18n' / 'es.po'
-        rows = list(PoFileReader(str(path)))
-        self.assertTrue(any(
-            row['type'] == 'code'
-            and row['src'] == 'Risk heat map'
-            and row['value'] == 'Mapa de calor de riesgos'
-            for row in rows
-        ))
-        self.assertTrue(any(
-            row['type'] == 'model' and row['imd_name'] == 'menu_executive_dashboard'
-            and row['value'] == 'Tablero ejecutivo'
-            for row in rows
-        ))
+        for language in ('es', 'es_MX'):
+            path = Path(__file__).resolve().parents[1] / 'i18n' / (language + '.po')
+            rows = list(PoFileReader(str(path)))
+            code_rows = [row for row in rows if row['type'] == 'code']
+            for row in code_rows:
+                marker = 'odoo-python' if row['src'] in (
+                    'The selected dashboard filter is not available.',
+                    'A control has an unsupported status for compliance scoring.',
+                ) else 'odoo-javascript'
+                self.assertIn(marker, row['comments'], (language, row['src']))
+            with path.open('rb') as po_file:
+                translations = CodeTranslations._read_code_translations_file(
+                    po_file, lambda row: 'odoo-javascript' in row['comments']
+                )
+            template = etree.parse(str(path.parents[1] / 'static/src/dashboard.xml'))
+            texts = {text.strip() for text in template.xpath('//text()') if text.strip()}
+            texts -= {'%', '/', '100%'}
+            texts.update(template.xpath('//@aria-label'))
+            texts.update(('Not assessed / unknown', 'Unable to load the compliance dashboard.'))
+            for source in texts:
+                self.assertTrue(translations.get(source), (language, source))
+
+    def test_dashboard_menu_names(self):
+        for xmlid in ('grcbit_base.menu_root', 'grcbit_dashboard.menu_executive_dashboard'):
+            menu = self.env.ref(xmlid)
+            for lang in ('en_US', 'es_ES', 'es_MX'):
+                self.assertEqual(menu.with_context(lang=lang).name, 'GRC4CISO')
 
     @classmethod
     def setUpClass(cls):

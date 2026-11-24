@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+  <record id="isms_raci_assignment_responsible" model="isms.raci.assignment">
+    <field name="name">Responsible (R)</field>
+  </record>
+  <record id="isms_raci_assignment_accountable" model="isms.raci.assignment">
+    <field name="name">Accountable (A)</field>
+  </record>
+  <record id="isms_raci_assignment_consulted" model="isms.raci.assignment">
+    <field name="name">Consulted (C)</field>
+  </record>
+  <record id="isms_raci_assignment_informed" model="isms.raci.assignment">
+    <field name="name">Informed (I)</field>
+  </record>
+</odoo>

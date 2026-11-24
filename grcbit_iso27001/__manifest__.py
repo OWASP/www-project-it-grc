@@ -6,7 +6,7 @@
     'author':"grc4ciso",
     'website': "https://grc4ciso.com/",
     'category': 'grc4ciso',
-    'version': '19.0.1.0.13',
+    'version': '19.0.1.0.14',
     'depends': [
         #'web',
         #'project',
@@ -22,13 +22,14 @@
         'security/ir.model.access.csv',
 
         #data
+        'data/isms_raci_assignment_data.xml',
         'data/control_type_data.xml',
         'data/control_category_data.xml',
         'data/cybersecurity_concept_data.xml',
         'data/operational_capability_data.xml',
         'data/security_domain_data.xml',
         'data/security_property_data.xml',
-        # 'data/iso.control.csv',
+        'data/iso_control_catalog.xml',
         
         #views
         'views/iso_views.xml',

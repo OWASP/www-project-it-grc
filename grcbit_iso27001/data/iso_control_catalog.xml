@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data noupdate="1">
+    <record id="iso_control_sequence" model="ir.sequence">
+      <field name="name">ISO Control ID sequence</field>
+      <field name="code">iso.control.sequence</field>
+      <field name="prefix">ISO-</field>
+      <field name="padding">5</field>
+      <field name="company_id" eval="False"/>
+    </record>
+    <function model="iso.control" name="_install_control_catalog"/>
+  </data>
+</odoo>

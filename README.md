@@ -276,7 +276,7 @@ Each control has a flow (draft, designed, implemented, approved), so the control
 
 ## **Information Security Management System (ISMS)**
 
-The platform provides you with the 93 ISO 27001:2022 controls already loaded, security attributues, security concepts, categories, so you basically need to complete the statement aplicability to show an Information Security Management System implemented in your organization.
+New installations load 46 GRC4CISO baseline controls with security attributes, categories, and Spanish translations. Existing installations are not reseeded during upgrades. ISO control IDs are assigned automatically; existing IDs are preserved.
 
 <img width="959" alt="image" src="https://github.com/grcbit/grc4ciso/assets/60721087/c78bc2e8-0ccb-4091-8deb-136f15a441c8">
 

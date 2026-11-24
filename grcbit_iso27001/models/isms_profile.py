@@ -29,9 +29,18 @@ class IsmsRaci(models.Model):
     _rec_name = 'role'
 
     profile_id = fields.Many2one('organizational.profile', required=True, ondelete='cascade', index=True)
-    responsible = fields.Many2one('hr.employee', required=True)
+    responsible = fields.Char(required=True)
     role = fields.Text(required=True)
+    raci_assignment_ids = fields.Many2many('isms.raci.assignment', string='RACI Assignments')
     description = fields.Text()
+
+
+class IsmsRaciAssignment(models.Model):
+    _name = 'isms.raci.assignment'
+    _description = 'ISMS RACI Assignment'
+    _order = 'id'
+
+    name = fields.Char(required=True, translate=True)
 
 
 class IsmsKpi(models.Model):
@@ -44,6 +53,7 @@ class IsmsKpi(models.Model):
     formula = fields.Text()
     purpose = fields.Text()
     responsible = fields.Many2one('hr.employee')
+    company_objective_ids = fields.Many2many('company.objective', string='Company Objectives')
     target = fields.Char()
     periodicity = fields.Selection([
         ('Monthly', 'Monthly'),
