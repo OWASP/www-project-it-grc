@@ -192,9 +192,8 @@ class ControlDesing(models.Model):
     )
     risk_factor_id = fields.Many2many(
         'risk.factor',
-        string='Risk Factor',
+        string='Risk Register',
         tracking=True,
-        domain=[('state', '=', 'approved')],
         help="Collective name for circumstances affecting the likelihood or impact of a security risk.",
     )
     it_inventory_ids = fields.Many2many('it.inventory', string='IT Systems')
@@ -334,6 +333,17 @@ class ControlDesing(models.Model):
 
     def action_obsolete(self):
         self.write({'state': 'obsolete', 'active': False})
+
+    def action_open_details(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': self.env._('Control Design'),
+            'res_model': self._name,
+            'res_id': self.id,
+            'views': [(self.env.ref('grcbit_risk_management.control_design_form').id, 'form')],
+            'target': 'current',
+        }
 
     def write(self, vals):
         if 'next_review_date' in vals and any(record.state != 'implemented' for record in self):

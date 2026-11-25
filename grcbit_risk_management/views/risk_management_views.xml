@@ -90,6 +90,16 @@
               </group>
             </group>
 	    <notebook>
+        <page name="controls" string="Controls">
+          <field name="control_design_ids" readonly="1" context="{'active_test': False}">
+            <list create="0" delete="0">
+              <field name="control_id"/>
+              <field name="name"/>
+              <field name="state"/>
+              <button name="action_open_details" type="object" string="View Details" icon="fa-external-link"/>
+            </list>
+          </field>
+        </page>
         <page name="review_approval" string="Review and Approval">
           <group>
             <group>
@@ -633,7 +643,6 @@
         <list multi_edit="1" string="Company Objectives">
           <field name="objective_name"/>
           <field name="objective_description"/>
-          <field name="profile_id"/>
         </list>
       </field>
     </record>
@@ -710,15 +719,12 @@
         <list multi_edit="1" string="Strategic Risks">
           <field name="risk_name"/>
           <field name="risk_description"/>
-          <field name="risk_consequence"/>
           <field name="likelihood_value" column_invisible="1"/>
           <field name="impact_value" column_invisible="1"/>
           <field name="risk_level_value" column_invisible="1"/>
           <field name="likelihood" widget="risk_level_many2one" class="risk_level_badge" decoration-success="likelihood_value == 1" decoration-primary="likelihood_value == 2" decoration-info="likelihood_value == 3" decoration-warning="likelihood_value == 4" decoration-danger="likelihood_value == 5"/>
           <field name="impact" widget="risk_level_many2one" class="risk_level_badge" decoration-success="impact_value == 1" decoration-primary="impact_value == 2" decoration-info="impact_value == 3" decoration-warning="impact_value == 4" decoration-danger="impact_value == 5"/>
           <field name="risk_level" widget="badge" class="risk_level_badge" decoration-success="risk_level_value == 1" decoration-primary="risk_level_value == 2" decoration-info="risk_level_value == 3" decoration-warning="risk_level_value == 4" decoration-danger="risk_level_value == 5"/>
-          <field name="company_objective_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}"/>
-          <field name="risk_classification" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}"/>
         </list>
       </field>
     </record>

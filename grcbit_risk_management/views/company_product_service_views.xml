@@ -10,7 +10,6 @@
                     <field name="name"/>
                     <field name="type_product_service"/>
                     <field name="description"/>
-                    <field name="profile_id"/>
                 </list>
             </field>
         </record>
