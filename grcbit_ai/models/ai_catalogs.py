@@ -6,7 +6,7 @@ class LlmModel(models.Model):
     _description = 'LLM Model'
     _order = 'name'
     _inherit = ['mail.thread', 'mail.activity.mixin']
-    name = fields.Char(required=True)
+    name = fields.Char(string='LLM Model', required=True)
     description = fields.Text()
     active = fields.Boolean(default=True)
 

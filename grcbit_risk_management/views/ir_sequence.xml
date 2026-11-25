@@ -19,5 +19,14 @@
       <field name="padding">3</field>
       <field name="implementation">standard</field>
     </record>
+    <record id="cve_exposure_id_sequence" model="ir.sequence">
+      <field name="name">CVE Exposure ID sequence</field>
+      <field name="code">cve.exposure.sequence</field>
+      <field name="active">TRUE</field>
+      <field name="prefix">CVE-</field>
+      <field name="number_increment">1</field>
+      <field name="padding">4</field>
+      <field name="implementation">standard</field>
+    </record>
   </data>
 </odoo>

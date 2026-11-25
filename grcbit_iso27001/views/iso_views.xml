@@ -447,7 +447,6 @@
     <menuitem name="Security Properties" id="menu_security_property" parent="menu_isms_control_attributes" action="security_property_action" sequence="3" />
     <menuitem name="Cybersecurity Concepts" id="menu_cybersecurity_concept" parent="menu_isms_control_attributes" action="cybersecurity_concept_action" sequence="4" />
     <menuitem name="Operational Capabilities" id="menu_opertaional_capability" parent="menu_isms_control_attributes" action="operational_capability_action" sequence="5" />
-    <menuitem name="Issue Categories" id="menu_isms_issue_category" parent="menu_isms_control_attributes" action="grcbit_risk_management.organizational_issue_category_action" sequence="6" />
     <menuitem name="Security Domains" id="menu_security_domain" parent="menu_isms_control_attributes" action="security_domain_action" sequence="8" />
 
     <!-- <menuitem name="ISMS SoD" id="menu_isms_sod_people" parent="menu_control_attribute" action="isms_people_action" sequence="10"/> -->

@@ -13,7 +13,7 @@ class McpServer(models.Model):
     _order = 'name'
     _inherit = ['mail.thread', 'mail.activity.mixin']
 
-    name = fields.Char(string="Name", required=True, index=True,
+    name = fields.Char(string="MCP Server", required=True, index=True,
                        help="Friendly name used to identify this MCP Server within the organization.")
     description = fields.Text(string="Description")
     active = fields.Boolean(string="Active", default=True)
@@ -126,7 +126,7 @@ class McpServerTool(models.Model):
     _description = 'MCP Server Tool'
     _order = 'name'
     _inherit = ['mail.thread', 'mail.activity.mixin']
-    name = fields.Char(string='Name', required=True)
+    name = fields.Char(string='MCP Tool', required=True)
     description = fields.Text(string='Description')
     active = fields.Boolean(default=True)
     server_id = fields.Many2one('mcp.server', string='MCP Server', required=True, ondelete='cascade')

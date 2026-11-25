@@ -122,6 +122,36 @@ class TestAiArchitecture(TransactionCase):
                 with self.subTest(lang=lang, field=name):
                     self.assertEqual(labels[name]["string"], value)
 
+    def test_requested_ai_field_labels_in_english_and_spanish(self):
+        for lang in ("es_ES", "es_MX"):
+            self.env["res.lang"]._activate_lang(lang)
+        self.env["ir.module.module"]._get("grcbit_ai")._update_translations(
+            ["es_ES", "es_MX"], overwrite=True,
+        )
+        migrate_field_labels(self.cr, "grcbit_ai")
+        expected = {
+            "mcp.server.tool": ("name", "MCP Tool", "Herramienta MCP"),
+            "mcp.server": ("name", "MCP Server", "Servidor MCP"),
+            "ai.data.source": ("name", "AI Data Source", "Fuente de datos de IA"),
+            "ai.knowledge.source": ("name", "AI Knowledge Source", "Fuente de conocimiento de IA"),
+            "ai.integration": ("name", "AI Integration", "Integración de IA"),
+            "llm.model": ("name", "LLM Model", "Modelo LLM"),
+            "ai.agent": ("name", "AI Agent", "Agente de IA"),
+            "ai.application": ("name", "AI Application", "Aplicación de IA"),
+            "ai.system": ("name", "AI System", "Sistema de IA"),
+        }
+        for model, (field, english, spanish) in expected.items():
+            with self.subTest(model=model):
+                self.assertEqual(
+                    self.env[model].with_context(lang="en_US").fields_get([field])[field]["string"],
+                    english,
+                )
+                for lang in ("es_ES", "es_MX"):
+                    self.assertEqual(
+                        self.env[model].with_context(lang=lang).fields_get([field])[field]["string"],
+                        spanish,
+                    )
+
     def test_upgrade_preserves_application_links(self):
         application = self.env["ai.application"].create({"name": "Migrated application"})
         self.env.flush_all()

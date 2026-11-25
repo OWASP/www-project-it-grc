@@ -9,7 +9,7 @@ class OrganizationalProfile(models.Model):
     _rec_name = "name"
     _order = "name"
 
-    name = fields.Char(string="Name", tracking=True)
+    name = fields.Char(string="Organizational Profile", tracking=True)
     description = fields.Text(string="General Description")
     state = fields.Selection([
         ("draft", "Draft"),
@@ -116,7 +116,7 @@ class OrganizationalIssueCategory(models.Model):
     _description = "Organizational Factor Category"
     _order = "name"
 
-    name = fields.Char(string="Name", required=True, translate=True)
+    name = fields.Char(string="Issue Category", required=True, translate=True)
     active = fields.Boolean(default=True)
 
 
@@ -194,7 +194,7 @@ class CompanyObjective(models.Model):
     _rec_name = "objective_name"
     _order = "objective_name"
 
-    objective_name = fields.Char(string="Name", tracking=True)
+    objective_name = fields.Char(string="Company Objective", tracking=True)
     objective_description = fields.Text(string="Description", tracking=True)
     profile_id = fields.Many2one("organizational.profile", string="Organizational Profile", ondelete="set null", index=True)
     owner_id = fields.Many2one("hr.employee", string="Responsible", tracking=True)
@@ -214,7 +214,7 @@ class CompanyProductService(models.Model):
     _rec_name = "name"
     _order = "name"
 
-    name = fields.Char(string="Name", required=True, tracking=True)
+    name = fields.Char(string="Product/Service", required=True, tracking=True)
     description = fields.Text(string="Description", tracking=True)
     type_product_service = fields.Selection([("product", "Product"), ("service", "Service")], string="Type", required=True, tracking=True)
     profile_id = fields.Many2one("organizational.profile", string="Organizational Profile", ondelete="set null", index=True)
@@ -228,7 +228,7 @@ class CompanyRisk(models.Model):
     _rec_name = "risk_name"
     _order = "risk_name"
 
-    risk_name = fields.Char(string="Name", tracking=True)
+    risk_name = fields.Char(string="Strategic Risk", tracking=True)
     risk_description = fields.Text(string="Description")
     risk_consequence = fields.Text(string="Consequence")
     company_objective_id = fields.Many2many("company.objective", string="Affected Objectives")
