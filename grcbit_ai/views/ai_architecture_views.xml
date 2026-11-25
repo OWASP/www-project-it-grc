@@ -99,33 +99,30 @@
                             <page name="it_component" string="IT Component">
                                 <field name="it_component_ids">
                                     <list editable="bottom" open_form_view="1">
-                                        <field name="it_component_id" options="{'no_create': True}"/>
-                                        <field name="ip"/><field name="url" widget="url"/>
-                                        <field name="is_cloud" widget="boolean_toggle"/>
-                                        <field name="description"/><field name="responsible" widget="many2one_avatar_user"/>
+                                        <field name="it_component_id" required="1" options="{'no_quick_create': True, 'no_create_edit': True, 'no_create': True}"/>
+                                        <field name="ip"/><field name="url" widget="url"/><field name="is_cloud" widget="boolean_toggle"/>
+                                        <field name="description" string="Description"/><field name="responsible" widget="many2one_avatar_user"/>
                                     </list>
                                     <form>
                                         <div class="o_grcbit_ai_full_width"/>
                                         <group>
-                                            <field name="it_component_id" options="{'no_create': True}"/>
-                                            <field name="ip"/><field name="url" widget="url"/>
-                                            <field name="is_cloud" widget="boolean_toggle"/>
-                                            <field name="description"/><field name="responsible" widget="many2one_avatar_user"/>
+                                            <field name="it_component_id" required="1"/><field name="ip"/><field name="url" widget="url"/>
+                                            <field name="is_cloud" widget="boolean_toggle"/><field name="description"/><field name="responsible" widget="many2one_avatar_user"/>
                                         </group>
                                         <field name="tcp_inventory_ids" string="TCP Ports">
                                             <list editable="bottom">
-                                                <field name="tcp_ports_id" options="{'no_create': True}"/>
+                                                <field name="tcp_ports_id" options="{'no_quick_create': True, 'no_create_edit': True, 'no_create': True}"/>
                                                 <field name="tcp_port_description" readonly="1"/>
-                                                <field name="business_justification"/>
-                                                <field name="is_open" widget="boolean_toggle"/>
+                                                <field name="business_justification" string="Business Justification"/>
+                                                <field name="is_open" string="Internet Exposed" widget="boolean_toggle"/>
                                             </list>
                                             <form>
                                                 <div class="o_grcbit_ai_full_width"/>
                                                 <group>
                                                     <field name="tcp_ports_id" options="{'no_create': True}"/>
                                                     <field name="tcp_port_description" readonly="1"/>
-                                                    <field name="business_justification"/>
-                                                    <field name="is_open" widget="boolean_toggle"/>
+                                                    <field name="business_justification" string="Business Justification"/>
+                                                    <field name="is_open" string="Internet Exposed" widget="boolean_toggle"/>
                                                 </group>
                                             </form>
                                         </field>
@@ -134,6 +131,42 @@
                             </page>
                         </notebook>
                         <chatter/>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="ai_system_it_component_view_form" model="ir.ui.view">
+            <field name="name">AI System Component</field>
+            <field name="model">ai.system.it.component</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <div class="o_grcbit_ai_full_width"/>
+                        <group>
+                            <field name="it_component_id"/>
+                            <field name="ip"/>
+                            <field name="url" widget="url"/>
+                            <field name="is_cloud" widget="boolean_toggle"/>
+                            <field name="description"/>
+                            <field name="responsible" widget="many2one_avatar_user"/>
+                        </group>
+                        <field name="tcp_inventory_ids" string="TCP Ports">
+                            <list editable="bottom">
+                                <field name="tcp_ports_id" options="{'no_create': True}"/>
+                                <field name="tcp_port_description" readonly="1"/>
+                                <field name="business_justification" string="Business Justification"/>
+                                <field name="is_open" string="Internet Exposed" widget="boolean_toggle"/>
+                            </list>
+                            <form>
+                                <group>
+                                    <field name="tcp_ports_id" options="{'no_create': True}"/>
+                                    <field name="tcp_port_description" readonly="1"/>
+                                    <field name="business_justification" string="Business Justification"/>
+                                    <field name="is_open" string="Internet Exposed" widget="boolean_toggle"/>
+                                </group>
+                            </form>
+                        </field>
                     </sheet>
                 </form>
             </field>
@@ -482,22 +515,6 @@
             </field>
         </record>
 
-        <record id="ai_data_source_view_list" model="ir.ui.view">
-            <field name="name">ai.data.source.list</field>
-            <field name="model">ai.data.source</field>
-            <field name="arch" type="xml">
-                <list string="AI Data Sources"><field name="name"/><field name="description"/></list>
-            </field>
-        </record>
-        <record id="ai_data_source_view_form" model="ir.ui.view">
-            <field name="name">ai.data.source.form</field>
-            <field name="model">ai.data.source</field>
-            <field name="arch" type="xml">
-                <form string="AI Data Sources"><sheet><div class="o_grcbit_ai_full_width"/>
-                    <group><field name="name"/><field name="description"/></group>
-                </sheet></form>
-            </field>
-        </record>
         <record id="mcp_server_tool_architecture_view_list" model="ir.ui.view">
             <field name="name">mcp.server.tool.architecture.list</field>
             <field name="model">mcp.server.tool</field>
@@ -565,7 +582,7 @@
         </record>
         <record id="ai_data_source_action" model="ir.actions.act_window">
             <field name="name">AI Data Sources</field>
-            <field name="res_model">ai.data.source</field>
+            <field name="res_model">data.inventory</field>
             <field name="view_mode">list,form</field>
             <field name="group_ids" eval="[(4, ref('group_ai'))]"/>
         </record>

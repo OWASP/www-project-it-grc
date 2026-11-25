@@ -28,8 +28,6 @@ access_ai_integration_user,ai.integration.user,model_ai_integration,grcbit_ai.gr
 access_ai_integration_admin,ai.integration.admin,model_ai_integration,grcbit_ai.group_ai_admin,1,1,1,1
 access_ai_knowledge_source_user,ai.knowledge.source.user,model_ai_knowledge_source,grcbit_ai.group_ai,1,1,1,0
 access_ai_knowledge_source_admin,ai.knowledge.source.admin,model_ai_knowledge_source,grcbit_ai.group_ai_admin,1,1,1,1
-access_ai_data_source_user,ai.data.source.user,model_ai_data_source,grcbit_ai.group_ai,1,1,1,0
-access_ai_data_source_admin,ai.data.source.admin,model_ai_data_source,grcbit_ai.group_ai_admin,1,1,1,1
 access_ai_integration_it_system_user,ai.integration.it.system.user,model_ai_integration_it_system,grcbit_ai.group_ai,1,1,1,1
 access_ai_integration_knowledge_source_user,ai.integration.knowledge.source.user,model_ai_integration_knowledge_source,grcbit_ai.group_ai,1,1,1,1
 access_ai_integration_data_source_user,ai.integration.data.source.user,model_ai_integration_data_source,grcbit_ai.group_ai,1,1,1,1

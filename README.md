@@ -80,7 +80,9 @@ existing `json2table` and `requests` dependencies).
 
 Each AI integration can belong to one agent or one application, but not both.
 Integrations link IT systems, knowledge sources and data sources through rows
-with their own descriptions. Upgrading `grcbit_ai` clears existing
+with their own descriptions; data sources reference data inventory assets.
+Upgrading to `grcbit_ai` 19.0.1.17.0 removes old AI data sources and their
+integration links for manual reassignment. Upgrading from before 19.0.1.15.0 clears existing
 integration-agent links for manual reassignment; existing target IT systems
 are retained. Removing an LLM model from an agent deletes its usage entry, not
 the model itself.

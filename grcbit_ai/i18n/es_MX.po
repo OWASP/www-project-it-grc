@@ -2895,8 +2895,6 @@ msgstr "Agentes y aplicaciones de IA"
 #. module: grcbit_ai
 #: model:ir.ui.menu,name:grcbit_ai.ai_data_source_menu
 #: model:ir.actions.act_window,name:grcbit_ai.ai_data_source_action
-#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_data_source_view_form
-#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_data_source_view_list
 #: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_integration_view_form
 msgid "AI Data Sources"
 msgstr "Fuentes de datos de IA"
@@ -2923,8 +2921,6 @@ msgstr "Aplicación de IA"
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration_knowledge_source__description
 #. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration_data_source__description
-#. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_data_source__description
 msgctxt "field-label-integration-description"
 msgid "Description"
 msgstr "Descripción"
@@ -2958,12 +2954,6 @@ msgstr "Herramienta MCP"
 msgctxt "field-label-requested-1"
 msgid "MCP Server"
 msgstr "Servidor MCP"
-
-#. module: grcbit_ai
-#: model:ir.model.fields,field_description:grcbit_ai.field_ai_data_source__name
-msgctxt "field-label-requested-2"
-msgid "AI Data Source"
-msgstr "Fuente de datos de IA"
 
 #. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__name
