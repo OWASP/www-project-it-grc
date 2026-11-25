@@ -93,6 +93,73 @@ class TestControlWorkflow(TransactionCase):
             with self.assertRaises(AssertionError):
                 form.name = 'Locked'
 
+    def test_control_scope_form(self):
+        view = 'grcbit_risk_management.control_design_form'
+        fields = {
+            'it_inventory_ids': self.env['it.inventory'].create({
+                'name': 'Scope system', 'description': 'System',
+                'environment': self.env['it.environment'].create({'name': 'Scope environment'}).id,
+            }),
+            'third_party_ids': self.env['third.party'].create({'name': 'Scope vendor', 'description': 'Vendor'}),
+            'physical_location_ids': self.env['physical.location'].create({'name': 'Scope location', 'description': 'Location'}),
+            'business_process_ids': self.env['business.process'].create({'process_name': 'Scope process'}),
+        }
+        arch = etree.fromstring(self.env['control.design'].with_user(self.user).get_view(
+            self.env.ref(view).id, 'form',
+        )['arch'])
+        page = arch.xpath("//page[@name='control_scope']")
+        self.assertEqual(len(page), 1)
+        for field in ('risk_factor_id', *fields):
+            self.assertEqual(len(arch.xpath(f"//field[@name='{field}']")), 1)
+            self.assertEqual(len(page[0].xpath(f".//field[@name='{field}']")), 1)
+        with Form(self.control, view=view) as form:
+            for name, record in fields.items():
+                getattr(form, name).add(record)
+            form.control_design_criteria_id = self.criteria
+        for name, record in fields.items():
+            self.assertEqual(self.control[name], record)
+        for state, transition in (
+            ('in_progress', self.control.action_design),
+            ('implemented', self.control.action_implemented),
+            ('approved', self.control.action_approved),
+            ('obsolete', self.control.action_obsolete),
+        ):
+            if state == 'approved':
+                self.control.control_evaluation_criteria_id = self.evaluation
+            transition()
+            self.assertEqual(self.control.state, state)
+            with Form(self.control, view=view) as form:
+                for name, record in fields.items():
+                    with self.subTest(state=self.control.state, field=name):
+                        with self.assertRaises(AssertionError):
+                            getattr(form, name).remove(id=record.id)
+        self.control.action_draft()
+        with Form(self.control, view=view) as form:
+            for name, record in fields.items():
+                getattr(form, name).remove(id=record.id)
+        for name in fields:
+            self.assertFalse(self.control[name])
+
+    def test_control_scope_spanish_labels(self):
+        for lang in ('es_ES', 'es_MX'):
+            self.env['res.lang']._activate_lang(lang)
+        self.env['ir.module.module']._get('grcbit_risk_management')._update_translations(
+            ['es_ES', 'es_MX'], overwrite=True,
+        )
+        labels = {
+            'it_inventory_ids': 'Sistemas de TI',
+            'third_party_ids': 'Proveedores',
+            'physical_location_ids': 'Ubicaciones Físicas',
+            'business_process_ids': 'Procesos de negocio',
+        }
+        for lang in ('es_ES', 'es_MX'):
+            model = self.env['control.design'].with_context(lang=lang)
+            for name, expected in labels.items():
+                self.assertEqual(model.fields_get([name])[name]['string'], expected)
+            view = self.env.ref('grcbit_risk_management.control_design_form').with_context(lang=lang)
+            arch = etree.fromstring(view.arch_db.encode())
+            self.assertEqual(arch.xpath("//page[@name='control_scope']/@string"), ['Alcance del control'])
+
     def test_next_review_date_is_only_writable_in_review(self):
         date_value = date(2030, 1, 1)
         values = {
