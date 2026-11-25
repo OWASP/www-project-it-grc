@@ -2532,6 +2532,7 @@ msgid "ISMS Scope"
 msgstr "Alcance SGSI"
 
 #. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__physical_location_ids
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_organizational_profile__physical_location_ids
 msgid "Physical Locations"
 msgstr "Ubicaciones Físicas"
@@ -5726,3 +5727,23 @@ msgstr "Objetivo de la empresa"
 msgctxt "field-label-requested-10"
 msgid "Organizational Profile"
 msgstr "Perfil organizacional"
+
+#. module: grcbit_risk_management
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.control_design_form
+msgid "Control Scope"
+msgstr "Alcance del control"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__it_inventory_ids
+msgid "IT Systems"
+msgstr "Sistemas de TI"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__third_party_ids
+msgid "Vendors"
+msgstr "Proveedores"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__business_process_ids
+msgid "Business Processes"
+msgstr "Procesos de negocio"

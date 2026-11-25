@@ -197,6 +197,10 @@ class ControlDesing(models.Model):
         domain=[('state', '=', 'approved')],
         help="Collective name for circumstances affecting the likelihood or impact of a security risk.",
     )
+    it_inventory_ids = fields.Many2many('it.inventory', string='IT Systems')
+    third_party_ids = fields.Many2many('third.party', string='Vendors')
+    physical_location_ids = fields.Many2many('physical.location', string='Physical Locations')
+    business_process_ids = fields.Many2many('business.process', string='Business Processes')
     display_name = fields.Char(string='Control', compute='_compute_display_name')
     name = fields.Char(string='Control Title', required=True, help="Short name of the control")
     control_line_ids = fields.One2many('control.line', 'control_design_id', string='Control Guide')
