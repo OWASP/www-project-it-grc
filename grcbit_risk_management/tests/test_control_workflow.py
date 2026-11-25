@@ -141,12 +141,30 @@ class TestControlWorkflow(TransactionCase):
             ('activity.control', {'name': 'Activity', 'responsible_id': self.control.responsible_id.id}, 'control_activity_details_form'),
             ('control.evidence', {'name': 'Evidence'}, 'control_evidence_details_form'),
         ):
-            record = self.env[model].create({**values, 'control_design_id': self.control.id})
+            record = self.env[model].create({**values, 'control_design_id': self.control.id}).with_user(self.user)
             action = record.action_view_details()
             self.assertEqual((action['res_model'], action['res_id'], action['target']), (model, record.id, 'new'))
             view = self.env.ref('grcbit_risk_management.' + view_name)
             self.assertEqual(action['views'], [(view.id, 'form')])
-            self.assertEqual(etree.fromstring(view.arch_db.encode()).get('edit'), '0')
+            self.assertNotEqual(etree.fromstring(view.arch_db.encode()).get('edit'), '0')
+            if model == 'activity.control':
+                with Form(record, view=view) as form:
+                    form.name = 'Edited activity'
+                self.assertEqual(record.name, 'Edited activity')
+                self.control.control_design_criteria_id = self.criteria
+                self.control.action_design()
+                with Form(record, view=view) as form:
+                    with self.assertRaises(AssertionError):
+                        form.name = 'Locked activity'
+            else:
+                with Form(record, view=view) as form:
+                    form.name = 'Edited evidence'
+                self.assertEqual(record.name, 'Edited evidence')
+                self.control.action_implemented()
+                with Form(record, view=view) as form:
+                    with self.assertRaises(AssertionError):
+                        form.name = 'Locked evidence'
+        self.assertNotIn('policy', self.env['activity.control']._fields)
 
     def test_multi_record_requires_all_evaluations(self):
         other = self.control.copy()

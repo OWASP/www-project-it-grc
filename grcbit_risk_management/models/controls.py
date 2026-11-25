@@ -102,6 +102,7 @@ class ControlEvidence(models.Model):
     attachment = fields.Many2many('ir.attachment', string="Attachment")
     comment = fields.Text(string='Comment/Description')
     control_design_id = fields.Many2one('control.design')
+    control_state = fields.Selection(related='control_design_id.state')
     #responsible_id = fields.Many2one('hr.employee', string='Responsible', required=True, tracking=True)
     active = fields.Boolean(default=True)
 
@@ -147,8 +148,8 @@ class ActivityControl(models.Model):
     name = fields.Char(string="Activity")
     description = fields.Text(string="Description")
     control_design_id = fields.Many2one('control.design', string="Control")
+    control_draft_editable = fields.Boolean(related='control_design_id.draft_control')
     responsible_id = fields.Many2one('hr.employee', string='Responsible', required=True)
-    policy = fields.Char(string="Policy")
     policy_upload = fields.Binary(string="Policy Document", attachment=True)
 
     def action_view_details(self):

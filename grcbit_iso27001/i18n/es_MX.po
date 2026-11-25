@@ -17,6 +17,26 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: grcbit_iso27001
+#: model:control.category,name:grcbit_iso27001.organizational_control
+msgid "Organizational controls"
+msgstr "Controles organizacionales"
+
+#. module: grcbit_iso27001
+#: model:control.category,name:grcbit_iso27001.personal_control
+msgid "Personal controls"
+msgstr "Controles de personas"
+
+#. module: grcbit_iso27001
+#: model:control.category,name:grcbit_iso27001.physical_control
+msgid "Physical controls"
+msgstr "Controles físicos"
+
+#. module: grcbit_iso27001
+#: model:control.category,name:grcbit_iso27001.technological_control
+msgid "Technological controls"
+msgstr "Controles tecnológicos"
+
+#. module: grcbit_iso27001
 #: model:ir.model.fields,field_description:grcbit_iso27001.field_isms_kpi__company_objective_ids
 msgid "Company Objectives"
 msgstr "Objetivos de la empresa"

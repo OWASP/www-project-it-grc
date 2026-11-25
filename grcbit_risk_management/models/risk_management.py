@@ -250,11 +250,24 @@ class RiskFactor(models.Model):
             )
 
     def write(self, vals):
+        returning_to_draft = self.filtered(lambda risk: risk.state != 'draft') if vals.get('state') == 'draft' else self.browse()
         result = super().write(vals)
         if {'impact_level_id', 'probability_level_id'} & vals.keys():
             self._compute_inherent_risk()
             self.flush_recordset(['inherent_risk'])
             self._recompute_residual_risk()
+        if returning_to_draft:
+            # The control-side relation filters out risks that are no longer approved.
+            self.env['control.design'].flush_model(['risk_factor_id'])
+            self.env.cr.execute("""
+                SELECT DISTINCT control_design_id FROM control_design_risk_factor_rel
+                 WHERE risk_factor_id IN %s
+            """, [tuple(returning_to_draft.ids)])
+            controls = self.env['control.design'].sudo().with_context(active_test=False).browse(
+                [row[0] for row in self.env.cr.fetchall()]
+            )
+            controls.action_draft()
+            returning_to_draft.write({'residual_risk': False})
         return result
 
     @api.depends('probability_level_id', 'impact_level_id')

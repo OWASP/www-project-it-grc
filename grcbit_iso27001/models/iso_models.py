@@ -162,7 +162,7 @@ class StatementApplicability(models.Model):
     name = fields.Many2one('iso.control', string=_('ISO Control'), required=True)
     #is_admin = fields.Boolean(string="Admin", compute="get_is_admin")
     is_applicable = fields.Boolean(string=_('Is Applicable?'), required=True)
-    reason_selection = fields.Text(string=_('Reason for Selection'), help="Reason for including or excluding any of the SoA controls in the ISMS.")
+    reason_selection = fields.Text(string=_('Reason for Selection'), required=True, help="Reason for including or excluding any of the SoA controls in the ISMS.")
     control_status = fields.Float(string='Control Status', compute='_compute_control_metrics', store=True, aggregator='avg', help="Average implementation status of covering control designs.")
     control_coverage_percentage = fields.Float(string='Control Coverage', compute='_compute_control_metrics', store=True, aggregator='avg', help="100% when an applicable ISO control has a covering control design, otherwise 0%.")
     iso_control_design = fields.Float(string='ISO Control Design', compute='_compute_control_metrics', store=True, aggregator='avg', help="Average design criterion of covering control designs, with levels 1-5 mapped to 20-100%.")
