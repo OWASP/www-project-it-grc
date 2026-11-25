@@ -140,8 +140,8 @@ class TestCatalogData(TransactionCase):
         iso = self.env.ref('grcbit_iso27001.catalog_iso_control_001')
         other = self.env.ref('grcbit_iso27001.catalog_iso_control_002')
         statements = self.env['statement.applicability']
-        first = statements.create({'name': iso.id, 'is_applicable': True})
-        second = statements.create({'name': other.id, 'is_applicable': True})
+        first = statements.create({'name': iso.id, 'is_applicable': True, 'reason_selection': 'Included'})
+        second = statements.create({'name': other.id, 'is_applicable': True, 'reason_selection': 'Included'})
         employee = self.env['hr.employee'].create({'name': 'ISO control owner'})
         level2 = self.env.ref('grcbit_risk_management.control_design_criteria_2')
         level4 = self.env.ref('grcbit_risk_management.control_design_criteria_4')
@@ -178,6 +178,13 @@ class TestCatalogData(TransactionCase):
         self.assertIn(b'ISO coverage test', html)
         design.unlink()
         self.assertEqual(first.control_coverage_percentage, 0)
+
+    def test_statement_requires_selection_reason(self):
+        iso = self.env.ref('grcbit_iso27001.catalog_iso_control_001')
+        self.assertTrue(self.env['statement.applicability']._fields['reason_selection'].required)
+        with self.assertRaises(AssertionError):
+            with Form(self.env['statement.applicability']) as form:
+                form.name = iso
 
     def test_existing_catalog_columns_support_translations(self):
         tables = (

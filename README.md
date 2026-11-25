@@ -271,6 +271,8 @@ The inherent risk is automatically calculated based on the impact and probablity
 <img width="959" alt="image" src="https://github.com/grcbit/grc4ciso/assets/60721087/8a4893a7-2adc-4088-bde5-08c57e4a31d0">
 
 Residual risk is also automatically calculated based on the design and effectivenes evaluation of the controls assigned to mitigate risk factors.
+Returning a risk factor to draft clears its residual risk and returns all linked
+control designs, including archived ones, to design for reassessment.
 
 <img width="959" alt="image" src="https://github.com/grcbit/grc4ciso/assets/60721087/d05a19f6-7998-4794-8582-e458a64bc763">
 <img width="959" alt="image" src="https://github.com/grcbit/grc4ciso/assets/60721087/cae1f939-2969-46ad-8d5e-c217113ff3d3">
@@ -305,6 +307,8 @@ New installations load 46 GRC4CISO baseline controls with security attributes, c
 <img width="959" alt="image" src="https://github.com/grcbit/grc4ciso/assets/60721087/911eb6a7-1bf0-426c-a632-f056c7596e21">
 
 Statement of applicability are related to controls, so you can show evidence of compliance with each requirement of the ISO27001 standard. This also ensures that the selected controls are aligned with the identified risks.
+Each statement requires a reason for inclusion or exclusion. Before upgrading
+the ISO 27001 module, complete any existing statements with a missing reason.
 The status is calculated based on the controls that are related to each requirement, so you can link it with policies, procedures or evidences that demonstrate its implementation.
 
 <img width="959" alt="image" src="https://github.com/user-attachments/assets/8aa2bacd-019f-4a7e-9d2c-da70e9040251">

@@ -16,7 +16,7 @@ class RiskFactor(models.Model):
         categories = self.env['control.category'].with_context(active_test=False).search(
             [('active', '=', True)], order='id_control_category, id',
         )
-        options = [{'id': category.id, 'name': category.display_name} for category in categories]
+        options = [{'id': category.id, 'name': category.name} for category in categories]
         if category_id and category_id not in categories.ids:
             raise ValidationError(_("The selected dashboard filter is not available."))
         if category_id:
@@ -36,7 +36,7 @@ class RiskFactor(models.Model):
         rows = []
         for category in categories:
             items = grouped[category.id]
-            row = {'id': category.id, 'name': category.display_name, 'total': len(items)}
+            row = {'id': category.id, 'name': category.name, 'total': len(items)}
             for metric in metrics:
                 row[metric] = round(sum(item[metric] for item in items) / len(items), 2) if items else None
             rows.append(row)

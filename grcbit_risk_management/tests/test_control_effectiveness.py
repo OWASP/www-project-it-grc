@@ -1,7 +1,51 @@
-from odoo.tests import TransactionCase
+from odoo.tests import TransactionCase, new_test_user
 
 
 class TestControlEffectiveness(TransactionCase):
+    def test_returning_risks_to_draft_resets_linked_controls_and_residual(self):
+        if not self.env.user.employee_id:
+            self.env['hr.employee'].create({'name': 'Reviewer', 'user_id': self.env.uid})
+        owner = self.env['hr.employee'].create({'name': 'Risk owner'})
+        values = {
+            'name': 'Risk', 'consequence': 'Consequence',
+            'impact_level_id': self.env.ref('grcbit_risk_management.impact_level_5').id,
+            'probability_level_id': self.env.ref('grcbit_risk_management.probability_level_5').id,
+            'responsible': owner.id, 'quantification': 1,
+        }
+        first, second, unrelated = self.env['risk.factor'].create([values, values, values])
+        (first | second | unrelated).write({'state': 'approved'})
+        criteria = self.env.ref('grcbit_risk_management.control_design_criteria_1')
+        evaluation = self.env.ref('grcbit_risk_management.control_evaluation_criteria_3')
+        control_values = {
+            'name': 'Control', 'description': 'Purpose', 'responsible_id': owner.id,
+            'control_design_criteria_id': criteria.id, 'control_evaluation_criteria_id': evaluation.id,
+        }
+        shared = self.env['control.design'].create({
+            **control_values, 'risk_factor_id': [(6, 0, (first | unrelated).ids)],
+        })
+        archived = self.env['control.design'].create({
+            **control_values, 'risk_factor_id': [(6, 0, second.ids)],
+        })
+        other = self.env['control.design'].create({
+            **control_values, 'risk_factor_id': [(6, 0, unrelated.ids)],
+        })
+        (shared | archived | other).action_implemented()
+        archived.action_obsolete()
+        self.assertTrue(first.residual_risk)
+        self.assertTrue(unrelated.residual_risk)
+        manager = new_test_user(
+            self.env, login='risk_reset_manager',
+            groups='base.group_user,grcbit_base.group_risk_management',
+        )
+        (first | second).with_user(manager).write({'state': 'draft'})
+        self.assertEqual((shared.state, archived.state, other.state), ('design', 'design', 'implemented'))
+        self.assertTrue(archived.active)
+        self.assertFalse(shared.control_evaluation_criteria_id)
+        self.assertFalse(first.residual_risk)
+        self.assertFalse(second.residual_risk)
+        self.assertTrue(unrelated.residual_risk)
+        self.assertEqual(unrelated.residual_risk, unrelated._get_residual_risk())
+
     def test_both_criteria_models_load_five_shared_ratings(self):
         names = ['Ineffective', 'Weak', 'Adequate', 'Strong', 'Optimal']
         for model in ('control.design.criteria', 'control.evaluation.criteria'):

@@ -22,7 +22,7 @@ class TestIsmsDashboard(TransactionCase):
                 'active': index != 3,
             })
         self.statements = self.env['statement.applicability'].create([
-            {'name': control.id, 'is_applicable': index != 2, 'active': index != 4}
+            {'name': control.id, 'is_applicable': index != 2, 'active': index != 4, 'reason_selection': 'Test'}
             for index, control in enumerate(self.controls)
         ])
         owner = self.env['hr.employee'].create({'name': 'ISMS dashboard owner'})
@@ -56,6 +56,28 @@ class TestIsmsDashboard(TransactionCase):
         with self.assertRaises(ValidationError):
             self.dashboard(category_id=self.empty_category.id)
 
+    def test_catalog_category_labels_are_translated_without_numbers(self):
+        labels = {
+            'en_US': ['Organizational controls', 'Personal controls', 'Physical controls', 'Technological controls'],
+            'es_ES': ['Controles organizacionales', 'Controles de personas', 'Controles físicos', 'Controles tecnológicos'],
+            'es_MX': ['Controles organizacionales', 'Controles de personas', 'Controles físicos', 'Controles tecnológicos'],
+        }
+        for lang in ('es_ES', 'es_MX'):
+            self.env['res.lang']._activate_lang(lang)
+        self.env['ir.module.module']._get('grcbit_iso27001')._update_translations(
+            ['es_ES', 'es_MX'], overwrite=True,
+        )
+        categories = [
+            self.env.ref('grcbit_iso27001.' + xmlid)
+            for xmlid in ('organizational_control', 'personal_control', 'physical_control', 'technological_control')
+        ]
+        for lang, expected in labels.items():
+            data = self.env['risk.factor'].with_context(lang=lang).get_executive_isms_dashboard()
+            options = {item['id']: item['name'] for item in data['options']}
+            rows = {item['id']: item['name'] for item in data['rows']}
+            self.assertEqual([options[category.id] for category in categories], expected)
+            self.assertEqual([rows[category.id] for category in categories], expected)
+
     def test_respects_record_rules_for_statements_and_controls(self):
         user = new_test_user(self.env, login='isms_dashboard_guest', groups='base.group_user,grcbit_base.group_guest')
         group = self.env.ref('grcbit_base.group_guest')
@@ -80,7 +102,7 @@ class TestIsmsDashboard(TransactionCase):
             'control_category_id': self.empty_category.id,
         })
         statement = self.env['statement.applicability'].create({
-            'name': other.id, 'is_applicable': True,
+            'name': other.id, 'is_applicable': True, 'reason_selection': 'Test',
         })
         self.design.iso_control_id = [Command.link(other.id)]
         rows = {row['id']: row for row in self.dashboard()['rows']}
