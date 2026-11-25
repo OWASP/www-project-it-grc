@@ -5,13 +5,18 @@ from xml.etree import ElementTree
 from psycopg2 import IntegrityError
 from odoo.tests import TransactionCase
 
+from odoo.addons.grcbit_base.field_label_migration import migrate_field_labels
+
 
 class TestCatalogTranslations(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.env['res.lang']._activate_lang('es_ES')
-        cls.env['ir.module.module']._get('grcbit_risk_management')._update_translations(['es_ES'])
+        for lang in ('es_ES', 'es_MX'):
+            cls.env['res.lang']._activate_lang(lang)
+        cls.env['ir.module.module']._get('grcbit_risk_management')._update_translations(
+            ['es_ES', 'es_MX'], overwrite=True,
+        )
 
     def test_seeded_catalogues_translate_names_and_descriptions(self):
         files = (
@@ -108,6 +113,33 @@ class TestCatalogTranslations(TransactionCase):
         self.assertEqual(category.with_context(lang='es_MX').name, 'Mayor')
         self.assertNotEqual(category.with_context(lang='es_MX').description,
                             category.with_context(lang='en_US').description)
+
+    def test_requested_risk_and_organizational_field_labels(self):
+        migrate_field_labels(self.env.cr, 'grcbit_risk_management')
+        expected = {
+            'inherent.risk.level': ('risk_level_name', 'Inherent Risk Level', 'Nivel de riesgo inherente'),
+            'residual.risk.level': ('residual_risk_level_name', 'Residual Risk Level', 'Nivel de riesgo residual'),
+            'risk.classification': ('name', 'Risk Category', 'Categoría de riesgo'),
+            'control.design.criteria': ('name', 'Design Criteria', 'Criterio de diseño'),
+            'control.evaluation.criteria': ('name', 'Evaluation Criteria', 'Criterio de evaluación'),
+            'common.vulnerability.exposure': ('name', 'CVE ID', 'ID de CVE'),
+            'organizational.issue.category': ('name', 'Issue Category', 'Categoría de factor'),
+            'company.product.service': ('name', 'Product/Service', 'Producto/Servicio'),
+            'company.risk': ('risk_name', 'Strategic Risk', 'Riesgo estratégico'),
+            'company.objective': ('objective_name', 'Company Objective', 'Objetivo de la empresa'),
+            'organizational.profile': ('name', 'Organizational Profile', 'Perfil organizacional'),
+        }
+        for model, (field, english, spanish) in expected.items():
+            with self.subTest(model=model):
+                self.assertEqual(
+                    self.env[model].with_context(lang='en_US').fields_get([field])[field]['string'],
+                    english,
+                )
+                for lang in ('es_ES', 'es_MX'):
+                    self.assertEqual(
+                        self.env[model].with_context(lang=lang).fields_get([field])[field]['string'],
+                        spanish,
+                    )
 
     def test_risk_register_menu_and_action_names(self):
         self.env['res.lang']._activate_lang('es_MX')

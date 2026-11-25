@@ -108,7 +108,7 @@ class InherentRiskLevel(models.Model):
     impact_level_id      = fields.Many2one('impact.level', string=_('Impact Level'), required=True, help="Classification system that categorizes the potential impact of a security breach on the confidentiality, integrity, or availability of information.")
     probability_level_id = fields.Many2one('probability.level', string=_('Probability Level'), required=True, help="Likelihood that a threat will be able to exploit a vulnerability in a given period of time.")
     risk_level_id        = fields.Many2one('risk.level', string=_('Risk Level'), required=True, help="Measure of how much risk someone is willing to take on in order to achieve a certain reward.")
-    risk_level_name      = fields.Char(related='risk_level_id.name', string=_('Risk Level'), required=True)
+    risk_level_name      = fields.Char(related='risk_level_id.name', string=_('Inherent Risk Level'), required=True)
     risk_level_value = fields.Integer(related='risk_level_id.value')
     score = fields.Integer(compute='_compute_score')
     description = fields.Text(string=_('Description'), required=True, translate=True)
@@ -125,7 +125,7 @@ class RiskClassification(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _description = 'Risk Classification'
 
-    name = fields.Char(string=_('Risk Classification'), required=True, translate=True, help="Way to classify risks based on different activities an organization or business may perform.")
+    name = fields.Char(string=_('Risk Category'), required=True, translate=True, help="Way to classify risks based on different activities an organization or business may perform.")
     description = fields.Text(string=_('Description'), required=True, translate=True, help="Way to classify risks based on different activities an organization or business may perform.")
     active = fields.Boolean(default=True)
     company_risk_count = fields.Integer(string=_("Company Risk Count"))
@@ -356,6 +356,6 @@ class ResidualRiskLevel(models.Model):
     inherent_risk_level_id = fields.Many2one('risk.level', string=_('Inherent Risk'), required=True, help="Level of risk an entity faces before taking actions to change its likelihood or impact.")
     control_evaluation_criteria_id = fields.Many2one('control.evaluation.criteria', string=_('Control Implementation Criteria'), required=True)
     residual_risk_level_id = fields.Many2one('risk.level', string=_('Residual Risk'), required=True, help="Amount of risk that remains after actions have been taken to reduce or eliminate it.")
-    residual_risk_level_name = fields.Char(related='residual_risk_level_id.name', string=_('Residual Risk'), required=True)
+    residual_risk_level_name = fields.Char(related='residual_risk_level_id.name', string=_('Residual Risk Level'), required=True)
     residual_risk_level_value = fields.Integer(related='residual_risk_level_id.value')
     active = fields.Boolean(default=True)

@@ -10,7 +10,7 @@ class AiSystem(models.Model):
     _order = "name"
     _check_company_auto = True
 
-    name = fields.Char(required=True, index=True, tracking=True)
+    name = fields.Char(string="AI System", required=True, index=True, tracking=True)
     description = fields.Text()
     active = fields.Boolean(default=True, tracking=True)
     company_id = fields.Many2one(
@@ -104,7 +104,7 @@ class AiApplication(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "name"
     name = fields.Char(
-        string="Application Name", required=True, index=True, tracking=True,
+        string="AI Application", required=True, index=True, tracking=True,
         help="Name used to identify the AI-enabled application. Examples: Procurement Copilot, "
              "Customer Support Chatbot, Contract Review Portal, or Coding Assistant.",
     )
@@ -334,7 +334,7 @@ class AiAgent(models.Model):
     _order = "name"
 
     name = fields.Char(
-        string="Agent Name",
+        string="AI Agent",
         required=True,
         index=True,
         tracking=True,
@@ -535,7 +535,7 @@ class AiIntegration(models.Model):
 
     # Identification
     name = fields.Char(
-        string="Integration Name",
+        string="AI Integration",
         required=True,
         index=True,
         tracking=True,
@@ -733,7 +733,7 @@ class AiKnowledgeSource(models.Model):
     _description = "AI Knowledge Source"
     _order = "name"
 
-    name = fields.Char(required=True, index=True)
+    name = fields.Char(string="AI Knowledge Source", required=True, index=True)
     description = fields.Text()
 
 
@@ -742,7 +742,7 @@ class AiDataSource(models.Model):
     _description = "AI Data Source"
     _order = "name"
 
-    name = fields.Char(required=True, index=True)
+    name = fields.Char(string="AI Data Source", required=True, index=True)
     description = fields.Text()
 
 

@@ -55,10 +55,11 @@ class TestItEnvironment(TransactionCase):
         self.env['ir.module.module']._get('grcbit_base')._update_translations(
             ['es_ES', 'es_MX'], overwrite=True,
         )
+        migrate_field_labels(self.env.cr, 'grcbit_base')
         for lang in ('es_ES', 'es_MX'):
             self.assertEqual(
                 self.env['it.environment'].with_context(lang=lang).fields_get(['name'])['name']['string'],
-                'Nombre',
+                'Entorno de TI',
             )
             self.assertEqual(
                 self.env.ref('grcbit_base.menu_it_components').with_context(lang=lang).name,
@@ -73,7 +74,7 @@ class TestItEnvironment(TransactionCase):
         )
         for lang in ('es_ES', 'es_MX'):
             labels = self.env['business.process'].with_context(lang=lang).fields_get(['process_name'])
-            self.assertEqual(labels['process_name']['string'], 'Nombre Proceso')
+            self.assertEqual(labels['process_name']['string'], 'Proceso de negocio')
             view = self.env.ref('grcbit_base.it_inventory_form').with_context(lang=lang)
             arch = etree.fromstring(view.arch_db)
             self.assertEqual(
@@ -84,6 +85,36 @@ class TestItEnvironment(TransactionCase):
                 set(arch.xpath("//field[@name='is_open']/@string")),
                 {'Expuesto Internet'},
             )
+
+    def test_requested_catalog_labels_in_english_and_spanish(self):
+        for lang in ('es_ES', 'es_MX'):
+            self.env['res.lang']._activate_lang(lang)
+        self.env['ir.module.module']._get('grcbit_base')._update_translations(
+            ['es_ES', 'es_MX'], overwrite=True,
+        )
+        migrate_field_labels(self.env.cr, 'grcbit_base')
+        expected = {
+            'it.environment': ('name', 'IT Environment', 'Entorno de TI'),
+            'tcp.ports': ('name', 'TCP Port', 'Puerto TCP'),
+            'it.components': ('name', 'IT Component', 'Componente de TI'),
+            'data.classification': ('name', 'Data Classification', 'Clasificación de datos'),
+            'business.process': ('process_name', 'Business Process', 'Proceso de negocio'),
+            'physical.location': ('name', 'Physical Location', 'Ubicación física'),
+            'third.party': ('name', 'Vendor', 'Proveedor'),
+            'it.inventory': ('name', 'IT System', 'Sistema de TI'),
+            'data.inventory': ('name', 'Data Asset', 'Activo de datos'),
+        }
+        for model, (field, english, spanish) in expected.items():
+            with self.subTest(model=model):
+                self.assertEqual(
+                    self.env[model].with_context(lang='en_US').fields_get([field])[field]['string'],
+                    english,
+                )
+                for lang in ('es_ES', 'es_MX'):
+                    self.assertEqual(
+                        self.env[model].with_context(lang=lang).fields_get([field])[field]['string'],
+                        spanish,
+                    )
 
     def test_existing_spanish_field_labels_are_updated(self):
         self.env['res.lang']._activate_lang('es_ES')
@@ -99,4 +130,4 @@ class TestItEnvironment(TransactionCase):
         )
         migrate_field_labels(self.env.cr, 'grcbit_base')
         self.env.cr.execute("SELECT field_description->>'es_ES' FROM ir_model_fields WHERE id = %s", [field.id])
-        self.assertEqual(self.env.cr.fetchone()[0], 'Nombre Proceso')
+        self.assertEqual(self.env.cr.fetchone()[0], 'Proceso de negocio')

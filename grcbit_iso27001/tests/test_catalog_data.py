@@ -30,15 +30,11 @@ class TestCatalogData(TransactionCase):
             self.assertEqual(group.with_context(lang=lang).name, name)
         for xmlid in (
             'menu_control_category', 'menu_control_type', 'menu_security_property',
-            'menu_cybersecurity_concept', 'menu_opertaional_capability', 'menu_isms_issue_category',
+            'menu_cybersecurity_concept', 'menu_opertaional_capability',
             'menu_security_domain',
         ):
             self.assertEqual(self.env.ref('grcbit_iso27001.' + xmlid).parent_id, group)
-        issue_menu = self.env.ref('grcbit_iso27001.menu_isms_issue_category')
-        self.assertEqual(
-            issue_menu.action,
-            self.env.ref('grcbit_risk_management.organizational_issue_category_action'),
-        )
+        self.assertFalse(self.env.ref('grcbit_iso27001.menu_isms_issue_category', raise_if_not_found=False))
         self.assertEqual(
             self.env.ref('grcbit_risk_management.menu_organizational_issue_category').parent_id,
             self.env.ref('grcbit_risk_management.menu_risk_context'),

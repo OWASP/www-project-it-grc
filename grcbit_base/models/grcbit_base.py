@@ -29,7 +29,7 @@ class DataClassification(models.Model):
     _description = 'Data Classification'
     
 
-    name = fields.Char(string=_('Classification'), required=True, help="Categorizing data based on its sensitivity, importance, and predefined criteria.", tracking=True, translate=True)
+    name = fields.Char(string=_('Data Classification'), required=True, help="Categorizing data based on its sensitivity, importance, and predefined criteria.", tracking=True, translate=True)
     description = fields.Text(string=_('Description'), required=True, help="Categorizing data based on its sensitivity, importance, and predefined criteria.", tracking=True, translate=True)
     color = fields.Integer(compute='_compute_color')
     active = fields.Boolean(default=True)
@@ -47,7 +47,7 @@ class ItEnvironment(models.Model):
     _description = 'IT Environment'
     _order = 'name'
 
-    name = fields.Char(string="Name", required=True, translate=True)
+    name = fields.Char(string="IT Environment", required=True, translate=True)
     active = fields.Boolean(default=True)
     _unique_name = models.Constraint(
         'UNIQUE (name)',
@@ -60,7 +60,7 @@ class ItInventory(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _description = 'IT Inventory'
 
-    name = fields.Char(string=_('System Name'), required=True, tracking=True)
+    name = fields.Char(string=_('IT System'), required=True, tracking=True)
     description = fields.Text(string=_('Description'), required=True, tracking=True)
     environment = fields.Many2one('it.environment', string=_('Enviroment'), required=True,
                                   ondelete='restrict', tracking=True)
@@ -81,7 +81,7 @@ class DataInventory(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _description = 'Data Inventory'
 
-    name = fields.Char(string=_('Asset Name'), required=True, tracking=True)
+    name = fields.Char(string=_('Data Asset'), required=True, tracking=True)
     owner = fields.Many2one('hr.employee', string="Data Asset Owner", tracking=True)
     description = fields.Text(string=_('Description'), required=True, tracking=True)
     data_classification_id = fields.Many2one('data.classification', help="Categorizing data based on its sensitivity, importance, and predefined criteria.", string=_('Data Classification'), required=True, tracking=True)
@@ -142,7 +142,7 @@ class ThirdParty(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _description = 'Third-Party'
 
-    name = fields.Char(string='Name', required=True, help="Organizations that do not directly interact with customers or business data consumers.", tracking=True)
+    name = fields.Char(string='Vendor', required=True, help="Organizations that do not directly interact with customers or business data consumers.", tracking=True)
     description = fields.Text(string=_('Description'), required=True, help="Organizations that do not directly interact with customers or business data consumers.", tracking=True)
     website = fields.Char(string="Website", tracking=True)
     point_of_contact = fields.Char(string="Vendor Email", tracking=True)
@@ -159,7 +159,7 @@ class PhysicalLocation(models.Model):
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _description = 'Physical Location'
 
-    name = fields.Char(required=True, tracking=True)
+    name = fields.Char(string='Physical Location', required=True, tracking=True)
     description = fields.Text(required=True, tracking=True)
     point_of_contact = fields.Many2one('hr.employee', string='Point of Contact', tracking=True)
     legacy_point_of_contact = fields.Char(string='Previous Contact', readonly=True)
@@ -179,7 +179,7 @@ class BusinessProcess(models.Model):
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _rec_name = 'process_name'
 
-    process_name = fields.Char(string="Process Name", required=True, tracking=True)
+    process_name = fields.Char(string="Business Process", required=True, tracking=True)
     process_owner = fields.Many2one('hr.employee', string="Process Owner", tracking=True)
     description = fields.Text(string="Description", tracking=True)
     active = fields.Boolean(default=True)
@@ -298,7 +298,7 @@ class ItComponents(models.Model):
     _name ='it.components'
     _inherit = ["mail.thread", "mail.activity.mixin"]
 
-    name = fields.Char(string="Name", tracking=True, translate=True)
+    name = fields.Char(string="IT Component", tracking=True, translate=True)
     description = fields.Text(string="Description", tracking=True, translate=True)
     active = fields.Boolean(default=True)
 
@@ -311,7 +311,7 @@ class TCPPorts(models.Model):
     _name = 'tcp.ports'
     _inherit = ["mail.thread", "mail.activity.mixin"]
 
-    name = fields.Char(string="Name", tracking=True, translate=True)
+    name = fields.Char(string="TCP Port", tracking=True, translate=True)
     description = fields.Text(string="Description", tracking=True, translate=True)
     active = fields.Boolean(default=True)
 
