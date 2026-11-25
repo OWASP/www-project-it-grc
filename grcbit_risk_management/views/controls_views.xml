@@ -113,22 +113,6 @@
                   <field name="business_process_ids" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}" readonly="not draft_control"/>
                 </group>
               </page>
-              <page name="review_approval" string="Review and Approval">
-                <group>
-                  <group>
-                    <field name="review_by_ids" widget="many2many_tags" readonly="1"/>
-                    <field name="review_date" readonly="1"/>
-                    <field name="estimated_date" readonly="state != 'in_progress'"/>
-                    <field name="next_review_date" readonly="state != 'implemented'"/>
-                    <field name="approved_by_id" readonly="1"/>
-                  </group>
-                  <group>
-                    <field name="approved_date" readonly="1"/>
-                    <field name="obsoleted_by_ids" widget="many2many_tags" readonly="1"/>
-                    <field name="obsoleted_date" readonly="1"/>
-                  </group>
-                </group>
-              </page>
               <page string="Control Activity">
                 <field name="draft_control" invisible="1"/>
                 <field name="activity_control_ids" mode="list" readonly="not draft_control">
@@ -186,6 +170,22 @@
                      <field name="approved_comment" invisible="1"/>
 		    -->
 	        </group>
+              </page>
+              <page name="review_approval" string="Review and Approval">
+                <group>
+                  <group>
+                    <field name="review_by_ids" widget="many2many_tags" readonly="1"/>
+                    <field name="review_date" readonly="1"/>
+                    <field name="estimated_date" readonly="state != 'in_progress'"/>
+                    <field name="next_review_date" readonly="state != 'implemented'"/>
+                    <field name="approved_by_id" readonly="1"/>
+                  </group>
+                  <group>
+                    <field name="approved_date" readonly="1"/>
+                    <field name="obsoleted_by_ids" widget="many2many_tags" readonly="1"/>
+                    <field name="obsoleted_date" readonly="1"/>
+                  </group>
+                </group>
               </page>
             </notebook>
             <chatter/>
