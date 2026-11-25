@@ -5,7 +5,7 @@
     <field name="model">control.design</field>
     <field name="inherit_id" ref="grcbit_risk_management.control_design_form"/>
     <field name="arch" type="xml">
-      <xpath expr="//notebook" position="inside">
+      <xpath expr="//notebook/page[@name='review_approval']" position="before">
         <page name="compliance_requirements" string="Compliance Requirements">
           <field name="applicable_compliance_control_ids" mode="list" readonly="not draft_control"
                  domain="[('compliance_control_objective_id.compliance_version_id.is_applicable', '=', True)]"

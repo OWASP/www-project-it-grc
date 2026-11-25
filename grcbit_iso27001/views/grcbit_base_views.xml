@@ -118,7 +118,7 @@
       <field name="model">control.design</field>
       <field name="inherit_id" ref="grcbit_risk_management.control_design_form"/>
       <field name="arch" type="xml">
-        <xpath expr="//notebook" position="inside">
+        <xpath expr="//notebook/page[@name='review_approval']" position="before">
           <page name="iso_control" string="ISO Control">
             <field name="iso_control_id" mode="list" readonly="not draft_control" options="{'no_create': True, 'no_create_edit': True}">
               <list>
