@@ -50,7 +50,7 @@ class TestSpanishTranslation(TransactionCase):
     def test_ai_application_governance_translations(self):
         application = self.env["ai.application"].with_user(self.user).with_context(lang=self.user.lang)
         fields = application.fields_get(["name", "application_type", "status"])
-        self.assertEqual(fields["name"]["string"], "Nombre Aplicación")
+        self.assertEqual(fields["name"]["string"], "Aplicación de IA")
         self.assertEqual(
             dict(fields["application_type"]["selection"])["web_application"],
             "Aplicación Web",

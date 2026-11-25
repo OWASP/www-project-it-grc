@@ -55,7 +55,10 @@ class TestAiIntegrations(TransactionCase):
             "environment": self.env.ref("grcbit_base.it_environment_production").id,
         })
         knowledge = self.env["ai.knowledge.source"].create({"name": "Knowledge", "description": "Catalog"})
-        data = self.env["ai.data.source"].create({"name": "Data", "description": "Catalog"})
+        data = self.env["data.inventory"].create({
+            "name": "Data", "description": "Catalog",
+            "data_classification_id": self.env.ref("grcbit_base.data_classification_public").id,
+        })
         integration = self.env["ai.integration"].create({
             "name": "Integration", "integration_type": "rest_api",
             "it_system_line_ids": [Command.create({"it_inventory_id": inventory.id, "description": "IT link"})],
@@ -72,6 +75,9 @@ class TestAiIntegrations(TransactionCase):
         for line in (integration.knowledge_source_line_ids, integration.data_source_line_ids):
             self.assertEqual(line.action_view_details()["res_id"], line.id)
             self.assertTrue(line.description)
+        self.assertEqual(integration.data_source_line_ids.data_source_id, data)
+        self.assertEqual(integration.data_source_line_ids._fields["data_source_id"].comodel_name, "data.inventory")
+        self.assertNotIn("ai.data.source", self.env)
         with self.assertRaises(IntegrityError), self.env.cr.savepoint():
             self.env["ai.integration.it.system"].create({
                 "integration_id": integration.id, "it_inventory_id": inventory.id,
@@ -119,3 +125,18 @@ class TestAiIntegrations(TransactionCase):
             self.assertEqual(self.env.ref("grcbit_ai." + xmlid).parent_id, group)
         self.assertEqual(self.env.ref("grcbit_ai.ai_application_menu").parent_id,
                          self.env.ref("grcbit_ai.ai_agent_menu_group"))
+        self.assertEqual(self.env.ref("grcbit_ai.ai_data_source_action").res_model, "data.inventory")
+
+    def test_component_form_matches_it_inventory(self):
+        parser = etree.XMLParser(remove_blank_text=True)
+        system = etree.fromstring(self.env.ref("grcbit_ai.ai_system_view_form").arch_db, parser)
+        inventory = etree.fromstring(self.env.ref("grcbit_base.it_inventory_form").arch_db, parser)
+        for marker in system.xpath("//page[@name='it_component']//div[@class='o_grcbit_ai_full_width']"):
+            marker.getparent().remove(marker)
+        xpath = "//page[@name='it_component']/field[@name='it_component_ids']"
+        self.assertEqual(etree.tostring(system.xpath(xpath)[0]), etree.tostring(inventory.xpath(xpath)[0]))
+        ai_form = etree.fromstring(self.env.ref("grcbit_ai.ai_system_it_component_view_form").arch_db, parser)
+        it_form = etree.fromstring(self.env.ref("grcbit_base.it_inventory_component_form").arch_db, parser)
+        marker = ai_form.xpath("./sheet/div[@class='o_grcbit_ai_full_width']")[0]
+        marker.getparent().remove(marker)
+        self.assertEqual(etree.tostring(ai_form), etree.tostring(it_form))

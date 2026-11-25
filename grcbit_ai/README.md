@@ -9,7 +9,11 @@ AI Systems link applications, agents, use cases, IT inventory and components
 with their ports. IT inventory links have their own descriptions. Integrations
 belong to at most one agent or one application and can link multiple IT systems,
 knowledge sources and data sources, with a description for each relationship.
-Knowledge and data source catalogs are shared across companies.
+Knowledge sources are shared across companies; integration data sources refer
+to existing data inventory assets.
+
+Upgrading to 19.0.1.17.0 deletes the former AI data sources and their
+integration links. Assign data inventory assets to integrations manually.
 
 Upgrading to 19.0.1.15.0 clears previous agent-integration associations for
 manual reassignment and preserves integration target IT systems as association

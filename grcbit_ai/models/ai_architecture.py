@@ -737,15 +737,6 @@ class AiKnowledgeSource(models.Model):
     description = fields.Text()
 
 
-class AiDataSource(models.Model):
-    _name = "ai.data.source"
-    _description = "AI Data Source"
-    _order = "name"
-
-    name = fields.Char(string="AI Data Source", required=True, index=True)
-    description = fields.Text()
-
-
 class AiIntegrationItSystem(models.Model):
     _name = "ai.integration.it.system"
     _description = "AI Integration IT System"
@@ -784,7 +775,7 @@ class AiIntegrationDataSource(models.Model):
     _rec_name = "data_source_id"
 
     integration_id = fields.Many2one("ai.integration", required=True, ondelete="cascade", index=True)
-    data_source_id = fields.Many2one("ai.data.source", string="AI Data Source", required=True, ondelete="restrict")
+    data_source_id = fields.Many2one("data.inventory", string="AI Data Source", required=True, ondelete="restrict")
     description = fields.Text()
     _unique_link = models.Constraint("UNIQUE(integration_id, data_source_id)", "This data source is already linked to the integration.")
 

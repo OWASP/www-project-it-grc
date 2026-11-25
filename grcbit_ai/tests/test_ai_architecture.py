@@ -132,7 +132,6 @@ class TestAiArchitecture(TransactionCase):
         expected = {
             "mcp.server.tool": ("name", "MCP Tool", "Herramienta MCP"),
             "mcp.server": ("name", "MCP Server", "Servidor MCP"),
-            "ai.data.source": ("name", "AI Data Source", "Fuente de datos de IA"),
             "ai.knowledge.source": ("name", "AI Knowledge Source", "Fuente de conocimiento de IA"),
             "ai.integration": ("name", "AI Integration", "Integración de IA"),
             "llm.model": ("name", "LLM Model", "Modelo LLM"),
@@ -428,7 +427,7 @@ class TestAiArchitecture(TransactionCase):
         for xml_id in (
             "ai_system_view_form", "ai_use_case_view_form", "ai_application_view_form",
             "ai_agent_view_form", "ai_integration_view_form", "ai_knowledge_source_view_form",
-            "mcp_server_tool_architecture_view_form", "ai_data_source_view_form",
+            "mcp_server_tool_architecture_view_form", "ai_system_it_component_view_form",
             "llm_model_view_form", "mcp_server_view_form", "mcp_server_scan_view_form",
             "mcp_server_finding_view_form", "rule_view_form",
             "ai_system_application_view_form", "ai_system_agent_view_form",
