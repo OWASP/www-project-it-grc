@@ -165,6 +165,7 @@ class TestControlWorkflow(TransactionCase):
                     with self.assertRaises(AssertionError):
                         form.name = 'Locked evidence'
         self.assertNotIn('policy', self.env['activity.control']._fields)
+        self.assertNotIn('policy_upload', self.env['activity.control']._fields)
 
     def test_multi_record_requires_all_evaluations(self):
         other = self.control.copy()

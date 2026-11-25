@@ -150,7 +150,6 @@ class ActivityControl(models.Model):
     control_design_id = fields.Many2one('control.design', string="Control")
     control_draft_editable = fields.Boolean(related='control_design_id.draft_control')
     responsible_id = fields.Many2one('hr.employee', string='Responsible', required=True)
-    policy_upload = fields.Binary(string="Policy Document", attachment=True)
 
     def action_view_details(self):
         self.ensure_one()

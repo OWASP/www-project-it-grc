@@ -13,7 +13,6 @@
               <field name="name" readonly="not control_draft_editable"/>
               <field name="description" readonly="not control_draft_editable"/>
               <field name="responsible_id" readonly="not control_draft_editable"/>
-              <field name="policy_upload" readonly="not control_draft_editable"/>
             </group>
           </sheet>
         </form>
@@ -131,7 +130,6 @@
                     <field name="name"/>
                     <field name="description"/>
                     <field name="responsible_id" widget="many2one_avatar_user" />
-                    <field name="policy_upload" widget="binary"/>
                     <button name="action_view_details" type="object" string="View Details" icon="fa-external-link"/>
                   </list>
                   <form string="Control Activity">
@@ -140,7 +138,6 @@
                         <field name="name"/>
                         <field name="description"/>
                         <field name="responsible_id" widget="many2one_avatar_user"/>
-                        <field name="policy_upload" widget="binary"/>
                       </group>
                     </sheet>
                   </form>
