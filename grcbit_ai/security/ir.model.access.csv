@@ -4,8 +4,6 @@ access_third_party_group_ai,third.party group ai,grcbit_base.model_third_party,g
 access_mcp_server_tool_group_ai,mcp.server.tool group ai,model_mcp_server_tool,grcbit_ai.group_ai,1,1,1,1
 access_mcp_server_resource_group_ai,mcp.server.resource group ai,model_mcp_server_resource,grcbit_ai.group_ai,1,1,1,1
 access_mcp_server_prompt_group_ai,mcp.server.prompt group ai,model_mcp_server_prompt,grcbit_ai.group_ai,1,1,1,1
-access_ai_host_group_ai,ai.host group ai,model_ai_host,grcbit_ai.group_ai,1,1,1,0
-access_ai_host_admin,ai.host admin,model_ai_host,grcbit_ai.group_ai_admin,1,1,1,1
 access_llm_model_group_ai,llm.model group ai,model_llm_model,grcbit_ai.group_ai,1,1,1,1
 access_mcp_client_capability_group_ai,mcp.client.capability group ai,model_mcp_client_capability,grcbit_ai.group_ai,1,1,1,1
 access_ai_app_group_ai,ai.app group ai,model_ai_app,grcbit_ai.group_ai,1,1,1,1
@@ -30,6 +28,15 @@ access_ai_integration_user,ai.integration.user,model_ai_integration,grcbit_ai.gr
 access_ai_integration_admin,ai.integration.admin,model_ai_integration,grcbit_ai.group_ai_admin,1,1,1,1
 access_ai_knowledge_source_user,ai.knowledge.source.user,model_ai_knowledge_source,grcbit_ai.group_ai,1,1,1,0
 access_ai_knowledge_source_admin,ai.knowledge.source.admin,model_ai_knowledge_source,grcbit_ai.group_ai_admin,1,1,1,1
+access_ai_data_source_user,ai.data.source.user,model_ai_data_source,grcbit_ai.group_ai,1,1,1,0
+access_ai_data_source_admin,ai.data.source.admin,model_ai_data_source,grcbit_ai.group_ai_admin,1,1,1,1
+access_ai_integration_it_system_user,ai.integration.it.system.user,model_ai_integration_it_system,grcbit_ai.group_ai,1,1,1,1
+access_ai_integration_knowledge_source_user,ai.integration.knowledge.source.user,model_ai_integration_knowledge_source,grcbit_ai.group_ai,1,1,1,1
+access_ai_integration_data_source_user,ai.integration.data.source.user,model_ai_integration_data_source,grcbit_ai.group_ai,1,1,1,1
+access_ai_system_it_component_user,ai.system.it.component.user,model_ai_system_it_component,grcbit_ai.group_ai,1,1,1,1
+access_ai_system_component_port_user,ai.system.component.port.user,model_ai_system_component_port,grcbit_ai.group_ai,1,1,1,1
+access_ai_read_it_components,AI read IT components,grcbit_base.model_it_components,grcbit_ai.group_ai,1,0,0,0
+access_ai_read_tcp_ports,AI read TCP ports,grcbit_base.model_tcp_ports,grcbit_ai.group_ai,1,0,0,0
 access_ai_read_business_process,AI read business processes,grcbit_base.model_business_process,grcbit_ai.group_ai,1,0,0,0
 access_ai_read_data_inventory,AI read data inventory,grcbit_base.model_data_inventory,grcbit_ai.group_ai,1,0,0,0
 access_ai_read_it_inventory,AI read IT inventory,grcbit_base.model_it_inventory,grcbit_ai.group_ai,1,0,0,0

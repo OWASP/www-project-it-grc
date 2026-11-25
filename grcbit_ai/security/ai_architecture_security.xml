@@ -19,10 +19,16 @@
             <field name="domain_force">[("system_id.company_id", "in", company_ids)]</field>
             <field name="groups" eval="[(4, ref('group_ai')), (4, ref('group_ai_admin'))]"/>
         </record>
-        <record id="rule_ai_knowledge_source_company" model="ir.rule">
-            <field name="name">AI Knowledge Source: company isolation</field>
-            <field name="model_id" ref="model_ai_knowledge_source"/>
-            <field name="domain_force">[("company_id", "in", company_ids)]</field>
+        <record id="rule_ai_system_it_component_company" model="ir.rule">
+            <field name="name">AI System IT Component: company isolation</field>
+            <field name="model_id" ref="model_ai_system_it_component"/>
+            <field name="domain_force">[("system_id.company_id", "in", company_ids)]</field>
+            <field name="groups" eval="[(4, ref('group_ai')), (4, ref('group_ai_admin'))]"/>
+        </record>
+        <record id="rule_ai_system_component_port_company" model="ir.rule">
+            <field name="name">AI System Component Port: company isolation</field>
+            <field name="model_id" ref="model_ai_system_component_port"/>
+            <field name="domain_force">[("component_id.system_id.company_id", "in", company_ids)]</field>
             <field name="groups" eval="[(4, ref('group_ai')), (4, ref('group_ai_admin'))]"/>
         </record>
     </data>

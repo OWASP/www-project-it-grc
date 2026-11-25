@@ -96,8 +96,41 @@
                                     </form>
                                 </field>
                             </page>
-                            <page name="knowledge" string="Knowledge Sources">
-                                <field name="knowledge_source_ids" widget="many2many_tags"/>
+                            <page name="it_component" string="IT Component">
+                                <field name="it_component_ids">
+                                    <list editable="bottom" open_form_view="1">
+                                        <field name="it_component_id" options="{'no_create': True}"/>
+                                        <field name="ip"/><field name="url" widget="url"/>
+                                        <field name="is_cloud" widget="boolean_toggle"/>
+                                        <field name="description"/><field name="responsible" widget="many2one_avatar_user"/>
+                                    </list>
+                                    <form>
+                                        <div class="o_grcbit_ai_full_width"/>
+                                        <group>
+                                            <field name="it_component_id" options="{'no_create': True}"/>
+                                            <field name="ip"/><field name="url" widget="url"/>
+                                            <field name="is_cloud" widget="boolean_toggle"/>
+                                            <field name="description"/><field name="responsible" widget="many2one_avatar_user"/>
+                                        </group>
+                                        <field name="tcp_inventory_ids" string="TCP Ports">
+                                            <list editable="bottom">
+                                                <field name="tcp_ports_id" options="{'no_create': True}"/>
+                                                <field name="tcp_port_description" readonly="1"/>
+                                                <field name="business_justification"/>
+                                                <field name="is_open" widget="boolean_toggle"/>
+                                            </list>
+                                            <form>
+                                                <div class="o_grcbit_ai_full_width"/>
+                                                <group>
+                                                    <field name="tcp_ports_id" options="{'no_create': True}"/>
+                                                    <field name="tcp_port_description" readonly="1"/>
+                                                    <field name="business_justification"/>
+                                                    <field name="is_open" widget="boolean_toggle"/>
+                                                </group>
+                                            </form>
+                                        </field>
+                                    </form>
+                                </field>
                             </page>
                         </notebook>
                         <chatter/>
@@ -316,38 +349,6 @@
                                         <field name="production_access"/>
                                         <field name="human_approval_required"/>
                                     </list>
-                                    <form string="AI Agent Integration">
-                                        <sheet><div class="o_grcbit_ai_full_width"/>
-                                            <widget name="web_ribbon" title="Archived"
-                                                    bg_color="text-bg-danger" invisible="active"/>
-                                            <field name="active" invisible="1"/>
-                                            <div class="oe_title">
-                                                <h1><field name="name"/></h1>
-                                            </div>
-                                            <group>
-                                                <group>
-                                                    <field name="agent_ids" widget="many2many_tags"/>
-                                                    <field name="integration_type"/>
-                                                    <field name="mcp_server_id"
-                                                           invisible="integration_type != 'mcp'"/>
-                                                    <field name="target_it_inventory_id"/>
-                                                    <field name="purpose"/>
-                                                </group>
-                                                <group>
-                                                    <field name="access_level"/>
-                                                    <field name="custom_access_description"/>
-                                                    <field name="identity_type"/>
-                                                    <field name="authentication_type"/>
-                                                    <field name="production_access"/>
-                                                    <field name="human_approval_required"/>
-                                                </group>
-                                            </group>
-                                            <group>
-                                                <field name="description"/>
-                                                <field name="notes"/>
-                                            </group>
-                                        </sheet>
-                                    </form>
                                 </field>
                             </page>
                         </notebook>
@@ -364,8 +365,9 @@
                 <list string="AI Integrations">
                     <field name="name"/>
                     <field name="integration_type"/>
-                    <field name="agent_ids" widget="many2many_tags" optional="hide"/>
-                    <field name="target_it_inventory_id"/>
+                    <field name="agent_id" optional="show"/>
+                    <field name="application_id" optional="show"/>
+                    <field name="target_it_inventory_id" widget="many2many_tags" optional="hide"/>
                     <field name="access_level"/>
                     <field name="identity_type"/>
                     <field name="production_access"/>
@@ -384,11 +386,10 @@
                         <group>
                             <group>
                                 <field name="integration_type"/>
-                                <field name="agent_ids" widget="many2many_tags"/>
+                                <field name="agent_id" readonly="application_id"/>
+                                <field name="application_id" readonly="agent_id"/>
                                 <field name="mcp_server_id"
                                        invisible="integration_type != 'mcp'"/>
-                                <field name="target_it_inventory_id"/>
-                                <field name="purpose"/>
                             </group>
                             <group>
                                 <field name="access_level"/>
@@ -401,10 +402,60 @@
                             </group>
                         </group>
                         <group><field name="description"/></group>
-                        <group><field name="notes"/></group>
+                        <notebook>
+                            <page name="it_systems" string="IT Systems">
+                                <field name="it_system_line_ids">
+                                    <list editable="bottom">
+                                        <field name="it_inventory_id" options="{'no_create': True}"/>
+                                        <field name="description"/>
+                                        <button name="action_view_details" type="object" string="View Details" icon="fa-external-link"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page name="knowledge_sources" string="AI Knowledge Sources">
+                                <field name="knowledge_source_line_ids">
+                                    <list editable="bottom">
+                                        <field name="knowledge_source_id" options="{'no_create': True}"/>
+                                        <field name="description"/>
+                                        <button name="action_view_details" type="object" string="View Details" icon="fa-external-link"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page name="data_sources" string="AI Data Sources">
+                                <field name="data_source_line_ids">
+                                    <list editable="bottom">
+                                        <field name="data_source_id" options="{'no_create': True}"/>
+                                        <field name="description"/>
+                                        <button name="action_view_details" type="object" string="View Details" icon="fa-external-link"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
                         <chatter/>
                     </sheet>
                 </form>
+            </field>
+        </record>
+
+        <record id="ai_integration_it_system_view_form" model="ir.ui.view">
+            <field name="name">ai.integration.it.system.form</field>
+            <field name="model">ai.integration.it.system</field>
+            <field name="arch" type="xml">
+                <form><sheet><group><field name="it_inventory_id"/><field name="description"/></group></sheet></form>
+            </field>
+        </record>
+        <record id="ai_integration_knowledge_source_view_form" model="ir.ui.view">
+            <field name="name">ai.integration.knowledge.source.form</field>
+            <field name="model">ai.integration.knowledge.source</field>
+            <field name="arch" type="xml">
+                <form><sheet><group><field name="knowledge_source_id"/><field name="description"/></group></sheet></form>
+            </field>
+        </record>
+        <record id="ai_integration_data_source_view_form" model="ir.ui.view">
+            <field name="name">ai.integration.data.source.form</field>
+            <field name="model">ai.integration.data.source</field>
+            <field name="arch" type="xml">
+                <form><sheet><group><field name="data_source_id"/><field name="description"/></group></sheet></form>
             </field>
         </record>
 
@@ -414,9 +465,7 @@
             <field name="arch" type="xml">
                 <list string="AI Knowledge Sources">
                     <field name="name"/>
-                    <field name="source_type"/>
-                    <field name="source_it_inventory_id"/>
-                    <field name="vector_store_used"/>
+                    <field name="description"/>
                 </list>
             </field>
         </record>
@@ -426,33 +475,29 @@
             <field name="arch" type="xml">
                 <form string="AI Knowledge Sources">
                     <sheet><div class="o_grcbit_ai_full_width"/>
-                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
-                    <field name="active" invisible="1"/>
                         <div class="oe_title"><h1><field name="name"/></h1></div>
-                        <group>
-                            <group>
-                                <field name="source_type"/>
-                                <field name="source_it_inventory_id"/>
-                            </group>
-                            <group>
-                                <field name="third_party_id"/>
-                                <field name="vector_store_used"/>
-                            </group>
-                        </group>
                         <group><field name="description" string="Description"/></group>
-                        <notebook>
-                            <page name="data" string="Data and Retention">
-                                <field name="data_inventory_ids" widget="many2many_tags"/>
-                                <field name="retention_policy"/>
-                            </page>
-                        </notebook>
-                        <group><field name="notes" string="Notes"/></group>
-                        <chatter/>
                     </sheet>
                 </form>
             </field>
         </record>
 
+        <record id="ai_data_source_view_list" model="ir.ui.view">
+            <field name="name">ai.data.source.list</field>
+            <field name="model">ai.data.source</field>
+            <field name="arch" type="xml">
+                <list string="AI Data Sources"><field name="name"/><field name="description"/></list>
+            </field>
+        </record>
+        <record id="ai_data_source_view_form" model="ir.ui.view">
+            <field name="name">ai.data.source.form</field>
+            <field name="model">ai.data.source</field>
+            <field name="arch" type="xml">
+                <form string="AI Data Sources"><sheet><div class="o_grcbit_ai_full_width"/>
+                    <group><field name="name"/><field name="description"/></group>
+                </sheet></form>
+            </field>
+        </record>
         <record id="mcp_server_tool_architecture_view_list" model="ir.ui.view">
             <field name="name">mcp.server.tool.architecture.list</field>
             <field name="model">mcp.server.tool</field>
@@ -518,6 +563,12 @@
             <field name="view_mode">list,form</field>
             <field name="group_ids" eval="[(4, ref('group_ai'))]"/>
         </record>
+        <record id="ai_data_source_action" model="ir.actions.act_window">
+            <field name="name">AI Data Sources</field>
+            <field name="res_model">ai.data.source</field>
+            <field name="view_mode">list,form</field>
+            <field name="group_ids" eval="[(4, ref('group_ai'))]"/>
+        </record>
         <record id="mcp_server_tool_architecture_action" model="ir.actions.act_window">
             <field name="name">MCP Tools</field>
             <field name="res_model">mcp.server.tool</field>
@@ -527,14 +578,18 @@
 
         <menuitem id="ai_system_menu" name="AI Systems" parent="mcp_server_menu_root"
                   action="ai_system_action" sequence="5" groups="grcbit_ai.group_ai"/>
-        <menuitem id="ai_application_menu" name="AI Applications" parent="mcp_server_menu_root"
+        <menuitem id="ai_application_menu" name="AI Applications" parent="ai_agent_menu_group"
                   action="ai_application_action" sequence="6" groups="grcbit_ai.group_ai"/>
         <menuitem id="ai_agent_menu" name="AI Agents" parent="ai_agent_menu_group"
                   action="ai_agent_action" sequence="7" groups="grcbit_ai.group_ai"/>
-        <menuitem id="ai_integration_menu" name="AI Integrations" parent="ai_agent_menu_group"
+        <menuitem id="ai_integration_menu_group" name="Integrations" parent="mcp_server_menu_root"
+                  sequence="25" groups="grcbit_ai.group_ai"/>
+        <menuitem id="ai_integration_menu" name="AI Integrations" parent="ai_integration_menu_group"
                   action="ai_integration_action" sequence="9" groups="grcbit_ai.group_ai"/>
-        <menuitem id="ai_knowledge_source_menu" name="AI Knowledge Sources" parent="mcp_server_menu_root"
+        <menuitem id="ai_knowledge_source_menu" name="AI Knowledge Sources" parent="ai_integration_menu_group"
                   action="ai_knowledge_source_action" sequence="10" groups="grcbit_ai.group_ai"/>
+        <menuitem id="ai_data_source_menu" name="AI Data Sources" parent="ai_integration_menu_group"
+                  action="ai_data_source_action" sequence="11" groups="grcbit_ai.group_ai"/>
         <menuitem id="mcp_server_tool_architecture_menu" name="MCP Tools" parent="mcp_menu_group"
                   action="mcp_server_tool_architecture_action" sequence="11" groups="grcbit_ai.group_ai"/>
     </data>

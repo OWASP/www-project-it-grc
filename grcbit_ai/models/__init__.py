@@ -2,5 +2,5 @@
 from . import mcp_security_rule
 from . import mcp_server
 from . import mcp_scan
-from . import ai_host
+from . import ai_catalogs
 from . import ai_architecture
