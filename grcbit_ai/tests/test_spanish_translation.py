@@ -1,6 +1,7 @@
 from lxml import etree
 from unittest.mock import patch
 
+from odoo.addons.grcbit_base.field_label_migration import migrate_field_labels
 from odoo.exceptions import UserError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase, new_test_user
@@ -22,14 +23,6 @@ class TestSpanishTranslation(TransactionCase):
         context = {"lang": self.user.lang}
         action = self.env.ref("grcbit_ai.mcp_server_action").with_context(**context)
         self.assertEqual(action.name, "Servidores MCP")
-        host_model = self.env["ai.host"].with_user(self.user).with_context(**context)
-        fields = host_model.fields_get(["host_type", "risk_level"])
-        self.assertEqual(fields["host_type"]["string"], "Tipo de host")
-        self.assertEqual(dict(fields["host_type"]["selection"])["agent_platform"], "Plataforma de agentes de IA")
-        self.assertEqual(dict(fields["risk_level"]["selection"])["critical"], "Crítico")
-        host_labels = host_model.fields_get(["third_party_id", "it_environment_id"])
-        self.assertEqual(host_labels["third_party_id"]["string"], "Proveedor")
-        self.assertEqual(host_labels["it_environment_id"]["string"], "Entorno")
         system = self.env["ai.system"].with_user(self.user).with_context(**context)
         system_fields = system.fields_get(["use_case_ids"])
         self.assertEqual(system_fields["use_case_ids"]["string"], "Casos Uso IA")
@@ -66,6 +59,25 @@ class TestSpanishTranslation(TransactionCase):
             dict(fields["status"]["selection"])["development"],
             "En Desarrollo",
         )
+
+    def test_integration_translations(self):
+        self.env["res.lang"]._activate_lang("es_MX")
+        self.env["ir.module.module"]._load_module_terms(["grcbit_ai"], ["es_ES", "es_MX"], overwrite=True)
+        migrate_field_labels(self.env.cr, "grcbit_ai")
+        self.env.invalidate_all()
+        for language in ("es_ES", "es_MX"):
+            self.assertEqual(self.env.ref("grcbit_ai.ai_agent_menu_group").with_context(lang=language).name,
+                             "Agentes y aplicaciones de IA")
+            self.assertEqual(self.env.ref("grcbit_ai.ai_integration_menu_group").with_context(lang=language).name,
+                             "Integraciones")
+            self.assertEqual(self.env.ref("grcbit_ai.ai_data_source_menu").with_context(lang=language).name,
+                             "Fuentes de datos de IA")
+            fields = self.env["ai.integration"].with_context(lang=language).fields_get(["application_id"])
+            self.assertEqual(fields["application_id"]["string"], "Aplicación de IA")
+            model = self.env["ai.integration"].with_context(lang=language)
+            arch = etree.fromstring(model.get_view(self.env.ref("grcbit_ai.ai_integration_view_form").id, "form")["arch"])
+            self.assertEqual(arch.xpath("//page[@name='it_systems']/@string"), ["Sistemas de TI"])
+            self.assertEqual(arch.xpath("//page[@name='data_sources']/@string"), ["Fuentes de datos de IA"])
 
     def test_scanner_error_uses_spanish(self):
         server = self.env["mcp.server"].create({"name": "Translation test", "transport": "stdio"})

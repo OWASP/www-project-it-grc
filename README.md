@@ -78,10 +78,12 @@ Before installing or upgrading `grcbit_risk_management`, install the Python
 packages `packaging` and `cvss>=3.0` in the Odoo environment (alongside its
 existing `json2table` and `requests` dependencies).
 
-AI integrations can be shared by multiple agents. Removing an integration from
-an agent only removes that association; removing an LLM model from an agent
-deletes its usage entry, not the model itself. Existing integration-agent links
-are preserved when upgrading `grcbit_ai`.
+Each AI integration can belong to one agent or one application, but not both.
+Integrations link IT systems, knowledge sources and data sources through rows
+with their own descriptions. Upgrading `grcbit_ai` clears existing
+integration-agent links for manual reassignment; existing target IT systems
+are retained. Removing an LLM model from an agent deletes its usage entry, not
+the model itself.
 AI forms use the available screen width, including related-record dialogs;
 field groups stack on smaller screens.
 AI use cases can reference a risk level and data assets. AI system application
@@ -190,7 +192,7 @@ Some attributes captured here include: system name, description, IT components, 
 
 In the **IT Component** tab, open a component using the form button to add or edit its TCP ports, business justifications, and internet exposure. Ports previously linked directly to a system appear under **Unassigned TCP Ports** when present; select the appropriate component for each port.
 
-When the AI module is installed, users with AI access can link existing MCP servers and AI hosts to an IT system through the **MCP Servers** and **AI Hosts** tabs. Removing a link does not delete the server or host.
+AI systems can describe their IT components and ports in their **IT Components** tab.
 
 IT environments are managed in **Asset Management > IT Environments**. Production, Development, and Staging are provided initially; users with asset-management permissions can add, rename, or archive environments. Existing environments remain assigned to IT systems when upgrading the module.
 

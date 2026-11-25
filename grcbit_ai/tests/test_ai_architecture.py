@@ -21,18 +21,16 @@ class TestAiArchitecture(TransactionCase):
     def test_system_is_the_pivot_for_assets(self):
         application = self.env["ai.application"].create({"name": "Application"})
         agent = self.env["ai.agent"].create({"name": "Agent"})
-        source = self.env["ai.knowledge.source"].create({"name": "Knowledge"})
         llm = self.env["llm.model"].create({"name": "Model"})
         self.system.write({
             "application_line_ids": [(0, 0, {"application_id": application.id, "description": "Support UI"})],
             "agent_line_ids": [(0, 0, {"ai_agent_id": agent.id, "function": "Support"})],
-            "knowledge_source_ids": [(4, source.id)],
         })
         self.assertEqual(self.system.application_line_ids.application_id, application)
         self.assertEqual(self.system.application_line_ids.description, "Support UI")
         self.assertEqual(self.system.agent_line_ids.ai_agent_id, agent)
         self.assertEqual(self.system.agent_line_ids.function, "Support")
-        self.assertEqual(self.system.knowledge_source_ids, source)
+        self.assertNotIn("knowledge_source_ids", self.system._fields)
         agent.write({
             "llm_model_line_ids": [(0, 0, {
                 "llm_model_id": llm.id,
@@ -42,9 +40,8 @@ class TestAiArchitecture(TransactionCase):
         self.assertEqual(agent.llm_model_line_ids.llm_model_id, llm)
         self.assertEqual(agent.llm_model_line_ids.description, "Used for support responses")
         self.assertEqual(self.env["ai.agent"]._fields["llm_model_line_ids"].type, "one2many")
-        self.assertEqual(self.env["ai.agent"]._fields["integration_ids"].type, "many2many")
+        self.assertEqual(self.env["ai.agent"]._fields["integration_ids"].type, "one2many")
         for model, names in {
-            "ai.host": ("ai_system_id", "vendor", "environment"),
             "ai.application": ("ai_system_id", "ai_host_id", "agent_ids"),
             "ai.agent": ("ai_system_id", "ai_host_id", "application_ids"),
             "ai.integration": (
@@ -63,6 +60,7 @@ class TestAiArchitecture(TransactionCase):
             for name in names:
                 self.assertNotIn(name, self.env[model]._fields)
         self.assertNotIn("ai.agent.mcp.connection", self.env)
+        self.assertNotIn("ai.host", self.env)
 
     def test_use_case_risk_and_data_inventory(self):
         process = self.env["business.process"].create({"process_name": "Support"})
@@ -85,7 +83,7 @@ class TestAiArchitecture(TransactionCase):
         self.assertIn(risk, self.env["risk.level"].with_user(user).search([]))
         self.assertEqual(use_case.with_user(user).risk_id.name, risk.name)
         self.assertNotIn("ai_host_id", use_case._fields)
-        self.assertNotIn("it_component_ids", self.system._fields)
+        self.assertIn("it_component_ids", self.system._fields)
         self.assertNotIn("it_inventory_line_ids", self.system._fields)
         self.assertNotIn("user_qty", self.system._fields)
 
@@ -167,26 +165,6 @@ class TestAiArchitecture(TransactionCase):
                 migration.migrate(self.cr, "19.0.1.11.0")
         self.env.invalidate_all()
         self.assertEqual(self.system.agent_line_ids.ai_agent_id, agent)
-
-    def test_upgrade_preserves_integration_agent_links(self):
-        agent = self.env["ai.agent"].create({"name": "Migrated agent"})
-        integration = self.env["ai.integration"].create({
-            "name": "Migrated integration", "integration_type": "mcp",
-        })
-        self.env.flush_all()
-        self.cr.execute("ALTER TABLE ai_integration ADD COLUMN agent_id integer NOT NULL DEFAULT %s", (agent.id,))
-        self.cr.execute("ALTER TABLE ai_integration ALTER COLUMN agent_id DROP DEFAULT")
-        migrations = Path(__file__).resolve().parents[1] / "migrations/19.0.1.13.0"
-        for filename in ("pre-migration.py", "post-migration.py"):
-            spec = spec_from_file_location("ai_integration_migration_" + filename, migrations / filename)
-            migration = module_from_spec(spec)
-            spec.loader.exec_module(migration)
-            migration.migrate(self.cr, "19.0.1.12.0")
-            migration.migrate(self.cr, "19.0.1.12.0")
-        self.env.invalidate_all()
-        self.assertIn(integration, agent.integration_ids)
-        self.assertEqual(integration.agent_ids, agent)
-        self.env["ai.integration"].create({"name": "New integration", "integration_type": "mcp"})
 
     def test_application_links_respect_system_company(self):
         other_company = self.env["res.company"].create({"name": "Other inventory company"})
@@ -323,19 +301,18 @@ class TestAiArchitecture(TransactionCase):
         integration_model = self.env["ai.integration"]
         integration = integration_model.create({
             "name": "Agent MCP", "integration_type": "mcp", "access_level": "execute",
-            "agent_ids": [(4, agent.id)], "mcp_server_id": server.id,
-            "purpose": "Run approved support actions",
+            "agent_id": agent.id, "mcp_server_id": server.id,
             "production_access": True,
         })
         self.assertEqual(integration.access_level, "execute")
-        self.assertEqual(integration.agent_ids, agent)
+        self.assertEqual(integration.agent_id, agent)
         self.assertTrue(integration.production_access)
-        self.assertFalse(integration_model._fields["agent_ids"].check_company)
+        self.assertFalse(integration_model._fields["agent_id"].check_company)
         expected_fields = {
-            "name", "description", "active", "agent_ids", "integration_type",
-            "mcp_server_id", "target_it_inventory_id", "purpose", "access_level",
+            "name", "description", "active", "agent_id", "application_id", "integration_type",
+            "mcp_server_id", "target_it_inventory_id", "access_level",
             "custom_access_description", "identity_type", "authentication_type",
-            "production_access", "human_approval_required", "notes",
+            "production_access", "human_approval_required",
         }
         self.assertLessEqual(expected_fields, set(integration_model._fields))
 
@@ -348,21 +325,21 @@ class TestAiArchitecture(TransactionCase):
             "name": "Shared integration", "integration_type": "mcp",
         })
         llm = self.env["llm.model"].create({"name": "Shared model"})
-        agents.write({"integration_ids": [(4, integration.id)]})
+        agents[0].write({"integration_ids": [(4, integration.id)]})
         agents[0].write({"llm_model_line_ids": [(0, 0, {"llm_model_id": llm.id})]})
         line = agents[0].llm_model_line_ids
-        self.assertEqual(integration.agent_ids, agents)
+        self.assertEqual(integration.agent_id, agents[0])
         agents[0].with_user(user).write({
             "integration_ids": [(3, integration.id)],
             "llm_model_line_ids": [(2, line.id)],
         })
-        self.assertEqual(integration.agent_ids, agents[1])
+        self.assertFalse(integration.agent_id)
         self.assertTrue(integration.exists())
         self.assertTrue(llm.exists())
         self.assertFalse(line.exists())
         agents[1].unlink()
         self.assertTrue(integration.exists())
-        self.assertFalse(integration.agent_ids)
+        self.assertFalse(integration.agent_id)
 
     def test_mcp_scanner_sync_preserves_governance_fields(self):
         server = self.env["mcp.server"].create({"name": "Scanner MCP"})
@@ -397,23 +374,22 @@ class TestAiArchitecture(TransactionCase):
         self.assertFalse(self.env.ref("grcbit_ai.ai_agent_mcp_connection_menu", raise_if_not_found=False))
         self.assertEqual(self.env.ref("grcbit_ai.llm_model_menu").parent_id,
                          self.env.ref("grcbit_ai.ai_agent_menu_group"))
-        self.assertEqual(self.env.ref("grcbit_ai.ai_agent_menu_group").name, "AI Agents")
+        self.assertEqual(self.env.ref("grcbit_ai.ai_agent_menu_group").name, "AI Agents & Applications")
         self.assertEqual(self.env.ref("grcbit_ai.mcp_menu_group").name, "MCP Resources")
         self.assertEqual(self.env.ref("grcbit_ai.ai_integration_menu").parent_id,
-                         self.env.ref("grcbit_ai.ai_agent_menu_group"))
+                         self.env.ref("grcbit_ai.ai_integration_menu_group"))
 
     def test_agent_llm_and_integration_tabs(self):
         arch = etree.fromstring(self.env.ref("grcbit_ai.ai_agent_view_form").arch_db)
         self.assertTrue(arch.xpath("//page[@name='llm_models']/field[@name='llm_model_line_ids']"))
         self.assertTrue(arch.xpath("//page[@name='integrations']/field[@name='integration_ids']"))
         integration_arch = etree.fromstring(self.env.ref("grcbit_ai.ai_integration_view_form").arch_db)
-        agent_field = integration_arch.xpath("//field[@name='agent_ids']")[0]
+        agent_field = integration_arch.xpath("//field[@name='agent_id']")[0]
         self.assertIsNone(agent_field.get("required"))
         self.assertIsNone(agent_field.get("invisible"))
-        self.assertEqual(self.env["ai.integration"]._fields["agent_ids"].type, "many2many")
+        self.assertEqual(self.env["ai.integration"]._fields["agent_id"].type, "many2one")
         integration_tab = arch.xpath("//page[@name='integrations']/field[@name='integration_ids']/form")
-        self.assertTrue(integration_tab)
-        self.assertTrue(integration_tab[0].xpath(".//field[@name='notes']"))
+        self.assertFalse(integration_tab)
         for name in ("llm_model_line_ids", "integration_ids"):
             list_view = arch.xpath("//field[@name='%s']/list" % name)[0]
             self.assertNotEqual(list_view.get("delete"), "0")
@@ -422,7 +398,7 @@ class TestAiArchitecture(TransactionCase):
         for xml_id in (
             "ai_system_view_form", "ai_use_case_view_form", "ai_application_view_form",
             "ai_agent_view_form", "ai_integration_view_form", "ai_knowledge_source_view_form",
-            "mcp_server_tool_architecture_view_form", "ai_host_view_form",
+            "mcp_server_tool_architecture_view_form", "ai_data_source_view_form",
             "llm_model_view_form", "mcp_server_view_form", "mcp_server_scan_view_form",
             "mcp_server_finding_view_form", "rule_view_form",
             "ai_system_application_view_form", "ai_system_agent_view_form",
@@ -434,10 +410,7 @@ class TestAiArchitecture(TransactionCase):
             self.assertEqual(len(arch.xpath("./sheet/div[@class='o_grcbit_ai_full_width']")), 1, xml_id)
             self.assertFalse(arch.xpath("./chatter"), xml_id)
 
-    def test_host_and_llm_fields_use_two_columns(self):
-        host = etree.fromstring(self.env.ref("grcbit_ai.ai_host_view_form").arch_db)
-        for page in ("Business Context", "Network & Identity", "AI Capabilities", "Data"):
-            self.assertEqual(len(host.xpath("./sheet/notebook/page[@string=$name]/group/group", name=page)), 2)
+    def test_llm_fields_use_two_columns(self):
         llm = etree.fromstring(self.env.ref("grcbit_ai.llm_model_view_form").arch_db)
         self.assertEqual(len(llm.xpath("./sheet/group[1]/group")), 2)
 

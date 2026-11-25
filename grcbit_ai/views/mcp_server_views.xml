@@ -268,7 +268,7 @@
         </record>
         <menuitem id="mcp_server_menu_root" name="AI" sequence="90"
                   parent="grcbit_base.menu_root" groups="grcbit_ai.group_ai"/>
-        <menuitem id="ai_agent_menu_group" name="AI Agents" parent="mcp_server_menu_root"
+        <menuitem id="ai_agent_menu_group" name="AI Agents &amp; Applications" parent="mcp_server_menu_root"
                   sequence="20" groups="grcbit_ai.group_ai"/>
         <menuitem id="mcp_menu_group" name="MCP Resources" parent="mcp_server_menu_root"
                   sequence="30" groups="grcbit_ai.group_ai"/>

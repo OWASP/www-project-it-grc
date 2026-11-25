@@ -2,6 +2,8 @@ def migrate(cr, version):
     from odoo import SUPERUSER_ID, api
 
     env = api.Environment(cr, SUPERUSER_ID, {})
+    if "ai.host" not in env:
+        return
     environment_refs = {
         "development": "grcbit_base.it_environment_development",
         "test": "grcbit_base.it_environment_testing",

@@ -36,10 +36,37 @@ class AiSystem(models.Model):
         "ai.use.case", "ai_system_use_case_rel", "system_id", "use_case_id",
         string="AI Use Cases",
     )
-    knowledge_source_ids = fields.Many2many(
-        "ai.knowledge.source", "ai_system_knowledge_source_rel",
-        "system_id", "knowledge_source_id", string="Knowledge Sources", check_company=True,
+    it_component_ids = fields.One2many(
+        "ai.system.it.component", "system_id", string="IT Components",
     )
+
+
+class AiSystemItComponent(models.Model):
+    _name = "ai.system.it.component"
+    _description = "AI System IT Component"
+    _rec_name = "it_component_id"
+
+    system_id = fields.Many2one("ai.system", required=True, ondelete="cascade", index=True)
+    it_component_id = fields.Many2one("it.components", string="IT Component", required=True, ondelete="restrict")
+    ip = fields.Char(string="IP")
+    url = fields.Char(string="URL")
+    is_cloud = fields.Boolean(string="Cloud Hosted?", default=False)
+    description = fields.Text()
+    responsible = fields.Many2one("hr.employee", string="Responsible")
+    tcp_inventory_ids = fields.One2many("ai.system.component.port", "component_id", string="TCP Ports")
+
+
+class AiSystemComponentPort(models.Model):
+    _name = "ai.system.component.port"
+    _description = "AI System Component TCP Port"
+    _rec_name = "tcp_ports_id"
+
+    component_id = fields.Many2one("ai.system.it.component", required=True, ondelete="cascade", index=True)
+    tcp_ports_id = fields.Many2one("tcp.ports", string="TCP Port", required=True, ondelete="restrict")
+    tcp_port_description = fields.Text(related="tcp_ports_id.description", string="Description")
+    business_justification = fields.Text(string="Business Justification")
+    is_open = fields.Boolean(string="Internet Exposed", default=True)
+
 
 class AiSystemApplication(models.Model):
     _name = "ai.system.application"
@@ -472,10 +499,7 @@ class AiAgent(models.Model):
     llm_model_line_ids = fields.One2many(
         "ai.agent.llm.model", "agent_id", string="LLM Models",
     )
-    integration_ids = fields.Many2many(
-        "ai.integration", "ai_agent_integration_rel", "agent_id", "integration_id",
-        string="Integrations",
-    )
+    integration_ids = fields.One2many("ai.integration", "agent_id", string="Integrations")
 
 
 class AiAgentLlmModel(models.Model):
@@ -505,7 +529,7 @@ class AiAgentLlmModel(models.Model):
 
 class AiIntegration(models.Model):
     _name = "ai.integration"
-    _description = "AI Agent Integration"
+    _description = "AI Integration"
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "name"
 
@@ -536,13 +560,11 @@ class AiIntegration(models.Model):
     )
 
     # Source
-    agent_ids = fields.Many2many(
-        "ai.agent", "ai_agent_integration_rel", "integration_id", "agent_id",
-        string="AI Agents",
-        help=(
-            "AI Agents that use this integration to access an external "
-            "system, service, tool, data source, or other capability."
-        ),
+    agent_id = fields.Many2one("ai.agent", string="AI Agent", ondelete="set null")
+    application_id = fields.Many2one("ai.application", string="AI Application", ondelete="set null")
+    _source_exclusive = models.Constraint(
+        "CHECK (agent_id IS NULL OR application_id IS NULL)",
+        "An integration can be associated with an AI agent or an AI application, but not both.",
     )
 
     # Connection Type
@@ -585,25 +607,33 @@ class AiIntegration(models.Model):
             "MCP Server record and must not be duplicated here."
         ),
     )
-    target_it_inventory_id = fields.Many2one(
-        "it.inventory",
-        string="Target System",
-        ondelete="restrict",
-        tracking=True,
-        help=(
-            "Enterprise application, service, database, platform, or "
-            "technology asset accessed through this integration."
-        ),
+    target_it_inventory_id = fields.Many2many(
+        "it.inventory", compute="_compute_target_it_inventory_id",
+        inverse="_inverse_target_it_inventory_id", string="IT Systems",
+    )
+    it_system_line_ids = fields.One2many("ai.integration.it.system", "integration_id", string="IT Systems")
+    knowledge_source_line_ids = fields.One2many(
+        "ai.integration.knowledge.source", "integration_id", string="AI Knowledge Sources",
+    )
+    data_source_line_ids = fields.One2many(
+        "ai.integration.data.source", "integration_id", string="AI Data Sources",
     )
 
-    # Purpose
-    purpose = fields.Text(
-        string="Purpose",
-        help=(
-            "Business or operational purpose of the integration. "
-            "Describe what the AI Agent uses this connection for."
-        ),
-    )
+    @api.depends("it_system_line_ids.it_inventory_id")
+    def _compute_target_it_inventory_id(self):
+        for integration in self:
+            integration.target_it_inventory_id = integration.it_system_line_ids.mapped("it_inventory_id")
+
+    def _inverse_target_it_inventory_id(self):
+        for integration in self:
+            selected = integration.target_it_inventory_id
+            lines = integration.it_system_line_ids
+            retained = lines.filtered(lambda line: line.it_inventory_id in selected)
+            missing = selected - retained.mapped("it_inventory_id")
+            (lines - retained).unlink()
+            self.env["ai.integration.it.system"].create([
+                {"integration_id": integration.id, "it_inventory_id": system.id} for system in missing
+            ])
 
     # Access
     access_level = fields.Selection(
@@ -696,43 +726,72 @@ class AiIntegration(models.Model):
             "AI Agent can perform actions through this integration."
         ),
     )
-    notes = fields.Text(
-        string="Notes",
-        help=(
-            "Additional information about the integration that is not "
-            "captured by the structured fields."
-        ),
-    )
 
 
 class AiKnowledgeSource(models.Model):
     _name = "ai.knowledge.source"
     _description = "AI Knowledge Source"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "name"
-    _check_company_auto = True
 
-    name = fields.Char(required=True, index=True, tracking=True)
+    name = fields.Char(required=True, index=True)
     description = fields.Text()
-    active = fields.Boolean(default=True, tracking=True)
-    company_id = fields.Many2one(
-        "res.company", required=True, default=lambda self: self.env.company, index=True,
-    )
-    source_type = fields.Selection(
-        [("database", "Database"), ("document_store", "Document Store"),
-         ("file_store", "File Store"), ("api", "API"), ("web", "Web"),
-         ("mcp", "MCP"), ("other", "Other")],
-        required=True, default="document_store", tracking=True,
-    )
-    data_inventory_ids = fields.Many2many(
-        "data.inventory", "ai_knowledge_source_data_inventory_rel",
-        "knowledge_source_id", "data_inventory_id", string="Data Inventory",
-    )
-    source_it_inventory_id = fields.Many2one("it.inventory", ondelete="restrict", index=True)
-    third_party_id = fields.Many2one("third.party", ondelete="set null")
-    vector_store_used = fields.Boolean(default=False, tracking=True)
-    retention_policy = fields.Text()
-    notes = fields.Text()
+
+
+class AiDataSource(models.Model):
+    _name = "ai.data.source"
+    _description = "AI Data Source"
+    _order = "name"
+
+    name = fields.Char(required=True, index=True)
+    description = fields.Text()
+
+
+class AiIntegrationItSystem(models.Model):
+    _name = "ai.integration.it.system"
+    _description = "AI Integration IT System"
+    _rec_name = "it_inventory_id"
+
+    integration_id = fields.Many2one("ai.integration", required=True, ondelete="cascade", index=True)
+    it_inventory_id = fields.Many2one("it.inventory", string="IT System", required=True, ondelete="restrict")
+    description = fields.Text()
+    _unique_link = models.Constraint("UNIQUE(integration_id, it_inventory_id)", "This IT system is already linked to the integration.")
+
+    def action_view_details(self):
+        self.ensure_one()
+        return {"type": "ir.actions.act_window", "res_model": self._name, "res_id": self.id,
+                "views": [(False, "form")], "target": "new"}
+
+
+class AiIntegrationKnowledgeSource(models.Model):
+    _name = "ai.integration.knowledge.source"
+    _description = "AI Integration Knowledge Source"
+    _rec_name = "knowledge_source_id"
+
+    integration_id = fields.Many2one("ai.integration", required=True, ondelete="cascade", index=True)
+    knowledge_source_id = fields.Many2one("ai.knowledge.source", string="AI Knowledge Source", required=True, ondelete="restrict")
+    description = fields.Text()
+    _unique_link = models.Constraint("UNIQUE(integration_id, knowledge_source_id)", "This knowledge source is already linked to the integration.")
+
+    def action_view_details(self):
+        self.ensure_one()
+        return {"type": "ir.actions.act_window", "res_model": self._name, "res_id": self.id,
+                "views": [(False, "form")], "target": "new"}
+
+
+class AiIntegrationDataSource(models.Model):
+    _name = "ai.integration.data.source"
+    _description = "AI Integration Data Source"
+    _rec_name = "data_source_id"
+
+    integration_id = fields.Many2one("ai.integration", required=True, ondelete="cascade", index=True)
+    data_source_id = fields.Many2one("ai.data.source", string="AI Data Source", required=True, ondelete="restrict")
+    description = fields.Text()
+    _unique_link = models.Constraint("UNIQUE(integration_id, data_source_id)", "This data source is already linked to the integration.")
+
+    def action_view_details(self):
+        self.ensure_one()
+        return {"type": "ir.actions.act_window", "res_model": self._name, "res_id": self.id,
+                "views": [(False, "form")], "target": "new"}
 
 
 class LlmModelArchitecture(models.Model):
