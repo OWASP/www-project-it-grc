@@ -165,6 +165,10 @@ class RiskFactor(models.Model):
     data_inventory_id = fields.Many2many('data.inventory',string=_('Data Asset'), tracking=True)
     it_inventory_id = fields.Many2one('it.inventory',string=_('IT Inventory'), tracking=True)
     company_risk_ids = fields.Many2many('company.risk', string=_("Company Risk"), tracking=True)
+    control_design_ids = fields.Many2many(
+        'control.design', 'control_design_risk_factor_rel',
+        'risk_factor_id', 'control_design_id', string='Controls', readonly=True,
+    )
     # cause = fields.Text(string=_('Cause'), required=True)
     consequence = fields.Text(string=_('Consequence'), required=True, help="Effect (change or non-change), usually associated with an event or condition or with the system and usually allowed, facilitated, caused, prevented, changed, or contributed to by the event, condition, or system.")
     threat_model = fields.Html(string='Threat Model')
@@ -257,7 +261,6 @@ class RiskFactor(models.Model):
             self.flush_recordset(['inherent_risk'])
             self._recompute_residual_risk()
         if returning_to_draft:
-            # The control-side relation filters out risks that are no longer approved.
             self.env['control.design'].flush_model(['risk_factor_id'])
             self.env.cr.execute("""
                 SELECT DISTINCT control_design_id FROM control_design_risk_factor_rel

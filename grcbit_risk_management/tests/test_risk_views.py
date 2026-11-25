@@ -4,6 +4,8 @@ from lxml import etree
 
 from odoo.tests import TransactionCase
 
+from odoo.addons.grcbit_base.field_label_migration import migrate_field_labels
+
 
 class TestRiskViews(TransactionCase):
     def test_threat_model_editor_and_control_text(self):
@@ -146,12 +148,10 @@ class TestRiskViews(TransactionCase):
 
     def test_many2many_selectors_do_not_create_records(self):
         view_fields = {
-            'control_design_view': ('risk_factor_id',),
             'control_design_form': (
                 'risk_factor_id', 'it_inventory_ids', 'third_party_ids',
                 'physical_location_ids', 'business_process_ids',
             ),
-            'company_risk_treeview': ('company_objective_id', 'risk_classification'),
             'company_risk_form': ('company_objective_id', 'risk_classification'),
             'organizational_profile_form': (
                 'company_objective_id', 'risk_classification',
@@ -168,9 +168,90 @@ class TestRiskViews(TransactionCase):
                     self.assertTrue(options.get('no_create'))
                     self.assertTrue(options.get('no_create_edit'))
 
-    def test_control_design_risk_factors_are_limited_to_approved(self):
-        field = self.env['control.design']._fields['risk_factor_id']
-        self.assertEqual(field.domain, [('state', '=', 'approved')])
+    def test_control_selector_and_list_columns(self):
+        form = etree.fromstring(self.env.ref('grcbit_risk_management.control_design_form').arch_db.encode())
+        selector = form.xpath("//page[@name='control_scope']//field[@name='risk_factor_id']")[0]
+        self.assertEqual(literal_eval(selector.get('domain')), [('state', '=', 'review')])
+        self.assertFalse(self.env['control.design']._fields['risk_factor_id'].domain)
+        views = {
+            'control_design_view': (
+                ('control_design_criteria_id', 'control_evaluation_criteria_id'),
+                ('estimated_date', 'risk_factor_id'),
+            ),
+            'company_product_service_tree_view': (('name',), ('profile_id',)),
+            'company_objective_treeview': (('objective_name',), ('profile_id',)),
+            'company_risk_treeview': (
+                ('risk_name',), ('risk_consequence', 'company_objective_id', 'risk_classification'),
+            ),
+        }
+        for view_id, (visible, absent) in views.items():
+            arch = etree.fromstring(self.env.ref('grcbit_risk_management.' + view_id).arch_db.encode())
+            for name in visible:
+                nodes = arch.xpath(f"./field[@name='{name}']")
+                self.assertEqual(len(nodes), 1)
+                self.assertNotEqual(nodes[0].get('optional'), 'hide')
+            for name in absent:
+                self.assertFalse(arch.xpath(f"./field[@name='{name}']"))
+
+    def test_control_register_links_survive_risk_state_changes(self):
+        if not self.env.user.employee_id:
+            self.env['hr.employee'].create({'name': 'Reviewer', 'user_id': self.env.uid})
+        owner = self.env['hr.employee'].create({'name': 'Control owner'})
+        values = {
+            'name': 'Linked risk', 'consequence': 'Consequence',
+            'impact_level_id': self.env.ref('grcbit_risk_management.impact_level_1').id,
+            'probability_level_id': self.env.ref('grcbit_risk_management.probability_level_1').id,
+            'responsible': owner.id, 'quantification': 1,
+        }
+        risk, other = self.env['risk.factor'].create([values, values])
+        risk.action_submit_review()
+        controls = self.env['control.design'].create([
+            {'name': 'Linked control', 'description': 'Purpose', 'responsible_id': owner.id,
+             'risk_factor_id': [(4, risk.id)]},
+            {'name': 'Unrelated control', 'description': 'Purpose', 'responsible_id': owner.id,
+             'risk_factor_id': [(4, other.id)]},
+        ])
+        linked, unrelated = controls
+        risk.invalidate_recordset(['control_design_ids'])
+        self.assertEqual(risk.control_design_ids, linked)
+        self.assertEqual(other.control_design_ids, unrelated)
+        risk.action_approve()
+        linked.invalidate_recordset(['risk_factor_id'])
+        self.assertEqual(linked.risk_factor_id, risk)
+        self.assertEqual(risk.control_design_ids, linked)
+        self.assertEqual(linked.action_open_details()['res_id'], linked.id)
+        self.assertEqual(linked.action_open_details()['views'], [
+            (self.env.ref('grcbit_risk_management.control_design_form').id, 'form'),
+        ])
+        arch = etree.fromstring(self.env['risk.factor'].get_view(
+            self.env.ref('grcbit_risk_management.risk_factor_form').id, 'form',
+        )['arch'])
+        section = arch.xpath("//page[@name='controls']/field[@name='control_design_ids']")[0]
+        self.assertTrue(section.get('readonly').startswith('(1)'))
+        self.assertTrue(section.xpath("./list/field[@name='control_id']"))
+        self.assertTrue(section.xpath("./list/button[@name='action_open_details']"))
+        linked.action_obsolete()
+        risk.invalidate_recordset(['control_design_ids'])
+        self.assertIn(linked, risk.with_context(active_test=False).control_design_ids)
+        risk.action_reset_draft()
+        linked.invalidate_recordset(['risk_factor_id'])
+        self.assertEqual(linked.risk_factor_id, risk)
+        self.assertEqual(linked.state, 'design')
+
+    def test_control_register_spanish_labels(self):
+        for lang in ('es_ES', 'es_MX'):
+            self.env['res.lang']._activate_lang(lang)
+        self.env['ir.module.module']._get('grcbit_risk_management')._update_translations(
+            ['es_ES', 'es_MX'], overwrite=True,
+        )
+        migrate_field_labels(self.env.cr, 'grcbit_risk_management')
+        self.env.invalidate_all()
+        for lang in ('es_ES', 'es_MX'):
+            model = self.env['control.design'].with_context(lang=lang)
+            self.assertEqual(model.fields_get(['risk_factor_id'])['risk_factor_id']['string'], 'Registro de riesgos')
+            view = self.env.ref('grcbit_risk_management.risk_factor_form').with_context(lang=lang)
+            arch = etree.fromstring(view.arch_db.encode())
+            self.assertEqual(arch.xpath("//page[@name='controls']/@string"), ['Controles'])
 
     def test_profile_tab_and_menu_titles_in_spanish(self):
         labels = {

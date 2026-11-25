@@ -4634,8 +4634,6 @@ msgid "Risk Count"
 msgstr "Número Riesgos"
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__risk_factor_id
-#. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_cvss_calculator__risk_factor_id
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__name
@@ -5747,3 +5745,15 @@ msgstr "Proveedores"
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__business_process_ids
 msgid "Business Processes"
 msgstr "Procesos de negocio"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__risk_factor_id
+msgctxt "field-label-control-risk-register"
+msgid "Risk Register"
+msgstr "Registro de riesgos"
+
+#. module: grcbit_risk_management
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor__control_design_ids
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_factor_form
+msgid "Controls"
+msgstr "Controles"
