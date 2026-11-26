@@ -232,14 +232,10 @@ msgid "GRC"
 msgstr "GRC"
 
 #. module: grcbit_base
-#: model:res.groups,name:grcbit_base.group_grc_admin
-#: model:res.groups.privilege,name:grcbit_base.privilege_grc_admin
 msgid "GRC Admin"
 msgstr "Administrador GRC"
 
 #. module: grcbit_base
-#: model:res.groups,name:grcbit_base.group_grc_consultant
-#: model:res.groups.privilege,name:grcbit_base.privilege_grc_consultant
 msgid "GRC Consultant"
 msgstr "Consultor GRC"
 
@@ -254,8 +250,6 @@ msgid "GRC Module Base"
 msgstr "Módulo Base GRC"
 
 #. module: grcbit_base
-#: model:res.groups,name:grcbit_base.group_guest
-#: model:res.groups.privilege,name:grcbit_base.privilege_guest
 msgid "Guest"
 msgstr "Invitado"
 

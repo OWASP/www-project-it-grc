@@ -6,7 +6,7 @@
     'author':"grc4ciso",
     'website': "https://grc4ciso.com/",
     'category': 'grc4ciso',
-    'version': '19.0.2.38.0',
+    'version': '19.0.2.39.0',
     'depends': [
         'base',
         'hr',
@@ -18,7 +18,6 @@
     # always loaded
     'data': [
         #security
-        'security/res_groups.xml',
         'security/ir.model.access.csv',
         'security/vulnerability/ir.model.access.csv',
         'security/cvss/ir.model.access.csv',

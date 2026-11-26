@@ -159,8 +159,6 @@ msgid "Active"
 msgstr ""
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_set_groups_user__control_approval
-#: model:res.groups,name:grcbit_risk_management.group_control_approval
 msgid "Approval"
 msgstr ""
 
@@ -244,7 +242,6 @@ msgstr ""
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__display_name
-#: model:ir.module.category,name:grcbit_risk_management.module_grcbit_risk_control
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_control
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.control_set_groups_formview_inh
 msgid "Control"
@@ -389,8 +386,6 @@ msgid "Description/Objective"
 msgstr ""
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_set_groups_user__control_design
-#: model:res.groups,name:grcbit_risk_management.group_control_design
 msgid "Design"
 msgstr ""
 
@@ -411,8 +406,6 @@ msgstr ""
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__control_design_criteria_id
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_set_groups_user__control_design_evaluation
-#: model:res.groups,name:grcbit_risk_management.group_control_design_evaluation
 msgid "Design Evaluation"
 msgstr ""
 
@@ -441,16 +434,12 @@ msgid "Display Name"
 msgstr ""
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_set_groups_user__control_draft
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__control_design__state__draft
-#: model:res.groups,name:grcbit_risk_management.group_control_draft
 msgid "Draft"
 msgstr ""
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_control_design__control_evaluation_criteria_id
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_set_groups_user__control_effectiveness_evaluation
-#: model:res.groups,name:grcbit_risk_management.group_control_effectiveness_evaluation
 msgid "Effectiveness Evaluation"
 msgstr ""
 
@@ -531,8 +520,6 @@ msgid "Impact Level"
 msgstr "Impact Level"
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_set_groups_user__control_implementation
-#: model:res.groups,name:grcbit_risk_management.group_control_implementation
 msgid "Implementation"
 msgstr ""
 
@@ -734,8 +721,6 @@ msgid "REJECT"
 msgstr ""
 
 #. module: grcbit_risk_management
-#: model:ir.model.fields,field_description:grcbit_risk_management.field_set_groups_user__control_reject
-#: model:res.groups,name:grcbit_risk_management.group_control_reject
 msgid "Reject"
 msgstr ""
 

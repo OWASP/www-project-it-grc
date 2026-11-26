@@ -9,7 +9,7 @@
         <xpath expr="//sheet/group" position="before">
           <div class="oe_button_box" name="button_box">
             <button type="object" name="action_open_risk_factors" class="oe_stat_button" icon="fa-exclamation-triangle" string="Risk Register"
-                    groups="grcbit_base.group_grc_admin,grcbit_base.group_grc_consultant,grcbit_base.group_asset_management,grcbit_base.group_risk_management,grcbit_base.group_isms,grcbit_base.group_control,grcbit_base.group_compliance,grcbit_base.group_guest"/>
+                    groups="grcbit_base.group_asset_management,grcbit_base.group_risk_management,grcbit_base.group_isms,grcbit_base.group_control,grcbit_base.group_compliance"/>
           </div>
         </xpath>
       </field>
@@ -22,7 +22,7 @@
         <xpath expr="//sheet/group" position="before">
           <div class="oe_button_box" name="button_box">
             <button type="object" name="action_open_risk_factors" class="oe_stat_button" icon="fa-exclamation-triangle" string="Risk Register"
-                    groups="grcbit_base.group_grc_admin,grcbit_base.group_grc_consultant,grcbit_base.group_asset_management,grcbit_base.group_risk_management,grcbit_base.group_isms,grcbit_base.group_control,grcbit_base.group_compliance,grcbit_base.group_guest"/>
+                    groups="grcbit_base.group_asset_management,grcbit_base.group_risk_management,grcbit_base.group_isms,grcbit_base.group_control,grcbit_base.group_compliance"/>
           </div>
         </xpath>
       </field>
@@ -35,7 +35,7 @@
         <xpath expr="//sheet/group" position="before">
           <div class="oe_button_box" name="button_box">
             <button type="object" name="action_open_risk_factors" class="oe_stat_button" icon="fa-exclamation-triangle" string="Risk Register"
-                    groups="grcbit_base.group_grc_admin,grcbit_base.group_grc_consultant,grcbit_base.group_asset_management,grcbit_base.group_risk_management,grcbit_base.group_isms,grcbit_base.group_control,grcbit_base.group_compliance,grcbit_base.group_guest"/>
+                    groups="grcbit_base.group_asset_management,grcbit_base.group_risk_management,grcbit_base.group_isms,grcbit_base.group_control,grcbit_base.group_compliance"/>
           </div>
         </xpath>
       </field>
@@ -48,7 +48,7 @@
         <xpath expr="//sheet/group" position="before">
           <div class="oe_button_box" name="button_box">
             <button type="object" name="action_open_risk_factors" class="oe_stat_button" icon="fa-exclamation-triangle" string="Risk Register"
-                    groups="grcbit_base.group_grc_admin,grcbit_base.group_grc_consultant,grcbit_base.group_asset_management,grcbit_base.group_risk_management,grcbit_base.group_isms,grcbit_base.group_control,grcbit_base.group_compliance,grcbit_base.group_guest"/>
+                    groups="grcbit_base.group_asset_management,grcbit_base.group_risk_management,grcbit_base.group_isms,grcbit_base.group_control,grcbit_base.group_compliance"/>
           </div>
         </xpath>
       </field>

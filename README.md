@@ -624,6 +624,15 @@ Most modules use three role levels:
 
 > Permissions are cumulative. Assigning multiple roles to a user combines the privileges granted by each role.
 
+When upgrading an existing deployment, update all installed GRCBIT modules
+together. The obsolete GRC Consultant, Guest, GRC Admin and old control
+workflow groups and their privileges are removed, along with their assignments.
+Assign users the appropriate current roles manually. The existing domain
+Viewer and AI Security Administrator groups are part of the current RBAC
+model and retain their assignments. Back up the database before upgrading.
+Custom groups, ACLs and views created outside these modules are not migrated;
+review them for dependencies on the removed groups.
+
 ## Docker deployment
 
 This Compose setup builds an Odoo 19 Community image containing the six GRCBIT

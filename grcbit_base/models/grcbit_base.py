@@ -365,6 +365,6 @@ class TCPJustification(models.Model):
 class ResPartnerInh(models.Model):
     _inherit = 'res.partner'
 
-    signup_expiration = fields.Datetime(groups="base.group_erp_manager,grcbit_base.group_grc_admin")
-    signup_token = fields.Char(groups="base.group_erp_manager,grcbit_base.group_grc_admin")
-    signup_type = fields.Char(groups="base.group_erp_manager,grcbit_base.group_grc_admin")
+    signup_expiration = fields.Datetime(groups="base.group_erp_manager,base.group_system")
+    signup_token = fields.Char(groups="base.group_erp_manager,base.group_system")
+    signup_type = fields.Char(groups="base.group_erp_manager,base.group_system")

@@ -187,8 +187,6 @@ msgid "Approved"
 msgstr "Aprobado"
 
 #. module: grcbit_risk_management
-#: model:res.groups,name:grcbit_risk_management.group_control_implementation
-#: model:res.groups.privilege,name:grcbit_risk_management.privilege_control_implementation
 msgid "Assess"
 msgstr "Evaluar"
 
@@ -288,7 +286,6 @@ msgid "Context"
 msgstr "Contexto"
 
 #. module: grcbit_risk_management
-#: model:ir.module.category,name:grcbit_risk_management.module_grcbit_risk_control
 msgid "Control"
 msgstr "Control"
 
@@ -446,8 +443,6 @@ msgid "Assessment"
 msgstr "Evaluación"
 
 #. module: grcbit_risk_management
-#: model:res.groups,name:grcbit_risk_management.group_control_design
-#: model:res.groups.privilege,name:grcbit_risk_management.privilege_control_design
 msgid "Design"
 msgstr "Diseñar"
 
@@ -468,8 +463,6 @@ msgid "Design Criteria"
 msgstr "Criterios Diseño"
 
 #. module: grcbit_risk_management
-#: model:res.groups,name:grcbit_risk_management.group_control_design_evaluation
-#: model:res.groups.privilege,name:grcbit_risk_management.privilege_control_design_evaluation
 msgid "Design Evaluation"
 msgstr "Evaluación Diseño"
 
@@ -522,8 +515,6 @@ msgstr "Unidad de tiempo de la duración de la interrupción."
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields.selection,name:grcbit_risk_management.selection__risk_factor__state__draft
-#: model:res.groups,name:grcbit_risk_management.group_control_draft
-#: model:res.groups.privilege,name:grcbit_risk_management.privilege_control_draft
 msgid "Draft"
 msgstr "Borrador"
 
@@ -544,8 +535,6 @@ msgstr ""
 "facilita, causa, previene, cambia o al que contribuye."
 
 #. module: grcbit_risk_management
-#: model:res.groups,name:grcbit_risk_management.group_control_effectiveness_evaluation
-#: model:res.groups.privilege,name:grcbit_risk_management.privilege_control_effectiveness_evaluation
 msgid "Effectiveness Evaluation"
 msgstr "Evaluación de eficacia"
 
@@ -753,8 +742,6 @@ msgid "Impact Level"
 msgstr "Nivel Impacto"
 
 #. module: grcbit_risk_management
-#: model:res.groups,name:grcbit_risk_management.group_control_approval
-#: model:res.groups.privilege,name:grcbit_risk_management.privilege_control_approval
 msgid "Implement"
 msgstr "Implementar"
 
@@ -1076,8 +1063,6 @@ msgid "REJECT"
 msgstr "RECHAZAR"
 
 #. module: grcbit_risk_management
-#: model:res.groups,name:grcbit_risk_management.group_control_reject
-#: model:res.groups.privilege,name:grcbit_risk_management.privilege_control_reject
 msgid "Reject"
 msgstr "Rechazar"
 
@@ -1197,8 +1182,6 @@ msgid "Services"
 msgstr "Servicios"
 
 #. module: grcbit_risk_management
-#: model:res.groups,name:grcbit_risk_management.group_control_setdraft
-#: model:res.groups.privilege,name:grcbit_risk_management.privilege_control_setdraft
 msgid "Set to draft"
 msgstr "Enviar a borrador"
 

@@ -18,13 +18,10 @@ class TestModuleRoles(TransactionCase):
             cls.env, login='rbac_asset_manager',
             groups='base.group_user,grcbit_base.group_asset_manager',
         )
-        cls.legacy = new_test_user(
-            cls.env, login='rbac_legacy_consultant',
-            groups='base.group_user,grcbit_base.group_grc_consultant',
-        )
+        cls.unassigned = new_test_user(cls.env, login='rbac_unassigned', groups='base.group_user')
         cls.vendor = cls.env['third.party'].create({'name': 'RBAC vendor', 'description': 'Test'})
 
-    def test_asset_roles_and_legacy_access(self):
+    def test_asset_roles_and_unassigned_access(self):
         self.assertEqual(self.vendor.with_user(self.viewer).name, 'RBAC vendor')
         with self.assertRaises(AccessError), self.env.cr.savepoint():
             self.vendor.with_user(self.viewer).write({'description': 'Denied'})
@@ -35,7 +32,7 @@ class TestModuleRoles(TransactionCase):
             self.env['it.environment'].with_user(self.contributor).create({'name': 'Denied catalog'})
         self.env['it.environment'].with_user(self.manager).create({'name': 'Allowed catalog'})
         with self.assertRaises(AccessError), self.env.cr.savepoint():
-            self.vendor.with_user(self.legacy).read(['name'])
+            self.vendor.with_user(self.unassigned).read(['name'])
 
     def test_control_approval_requires_separate_user(self):
         maker = new_test_user(
