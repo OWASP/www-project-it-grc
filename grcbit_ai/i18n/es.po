@@ -39,15 +39,10 @@ msgid "A server condition is required for this match type."
 msgstr "Este tipo de coincidencia requiere una condición del servidor."
 
 #. module: grcbit_ai
-#: model:ir.module.category,name:grcbit_ai.module_grcbit_ai model:res.groups,name:grcbit_ai.group_ai model:res.groups.privilege,name:grcbit_ai.privilege_grcbit_ai
+#: model:res.groups,name:grcbit_ai.group_ai model:res.groups.privilege,name:grcbit_ai.privilege_grcbit_ai
 #: model:ir.ui.menu,name:grcbit_ai.mcp_server_menu_root
 msgid "AI"
 msgstr "IA"
-
-#. module: grcbit_ai
-#: model:res.groups,name:grcbit_ai.group_ai_admin
-msgid "AI Administrator"
-msgstr "Administrador de IA"
 
 #. module: grcbit_ai
 #: model:ir.model.fields.selection,name:grcbit_ai.selection__ai_host__host_type__agent_platform

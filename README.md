@@ -610,7 +610,7 @@ Most modules use three role levels:
 | **Control** | View controls and evidence | Create, update, and submit controls for review | Manage evaluation criteria and mark controls obsolete |
 | **ISMS** | View ISO controls, applicability statements, RACI, and KPIs | Maintain applicability statements, RACI, and KPIs | Manage ISO controls and ISMS catalogs |
 | **Compliance** | View frameworks and requirements | Update compliance versions and asset links | Manage frameworks, objectives, and requirements |
-| **AI** | View AI inventory and MCP information | Create and update operational AI and MCP records | Manage AI catalogs, use cases, and LLM models |
+| **AI** | View AI inventory and MCP information | Create and update operational AI and MCP records | Manage AI catalogs, use cases, LLM models, and MCP security rules |
 
 ### Additional Roles
 
@@ -619,12 +619,18 @@ Most modules use three role levels:
 | **Control Approver** | Approves or rejects submitted controls. A user cannot approve a control they created or submitted. |
 | **Risk Register Approver** | Views Risk Management information and approves `risk.factor` records in review. Cannot approve records they created or submitted, or create, edit, or delete risks with this role alone. |
 | **Organizational Context Approver** | Views Risk Management information and approves `organizational.profile` records in review. Cannot approve records they created or submitted, or create, edit, or delete profiles with this role alone. |
-| **Executive Dashboard Viewer** | Views dashboards and related Risk, Control, ISMS, and Compliance information. |
-| **GRC Auditor** | Provides broad read-only access to GRC information, excluding the AI module. |
-| **AI Security Administrator** | Manages MCP security rules and has read-only access to other AI records. |
+| **Auditor** | Read-only access to GRC4CISO models, including AI security rules and executive dashboards. AI company restrictions still apply. |
 | **Odoo System Administrator** | Manages users and role assignments. |
 
 > Permissions are cumulative. Assigning multiple roles to a user combines the privileges granted by each role.
+
+All GRC4CISO roles, including AI, appear under the **GRC4CISO** section of
+the user access-rights screen. Auditor grants no GRC4CISO write privileges on
+its own; other roles assigned to the same user may grant additional access.
+The role does not grant access to unrelated Odoo applications or user settings.
+On upgrade, existing Executive Dashboard Viewer and GRC Auditor users become
+Auditors, and AI Security Administrators become AI Managers. Review these
+assignments: the new roles grant broader access than the previous roles.
 
 Risk Management and ISMS Contributors/Managers do not automatically receive
 approval privileges. Assign the new approver roles separately. Submission and
@@ -638,8 +644,7 @@ When upgrading an existing deployment, update all installed GRCBIT modules
 together. The obsolete GRC Consultant, Guest, GRC Admin and old control
 workflow groups and their privileges are removed, along with their assignments.
 Assign users the appropriate current roles manually. The existing domain
-Viewer and AI Security Administrator groups are part of the current RBAC
-model and retain their assignments. Back up the database before upgrading.
+Viewer groups retain their assignments. Back up the database before upgrading.
 Custom groups, ACLs and views created outside these modules are not migrated;
 review them for dependencies on the removed groups.
 

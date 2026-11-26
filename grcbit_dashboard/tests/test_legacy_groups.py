@@ -8,7 +8,9 @@ class TestLegacyGroupsRemoved(TransactionCase):
             'grcbit_base': (
                 'group_grc_consultant', 'group_guest', 'group_grc_admin',
                 'privilege_grc_consultant', 'privilege_guest', 'privilege_grc_admin',
+                'group_dashboard_viewer', 'privilege_dashboard_viewer',
             ),
+            'grcbit_ai': ('group_ai_admin', 'privilege_ai_security', 'module_grcbit_ai'),
             'grcbit_risk_management': (
                 'module_grcbit_risk_control',
                 'group_control_draft', 'group_control_design',

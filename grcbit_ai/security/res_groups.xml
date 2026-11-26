@@ -1,14 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
-        <record id="module_grcbit_ai" model="ir.module.category">
-            <field name="name">AI</field>
-            <field name="sequence">40</field>
-        </record>
-
         <record id="privilege_grcbit_ai" model="res.groups.privilege">
             <field name="name">AI</field>
-            <field name="category_id" ref="module_grcbit_ai"/>
+            <field name="category_id" ref="grcbit_base.module_grcbit_base"/>
             <field name="sequence">10</field>
         </record>
 
@@ -16,6 +11,9 @@
             <field name="name">AI Viewer</field>
             <field name="sequence">10</field>
             <field name="privilege_id" ref="privilege_grcbit_ai"/>
+        </record>
+        <record id="grcbit_base.group_grc_auditor" model="res.groups">
+            <field name="implied_ids" eval="[(4, ref('group_ai'))]"/>
         </record>
     </data>
 </odoo>

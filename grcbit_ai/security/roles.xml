@@ -13,12 +13,5 @@
       <field name="sequence">30</field>
       <field name="implied_ids" eval="[(4, ref('group_ai_contributor'))]"/>
     </record>
-    <record id="privilege_ai_security" model="res.groups.privilege">
-      <field name="name">AI Security</field>
-      <field name="category_id" ref="module_grcbit_ai"/>
-    </record>
-    <record id="group_ai_admin" model="res.groups">
-      <field name="privilege_id" ref="privilege_ai_security"/>
-    </record>
   </data>
 </odoo>

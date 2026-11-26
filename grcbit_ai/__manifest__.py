@@ -6,12 +6,11 @@
     'author': 'grc4ciso',
     'website': 'https://grc4ciso.com/',
     'category': 'grc4ciso',
-    'version': '19.0.1.20.0',
+    'version': '19.0.1.21.0',
     'depends': ['base', 'mail', 'hr', 'grcbit_base', 'grcbit_risk_management'],
     'external_dependencies': {'python': ['requests']},
     'data': [
         'security/res_groups.xml',
-        'security/agentsec_security.xml',
         'security/roles.xml',
         'security/ir.model.access.csv',
         'security/ai_architecture_security.xml',

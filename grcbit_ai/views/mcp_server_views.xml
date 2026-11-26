@@ -89,7 +89,7 @@
                     <header>
                         <button name="action_scan_mcp_server" type="object" string="Scan MCP Server"
                                 class="oe_highlight" icon="fa-search"
-                                invisible="not id"/>
+                                invisible="not id" groups="grcbit_ai.group_ai_contributor,base.group_system"/>
                     </header>
                     <sheet>
                         <div class="o_grcbit_ai_full_width"/>

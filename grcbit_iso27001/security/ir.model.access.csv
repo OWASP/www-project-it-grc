@@ -1,4 +1,5 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+auditor_isms_people,auditor_isms_people,model_isms_people,grcbit_base.group_grc_auditor,1,0,0,0
 access_isms_raci_assignment_group_system,access.isms.raci.assignment.group.system,model_isms_raci_assignment,base.group_system,1,0,0,0
 access_isms_raci_group_system,access.isms.raci.group.system,model_isms_raci,base.group_system,1,1,1,1
 access_isms_kpi_group_system,access.isms.kpi.group.system,model_isms_kpi,base.group_system,1,1,1,1

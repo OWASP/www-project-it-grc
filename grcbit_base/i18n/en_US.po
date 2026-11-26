@@ -248,9 +248,13 @@ msgid "Enviroment"
 msgstr ""
 
 #. module: grcbit_base
-#: model:ir.module.category,name:grcbit_base.module_grcbit_base
 #: model_terms:ir.ui.view,arch_db:grcbit_base.grcbit_base_set_groups_formview_inh
 msgid "GRC"
+msgstr ""
+
+#. module: grcbit_base
+#: model:ir.module.category,name:grcbit_base.module_grcbit_base
+msgid "GRC4CISO"
 msgstr ""
 
 #. module: grcbit_base

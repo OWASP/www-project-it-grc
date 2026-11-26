@@ -1,4 +1,9 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+auditor_control_type,auditor_control_type,model_control_type,grcbit_base.group_grc_auditor,1,0,0,0
+auditor_security_property,auditor_security_property,model_security_property,grcbit_base.group_grc_auditor,1,0,0,0
+auditor_cybersecurity_concept,auditor_cybersecurity_concept,model_cybersecurity_concept,grcbit_base.group_grc_auditor,1,0,0,0
+auditor_security_domain,auditor_security_domain,model_security_domain,grcbit_base.group_grc_auditor,1,0,0,0
+auditor_operational_capability,auditor_operational_capability,model_operational_capability,grcbit_base.group_grc_auditor,1,0,0,0
 access_impact_level_group_admin_system,access.impact.level.group.admin.system,model_impact_level,base.group_system,1,1,1,1
 access_probability_level_group_admin_system,access.probability.level.group.admin.system,model_probability_level,base.group_system,1,1,1,1
 access_risk_level_group_admin_system,access.risk.level.group.admin.system,model_risk_level,base.group_system,1,1,1,1

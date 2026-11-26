@@ -228,8 +228,8 @@ msgstr "Icono de Font Awesome p. ej. fa-tasks"
 
 #. module: grcbit_base
 #: model:ir.module.category,name:grcbit_base.module_grcbit_base
-msgid "GRC"
-msgstr "GRC"
+msgid "GRC4CISO"
+msgstr "GRC4CISO"
 
 #. module: grcbit_base
 msgid "GRC Admin"

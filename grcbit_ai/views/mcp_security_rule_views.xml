@@ -33,5 +33,8 @@
         <field name="name">Security Rules</field><field name="res_model">mcp.security.rule</field><field name="view_mode">list,form</field>
     </record>
     <menuitem id="mcp_security_rule_menu" name="Security Rules" parent="mcp_menu_group"
-              action="rule_action" sequence="30" groups="grcbit_ai.group_ai_admin"/>
+              action="rule_action" sequence="30"/>
+    <record id="mcp_security_rule_menu" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('grcbit_ai.group_ai_manager'), ref('grcbit_base.group_grc_auditor')])]"/>
+    </record>
 </odoo>
