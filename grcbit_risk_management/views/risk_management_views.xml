@@ -66,10 +66,10 @@
       <field name="arch" type="xml">
         <form string="Risk Registers">
           <header name="risk_factor_header">
-            <button name="action_submit_review" type="object" string="Submit for Review" invisible="state != 'draft'" class="btn-primary"/>
-            <button name="action_approve" type="object" string="Approve" invisible="state != 'review'" class="btn-primary"/>
-            <button name="action_reset_draft" type="object" string="Reset to Draft" invisible="state == 'draft'"/>
-            <button name="action_obsolete" type="object" string="Mark Obsolete" invisible="state == 'obsolete'"/>
+            <button name="action_submit_review" type="object" string="Submit for Review" invisible="state != 'draft'" class="btn-primary" groups="grcbit_base.group_risk_contributor"/>
+            <button name="action_approve" type="object" string="Approve" invisible="state != 'review'" class="btn-primary" groups="grcbit_base.group_risk_register_approver"/>
+            <button name="action_reset_draft" type="object" string="Reset to Draft" invisible="state == 'draft'" groups="grcbit_base.group_risk_contributor"/>
+            <button name="action_obsolete" type="object" string="Mark Obsolete" invisible="state == 'obsolete'" groups="grcbit_base.group_risk_contributor"/>
             <field name="state" widget="statusbar" statusbar_visible="draft,review,approved,obsolete"/>
           </header>
 		      <sheet>
@@ -870,10 +870,10 @@
       <field name="arch" type="xml">
         <form string="Organizational Profiles">
           <header>
-            <button name="action_submit_review" type="object" string="Submit for Review" invisible="state != 'draft'" class="btn-primary"/>
-            <button name="action_approve" type="object" string="Approve" invisible="state != 'review'" class="btn-primary"/>
-            <button name="action_reset_draft" type="object" string="Reset to Draft" invisible="state == 'draft'"/>
-            <button name="action_obsolete" type="object" string="Mark Obsolete" invisible="state == 'obsolete'"/>
+            <button name="action_submit_review" type="object" string="Submit for Review" invisible="state != 'draft'" class="btn-primary" groups="grcbit_base.group_risk_contributor,grcbit_base.group_isms_contributor"/>
+            <button name="action_approve" type="object" string="Approve" invisible="state != 'review'" class="btn-primary" groups="grcbit_base.group_organizational_context_approver"/>
+            <button name="action_reset_draft" type="object" string="Reset to Draft" invisible="state == 'draft'" groups="grcbit_base.group_risk_contributor,grcbit_base.group_isms_contributor"/>
+            <button name="action_obsolete" type="object" string="Mark Obsolete" invisible="state == 'obsolete'" groups="grcbit_base.group_risk_contributor,grcbit_base.group_isms_contributor"/>
             <field name="state" widget="statusbar" statusbar_visible="draft,review,approved,obsolete"/>
           </header>
           <sheet>
@@ -884,7 +884,7 @@
                   <field name="next_review_date" options="{'numeric': True}"/>
                 </group>
                 <group>
-                  <field name="approved_by_id" readonly="not legacy_approver_login"/>
+                  <field name="approved_by_id" readonly="1"/>
                   <field name="legacy_approver_login" invisible="not legacy_approver_login"/>
                   <field name="approved_date" readonly="1" options="{'numeric': True}"/>
                   <field name="active" invisible="1"/>

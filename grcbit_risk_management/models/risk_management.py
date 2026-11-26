@@ -153,7 +153,7 @@ class RiskClassification(models.Model):
 
 class RiskFactor(models.Model):
     _name = 'risk.factor'
-    _inherit = ["mail.thread", "mail.activity.mixin", "grcbit.review.approval.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "grcbit.review.approval.mixin", "grcbit.approver.access.mixin"]
     _description = 'Risk Factor'
     _order = 'risk_id'
     _rec_name = 'display_name'
@@ -242,6 +242,7 @@ class RiskFactor(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        vals_list = self._prepare_approval_create(vals_list)
         for vals in vals_list:
             vals['risk_id'] = self.env['ir.sequence'].next_by_code('risk.id.sequence')
         return super().create(vals_list)
@@ -254,6 +255,7 @@ class RiskFactor(models.Model):
             )
 
     def write(self, vals):
+        vals = self._prepare_approval_write(vals)
         returning_to_draft = self.filtered(lambda risk: risk.state != 'draft') if vals.get('state') == 'draft' else self.browse()
         result = super().write(vals)
         if {'impact_level_id', 'probability_level_id'} & vals.keys():

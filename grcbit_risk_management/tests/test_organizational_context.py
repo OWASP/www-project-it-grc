@@ -171,11 +171,15 @@ class TestOrganizationalContext(TransactionCase):
     def test_approval_does_not_require_employee(self):
         user = new_test_user(
             self.env, login='no_employee_approver',
+            groups='base.group_user,grcbit_base.group_organizational_context_approver',
+        )
+        maker = new_test_user(
+            self.env, login='no_employee_context_maker',
             groups='base.group_user,grcbit_base.group_risk_contributor',
         )
-        profile = self.env['organizational.profile'].with_user(user).create({'name': 'No employee'})
+        profile = self.env['organizational.profile'].with_user(maker).create({'name': 'No employee'})
         profile.action_submit_review()
-        profile.action_approve()
+        profile.with_user(user).action_approve()
         self.assertEqual(profile.approved_by_id, user)
 
     def test_profile_dates_and_risk_views(self):

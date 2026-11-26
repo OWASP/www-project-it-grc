@@ -617,12 +617,22 @@ Most modules use three role levels:
 | Role | Privileges |
 |---|---|
 | **Control Approver** | Approves or rejects submitted controls. A user cannot approve a control they created or submitted. |
+| **Risk Register Approver** | Views Risk Management information and approves `risk.factor` records in review. Cannot approve records they created or submitted, or create, edit, or delete risks with this role alone. |
+| **Organizational Context Approver** | Views Risk Management information and approves `organizational.profile` records in review. Cannot approve records they created or submitted, or create, edit, or delete profiles with this role alone. |
 | **Executive Dashboard Viewer** | Views dashboards and related Risk, Control, ISMS, and Compliance information. |
 | **GRC Auditor** | Provides broad read-only access to GRC information, excluding the AI module. |
 | **AI Security Administrator** | Manages MCP security rules and has read-only access to other AI records. |
 | **Odoo System Administrator** | Manages users and role assignments. |
 
 > Permissions are cumulative. Assigning multiple roles to a user combines the privileges granted by each role.
+
+Risk Management and ISMS Contributors/Managers do not automatically receive
+approval privileges. Assign the new approver roles separately. Submission and
+approval checks apply to both buttons and direct model writes (including RPC
+and imports); approval records the acting user and date automatically.
+Existing records in review without a recorded submitter must be reset to draft
+and resubmitted before approval. Upgrade `grcbit_base` and
+`grcbit_risk_management` together to apply these roles and checks.
 
 When upgrading an existing deployment, update all installed GRCBIT modules
 together. The obsolete GRC Consultant, Guest, GRC Admin and old control

@@ -1,5 +1,62 @@
 from odoo import Command, api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
+
+
+class ApproverAccessMixin(models.AbstractModel):
+    _name = 'grcbit.approver.access.mixin'
+    _description = 'Independent Approval Access'
+
+    submitted_by_user_id = fields.Many2one(
+        'res.users', string='Submitted By', readonly=True, tracking=True, copy=False,
+    )
+
+    def _prepare_approval_create(self, vals_list):
+        prepared = [dict(vals) for vals in vals_list]
+        default_state = self.default_get(['state']).get('state', 'draft')
+        for vals in prepared:
+            if not self.env.su and (
+                vals.get('state', default_state) != 'draft'
+                or {'submitted_by_user_id', 'create_uid', 'approved_by_id', 'approved_date'} & vals.keys()
+                or {'default_create_uid', 'default_submitted_by_user_id',
+                    'default_approved_by_id', 'default_approved_date'} & self.env.context.keys()
+            ):
+                raise AccessError(self.env._("Records must be created in draft without approval metadata."))
+            vals['submitted_by_user_id'] = False
+        return prepared
+
+    def _prepare_approval_write(self, vals):
+        if self.env.su:
+            return vals
+        approver_group = {
+            'risk.factor': 'grcbit_base.group_risk_register_approver',
+            'organizational.profile': 'grcbit_base.group_organizational_context_approver',
+        }[self._name]
+        if {'submitted_by_user_id', 'create_uid'} & vals.keys():
+            raise AccessError(self.env._("Submission metadata cannot be edited directly."))
+        contributor = self.env.user.has_group('grcbit_base.group_risk_contributor')
+        if self._name == 'organizational.profile':
+            contributor |= self.env.user.has_group('grcbit_base.group_isms_contributor')
+        if not contributor and (
+            not self.env.user.has_group(approver_group) or vals != {'state': 'approved'}
+        ):
+            raise AccessError(self.env._("This role can only approve submitted records."))
+        state = vals.get('state')
+        transitioning = self.filtered(lambda record: state and record.state != state)
+        if state == 'approved':
+            if not self.env.user.has_group(approver_group):
+                raise AccessError(self.env._("The corresponding approver role is required."))
+            for record in self:
+                if record.state != 'review' or not record.submitted_by_user_id:
+                    raise AccessError(self.env._("Only submitted records in review can be approved."))
+                if self.env.user in (record.create_uid | record.submitted_by_user_id):
+                    raise AccessError(self.env._("The approver must differ from the creator and submitter."))
+        elif state == 'review' and transitioning:
+            if any(record.state != 'draft' for record in self):
+                raise UserError(self.env._("Only draft records can be submitted for review."))
+            vals = dict(vals, submitted_by_user_id=self.env.user.id)
+        elif state == 'draft' and transitioning:
+            vals = dict(vals, submitted_by_user_id=False)
+        return vals
 
 
 class ReviewApprovalMixin(models.AbstractModel):

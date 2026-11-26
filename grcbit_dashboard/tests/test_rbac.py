@@ -136,7 +136,7 @@ class TestModuleRoles(TransactionCase):
             'probability_level_id': self.env.ref('grcbit_risk_management.probability_level_1').id,
             'quantification': 1,
         })
-        risk.with_user(user).write({'state': 'approved'})
+        risk.sudo().write({'state': 'approved'})
         control = self.env['control.design'].create({
             'name': 'Linked control', 'description': 'Test', 'responsible_id': employee.id,
             'risk_factor_id': [(4, risk.id)],

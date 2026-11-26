@@ -102,6 +102,10 @@ class TestThirdPartyRisk(TransactionCase):
     def test_approval_workflow_and_review_dates(self):
         user = new_test_user(self.env, login='risk_approver_without_employee',
                              groups='base.group_user,grcbit_base.group_risk_contributor')
+        approver = new_test_user(
+            self.env, login='risk_independent_approver_without_employee',
+            groups='base.group_user,grcbit_base.group_risk_register_approver',
+        )
         risk = self.env['risk.factor'].with_user(user).create({
             'name': 'Approval risk', 'consequence': 'Consequence',
             'impact_level_id': self.env.ref('grcbit_risk_management.impact_level_1').id,
@@ -113,8 +117,8 @@ class TestThirdPartyRisk(TransactionCase):
         risk.action_submit_review()
         with self.assertRaises(ValidationError), self.cr.savepoint():
             risk.write({'next_review_date': '2000-01-01'})
-        risk.action_approve()
-        self.assertEqual(risk.approved_by_id, user)
+        risk.with_user(approver).action_approve()
+        self.assertEqual(risk.approved_by_id, approver)
         self.assertTrue(risk.approved_date)
         risk.action_obsolete()
         self.assertFalse(risk.active)

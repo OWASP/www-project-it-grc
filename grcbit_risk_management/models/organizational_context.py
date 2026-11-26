@@ -1,11 +1,11 @@
 from odoo import api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, ValidationError
 
 
 class OrganizationalProfile(models.Model):
     _name = "organizational.profile"
     _description = "Organizational Profile and Context"
-    _inherit = ["mail.thread", "mail.activity.mixin"]
+    _inherit = ["mail.thread", "mail.activity.mixin", "grcbit.approver.access.mixin"]
     _rec_name = "name"
     _order = "name"
 
@@ -16,12 +16,12 @@ class OrganizationalProfile(models.Model):
         ("review", "In Review"),
         ("approved", "Approved"),
         ("obsolete", "Obsolete"),
-    ], default="draft", required=True, tracking=True, index=True)
+    ], default="draft", required=True, tracking=True, index=True, copy=False)
     review_date = fields.Date(string="Review Date", tracking=True)
     next_review_date = fields.Date(string="Next Review Date", tracking=True)
-    approved_by_id = fields.Many2one("res.users", string="Approved By", readonly=True, tracking=True)
+    approved_by_id = fields.Many2one("res.users", string="Approved By", readonly=True, tracking=True, copy=False)
     legacy_approver_login = fields.Char(string="Previous Approver Login", readonly=True, copy=False)
-    approved_date = fields.Date(string="Approval Date", readonly=True, tracking=True)
+    approved_date = fields.Date(string="Approval Date", readonly=True, tracking=True, copy=False)
     active = fields.Boolean(default=True, tracking=True)
 
     purpose = fields.Text(string="Purpose and Strategic Direction")
@@ -46,18 +46,25 @@ class OrganizationalProfile(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        vals_list = self._prepare_approval_create(vals_list)
         for vals in vals_list:
             if vals.get("state") == "approved":
                 vals["approved_date"] = fields.Date.context_today(self)
         return super().create(vals_list)
 
     def write(self, vals):
+        if not self.env.su and {'approved_by_id', 'approved_date'} & vals.keys():
+            raise AccessError(self.env._("Approval information is set by workflow transitions."))
+        vals = self._prepare_approval_write(vals)
+        if vals.get("state") in ("draft", "review"):
+            vals = dict(vals, approved_by_id=False, approved_date=False)
         if vals.get("state") == "approved":
             transitioning = self.filtered(lambda profile: profile.state != "approved")
             already_approved = self - transitioning
             if transitioning:
                 super(OrganizationalProfile, transitioning).write({
                     **vals, "approved_date": fields.Date.context_today(self),
+                    "approved_by_id": self.env.user.id,
                 })
             if already_approved:
                 super(OrganizationalProfile, already_approved).write(vals)
@@ -87,16 +94,13 @@ class OrganizationalProfile(models.Model):
             rec.risk_count = len(rec.risk_ids)
 
     def action_submit_review(self):
-        self.write({"state": "review", "approved_by_id": False, "approved_date": False})
+        self.write({"state": "review"})
 
     def action_approve(self):
-        self.write({
-            "state": "approved",
-            "approved_by_id": self.env.user.id,
-        })
+        self.write({"state": "approved"})
 
     def action_reset_draft(self):
-        self.write({"state": "draft", "active": True, "approved_by_id": False, "approved_date": False})
+        self.write({"state": "draft", "active": True})
 
     def action_obsolete(self):
         self.write({"state": "obsolete", "active": False})
