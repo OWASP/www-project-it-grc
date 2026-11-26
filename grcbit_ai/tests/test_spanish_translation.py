@@ -15,7 +15,7 @@ class TestSpanishTranslation(TransactionCase):
         cls.env["res.lang"]._activate_lang("es_ES")
         cls.env["ir.module.module"]._load_module_terms(["grcbit_ai"], ["es_ES"], overwrite=True)
         cls.user = new_test_user(
-            cls.env, login="ai_spanish_user", groups="base.group_user,grcbit_ai.group_ai",
+            cls.env, login="ai_spanish_user", groups="base.group_user,grcbit_ai.group_ai_contributor",
             lang="es_ES",
         )
 

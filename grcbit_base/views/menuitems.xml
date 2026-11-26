@@ -11,8 +11,8 @@
     <menuitem name="Physical Locations" id="menu_physical_location" parent="menu_asset_management" action="physical_location_action" sequence="4"/>
 
     <!-- RES USERS -->
-    <menuitem name="Settings" id="menu_settings" parent="menu_root"  sequence="99" groups="grcbit_base.group_grc_admin"/>
-    <menuitem name="Users" id="menu_users" parent="menu_settings" action="base.action_res_users" groups="grcbit_base.group_grc_admin"/>
+    <menuitem name="Settings" id="menu_settings" parent="menu_root"  sequence="99" groups="base.group_system"/>
+    <menuitem name="Users" id="menu_users" parent="menu_settings" action="base.action_res_users" groups="base.group_system"/>
 
     <!--MENUITEMS HIDDEN-->
 

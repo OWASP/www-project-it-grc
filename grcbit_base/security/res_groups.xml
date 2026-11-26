@@ -25,7 +25,7 @@
       <field name="sequence">20</field>
     </record>
     <record id="group_asset_management" model="res.groups">
-      <field name="name">Asset Management</field>
+      <field name="name">Asset Management Viewer</field>
       <field name="sequence">10</field>
       <field name="privilege_id" ref="privilege_asset_management"/>
     </record>
@@ -36,7 +36,7 @@
       <field name="sequence">30</field>
     </record>
     <record id="group_risk_management" model="res.groups">
-      <field name="name">Risk Management</field>
+      <field name="name">Risk Management Viewer</field>
       <field name="sequence">10</field>
       <field name="privilege_id" ref="privilege_risk_management"/>
     </record>
@@ -47,7 +47,7 @@
       <field name="sequence">40</field>
     </record>
     <record id="group_isms" model="res.groups">
-      <field name="name">ISMS</field>
+      <field name="name">ISMS Viewer</field>
       <field name="sequence">10</field>
       <field name="privilege_id" ref="privilege_isms"/>
     </record>
@@ -58,7 +58,7 @@
       <field name="sequence">50</field>
     </record>
     <record id="group_control" model="res.groups">
-      <field name="name">Control</field>
+      <field name="name">Control Viewer</field>
       <field name="sequence">10</field>
       <field name="privilege_id" ref="privilege_control"/>
     </record>
@@ -69,7 +69,7 @@
       <field name="sequence">60</field>
     </record>
     <record id="group_compliance" model="res.groups">
-      <field name="name">Compliance</field>
+      <field name="name">Compliance Viewer</field>
       <field name="sequence">10</field>
       <field name="privilege_id" ref="privilege_compliance"/>
     </record>

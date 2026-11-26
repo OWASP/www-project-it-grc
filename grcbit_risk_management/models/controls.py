@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api, _
-from odoo.exceptions import ValidationError, UserError
+from odoo.exceptions import AccessError, ValidationError, UserError
 from datetime import date
 
 
@@ -209,6 +209,9 @@ class ControlDesing(models.Model):
     control = fields.Text(string="Control", help="What the control is")
     evidence_guide = fields.Text(string='Evidence Guide')
     responsible_id = fields.Many2one('hr.employee', string='Responsible', required=True, tracking=True)
+    submitted_by_user_id = fields.Many2one(
+        'res.users', string='Submitted By', readonly=True, copy=False, tracking=True,
+    )
     is_key_control = fields.Boolean(string='Key Control', tracking=True)
     comment = fields.Text(string='Comment')
     evidence_pending = fields.Text(string='Evidence Pending')
@@ -263,28 +266,25 @@ class ControlDesing(models.Model):
     @api.depends('state')
     @api.depends_context('uid')
     def edit_now(self):
-        manager = (
-            self.env.user.has_group('grcbit_base.group_grc_admin')
-            or self.env.user.has_group('grcbit_base.group_grc_consultant')
-        )
+        contributor = self.env.user.has_group('grcbit_base.group_control_contributor')
+        approver = self.env.user.has_group('grcbit_base.group_control_approver')
         for rec in self:
-            is_approval = self.env.user.has_group('grcbit_risk_management.group_control_approval')
-            if (manager or is_approval) and rec.state == 'implemented':
-                rec.can_write = True
-            else:
-                rec.can_write = False
-            is_draft = self.env.user.has_group('grcbit_risk_management.group_control_draft')
-            if (manager or is_draft) and rec.state == 'design':
-                rec.draft_control = True
-            else:
-                rec.draft_control = False
+            rec.can_write = approver and rec.state == 'implemented'
+            rec.draft_control = contributor and rec.state == 'design'
 
 
     @api.model_create_multi
     def create(self, vals_list):
+        vals_list = [dict(vals) for vals in vals_list]
         defaults = self.default_get(['state', 'control_design_criteria_id', 'control_evaluation_criteria_id', 'next_review_date'])
         for vals in vals_list:
             state = vals.get('state', defaults.get('state', 'design'))
+            if not self.env.su and (
+                state != 'design' or {'submitted_by_user_id', 'create_uid'} & vals.keys()
+                or 'default_create_uid' in self.env.context
+            ):
+                raise AccessError(self.env._("Controls must be created in design state without workflow metadata."))
+            vals['submitted_by_user_id'] = False
             if state != 'implemented' and vals.get('next_review_date', defaults.get('next_review_date')):
                 raise UserError(self.env._("The next review date can only be changed during review."))
             if state == 'in_progress' and not vals.get('control_design_criteria_id', defaults.get('control_design_criteria_id')):
@@ -293,7 +293,7 @@ class ControlDesing(models.Model):
                 raise ValidationError(self.env._("Effectiveness evaluation is required for approval."))
             vals['control_id'] = self.env['ir.sequence'].next_by_code('control.id.sequence')
         controls = super().create(vals_list)
-        controls.mapped('risk_factor_id')._recompute_residual_risk()
+        controls.mapped('risk_factor_id').sudo()._recompute_residual_risk()
         return controls
 
     @api.depends('control_id','name')
@@ -321,8 +321,7 @@ class ControlDesing(models.Model):
         self.design_date = date.today()
 
     def action_implemented(self):
-        self.sudo().state = 'implemented'
-        self.sudo().implementation_date = fields.Date.context_today(self)
+        self.write({'state': 'implemented', 'implementation_date': fields.Date.context_today(self)})
 
     def action_approved(self):
         self.state = 'approved'
@@ -346,6 +345,37 @@ class ControlDesing(models.Model):
         }
 
     def write(self, vals):
+        if not self.env.su:
+            if {'submitted_by_user_id', 'create_uid'} & vals.keys():
+                raise AccessError(self.env._("Control workflow metadata cannot be edited directly."))
+            contributor = self.env.user.has_group('grcbit_base.group_control_contributor')
+            approver = self.env.user.has_group('grcbit_base.group_control_approver')
+            manager = self.env.user.has_group('grcbit_base.group_control_manager')
+            if not contributor and (not approver or set(vals) - {
+                'state', 'control_evaluation_criteria_id', 'next_review_date', 'rejected_date',
+            }):
+                raise AccessError(self.env._("You cannot edit this control."))
+            state = vals.get('state')
+            for record in self.filtered(lambda item: state and item.state != state):
+                old = record.state
+                if state == 'approved' or (old == 'implemented' and state == 'in_progress'):
+                    if not approver or old != 'implemented':
+                        raise AccessError(self.env._("Only a control approver can approve or reject a submitted control."))
+                    if not record.submitted_by_user_id or self.env.user in (record.submitted_by_user_id | record.create_uid):
+                        raise AccessError(self.env._("A control must be approved or rejected by someone other than its creator and submitter."))
+                elif state == 'obsolete':
+                    if not manager:
+                        raise AccessError(self.env._("Only a control manager can mark a control obsolete."))
+                elif not contributor or (old, state) not in {
+                    ('design', 'in_progress'), ('in_progress', 'implemented'),
+                    ('in_progress', 'design'), ('implemented', 'design'),
+                    ('approved', 'design'), ('obsolete', 'design'),
+                }:
+                    raise AccessError(self.env._("This control workflow transition is not permitted."))
+            if state == 'implemented' and any(record.state != state for record in self):
+                if any(record.state == state for record in self):
+                    raise UserError(self.env._("Submit already submitted controls separately."))
+                vals = dict(vals, submitted_by_user_id=self.env.user.id)
         if 'next_review_date' in vals and any(record.state != 'implemented' for record in self):
             raise UserError(self.env._("The next review date can only be changed during review."))
         state = vals.get('state')
@@ -360,11 +390,11 @@ class ControlDesing(models.Model):
         risk_factors = self.mapped('risk_factor_id')
         result = super().write(vals)
         if {'active', 'state', 'control_evaluation_criteria_id', 'risk_factor_id'} & vals.keys():
-            (risk_factors | self.mapped('risk_factor_id'))._recompute_residual_risk()
+            (risk_factors | self.mapped('risk_factor_id')).sudo()._recompute_residual_risk()
         return result
 
     def unlink(self):
         risk_factors = self.mapped('risk_factor_id')
         result = super().unlink()
-        risk_factors._recompute_residual_risk()
+        risk_factors.sudo()._recompute_residual_risk()
         return result

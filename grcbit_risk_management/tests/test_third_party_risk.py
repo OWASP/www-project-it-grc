@@ -101,7 +101,7 @@ class TestThirdPartyRisk(TransactionCase):
 
     def test_approval_workflow_and_review_dates(self):
         user = new_test_user(self.env, login='risk_approver_without_employee',
-                             groups='base.group_user,grcbit_base.group_risk_management')
+                             groups='base.group_user,grcbit_base.group_risk_contributor')
         risk = self.env['risk.factor'].with_user(user).create({
             'name': 'Approval risk', 'consequence': 'Consequence',
             'impact_level_id': self.env.ref('grcbit_risk_management.impact_level_1').id,

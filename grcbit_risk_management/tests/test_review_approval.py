@@ -3,7 +3,7 @@ from datetime import timedelta
 from lxml import etree
 
 from odoo import fields
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import Form, TransactionCase, new_test_user
 
 
@@ -13,10 +13,17 @@ class TestReviewApproval(TransactionCase):
         super().setUpClass()
         cls.user = new_test_user(
             cls.env, login='workflow_reviewer',
-            groups='base.group_user,grcbit_base.group_grc_admin',
+            groups='base.group_user,grcbit_base.group_risk_contributor,grcbit_base.group_control_manager',
         )
         cls.employee = cls.env['hr.employee'].create({
             'name': 'Workflow reviewer', 'user_id': cls.user.id,
+        })
+        cls.approver = new_test_user(
+            cls.env, login='workflow_control_approver',
+            groups='base.group_user,grcbit_base.group_control_approver',
+        )
+        cls.approver_employee = cls.env['hr.employee'].create({
+            'name': 'Control approver', 'user_id': cls.approver.id,
         })
         cls.owner = cls.env['hr.employee'].create({'name': 'Workflow owner'})
         cls.admin_employee = cls.env.user.employee_id or cls.env['hr.employee'].create({
@@ -64,8 +71,8 @@ class TestReviewApproval(TransactionCase):
                 for field in ('review_date', 'approved_date', 'obsoleted_date', 'review_by_ids', 'obsoleted_by_ids', 'approved_by_id'):
                     with self.assertRaises(UserError), self.env.cr.savepoint():
                         record.write({field: False})
-                record.write({'state': 'approved'})
-                self.assertEqual(record.approved_by_id, self.employee)
+                record.with_user(self.approver if model == 'control.design' else self.user).write({'state': 'approved'})
+                self.assertEqual(record.approved_by_id, self.approver_employee if model == 'control.design' else self.employee)
                 self.assertEqual(record.approved_date, today)
                 form_id = 'risk_factor_form' if model == 'risk.factor' else 'control_design_form'
                 with Form(record, view='grcbit_risk_management.' + form_id) as form:
@@ -103,13 +110,18 @@ class TestReviewApproval(TransactionCase):
         ):
             with self.subTest(model=model):
                 records = self.env[model].create([values.copy(), values.copy()])
+                if model == 'control.design':
+                    records.action_design()
                 records[0].write({'state': review_state})
                 first_review_date = records[0].review_date
-                records.with_user(self.user).write({'state': review_state})
+                (records[1:] if model == 'control.design' else records).with_user(self.user).write({'state': review_state})
                 self.assertEqual(records[0].review_by_ids, first)
                 self.assertEqual(records[0].review_date, first_review_date)
                 self.assertEqual(records[1].sudo().review_by_ids, self.employee)
                 records.write({'state': 'draft' if model == 'risk.factor' else 'design'})
+                if model == 'control.design':
+                    records.write({'control_design_criteria_id': self.control_values['control_design_criteria_id']})
+                    records.with_user(self.user).action_design()
                 records.with_user(self.user).write({'state': review_state})
                 self.assertEqual(set(records[0].review_by_ids.ids), set((first | self.employee).ids))
                 records.action_obsolete()
@@ -121,7 +133,7 @@ class TestReviewApproval(TransactionCase):
     def test_missing_employee_and_direct_create(self):
         user = new_test_user(
             self.env, login='workflow_no_employee',
-            groups='base.group_user,grcbit_base.group_grc_admin',
+            groups='base.group_user,grcbit_base.group_risk_contributor,grcbit_base.group_control_manager',
         )
         for model, values, review_state in (
             ('risk.factor', self.risk_values, 'review'),
@@ -129,13 +141,20 @@ class TestReviewApproval(TransactionCase):
         ):
             with self.subTest(model=model):
                 record = self.env[model].with_user(user).create(values)
+                if model == 'control.design':
+                    record.action_design()
                 for state in (review_state, 'approved', 'obsolete'):
-                    with self.assertRaises(UserError), self.env.cr.savepoint():
+                    exception = AccessError if model == 'control.design' and state == 'approved' else UserError
+                    with self.assertRaises(exception), self.env.cr.savepoint():
                         record.write({'state': state})
-                    self.assertEqual(record.state, 'draft' if model == 'risk.factor' else 'design')
-                created = self.env[model].with_user(self.user).create({**values, 'state': 'approved'})
-                self.assertEqual(created.approved_by_id, self.employee)
-                self.assertTrue(created.approved_date)
+                    self.assertEqual(record.state, 'draft' if model == 'risk.factor' else 'in_progress')
+                if model == 'control.design':
+                    with self.assertRaises(AccessError), self.env.cr.savepoint():
+                        self.env[model].with_user(self.user).create({**values, 'state': 'approved'})
+                else:
+                    created = self.env[model].with_user(self.user).create({**values, 'state': 'approved'})
+                    self.assertEqual(created.approved_by_id, self.employee)
+                    self.assertTrue(created.approved_date)
                 with self.assertRaises(UserError), self.env.cr.savepoint():
                     self.env[model].create({**values, 'approved_date': fields.Date.today()})
                 record = self.env[model].with_context(
@@ -173,8 +192,8 @@ class TestReviewApproval(TransactionCase):
         control.action_design()
         control.action_implemented()
         self.assertEqual(control.review_by_ids, self.employee)
-        control.action_approved()
-        self.assertEqual(control.approved_by_id, self.employee)
+        control.with_user(self.approver).action_approved()
+        self.assertEqual(control.approved_by_id, self.approver_employee)
         self.assertEqual(control.approve_date, control.approved_date)
         control.action_obsolete()
         control.action_draft()

@@ -1,7 +1,7 @@
 {
     'name': 'GRCBIT Dashboard',
     'summary': 'Executive GRC dashboards',
-    'version': '19.0.1.2.8',
+    'version': '19.0.1.2.9',
     'author': 'grc4ciso',
     'website': 'https://grc4ciso.com/',
     'category': 'grc4ciso',

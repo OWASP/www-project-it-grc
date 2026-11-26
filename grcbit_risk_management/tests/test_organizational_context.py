@@ -171,7 +171,7 @@ class TestOrganizationalContext(TransactionCase):
     def test_approval_requires_employee(self):
         user = new_test_user(
             self.env, login='no_employee_approver',
-            groups='base.group_user,grcbit_base.group_risk_management',
+            groups='base.group_user,grcbit_base.group_risk_contributor',
         )
         profile = self.env['organizational.profile'].with_user(user).create({'name': 'No employee'})
         profile.action_submit_review()
@@ -336,11 +336,11 @@ class TestOrganizationalContext(TransactionCase):
     def test_context_permissions_match_profile_permissions(self):
         manager = new_test_user(
             self.env, login='context_manager',
-            groups='base.group_user,grcbit_base.group_risk_management',
+            groups='base.group_user,grcbit_base.group_risk_manager',
         )
         guest = new_test_user(
             self.env, login='context_guest',
-            groups='base.group_user,grcbit_base.group_guest',
+            groups='base.group_user,grcbit_base.group_risk_management',
         )
         profile = self.env['organizational.profile'].with_user(manager).create({'name': 'Permission profile'})
         for model, extra in (

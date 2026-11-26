@@ -79,8 +79,8 @@ class TestIsmsDashboard(TransactionCase):
             self.assertEqual([rows[category.id] for category in categories], expected)
 
     def test_respects_record_rules_for_statements_and_controls(self):
-        user = new_test_user(self.env, login='isms_dashboard_guest', groups='base.group_user,grcbit_base.group_guest')
-        group = self.env.ref('grcbit_base.group_guest')
+        user = new_test_user(self.env, login='isms_dashboard_guest', groups='base.group_user,grcbit_base.group_dashboard_viewer')
+        group = self.env.ref('grcbit_base.group_dashboard_viewer')
         for model, domain in (
             ('statement.applicability', [('id', 'in', self.statements[:2].ids)]),
             ('iso.control', [('id', '=', self.controls[1].id)]),
@@ -95,6 +95,23 @@ class TestIsmsDashboard(TransactionCase):
             category_id=self.category.id,
         )['rows'][0]
         self.assertEqual((row['total'], row['control_coverage_percentage']), (1, 0))
+
+    def test_does_not_count_hidden_control_designs(self):
+        user = new_test_user(
+            self.env, login='isms_dashboard_hidden_design',
+            groups='base.group_user,grcbit_base.group_dashboard_viewer',
+        )
+        self.env['ir.rule'].create({
+            'name': 'Hide control design from dashboard',
+            'model_id': self.env['ir.model']._get_id('control.design'),
+            'domain_force': repr([('id', '!=', self.design.id)]),
+            'groups': [Command.link(self.env.ref('grcbit_base.group_dashboard_viewer').id)],
+        })
+        row = self.env['risk.factor'].with_user(user).get_executive_isms_dashboard(
+            category_id=self.category.id,
+        )['rows'][0]
+        self.assertEqual(row['control_coverage_percentage'], 0)
+        self.assertEqual(row['control_status'], 0)
 
     def test_multiple_categories_and_statement_changes(self):
         other = self.controls[0].copy({

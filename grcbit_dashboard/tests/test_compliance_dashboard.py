@@ -94,13 +94,13 @@ class TestComplianceDashboard(TransactionCase):
     def test_dashboard_respects_record_rules(self):
         user = new_test_user(
             self.env, login='compliance_dashboard_guest',
-            groups='base.group_user,grcbit_base.group_guest',
+            groups='base.group_user,grcbit_base.group_dashboard_viewer',
         )
         self.env['ir.rule'].create({
             'name': 'Dashboard visible controls',
             'model_id': self.env['ir.model']._get_id('control.design'),
             'domain_force': repr([('id', '=', self.controls[3].id)]),
-            'groups': [Command.link(self.env.ref('grcbit_base.group_guest').id)],
+            'groups': [Command.link(self.env.ref('grcbit_base.group_dashboard_viewer').id)],
         })
         row = self.env['compliance.version'].with_user(user).get_executive_compliance_dashboard(
             version_id=self.version.id,

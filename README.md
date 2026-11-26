@@ -40,8 +40,39 @@ applicable statements are not assessed. The dashboard reads the stored statement
 metrics and respects the user's access to statements, ISO controls and categories.
 The existing compliance module already depends on ISO 27001; this dashboard
 change adds no new module dependency.
-Those stored metrics can include linked control designs that the user cannot
-read; they are not recalculated against the user's design access.
+The ISMS dashboard recalculates those metrics using only control designs the
+current user can read.
+
+## Roles and access
+
+Assign roles in Odoo user settings after upgrading all installed GRC modules.
+Asset Management, Risk Management, Control, ISMS, Compliance and AI each have
+Viewer, Contributor and Manager levels. Viewers can read the module's records;
+contributors can create and edit operational records; managers can also manage
+the module's reference catalogs. Roles grant module-wide access, not access
+based on the record owner. Existing AI system company rules still apply.
+
+The Control Approver role is independent: only an approver can approve or
+reject a submitted control, and neither its creator nor its submitter can
+approve or reject it. A linked employee is required. Existing submitted
+controls without a recorded submitter must be returned to design and submitted
+again before approval. Risk contributors also need Control Contributor access
+to reset a risk with linked controls.
+
+Executive Dashboard Viewer grants the read access needed for the three
+dashboards; GRC Auditor adds asset access. AI Security Administrator manages
+MCP security rules and is independent of AI Manager. Ordinary users cannot
+delete primary business records; relationship rows can be removed as needed.
+System administrators remain responsible for user administration and retain
+Odoo's administrative powers. Access rights from all installed modules and
+other Odoo groups are additive. Review custom ACLs and record rules separately.
+
+Existing Asset Management, Risk Management, Control, ISMS, Compliance and AI
+groups become viewer roles. Legacy GRC Consultant, Guest, GRC Admin and old
+control workflow groups no longer grant GRC business access: assign appropriate
+new roles manually. No users are automatically promoted to contributor,
+manager or approver. These permissions do not enforce per-owner or company
+isolation outside the existing AI system rules.
 
 ## ISO control coverage
 

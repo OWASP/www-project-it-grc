@@ -129,13 +129,13 @@ class TestRiskDashboard(TransactionCase):
     def test_record_rules_limit_dashboard_counts(self):
         user = new_test_user(
             self.env, login='dashboard_guest',
-            groups='base.group_user,grcbit_base.group_guest',
+            groups='base.group_user,grcbit_base.group_dashboard_viewer',
         )
         self.env['ir.rule'].create({
             'name': 'Dashboard test risk restriction',
             'model_id': self.env['ir.model']._get_id('risk.factor'),
             'domain_force': repr([('id', '=', self.risks[0].id)]),
-            'groups': [Command.link(self.env.ref('grcbit_base.group_guest').id)],
+            'groups': [Command.link(self.env.ref('grcbit_base.group_dashboard_viewer').id)],
         })
         data = self.env['risk.factor'].with_user(user).get_executive_risk_dashboard(
             company_risk_id=self.company_risk.id,

@@ -85,12 +85,12 @@
         <form string="Control Designs">
         <header>
               <field name="state" widget="statusbar"/>
-              <button name="action_draft" string="Return to Design" type="object" invisible="state == 'design'" class="btn-primary" groups="grcbit_base.group_grc_admin,grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_draft"/>
-              <button name="action_design" string="Start Implementation" type="object" invisible="state != 'design'" class="btn-success" groups="grcbit_base.group_grc_admin, grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_draft"/>
-              <button name="action_implemented" string="Submit for Review" type="object" invisible="state != 'in_progress'" class="btn-success" groups="grcbit_base.group_grc_admin, grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_draft"/>
-              <button name="action_approved" string="Approved" type="object" invisible="state != 'implemented'" class="btn-success" groups="grcbit_base.group_grc_admin, grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_approval"/>
-              <button name="action_rejected" string="REJECT" type="object" invisible="state != 'implemented'" class="btn-danger" groups="grcbit_base.group_grc_admin, grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_approval"/>
-              <button name="action_obsolete" string="Mark Obsolete" type="object" invisible="state == 'obsolete'" groups="grcbit_base.group_grc_admin,grcbit_base.group_grc_consultant,grcbit_risk_management.group_control_approval"/>
+              <button name="action_draft" string="Return to Design" type="object" invisible="state == 'design'" class="btn-primary" groups="grcbit_base.group_control_contributor"/>
+              <button name="action_design" string="Start Implementation" type="object" invisible="state != 'design'" class="btn-success" groups="grcbit_base.group_control_contributor"/>
+              <button name="action_implemented" string="Submit for Review" type="object" invisible="state != 'in_progress'" class="btn-success" groups="grcbit_base.group_control_contributor"/>
+              <button name="action_approved" string="Approved" type="object" invisible="state != 'implemented'" class="btn-success" groups="grcbit_base.group_control_approver"/>
+              <button name="action_rejected" string="REJECT" type="object" invisible="state != 'implemented'" class="btn-danger" groups="grcbit_base.group_control_approver"/>
+              <button name="action_obsolete" string="Mark Obsolete" type="object" invisible="state == 'obsolete'" groups="grcbit_base.group_control_manager"/>
   		      </header>
 		      <sheet>
             <group>

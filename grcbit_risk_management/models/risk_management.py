@@ -266,10 +266,12 @@ class RiskFactor(models.Model):
                 SELECT DISTINCT control_design_id FROM control_design_risk_factor_rel
                  WHERE risk_factor_id IN %s
             """, [tuple(returning_to_draft.ids)])
-            controls = self.env['control.design'].sudo().with_context(active_test=False).browse(
+            controls = self.env['control.design'].with_context(active_test=False).browse(
                 [row[0] for row in self.env.cr.fetchall()]
             )
-            controls.action_draft()
+            if controls:
+                controls.check_access('write')
+                controls.action_draft()
             returning_to_draft.write({'residual_risk': False})
         return result
 

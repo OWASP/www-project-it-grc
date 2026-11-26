@@ -12,9 +12,14 @@ class TestControlWorkflow(TransactionCase):
         super().setUpClass()
         cls.user = new_test_user(
             cls.env, login='control_workflow_manager',
-            groups='base.group_user,grcbit_base.group_grc_admin',
+            groups='base.group_user,grcbit_base.group_control_manager,grcbit_base.group_control_approver',
         )
         employee = cls.env['hr.employee'].create({'name': 'Reviewer', 'user_id': cls.user.id})
+        cls.approver = new_test_user(
+            cls.env, login='control_workflow_approver',
+            groups='base.group_user,grcbit_base.group_control_approver',
+        )
+        cls.env['hr.employee'].create({'name': 'Approver', 'user_id': cls.approver.id})
         cls.criteria = cls.env.ref('grcbit_risk_management.control_design_criteria_1')
         cls.evaluation = cls.env.ref('grcbit_risk_management.control_evaluation_criteria_1')
         cls.control = cls.env['control.design'].with_user(cls.user).create({
@@ -34,9 +39,9 @@ class TestControlWorkflow(TransactionCase):
         self.control.action_implemented()
         self.assertEqual(self.control.state, 'implemented')
         with self.assertRaises(ValidationError), self.env.cr.savepoint():
-            self.control.action_approved()
+            self.control.with_user(self.approver).action_approved()
         self.control.control_evaluation_criteria_id = self.evaluation
-        self.control.action_approved()
+        self.control.with_user(self.approver).action_approved()
         self.assertEqual(self.control.state, 'approved')
         self.control.action_draft()
         self.assertEqual(self.control.state, 'design')
@@ -82,7 +87,7 @@ class TestControlWorkflow(TransactionCase):
                 form.estimated_date = date(2030, 1, 2)
             with self.assertRaises(AssertionError):
                 form.name = 'Locked'
-        self.control.action_approved()
+        self.control.with_user(self.approver).action_approved()
         with Form(self.control, view=view) as form:
             with self.assertRaises(AssertionError):
                 form.control_evaluation_criteria_id = self.evaluation
@@ -121,7 +126,7 @@ class TestControlWorkflow(TransactionCase):
         for state, transition in (
             ('in_progress', self.control.action_design),
             ('implemented', self.control.action_implemented),
-            ('approved', self.control.action_approved),
+            ('approved', self.control.with_user(self.approver).action_approved),
             ('obsolete', self.control.action_obsolete),
         ):
             if state == 'approved':
@@ -187,7 +192,7 @@ class TestControlWorkflow(TransactionCase):
             (self.control | other).write({'next_review_date': date_value})
         self.assertFalse(other.next_review_date)
         self.control.control_evaluation_criteria_id = self.evaluation
-        self.control.action_approved()
+        self.control.with_user(self.approver).action_approved()
         self.assertFalse(self.control.copy().next_review_date)
         with self.assertRaises(UserError), self.env.cr.savepoint():
             self.control.next_review_date = date_value

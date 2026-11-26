@@ -28,10 +28,26 @@ class RiskFactor(models.Model):
         statements = self.env['statement.applicability'].with_context(active_test=False).search([
             ('active', '=', True), ('is_applicable', '=', True), ('name', 'in', controls.ids),
         ])
+        designs = self.env['control.design'].with_context(active_test=False).search([
+            ('active', '=', True), ('state', '!=', 'obsolete'), ('iso_control_id', 'in', controls.ids),
+        ])
+        by_control = {control.id: self.env['control.design'] for control in controls}
+        for design in designs:
+            for control in design.iso_control_id:
+                if control.id in by_control:
+                    by_control[control.id] |= design
+        state_scores = {'design': 25, 'in_progress': 50, 'implemented': 75, 'approved': 100}
         metrics = ('control_status', 'control_coverage_percentage', 'iso_control_design', 'iso_control_effectiveness')
         grouped = {category.id: [] for category in categories}
         for statement in statements:
-            grouped[statement.control_category_id.id].append(statement)
+            covering = by_control[statement.name.id]
+            count = len(covering)
+            grouped[statement.control_category_id.id].append({
+                'control_status': sum(state_scores.get(item.state, 0) for item in covering) / count if count else 0,
+                'control_coverage_percentage': 100 if count else 0,
+                'iso_control_design': sum(min(100, max(0, item.control_design_criteria_id.level * 20)) for item in covering) / count if count else 0,
+                'iso_control_effectiveness': sum(min(100, max(0, item.control_evaluation_criteria_id.level * 20)) for item in covering) / count if count else 0,
+            })
 
         rows = []
         for category in categories:

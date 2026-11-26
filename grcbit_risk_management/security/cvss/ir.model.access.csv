@@ -1,2 +1,3 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_cvss_calculator_user,access.cvss.calculator.user,model_cvss_calculator,base.group_user,1,1,1,1
+access_cvss_calculator_user,access.cvss.calculator.user,model_cvss_calculator,base.group_user,0,0,0,0
+rbac_model_cvss_calculator_grcbit_base_group_risk_management,rbac_model_cvss_calculator_grcbit_base_group_risk_management,model_cvss_calculator,grcbit_base.group_risk_management,1,1,1,1

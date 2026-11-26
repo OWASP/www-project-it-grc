@@ -35,7 +35,7 @@ class TestControlEffectiveness(TransactionCase):
         self.assertTrue(unrelated.residual_risk)
         manager = new_test_user(
             self.env, login='risk_reset_manager',
-            groups='base.group_user,grcbit_base.group_risk_management',
+            groups='base.group_user,grcbit_base.group_risk_contributor,grcbit_base.group_control_contributor',
         )
         (first | second).with_user(manager).write({'state': 'draft'})
         self.assertEqual((shared.state, archived.state, other.state), ('design', 'design', 'implemented'))

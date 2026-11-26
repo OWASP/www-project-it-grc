@@ -347,7 +347,7 @@ class TestAiArchitecture(TransactionCase):
 
     def test_agent_links_can_be_removed_without_deleting_shared_records(self):
         user = new_test_user(
-            self.env, login="ai_agent_links_user", groups="base.group_user,grcbit_ai.group_ai",
+            self.env, login="ai_agent_links_user", groups="base.group_user,grcbit_ai.group_ai_contributor",
         )
         agents = self.env["ai.agent"].create([{"name": "First"}, {"name": "Second"}])
         integration = self.env["ai.integration"].create({
@@ -538,7 +538,7 @@ class TestAiArchitecture(TransactionCase):
         })
         user = new_test_user(
             self.env, login="risk_without_ai_access",
-            groups="base.group_user,grcbit_base.group_risk_management",
+            groups="base.group_user,grcbit_base.group_risk_contributor",
         )
         new_risk = self.env["risk.factor"].with_user(user).create({
             "name": "Process subject", "business_process_id": process.id,

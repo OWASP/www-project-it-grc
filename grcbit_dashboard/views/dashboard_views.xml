@@ -6,5 +6,5 @@
   </record>
   <menuitem id="menu_executive_dashboard" name="GRC4CISO"
             parent="grcbit_base.menu_root" action="action_executive_dashboard" sequence="0"
-            groups="grcbit_base.group_grc_admin,grcbit_base.group_grc_consultant,grcbit_base.group_asset_management,grcbit_base.group_risk_management,grcbit_base.group_isms,grcbit_base.group_control,grcbit_base.group_compliance,grcbit_base.group_guest"/>
+            groups="grcbit_base.group_dashboard_viewer"/>
 </odoo>
