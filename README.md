@@ -1,411 +1,619 @@
-# **grc4ciso (GRC)**
+# **OWASP GRC4CISO**
 
 ## **Introduction**
 
-This project provides you a GRC (Governance, Risk and Compliance) platform focused to manage Cybersecurity risks, control design and compliance.
+GRC4CISO is an open-source Governance, Risk, and Compliance (GRC) platform for managing cybersecurity risks, AI-related risks, security controls, and compliance requirements.
 
-With this platform, you can deploy ISO 27001:2022 as an Information Security Management System, perform cybersecurity risk analysis and evaluation, design and implement controls, and generate reports to demonstrate trust to your customers, stakeholders, and regulators—while ensuring compliance with cybersecurity requirements and regulations.
+It helps organizations establish and operate an Information Security Management System (ISMS) based on ISO/IEC 27001:2022, conduct risk assessments, manage security controls, track compliance, and generate evidence-based reports for customers, stakeholders, auditors, and regulators.
 
-The platform has the following functionalities:
+Core Capabilities:
 
-- Asset management.
-- Risk Management.
-- Control.
-- ISMS: Information Security Management System (based on ISO27001:2022).
-- Compliance.
+- Asset management
+- Cybersecurity and AI risk management
+- Security control management
+- ISO/IEC 27001:2022 ISMS management
+- Compliance tracking and reporting
 
-## Executive Dashboard
+### **GRC Architecture Overview**
 
-Install `grcbit_dashboard` to open the executive dashboard from the GRC menu.
-The compliance chart shows active, applicable versions, with filters for version
-and compliance level. For each active requirement under an active objective, it
-counts only active, approved control designs: requirements with at least one
-such linked control score 100%, and all other requirements score zero. The
-percentage is the sum of those scores divided by the number of
-requirements; a version without requirements is shown as not assessed. Results
-reflect the records accessible to the current user, not an audit of effectiveness.
-Circular indicators show each version's percentage, with colors ranging from
-red at 0% through yellow at 50% to green at 100%; unassessed versions are gray.
-The first dashboard counts active, approved risk factors by inherent and residual risk
-level, with filters for risk classification, assessment type and strategic
-risk. Classification follows the strategic risks linked to a risk factor,
-including both existing relationship types. Risks without a known residual
-level are shown separately rather than treated as low risk. The dashboard uses
-the current user's access rights and reads the existing risk calculations.
-The risk filters are below the heat map so the matrix stays visible on shorter screens.
-When `grcbit_iso27001` is installed, an ISMS section shows the average status,
-coverage, design and effectiveness of active applicable statements by active
-ISO control category. Archived ISO controls are excluded. Categories with no
-applicable statements are not assessed. The dashboard reads the stored statement
-metrics and respects the user's access to statements, ISO controls and categories.
-The existing compliance module already depends on ISO 27001; this dashboard
-change adds no new module dependency.
-The ISMS dashboard recalculates those metrics using only control designs the
-current user can read.
+GRC4CISO follows a top-down governance model that translates business objectives and regulatory, contractual, and organizational requirements into risk assessments, control activities, measurable evidence, and continual improvement.
 
-## Roles and access
+The diagram illustrates how governance requirements define the evaluation scope, including business processes, information assets, IT systems, third parties, AI components and physical locations. Risks affecting these elements are identified and assessed, appropriate treatments and controls are selected, and control effectiveness is evaluated to determine residual risk. Evidence generated throughout this process supports compliance assessments, reporting, audits, and informed decision-making.
 
-Assign roles in Odoo user settings after upgrading all installed GRC modules.
-Asset Management, Risk Management, Control, ISMS, Compliance and AI each have
-Viewer, Contributor and Manager levels. Viewers can read the module's records;
-contributors can create and edit operational records; managers can also manage
-the module's reference catalogs. Roles grant module-wide access, not access
-based on the record owner. Existing AI system company rules still apply.
+```mermaid
+flowchart TD
+    %% Style Definitions
+    classDef governance fill:#34495e,color:#ffffff,stroke:#2c3e50,stroke-width:2px
+    classDef requirement fill:#f39c12,color:#ffffff,stroke:#d68910,stroke-width:2px
+    classDef scope fill:#27ae60,color:#ffffff,stroke:#1e8449,stroke-width:2px
+    classDef risk fill:#e74c3c,color:#ffffff,stroke:#c0392b,stroke-width:2px
+    classDef control fill:#2980b9,color:#ffffff,stroke:#2471a3,stroke-width:2px
+    classDef assurance fill:#8e44ad,color:#ffffff,stroke:#732d91,stroke-width:2px
+    classDef reporting fill:#5d6d7e,color:#ffffff,stroke:#34495e,stroke-width:2px
 
-The Control Approver role is independent: only an approver can approve or
-reject a submitted control, and neither its creator nor its submitter can
-approve or reject it. A linked employee is required. Existing submitted
-controls without a recorded submitter must be returned to design and submitted
-again before approval. Risk contributors also need Control Contributor access
-to reset a risk with linked controls.
+    %% Governance
+    ISMS["Governance and ISMS<br/>Context, Scope and Objectives"]:::governance
 
-Executive Dashboard Viewer grants the read access needed for the three
-dashboards; GRC Auditor adds asset access. AI Security Administrator manages
-MCP security rules and is independent of AI Manager. Ordinary users cannot
-delete primary business records; relationship rows can be removed as needed.
-System administrators remain responsible for user administration and retain
-Odoo's administrative powers. Access rights from all installed modules and
-other Odoo groups are additive. Review custom ACLs and record rules separately.
+    %% Requirements and Drivers
+    REQ["Compliance, Regulatory<br/>and Contractual Requirements"]:::requirement
+    OBJ["Business and Security<br/>Objectives"]:::requirement
 
-Existing Asset Management, Risk Management, Control, ISMS, Compliance and AI
-groups become viewer roles. Legacy GRC Consultant, Guest, GRC Admin and old
-control workflow groups no longer grant GRC business access: assign appropriate
-new roles manually. No users are automatically promoted to contributor,
-manager or approver. These permissions do not enforce per-owner or company
-isolation outside the existing AI system rules.
+    %% Evaluation Scope
+    subgraph SCOPE["Evaluation Scope"]
+        direction LR
+        PROC["Business<br/>Processes"]:::scope
+        ASSET["Information and<br/>Technology Assets"]:::scope
+        THIRD["Vendors and<br/>Third Parties"]:::scope
+        AI["AI Systems and<br/>Components"]:::scope
+        PL["physical <br/>Locations"]:::scope
+    end
 
-## ISO control coverage
+    %% Assessment
+    RISK["Cybersecurity and AI<br/>Risk Assessment"]:::risk
 
-Assign individual ISO controls to a control design in its ISO Control tab.
-Existing category and statement-to-design links are not converted on upgrade;
-assign the ISO controls manually. For each applicable statement, coverage is
-100% when at least one active, non-obsolete design covers its ISO control and
-0% otherwise. Control status averages the covering designs' workflow scores
-(25%, 50%, 75%, 100%); design and effectiveness average their criterion levels
-(1-5 mapped to 20-100%). A missing criterion contributes 0%. Non-applicable
-statements and statements without covering designs score 0%.
+    %% Treatment and Controls
+    TREAT["Risk Treatment"]:::risk
+    CTRL["Control Design<br/>and Implementation"]:::control
+    TEST["Control Effectiveness<br/>Assessment"]:::control
+    RESIDUAL["Residual Risk<br/>Evaluation"]:::risk
+
+    %% Assurance
+    EVIDENCE["Evidence<br/>Management"]:::assurance
+    COMPLIANCE["Compliance<br/>Assessment"]:::assurance
+    REPORTING["Dashboards, Reports<br/>and Audit Support"]:::reporting
+    IMPROVE["Monitoring and<br/>Continual Improvement"]:::governance
+
+    %% Governance Relationships
+    ISMS --> REQ
+    ISMS --> OBJ
+    ISMS --> SCOPE
+
+    %% Scope and Assessment
+    OBJ --> RISK
+    REQ --> RISK
+    SCOPE --> RISK
+
+    %% Risk and Control Lifecycle
+    RISK --> TREAT
+    TREAT --> CTRL
+    REQ -->|"Defines expected and<br/>mandatory controls"| CTRL
+    CTRL --> TEST
+    TEST --> RESIDUAL
+
+    %% Evidence and Compliance
+    CTRL -->|"Produces implementation<br/>evidence"| EVIDENCE
+    TEST -->|"Produces assessment<br/>evidence"| EVIDENCE
+    EVIDENCE --> COMPLIANCE
+    REQ --> COMPLIANCE
+
+    %% Reporting and Improvement
+    RESIDUAL --> REPORTING
+    COMPLIANCE --> REPORTING
+    EVIDENCE --> REPORTING
+    REPORTING --> IMPROVE
+    IMPROVE -.->|"Updates governance,<br/>scope and objectives"| ISMS
+```
 
 ## **Asset Management**
 
-The Risk Register button on a business process, IT inventory item or vendor
-shows risk factors directly linked through the corresponding field. It does not
-infer risks from related assets or strategic risks. New risks opened from the
-button default to that record and assessment type. A risk factor can have at
-most one subject: an IT system, business process, vendor, or AI system.
-Changing its assessment type clears links to the previous subject. On upgrade,
-the link matching the selected type is retained; if no type is selected and
-multiple links exist, those ambiguous links are removed. A single legacy link
-without a type determines its type.
+Assets that enable the organization to achieve its business goals are identified and managed in accordance with their relative importance to organizational objectives and risk strategy.
 
-Risk factors follow a draft, review, approved and obsolete workflow. Approval
-records the current user's employee and date; marking a risk obsolete archives
-it, and resetting it to draft reactivates it.
-
-The CVSS Calculator on a risk factor evaluates CVSS 3.1 or 4.0 base metrics.
-Choose the version, complete the metrics, and save to replace the factor's
-current score and vector; existing scores and vectors remain unchanged until
-saved. CVSS 4.0 threat, environmental and supplemental metrics are not included.
-Before installing or upgrading `grcbit_risk_management`, install the Python
-packages `packaging` and `cvss>=3.0` in the Odoo environment (alongside its
-existing `json2table` and `requests` dependencies).
-
-Each AI integration can belong to one agent or one application, but not both.
-Integrations link IT systems, knowledge sources and data sources through rows
-with their own descriptions; data sources reference data inventory assets.
-Upgrading to `grcbit_ai` 19.0.1.17.0 removes old AI data sources and their
-integration links for manual reassignment. Upgrading from before 19.0.1.15.0 clears existing
-integration-agent links for manual reassignment; existing target IT systems
-are retained. Removing an LLM model from an agent deletes its usage entry, not
-the model itself.
-AI forms use the available screen width, including related-record dialogs;
-field groups stack on smaller screens.
-AI use cases can reference a risk level and data assets. AI system application
-links carry a description specific to that system. On upgrade, existing
-application links are preserved; removed AI system IT inventory links and their
-descriptions are retained in the database table `ai_system_it_inventory_archive`.
-For upgrades from before 19.0.1.11.0, older inventory links remain in
-`ai_system_it_inventory_legacy`.
-
-Assets that enable the organization to achieve business purposes are identified and managed consistent with their relative importance to organizational objectives and the organization’s risk strategy.
-
-Understanding the organization’s assets (e.g., data, hardware, software, systems, facilities, services, people), suppliers, and related cybersecurity risks enables an organization to prioritize its efforts consistent with its risk management strategy and the mission needs.
-
-
-```mermaid
-graph TD;
-    A[Data Asset]--stored, processed, transmitted through-->B[IT System];
-    A[Data Asset]--managed in-->C[Business Process];
-    A[Data Asset]--accessed by-->D[Suppliers];
-```
+Understanding the organization’s assets—such as data, IT systems, AI components, vendors, physical locations, and business processes—along with their associated cybersecurity risks, enables leadership to prioritize resources in alignment with its risk management strategy and mission needs.
 
 ### **Data Asset**
 
-The primary catalog is the Data Asset Catalog, because ultimately, data is what we aim to protect. If data is exposed or compromised, it can have a significant negative impact on the organization. This module is designed to register the company’s critical data assets.
+```mermaid
+flowchart TD
+    %% Style definitions
+    classDef data fill:#8e44ad,color:#ffffff,stroke:#6c3483,stroke-width:2px
+    classDef system fill:#2980b9,color:#ffffff,stroke:#1f618d,stroke-width:2px
+    classDef process fill:#27ae60,color:#ffffff,stroke:#1e8449,stroke-width:2px
+    classDef supplier fill:#f39c12,color:#ffffff,stroke:#b9770e,stroke-width:2px
+    classDef location fill:#c0392b,color:#ffffff,stroke:#922b21,stroke-width:2px
 
-Some attributes captured here include: asset name, data classification, asset owner, retention period, IT systems and processes where data is managed, and suppliers with access to that data.
+    %% Nodes
+    DATA["Data Asset"]:::data
+    SYSTEM["IT System"]:::system
+    PROCESS["Business Process"]:::process
+    SUPPLIER["Suppliers / Third Parties"]:::supplier
+    LOCATION["Physical Locations"]:::location
 
-Record your data assets in as much detail as possible. This information will allow us to accurately assess potential impacts on the organization and define the most appropriate risk management strategies for these assets.
+    %% Relationships
+    DATA -->|"Stored, processed, or transmitted through"| SYSTEM
+    DATA -->|"Managed within"| PROCESS
+    DATA -->|"Accessed or processed by"| SUPPLIER
+    DATA -->|"Stored or processed at"| LOCATION
 
-In the Business Process, IT Asset, and Vendor tabs, use the open button to navigate to the linked record. Relationship descriptions remain editable in the data asset.
+```
+The Data Asset Catalog helps organizations understand what data they hold, why it is important, where it is used, and who or what has access to it. This visibility is essential for protecting critical information and evaluating the potential impact of a confidentiality, integrity, or availability incident.
 
-<img width="1770" height="615" alt="image" src="https://github.com/user-attachments/assets/62fda848-f5dc-460c-b210-6a8969327a0c" />
+Use this module to register and maintain the organization’s critical data assets. Each record can include the asset name, description, data classification, owner, associated IT systems and business processes, third parties with access, and AI components that store, process, transmit, or use the data.
 
-#### **Field Descriptions and Guidelines**
+Provide enough detail to clearly identify each asset’s business purpose, criticality, dependencies, and data flows. This information provides the foundation for business impact analysis, risk assessment, security control selection, compliance evaluation, and risk treatment.
 
-The Data Asset module is designed to help organizations register, classify, and manage critical data assets for governance, risk, and compliance purposes. Below are the fields available in this module and their recommended usage:
-
-**Asset Name**
-
-Definition: A unique identifier for the data asset.
-
-Guideline: Use a clear, descriptive name that reflects the type of data and its business relevance.
-
-Example: Cardholder Data, Customer Records, Employee Payroll Information.
-
-**Description**
-
-Definition: A detailed explanation of the data asset.
-
-Guideline: Include the nature of the data, its components, and any regulatory or compliance relevance.
-
-Example: This includes personally identifiable information (PII) associated with the cardholder, such as name, expiration date, primary account number (PAN), service code, PIN, EMV chip data, and card security codes.
-
-**Data Classification**
-
-Definition: Indicates the sensitivity level of the data.
-
-Guideline: Align with organizational data classification policy. Common levels include: Public: Data that can be shared freely. Internal: Data for internal use only. Confidential: Sensitive data requiring protection. Restricted: Highly sensitive data with strict access controls.
-
-Example: Confidential.
-
-**Asset Owner**
-
-Definition: The individual responsible for managing and protecting the data asset.
-
-Guideline: Assign ownership to someone accountable for compliance and security.
-
-Example: Designated employee or department head.
-
-**Retention Period**
-
-Definition: The duration for which the data must be retained.
-
-Guideline: Specify in years, months, or days, based on legal and business requirements.
-
-Example: 2 years.
-
-**Business Impact Analysis (BIA) Section**
-
-This section evaluates the impact of disruption on the data asset: Impact Category: Type of impact (e.g., Financial, Operational, Regulatory). Impact Level: Severity (Low, Medium, High). Disruption Time Value: Numeric value for allowable downtime. Disruption Time Unit: Unit of time (Hours, Days). Disruption Duration Total Hours: Calculated downtime in hours.
-
-Description: Additional details about the impact scenario.
-
-Guideline: Use this section to support risk prioritization and recovery planning.
-
-> [!NOTE]
-> **NIST Risk Management Framework (RMF)**
->
-> One of the steps of the NIST RMF has to do with Categorize the system and the information processed, stored, and transmitted by the system based on an analysis of the impact of loss. This analisys can be done in the Data Asset module, since here you evaluate the impact of loss of a data asset considering the type of data, processess, IT systems that store, process or transmit the data.
->
-> Impact of loss is one of four risk factors considered during risk assessment activities—the other three factors being threats, vulnerabilities, and likelihood of occurrence [SP 800-30]. Organizations leverage risk assessment results when categorizing information and systems.
->
-
-> [!NOTE]
-> Ensure all fields are completed accurately to maintain compliance and support risk management.
->
-> Regularly review and update data asset records to reflect changes in business processes or regulations.
->
-> Align retention and classification policies with applicable standards (e.g., PCI DSS, GDPR, HIPAA).
-
+<img width="2762" height="668" alt="image" src="https://github.com/user-attachments/assets/07012af2-b1dd-457b-b018-83ac8234b416" />
 
 ### **IT System**
 
-This is a high-level catalog of the organization’s critical platforms. It is not intended to be a CMDB (Configuration Management Database), but rather a registry of system platforms that support critical processes or store, transmit, or process critical data.
-Some attributes captured here include: system name, description, IT components, IP addresses, URLs, ports, and responsible parties.
+The IT Inventory module in GRC4CISO provides a high-level catalog of the organization’s critical technology platforms. It identifies the IT systems that support critical business processes or store, process, or transmit critical data.
 
-In the **IT Component** tab, open a component using the form button to add or edit its TCP ports, business justifications, and internet exposure. Ports previously linked directly to a system appear under **Unassigned TCP Ports** when present; select the appropriate component for each port.
+Each IT System can be mapped to the IT Components that make up or support the platform, including servers, databases, applications, network devices, endpoints, cloud services, and other infrastructure elements. Relevant technical and administrative information, such as IP addresses, URLs, open TCP ports, hosting details, and responsible IT administrators, can be documented for each component.
 
-AI systems can describe their IT components and ports in their **IT Components** tab.
+AI components, including AI applications, AI agents, AI hosts, large language models (LLMs), and Model Context Protocol (MCP) servers, can also be inventoried and associated with the IT systems in which they operate or that they support. These components retain their own technical, security, and governance attributes while remaining connected to the broader technology environment.
 
-IT environments are managed in **Asset Management > IT Environments**. Production, Development, and Staging are provided initially; users with asset-management permissions can add, rename, or archive environments. Existing environments remain assigned to IT systems when upgrading the module.
+This integrated approach provides visibility into both traditional and AI-specific components. When an IT system is assessed, its supporting components, dependencies, integrations, data interactions, and attack surfaces can be considered within the assessment scope. This enables the organization to identify relevant threats and vulnerabilities, evaluate potential impacts, and define appropriate controls and risk treatment measures.
 
-In a data asset's **Physical Locations** tab, the description belongs to that asset–location association, not the shared location. Existing associations are retained on upgrade with an initially empty association description.
+```mermaid
+flowchart TD
+    %% Styling Definitions
+    classDef business fill:#34495e,color:#fff,stroke:#2c3e50,stroke-width:2px
+    classDef data fill:#8e44ad,color:#fff,stroke:#732d91,stroke-width:2px
+    classDef system fill:#27ae60,color:#fff,stroke:#1e8449,stroke-width:2px
+    classDef component fill:#ecf0f1,color:#2c3e50,stroke:#7f8c8d,stroke-width:2px,text-align:left
+    classDef control fill:#2980b9,color:#fff,stroke:#2471a3,stroke-width:2px
 
-The system's responsible person is selected from employees. Physical locations also use an employee as their point of contact. After upgrading, any previous free-text contact is retained as **Previous Contact**; assign the appropriate employee manually.
+    %% Business Context Layer
+    subgraph Context [Business & Data Context]
+        direction LR
+        PROC[Critical Business Processes]:::business
+        DATA[(Critical Data<br/>PII / PHI / PCI / IP)]:::data
+    end
 
-<img width="959" alt="image" src="https://github.com/user-attachments/assets/a0b85ffc-6bb2-48d7-b265-c9c711c59bb3">
+    %% Platform Registry Layer
+    subgraph Registry [IT Inventory Module]
+        ITSYS[Critical IT System / Platform]:::system
+    end
+
+    %% Technical Components Layer
+    subgraph Components [System Makeup / Underlying Components]
+        ITCOMP["IT Components<br/>• IP Address / URL<br/>• Open TCP Ports<br/>• IT Admin Owner"]:::component
+    end
+
+    %% Core Relationships
+    ITSYS -->|Supports| PROC
+    ITSYS -->|Stores, Processes, Transmits| DATA
+
+    %% Component Mapping
+    ITSYS ==>|Made up of| ITCOMP
+```
+
+<img width="2764" height="750" alt="image" src="https://github.com/user-attachments/assets/5253a318-b529-4a23-b230-c5579bb6d080" />
 
 ### **Business Process**
 
-This is a high-level catalog of the processes where critical data is managed. Cybersecurity should be addressed not only from a technical systems perspective, but also by considering the processes in which data is handled, as well as the people and suppliers who have access to it.
+The Business Process Catalog provides a high-level inventory of the processes that manage, use, or depend on critical data. This helps the organization evaluate cybersecurity risks beyond the technical environment by considering how data is collected, accessed, processed, shared, retained, and protected within business operations.
 
-<img width="1362" height="252" alt="image" src="https://github.com/user-attachments/assets/b6028b28-cd9f-4d68-949f-262b876a71c9" />
+### **Vendor**
 
-### **Vendors**
+The Vendor Catalog identifies the suppliers and third parties that support critical business processes, access sensitive or critical data, connect to IT systems, or provide technology and AI-related services. By documenting each vendor’s services, access privileges, data interactions, system connections, and business dependencies, the organization can establish the appropriate scope for third-party risk assessments. This information supports the identification of cybersecurity, privacy, compliance, operational, and concentration risks, as well as the definition and monitoring of appropriate security controls and risk treatment measures.
 
-Vendors play a vital role in your organization’s operations, but they also introduce significant security and compliance risks. Many suppliers have access to your systems, sensitive data, or processing environments, which makes proper oversight essential.
+### **Physical Location**
 
-To safeguard your organization, it is crucial to identify suppliers with access to critical data or systems. This enables you to perform a comprehensive vendor or supplier risk assessment as part of your overall risk management process. Effective supplier risk management helps mitigate potential threats, ensures regulatory compliance, and strengthens your organization’s data protection posture.
-
-Vendor records can include a website and point of contact. When the CVSS module is installed, the **Risk Factors** button opens the vendor's linked risk factors and preselects the vendor when creating a new one.
-
-<img width="1347" height="327" alt="image" src="https://github.com/user-attachments/assets/a2b16344-8784-4e4b-a5ac-d1de43c9ba74" />
-
-
-### **Reports**
-
-Also you can generate reports and charts about TCP ports, IT components, data classification, business processes.
-
-<img width="959" alt="image" src="https://github.com/user-attachments/assets/b32fcd5d-175c-4bd2-936e-884e26099221">
-
-### **Notes and Tips**
-
-> [!NOTE]
-> **RTO (Recovery Time Objective)**
-> 
-> Definition: The maximum acceptable amount of time that a system, application, or process can be down after a disruption before significantly impacting the organization.
-> 
-> Focus: Time to restore services.
-> 
-> Application:
-> 
-> For IT systems: How long you can tolerate a system being offline (e.g., email server must be restored within 2 hours).
-> 
-> For business processes: Maximum downtime allowable before operations are severely impacted (e.g., order processing must resume within 4 hours).
-> 
-> For data assets: How long you can go without accessing critical data.
-
-> [!NOTE]
-> **RPO (Recovery Point Objective)**
->
-> Definition: The maximum acceptable amount of data loss measured in time, i.e., how far back in time from the point of failure you can go and still recover data without serious consequences.
->
-> Focus: Data loss tolerance.
->
-> Application:
->
-> For IT systems: How frequently data must be backed up (e.g., backups every 15 minutes for transactional databases)
->
-> For business processes: How much data associated with a process can be lost (e.g., 30 minutes of unprocessed transactions).
->
-> For data assets: Indicates the age of files or data that must be recoverable (e.g., no more than 1 hour of lost data).
-
+Identifying the physical locations where information is stored, processed, or accessed is essential to effective information security risk management. Physical security should be integrated into the overall risk management process because unauthorized access, theft, fire, flooding, power failures, or damage to equipment can compromise information and undermine logical and technological controls. A comprehensive security approach therefore considers physical, organizational, human, and technological risks together.
 
 ## **Risk Management**
 
-Strategic risks display probability, impact and calculated risk levels using the
-configured green-to-red level colors. Probability and impact remain editable
-in the risk form and organizational profile.
+### **Organizational Context and Risk Metrics**
 
-You can evaluate risks using CVSS (Common Vulnerability Score System) calculator integrated in the risk module.
+Before assessing risks associated with IT systems, business processes, AI components, physical locations or third-party vendors, it is essential to understand the organization's context and define the metrics that will be used to evaluate risk.
 
-<img width="959" alt="image" src="https://github.com/grcbit/grc4ciso/assets/60721087/21335b85-f667-45c4-9d60-c39e65bbee7e">
+The organizational context helps determine the potential business impact of events such as:
 
-The inherent risk is automatically calculated based on the impact and probablity levels assigned to each risk factor.
+- The exploitation of a vulnerability in an IT system.
+- The failure or absence of a security control.
+- The materialization of a risk associated with a business process.
+- A third-party incident that affects the organization's systems, operations, or sensitive data.
 
-<img width="959" alt="image" src="https://github.com/grcbit/grc4ciso/assets/60721087/8a4893a7-2adc-4088-bde5-08c57e4a31d0">
+GRC4CISO uses the following metrics to support consistent risk assessments:
 
-Residual risk is also automatically calculated based on the design and effectivenes evaluation of the controls assigned to mitigate risk factors.
-Returning a risk factor to draft clears its residual risk and returns all linked
-control designs, including archived ones, to design for reassessment.
+- Impact level
+- Likelihood level
+- Risk level
+- Risk category
+- Control design
+- Control effectiveness
 
-<img width="959" alt="image" src="https://github.com/grcbit/grc4ciso/assets/60721087/d05a19f6-7998-4794-8582-e458a64bc763">
-<img width="959" alt="image" src="https://github.com/grcbit/grc4ciso/assets/60721087/cae1f939-2969-46ad-8d5e-c217113ff3d3">
+Control design and effectiveness metrics are also used to determine residual risk after considering the controls currently in place.
 
-### **Threat Scenario**
+At a minimum, the organizational context should document the following:
 
-Identify and characterize threat sources of concern, including capability, intent, and targeting characteristics for adversarial threats and range of effects for non-adversarial threats. Organizations identify threat sources of concern and determine the characteristics associated with those threat sources. For adversarial threat sources, assess the capabilities, intentions, and targeting associated with the threat sources. For non-adversarial threat sources, assess the potential range of effects from the threat sources.
+- **Internal and external factors** that may affect the organization's information security objectives.
+- **Interested parties**, such as customers, regulators, executive management, and the board of directors, as well as their expectations regarding information security and cybersecurity controls.
+- **Security, legal, regulatory, contractual, and business requirements** with which the organization must comply.
+- **Organizational objectives** that could be affected if a cybersecurity risk materializes.
+- **Products and services** offered by the organization.
+- **Strategic business risks** that could be triggered or intensified by a cybersecurity event, even when those risks are not primarily technical.
 
-<img width="959" alt="image" src="https://github.com/user-attachments/assets/72296e72-6a7e-4773-9368-8e7ad9af09d2">
+GRC4CISO follows a top-down approach that connects business objectives, stakeholder expectations, and compliance requirements with technical cybersecurity risks and controls.
 
-### **CVE Search**
-This feature integrates with www.cve-search.org to retrieve CVE data for risk assessment. This feature helps organizations identify, evaluate, and manage vulnerabilities affecting their assets.
-<img width="959" alt="image" src="https://github.com/user-attachments/assets/8595f3bc-d6e7-47c3-b11a-dfeb5360e662">
+```mermaid
 
-<img width="959" alt="image" src="https://github.com/user-attachments/assets/b8e7c1aa-52f4-4845-83fa-84d09675b6cd">
 
-## **Control**
+flowchart TD
+    A["Organizational Context"]
 
-Once you identify and evaluate risks, you should design the controls to mitigate such risks, so in the control module you can design, evaluate, and approve controls.
-Each control has a flow (draft, designed, implemented, approved), so the controls can be audited and evaluated to ensure they are effective to mitigate risks.
+    subgraph CTX["Understand the Organization"]
+        B1["Internal and External Factors"]
+        B2["Interested Parties"]
+        B3["Security, Legal, Regulatory and Contractual Requirements"]
+        B4["Organizational Objectives"]
+        B5["Products and Services"]
+        B6["Strategic Business Risks"]
+    end
 
-<img width="959" alt="image" src="https://github.com/user-attachments/assets/2699c8f6-306c-4a0e-aed5-586a4be64ccd">
+    A --> B1
+    A --> B2
+    A --> B3
+    A --> B4
+    A --> B5
+    A --> B6
+
+    B1 --> C["Define Risk Assessment Scope"]
+    B2 --> C
+    B3 --> C
+    B4 --> C
+    B5 --> C
+    B6 --> C
+
+    C --> D1["IT Systems & AI Components"]
+    C --> D2["Business Processes"]
+    C --> D3["Third-Party Vendors"]
+
+    D1 --> E["Identify Risk Scenarios"]
+    D2 --> E
+    D3 --> E
+
+    E --> E1["Vulnerability Exploitation"]
+    E --> E2["Missing or Ineffective Controls"]
+    E --> E3["Process Failure"]
+    E --> E4["Third-Party Incident"]
+    E --> E5["Sensitive Data Exposure"]
+
+    E1 --> F["Assess Inherent Risk"]
+    E2 --> F
+    E3 --> F
+    E4 --> F
+    E5 --> F
+
+    subgraph METRICS["Risk Metrics"]
+        G1["Impact Level"]
+        G2["Likelihood Level"]
+        G3["Risk Level"]
+        G4["Risk Category"]
+    end
+
+    G1 --> F
+    G2 --> F
+    F --> G3
+    F --> G4
+
+    F --> H["Identify and Evaluate Controls"]
+
+    subgraph CONTROLS["Control Evaluation"]
+        I1["Control Design"]
+        I2["Control Effectiveness"]
+        I3["Supporting Evidence"]
+    end
+
+    H --> I1
+    H --> I2
+    H --> I3
+
+    I1 --> J["Calculate Residual Risk"]
+    I2 --> J
+    I3 --> J
+    F --> J
+
+    J --> K{"Is Residual Risk Acceptable?"}
+
+    K -- "Yes" --> L["Accept and Monitor Risk"]
+    K -- "No" --> M["Define Risk Treatment Plan"]
+
+    M --> N1["Mitigate"]
+    M --> N2["Avoid"]
+    M --> N3["Transfer"]
+    M --> N4["Accept with Approval"]
+
+    N1 --> O["Implement or Improve Controls"]
+    N2 --> O
+    N3 --> O
+    N4 --> O
+
+    O --> H
+    L --> P["Protect Business Objectives and Deliver Value"]
+
+    B4 -. "Business alignment" .-> P
+    B6 -. "Strategic risk alignment" .-> P
+    B3 -. "Compliance alignment" .-> P
+
+    classDef context fill:#e8f1fb,stroke:#2563a6,color:#102a43
+    classDef scope fill:#e9f7ef,stroke:#27864a,color:#173b25
+    classDef risk fill:#fff4db,stroke:#c98600,color:#513500
+    classDef control fill:#f2eafd,stroke:#7546a8,color:#321653
+    classDef decision fill:#fdecec,stroke:#b93b3b,color:#531919
+    classDef outcome fill:#e5f6f5,stroke:#14817a,color:#083d3a
+
+    class A,B1,B2,B3,B4,B5,B6 context
+    class C,D1,D2,D3 scope
+    class E,E1,E2,E3,E4,E5,F,G1,G2,G3,G4 risk
+    class H,I1,I2,I3,O control
+    class J,K,M,N1,N2,N3,N4 decision
+    class L,P outcome
+```
+
+
+### **Risk Register**
+
+Once the organizational context has been established, the organization should identify, analyze, and evaluate the risk factors that could affect its business objectives, critical processes, or the confidentiality, integrity, and availability of information. These risk factors may be associated with IT systems, AI components, business processes, vendors, or other elements within the assessment scope. Inadequate or ineffective controls over any of these elements could compromise critical information, disrupt business operations, or contribute to the materialization of a risk.
+
+<img width="1332" height="497" alt="image" src="https://github.com/user-attachments/assets/e784ec70-272f-4866-a89d-605f06dbfdd9" />
+
+For risk factors associated with IT systems and AI components, GRC4CISO provides integrated CVSS 3.0 and 4.0 calculators based on the Common Vulnerability Scoring System. The platform also includes CVE management capabilities, allowing technical vulnerabilities and related risk factors to be documented, analyzed, and incorporated into the risk assessment process.
+
+<img width="2412" height="1516" alt="image" src="https://github.com/user-attachments/assets/0bea2d22-4b53-4935-a548-63f9d4c3accd" />
+
+Inherent risk is calculated automatically based on the impact and likelihood levels assigned to each risk factor. This represents the level of risk before considering the design, implementation, or effectiveness of the controls established to treat it.
+
+Residual risk is also calculated automatically based on the design and effectiveness assessments of the controls assigned to treat the identified risk factors. This enables the organization to evaluate the level of risk that remains after the relevant controls have been implemented and assessed.
+
+For AI risk assessments, GRC4CISO provides dedicated functionality to document AI system architectures and their components, including AI agents, AI hosts, large language models (LLMs), Model Context Protocol (MCP) servers, and integrations.
+
+The platform also includes an MCP security scanner that discovers the tools, resources, and prompts exposed by an MCP server. These capabilities are evaluated against the security rules configured in the platform to identify potential findings and assign risk scores. The AI system and its associated components and findings can then be mapped to the Risk Register, allowing traditional cybersecurity and AI-specific risks to be assessed through a unified risk management process.
+
+<img width="2782" height="1266" alt="image" src="https://github.com/user-attachments/assets/f396fc3e-99a8-4ffc-90fe-1a74863fc539" />
+
+### **Control Design**
+
+Once risks have been identified and evaluated, organizations can design controls to mitigate them. The Control Management module enables users to design, assess, implement, review, and approve controls through a structured workflow.
+
+Each control follows a defined lifecycle:
+Design → In Progress → Implemented → Approved → Obsolete
+
+This workflow provides traceability throughout the control lifecycle and supports periodic audits and evaluations to verify whether controls are properly designed, implemented, and effective in mitigating their associated risks.
+
+The module allows organizations to:
+- Document control objectives and activities.
+- Define and maintain the evidence required to demonstrate control operation.
+- Evaluate control design and operating effectiveness.
+- Assign relevant ISO/IEC 27001 control attributes.
+- Link controls to identified risks.
+- Map controls to applicable compliance requirements.
+- Demonstrate compliance through implemented controls and supporting evidence.
+- Maintain an auditable history of control reviews, approvals, and status changes.
+- By connecting risks, controls, compliance requirements, and evidence, GRC4CISO helps organizations maintain end-to-end traceability and demonstrate how their control environment supports both risk treatment and compliance objectives.
+
+<img width="1338" height="536" alt="image" src="https://github.com/user-attachments/assets/58812159-d329-4708-8cbb-4540104032ec" />
+
+### **Risk Register & Control Design Lifecycle**
+
+
+```mermaid
+
+flowchart LR
+    %% Styling
+    classDef scope fill:#34495e,color:#ffffff,stroke:#2c3e50,stroke-width:2px
+    classDef technology fill:#27ae60,color:#ffffff,stroke:#1e8449,stroke-width:2px
+    classDef vulnerability fill:#f39c12,color:#ffffff,stroke:#d68910,stroke-width:2px
+    classDef attribute fill:#8e44ad,color:#ffffff,stroke:#6c3483,stroke-width:2px
+    classDef strategic fill:#d35400,color:#ffffff,stroke:#a04000,stroke-width:2px
+    classDef lifecycle fill:#ecf0f1,color:#2c3e50,stroke:#7f8c8d,stroke-width:2px
+    classDef evaluation fill:#16a085,color:#ffffff,stroke:#117864,stroke-width:2px
+    classDef compliance fill:#7d3c98,color:#ffffff,stroke:#633974,stroke-width:2px
+    classDef residual fill:#c0392b,color:#ffffff,stroke:#922b21,stroke-width:3px
+
+    %% Highlighted primary modules
+    classDef riskModule fill:#e74c3c,color:#ffffff,stroke:#641e16,stroke-width:8px,font-size:22px,font-weight:bold
+    classDef controlModule fill:#2980b9,color:#ffffff,stroke:#0b3c5d,stroke-width:8px,font-size:22px,font-weight:bold
+
+    %% Risk Assessment Scope
+    subgraph RiskScope [Risk Assessment Scope]
+        direction TB
+        ITSYS[IT System]:::technology
+        AISYS[AI System]:::technology
+        PROCESS::scope
+        LOCATION[Physical Location]:::scope
+        VENDOR::scope
+    end
+
+    %% Technology Risk Enrichment
+    subgraph TechAssessment [Technology Risk Enrichment]
+        direction TB
+        COMPONENTS[Evaluated Technology Components]:::technology
+        CVE[Associated CVE Records]:::vulnerability
+        CVSS[CVSS 3.0 and 4.0 Calculators]:::vulnerability
+
+        COMPONENTS -->|May have| CVE
+        CVE -->|Scored with| CVSS
+    end
+
+    %% Risk Register
+    RR([Risk Register]):::riskModule
+
+    ITSYS -->|Identified, assessed and evaluated against| RR
+    AISYS -->|Identified, assessed and evaluated against| RR
+    PROCESS -->|Identified, assessed and evaluated against| RR
+    LOCATION -->|Identified, assessed and evaluated against| RR
+    VENDOR -->|Identified, assessed and evaluated against| RR
+
+    ITSYS -->|Contains| COMPONENTS
+    AISYS -->|Contains| COMPONENTS
+    CVE -->|Provides vulnerability context| RR
+    CVSS -->|Improves risk evaluation| RR
+
+    %% Risk Register Attributes
+    subgraph RiskEvaluation [Risk Evaluation and Attributes]
+        direction TB
+        METRICS[Risk Metrics]:::attribute
+        THREAT[Threat Model]:::attribute
+        OWNER[Risk Owner]:::attribute
+        QUANT[Risk Quantification]:::attribute
+    end
+
+    METRICS -->|Defines evaluation criteria| RR
+    THREAT -->|Provides threat context| RR
+    OWNER -->|Is accountable for| RR
+    QUANT -->|Estimates risk exposure| RR
+
+    %% Strategic Risk
+    STRATEGIC[Strategic Risk]:::strategic
+    RR -->|May affect if materialized| STRATEGIC
+
+    %% Risk Register Lifecycle
+    subgraph RiskLifecycle [Risk Register Lifecycle]
+        direction LR
+        RR_DRAFT::lifecycle
+        RR_REVIEW[In Review]:::lifecycle
+        RR_APPROVED::lifecycle
+        RR_OBSOLETE::lifecycle
+
+        RR_DRAFT --> RR_REVIEW
+        RR_REVIEW --> RR_APPROVED
+        RR_APPROVED --> RR_OBSOLETE
+    end
+
+    RR -->|Follows lifecycle| RR_DRAFT
+
+    %% Control Design
+    CD([Control Design]):::controlModule
+    RR -->|Is treated by| CD
+
+    %% Control Design Documentation
+    subgraph ControlDocumentation [Control Design Documentation]
+        direction TB
+        CD_TITLE::attribute
+        CD_CONTROL::attribute
+        CD_OWNER[Responsible Person]:::attribute
+        CD_PURPOSE::attribute
+        CD_ACTIVITIES[Control Activities]:::attribute
+        CD_EVIDENCE[Control Evidence]:::attribute
+    end
+
+    CD_TITLE -->|Describes| CD
+    CD_CONTROL -->|Defines| CD
+    CD_OWNER -->|Is accountable for| CD
+    CD_PURPOSE -->|Explains objective| CD
+    CD_ACTIVITIES -->|Documents execution| CD
+    CD_EVIDENCE -->|Supports evaluation| CD
+
+    %% Control and Compliance Coverage
+    subgraph ControlCoverage [Control and Compliance Coverage]
+        direction TB
+        ISO_CONTROLS[ISO Controls]:::compliance
+        COMPLIANCE_CONTROLS[Compliance Controls]:::compliance
+        REQUIREMENTS[NIS2, PCI DSS, GDPR, CRA and Other Requirements]:::compliance
+    end
+
+    ISO_CONTROLS -->|Covered by| CD
+    COMPLIANCE_CONTROLS -->|Covered by| CD
+    REQUIREMENTS -->|Mapped through compliance controls| COMPLIANCE_CONTROLS
+
+    %% Control Scope
+    subgraph ControlScope [Control Scope]
+        direction TB
+        CS_SYSTEMS::scope
+        CS_PROCESSES::scope
+        CS_LOCATIONS[Physical Locations]:::scope
+        CS_VENDORS::scope
+    end
+
+    CD -->|Applies to| CS_SYSTEMS
+    CD -->|Applies to| CS_PROCESSES
+    CD -->|Applies to| CS_LOCATIONS
+    CD -->|Applies to| CS_VENDORS
+
+    %% Control Design Lifecycle
+    subgraph ControlLifecycle [Control Design Lifecycle]
+        direction LR
+        CD_DESIGN::lifecycle
+        CD_PROGRESS[In Progress]:::lifecycle
+        CD_IMPLEMENTED::lifecycle
+        CD_APPROVED::lifecycle
+        CD_OBSOLETE::lifecycle
+
+        CD_DESIGN --> CD_PROGRESS
+        CD_PROGRESS --> CD_IMPLEMENTED
+        CD_IMPLEMENTED --> CD_APPROVED
+        CD_APPROVED --> CD_OBSOLETE
+    end
+
+    CD -->|Follows lifecycle| CD_DESIGN
+
+    %% Control Evaluation
+    subgraph ControlEvaluation [Control Evaluation]
+        direction TB
+        DESIGN_EVAL[Design Evaluation]:::evaluation
+        EFFECTIVENESS_EVAL[Effectiveness Evaluation]:::evaluation
+
+        DESIGN_EVAL -->|Design must be adequate| EFFECTIVENESS_EVAL
+    end
+
+    CD_ACTIVITIES -->|Evaluated through| DESIGN_EVAL
+    CD_EVIDENCE -->|Supports| EFFECTIVENESS_EVAL
+    CD -->|Evaluated for design| DESIGN_EVAL
+    CD -->|Evaluated for effectiveness| EFFECTIVENESS_EVAL
+
+    %% Residual Risk Calculation
+    RESIDUAL[Residual Risk]:::residual
+
+    CD_APPROVED -->|Enables residual risk calculation| RESIDUAL
+    DESIGN_EVAL -->|Provides evaluation result| RESIDUAL
+    EFFECTIVENESS_EVAL -->|Provides evaluation result| RESIDUAL
+    METRICS -->|Provides calculation criteria| RESIDUAL
+    RR -->|Provides inherent risk baseline| RESIDUAL
+    RESIDUAL -->|Updates residual exposure| RR
+```
 
 ## **Information Security Management System (ISMS)**
 
-New installations load 46 GRC4CISO baseline controls with security attributes, categories, and Spanish translations. Existing installations are not reseeded during upgrades. ISO control IDs are assigned automatically; existing IDs are preserved.
+The Statement of Applicability establishes traceability between applicable ISO/IEC 27001 requirements, selected controls, identified risks, and supporting evidence. This helps demonstrate compliance and confirms that the selected controls are appropriate for treating the identified risks.
+The implementation status of each requirement is determined based on the status of its associated controls. Supporting documentation, such as policies, procedures, records, and other evidence, can be linked to demonstrate control implementation.
 
-<img width="959" alt="image" src="https://github.com/grcbit/grc4ciso/assets/60721087/c78bc2e8-0ccb-4091-8deb-136f15a441c8">
+<img width="1338" height="536" alt="image" src="https://github.com/user-attachments/assets/f3f74b65-380a-4fb0-8a2f-6e38f2fd5fb6" />
+<img width="1338" height="539" alt="image" src="https://github.com/user-attachments/assets/abf29a76-578b-48fd-8370-05e120fd697f" />
 
-<img width="959" alt="image" src="https://github.com/grcbit/grc4ciso/assets/60721087/297c9e79-0f83-45b7-ab6c-6ef943e45110">
-
-<img width="959" alt="image" src="https://github.com/grcbit/grc4ciso/assets/60721087/911eb6a7-1bf0-426c-a632-f056c7596e21">
-
-Statement of applicability are related to controls, so you can show evidence of compliance with each requirement of the ISO27001 standard. This also ensures that the selected controls are aligned with the identified risks.
-Each statement requires a reason for inclusion or exclusion. Before upgrading
-the ISO 27001 module, complete any existing statements with a missing reason.
-The status is calculated based on the controls that are related to each requirement, so you can link it with policies, procedures or evidences that demonstrate its implementation.
-
-<img width="959" alt="image" src="https://github.com/user-attachments/assets/8aa2bacd-019f-4a7e-9d2c-da70e9040251">
-
-
-Also, you can get reports and charts about the Information Security Management System status.
-
-<img width="959" alt="image" src="https://github.com/user-attachments/assets/deed9426-47e6-4dd2-aeda-5d2f576f4063">
-
-<img width="959" alt="image" src="https://github.com/user-attachments/assets/cff0da5b-1be5-4fc1-a098-9d17c60bc888">
 
 ## **Compliance**
 
-Stay compliant with cybersecurity frameworks. The platform also can be used to show compliance with legal, external or other compliance requirements like PCI, NIST, CIS Controls and OWASP.
+Maintain traceability across cybersecurity frameworks and compliance obligations. The platform helps organizations demonstrate compliance with applicable legal, regulatory, contractual, and external requirements, as well as recognized frameworks and standards such as PCI DSS, the NIST Cybersecurity Framework, CIS Controls, and OWASP guidance.
+The module enables you to map controls to individual compliance requirements and link the policies, procedures, records, and supporting evidence needed to demonstrate implementation.
 
-Mark a compliance version as **Is Applicable** to show its requirements in the Control Design compliance tab and make them available for selection. Versions are not applicable by default, including existing versions after upgrading. Existing mappings to non-applicable versions are preserved and become visible again when the version is marked applicable.
+<img width="1340" height="424" alt="image" src="https://github.com/user-attachments/assets/0b5e6209-7674-4286-add0-947363d7e148" />
 
-<img width="959" alt="image" src="https://github.com/user-attachments/assets/83e2d39b-59d1-423a-9a98-7d4e144dd2a4">
-
-In this module you can register the controls associated to each compliance requirement, so you can link it with policies, procedures or evidence that demonstrate its implementation. You can also get reports and charts about compliance status. 
-
-<img width="959" alt="image" src="https://github.com/user-attachments/assets/64a113e4-976a-4b0f-8dd9-a1816d97d8de">
-
-<img width="959" alt="image" src="https://github.com/grcbit/grc4ciso/assets/60721087/47dc3712-03dc-4d15-aee8-0aa61769d6c8">
-
-## **RBAC**
-
-In this module basically you manage users, roles and privileges. 
-If necessary, you can activate two factor authentication to users.
-
-### **grc4ciso Roles**
-
-R - Read, W - Write, C - Create, u - Unlink
-
-|         | Asset Management | ISMS | Risk Management| Control | Compliance | Settings|
-| --------|-------------|-------|------------|------------|------------|------------|
-| GRC Admin | RWCU | RWCU | RWCU | RWCU | RWCU | RWCU |
-| GRC Consultant |RWCU|RWCU|RWCU|RWCU|RWCU|RWCU|
-| Asset Management|RWCU|R|R|R|R|R|
-| ISMS |R|RWCU|R|R|R|R|
-| Risk Management|R|R|RWCU|R|R|R|
-| Control|R|R|R|RWCU|R|R|
-| Compliance |R|R|R|R|RWCU|R|
-| Guest|R|R|R|R|R|R|
-
-## **Other Functionalities**
-
-Since this project is built on the Odoo platform, you can leverage its native functionalities to streamline your processes.
-
-Tracking Changes: Every modification to a record is automatically logged, providing full visibility and a reliable audit trail of all changes.
-
-<img width="1032" height="497" alt="image" src="https://github.com/user-attachments/assets/907d448d-6921-4497-9928-0f618fde1684" />
-
-Notifications and Collaboration: You can send notifications to other users to share updates, requirements, or any information that fosters collaboration.
-
-<img width="959" alt="image" src="https://github.com/user-attachments/assets/603bf3d7-798c-43e9-a8b4-98f7481f9450">
-
-Activity Scheduling: Schedule activities such as risk assessments, set due dates, and assign owners to ensure accountability and timely execution.
-
-<img width="1672" height="590" alt="image" src="https://github.com/user-attachments/assets/e0110234-164b-48d9-9943-20fe98ce7d56" />
+<img width="1336" height="573" alt="image" src="https://github.com/user-attachments/assets/ea555274-931a-4fee-8b28-6fcc956ab819" />
 
 
+## **Roles and Privileges**
+
+GRC4CISO uses Role-Based Access Control (RBAC) to manage what each user can see and do. Administrators assign roles according to the user’s responsibilities. A user may have roles in multiple modules, and their privileges are combined.
+
+Most modules use three role levels:
+
+- **Viewer:** Can view records.
+- **Contributor:** Includes Viewer privileges and can create or update operational records.
+- **Manager:** Includes Contributor privileges and can manage catalogs and configuration records.
+
+### Role Matrix
+
+| Module | Viewer | Contributor | Manager |
+|---|---|---|---|
+| **Asset Management** | View assets and catalogs | Create and update assets and relationships | Manage asset catalogs and classifications |
+| **Risk Management** | View risks and related information | Create and update risks, vulnerabilities, and organizational context | Manage risk catalogs and evaluation levels |
+| **Control** | View controls and evidence | Create, update, and submit controls for review | Manage evaluation criteria and mark controls obsolete |
+| **ISMS** | View ISO controls, applicability statements, RACI, and KPIs | Maintain applicability statements, RACI, and KPIs | Manage ISO controls and ISMS catalogs |
+| **Compliance** | View frameworks and requirements | Update compliance versions and asset links | Manage frameworks, objectives, and requirements |
+| **AI** | View AI inventory and MCP information | Create and update operational AI and MCP records | Manage AI catalogs, use cases, and LLM models |
+
+### Additional Roles
+
+| Role | Privileges |
+|---|---|
+| **Control Approver** | Approves or rejects submitted controls. A user cannot approve a control they created or submitted. |
+| **Executive Dashboard Viewer** | Views dashboards and related Risk, Control, ISMS, and Compliance information. |
+| **GRC Auditor** | Provides broad read-only access to GRC information, excluding the AI module. |
+| **AI Security Administrator** | Manages MCP security rules and has read-only access to other AI records. |
+| **Odoo System Administrator** | Manages users and role assignments. |
+
+> Permissions are cumulative. Assigning multiple roles to a user combines the privileges granted by each role.
 
 ## Docker deployment
 
@@ -480,33 +688,6 @@ a reverse proxy in multiprocess mode, route WebSocket traffic to that service.
 Avoid setting `ODOO_BIND_ADDRESS=0.0.0.0` without a firewall and HTTPS
 protection.
 
-### Upgrade
-
-Before upgrading, back up **both** the Odoo database and its matching filestore,
-and verify the backup can be restored. For a small deployment, Odoo's database
-manager can create a ZIP backup including the filestore and restore it from
-the same interface. Protect the backup and master password. Review the module
-migration notes, including the AI notes below. In the repository directory:
-
-```sh
-git pull --ff-only origin 19.0
-docker compose build
-docker compose stop odoo
-docker compose run --rm --no-deps odoo -d YOUR_DATABASE -u grcbit_base,grcbit_risk_management,grcbit_iso27001,grcbit_compliance,grcbit_dashboard,grcbit_ai --stop-after-init
-docker compose up -d
-```
-
-Replace `YOUR_DATABASE` with the actual database name and remove any modules
-that are not installed from the `-u` list. Run the upgrade for each database.
-If an upgrade fails, inspect the output and do not restart normal operations
-until the failure is resolved. Changing `POSTGRES_PASSWORD` in `.env` alone
-does not change the password in an existing PostgreSQL volume; update the
-database role password and the configuration together.
-
-`docker compose down` stops and removes the containers but retains the named
-volumes. **Do not use `docker compose down -v`** unless you intend to delete
-both the database and filestore.
-
 ### Production security
 
 This is a starting configuration, not a fully hardened production deployment.
@@ -517,22 +698,6 @@ digests and Python dependency versions and review them when updating. The
 included PostgreSQL bootstrap user is a superuser; review database privileges
 and separation for your environment.
 
-### Upgrading GRCBIT AI
-
-Version `19.0.1.1.0` enforces uniqueness for AI hosts (name, environment and
-company), host–MCP server connections, and MCP security rule codes. Before the
-upgrade, back up the database and resolve any duplicate records and their
-references. If duplicates exist, the upgrade stops and reports their record IDs;
-it does not delete or merge records. Archived records also count toward the
-uniqueness constraints, so archiving a duplicate alone is not sufficient.
-
-## **Import data**
-
-To import data to your database, you can use "Favorites" --> "Import records" option.  
-<img width="959" alt="image" src="https://github.com/user-attachments/assets/6d6f9497-0186-441b-93dc-5f493a4ba6b7">
-
-Data repository: https://github.com/grcbit/grc4ciso-data-1 
-
 ## **Demo**
 
 - https://democommunity.grc4ciso.com/
@@ -541,3 +706,4 @@ Data repository: https://github.com/grcbit/grc4ciso-data-1
 ## **Contact**
 
 - email: rodolfo.lopez@outlook.com
+- web: https://rodolfolopez.me
