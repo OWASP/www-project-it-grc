@@ -1052,7 +1052,7 @@ msgstr "Requerimientos Seguridad"
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.company_product_service_tree_view
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.company_product_service_form_view
 msgid "Products and Services"
-msgstr "Productos, Servicios"
+msgstr "Productos/Servicios"
 
 #. module: grcbit_risk_management
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.organizational_profile_form

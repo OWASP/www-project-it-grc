@@ -4455,7 +4455,7 @@ msgstr "Agentes y aplicaciones de IA"
 #: model:ir.actions.act_window,name:grcbit_ai.ai_data_source_action
 #: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_integration_view_form
 msgid "AI Data Sources"
-msgstr "Fuentes de datos de IA"
+msgstr "Fuentes Datos IA"
 
 #. module: grcbit_ai
 #: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_integration_view_form

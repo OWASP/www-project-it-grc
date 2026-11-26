@@ -71,13 +71,13 @@ class TestSpanishTranslation(TransactionCase):
             self.assertEqual(self.env.ref("grcbit_ai.ai_integration_menu_group").with_context(lang=language).name,
                              "Integraciones")
             self.assertEqual(self.env.ref("grcbit_ai.ai_data_source_menu").with_context(lang=language).name,
-                             "Fuentes de datos de IA")
+                             "Fuentes Datos IA")
             fields = self.env["ai.integration"].with_context(lang=language).fields_get(["application_id"])
             self.assertEqual(fields["application_id"]["string"], "Aplicación de IA")
             model = self.env["ai.integration"].with_context(lang=language)
             arch = etree.fromstring(model.get_view(self.env.ref("grcbit_ai.ai_integration_view_form").id, "form")["arch"])
             self.assertEqual(arch.xpath("//page[@name='it_systems']/@string"), ["Sistemas de TI"])
-            self.assertEqual(arch.xpath("//page[@name='data_sources']/@string"), ["Fuentes de datos de IA"])
+            self.assertEqual(arch.xpath("//page[@name='data_sources']/@string"), ["Fuentes Datos IA"])
 
     def test_scanner_error_uses_spanish(self):
         server = self.env["mcp.server"].create({"name": "Translation test", "transport": "stdio"})
