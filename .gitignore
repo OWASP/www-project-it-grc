@@ -1,2 +1,4 @@
 ./core
 *.pyc
+.env
+config/odoo.conf

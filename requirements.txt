@@ -1,0 +1,4 @@
+packaging
+cvss>=3.0
+json2table
+requests

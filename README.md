@@ -407,41 +407,111 @@ Activity Scheduling: Schedule activities such as risk assessments, set due dates
 
 
 
-## **Docker Installation**
+## Docker deployment
 
-1. Install docker.
-2. Create docker instances, grc4ciso works with Odoo 19 Community.
-   
-`docker run -d --net [YOUR_NETWORK] --restart=always -p 5432:5432 --shm-size=256m -e POSTGRES_USER=odoo -e POSTGRES_PASSWORD=[POSTGRES_PASSWORD] -e POSTGRES_DB=postgres --name [INSTANCE_NAME] postgres:latest`
+This Compose setup builds an Odoo 19 Community image containing the six GRCBIT
+modules and their Python dependencies, and runs it with PostgreSQL 16. PostgreSQL
+is not published on the host. The database and Odoo filestore are stored in
+separate Docker volumes.
 
-`docker run -d --net [YOUR_NETWORK] --restart=always -p 8069:8069 -p 8072:8072 --name [INSTANCE_NAME] --link [DB_INSTANCE_NAME]:db -e PASSWORD=[PSTGRES_PASSWORD] -t odoo:19.0`
+### Prerequisites
 
-3. Update and Install packages into the odoo docker instance
+- Docker Engine and the Docker Compose v2 plugin (`docker compose version`).
+- Git and a free local TCP port 8069.
+- Permission to run Docker commands. Docker access is privileged; protect the
+  host and Docker daemon.
 
-`docker exec -it -u 0 odoo_grc_test apt update`
+### First installation
 
-`docker exec -it -u 0 odoo_grc_test apt install git`
+1. Clone the `19.0` branch and prepare the local configuration:
 
-`docker exec -it odoo_grc_test pip3 install cvss==2.6 xw_utils==1.1.12 json5==0.9.14 openai markdown markdown2 json2table`
+   ```sh
+   git clone --branch 19.0 https://github.com/hackdoo/grc4ciso-community.git
+   cd grc4ciso-community
+   cp .env.example .env
+   cp config/odoo.conf.example config/odoo.conf
+   chmod 600 .env config/odoo.conf
+   ```
 
-4. Configure Odoo https://[YOU_HOST]:8069
+2. Edit `.env` and replace `POSTGRES_PASSWORD` with a strong random password.
+   Edit `config/odoo.conf` and replace `admin_passwd` with a **different**
+   strong random master password. These files are ignored by Git; do not
+   commit or share them. Compose passes the database password through container
+   environment variables, which Docker administrators can inspect.
 
-5. Into your Odoo instance, clone the project in /mnt/extra-addons
-   
-`git clone https://github.com/OWASP/www-project-it-grc`
-   
-6. In /etc/odoo/odoo.conf add the addons-path www-project-it-grc
-<img width="959" alt="image" src="https://github.com/user-attachments/assets/68c4e767-721e-4b0c-952a-05eabb88c4c5">
+   Odoo runs as UID 100 in the official image and must be able to read its
+   configuration. On a standard Linux Docker host, give that UID ownership of
+   the configuration file while keeping it private:
 
-7. Restart your docker odoo instance `docker restart [INSTANCE_NAME]`
+   ```sh
+   sudo chown 100:101 config/odoo.conf
+   ```
 
-8. With "developer mode" execute "Apps" --> "Update Apps List".
-<img width="759" alt="image" src="https://github.com/user-attachments/assets/98078aea-6f75-4582-8e9a-7112fa503413">
+   With rootless Docker, user namespaces, or Docker Desktop, adjust host file
+   permissions for the mapped container user instead. Keep `.env` readable by
+   the account running Compose. After changing ownership, later edits to
+   `config/odoo.conf` may require `sudo`.
 
-9. Install the grcbit_ modules in the following order: grcbit_base, grcbit_risk_management, grcbit_iso27001, grcbit_compliance. CVSS, threat scenarios, and vulnerability management are included in grcbit_risk_management.
-<img width="959" alt="image" src="https://github.com/user-attachments/assets/2f37c99b-3cec-439f-b02a-4c9e0e0d2c00">
+3. Build and start the services:
 
-10. It is recommended to configure a reverse proxy with SSL certificates and implement a firewall for secure installation.
+   ```sh
+   docker compose up -d --build
+   docker compose ps
+   docker compose logs -f odoo
+   ```
+
+4. Open **http://localhost:8069**. Create a database using the Odoo master
+   password from `config/odoo.conf`, and choose a separate administrator login
+   and password. From a remote host, use an SSH tunnel or a properly configured
+   HTTPS reverse proxy; the default bind address accepts local connections only.
+
+5. In Odoo, enable developer mode, open **Apps**, and select **Update Apps
+   List**. Remove the default Apps filter when searching for technical module
+   names. Install `grcbit_base`, `grcbit_risk_management`, `grcbit_iso27001`,
+   and `grcbit_compliance`. Install `grcbit_dashboard` and `grcbit_ai` if needed.
+   Odoo also installs declared module dependencies automatically. Assign GRC
+   roles to users as described in **Roles and access** above.
+
+To change the local listening port, edit `ODOO_PORT` in `.env` and run
+`docker compose up -d`. Avoid setting `ODOO_BIND_ADDRESS=0.0.0.0` without a
+firewall and HTTPS protection.
+
+### Upgrade
+
+Before upgrading, back up **both** the Odoo database and its matching filestore,
+and verify the backup can be restored. For a small deployment, Odoo's database
+manager can create a ZIP backup including the filestore and restore it from
+the same interface. Protect the backup and master password. Review the module
+migration notes, including the AI notes below. In the repository directory:
+
+```sh
+git pull --ff-only origin 19.0
+docker compose build
+docker compose stop odoo
+docker compose run --rm --no-deps odoo -d YOUR_DATABASE -u grcbit_base,grcbit_risk_management,grcbit_iso27001,grcbit_compliance,grcbit_dashboard,grcbit_ai --stop-after-init
+docker compose up -d
+```
+
+Replace `YOUR_DATABASE` with the actual database name and remove any modules
+that are not installed from the `-u` list. Run the upgrade for each database.
+If an upgrade fails, inspect the output and do not restart normal operations
+until the failure is resolved. Changing `POSTGRES_PASSWORD` in `.env` alone
+does not change the password in an existing PostgreSQL volume; update the
+database role password and the configuration together.
+
+`docker compose down` stops and removes the containers but retains the named
+volumes. **Do not use `docker compose down -v`** unless you intend to delete
+both the database and filestore.
+
+### Production security
+
+This is a starting configuration, not a fully hardened production deployment.
+Use a reverse proxy with TLS, restrict network and database-manager access,
+configure Odoo appropriately for the trusted proxy, maintain regular tested
+backups, and patch the host and images. For reproducible deployments, pin image
+digests and Python dependency versions and review them when updating. The
+included PostgreSQL bootstrap user is a superuser; review database privileges
+and separation for your environment.
 
 ### Upgrading GRCBIT AI
 
