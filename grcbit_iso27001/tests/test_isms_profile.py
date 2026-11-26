@@ -68,7 +68,9 @@ class TestIsmsProfile(TransactionCase):
             self.assertEqual(node.xpath(path + "//field[@name='company_objective_ids']/@widget"), ['many2many_tags'])
 
     def test_raci_and_kpi_are_linked_to_profile_and_have_detail_views(self):
-        employee = self.env['hr.employee'].create({'name': 'ISMS responsible'})
+        employee = self.env.user
+        self.assertEqual(self.env['isms.kpi']._fields['responsible'].comodel_name, 'res.users')
+        self.assertEqual(self.env['data.inventory']._fields['owner'].comodel_name, 'res.users')
         profile = self.env['organizational.profile'].create({'name': 'ISMS profile'})
         raci = self.env['isms.raci'].create({
             'profile_id': profile.id, 'responsible': 'ISMS responsible',

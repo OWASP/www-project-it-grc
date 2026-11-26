@@ -25,7 +25,7 @@ class TestIsmsDashboard(TransactionCase):
             {'name': control.id, 'is_applicable': index != 2, 'active': index != 4, 'reason_selection': 'Test'}
             for index, control in enumerate(self.controls)
         ])
-        owner = self.env['hr.employee'].create({'name': 'ISMS dashboard owner'})
+        owner = self.env.user
         self.design = self.env['control.design'].create({
             'name': 'ISMS dashboard design', 'description': 'Test',
             'responsible_id': owner.id,

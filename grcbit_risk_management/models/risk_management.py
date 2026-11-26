@@ -174,7 +174,7 @@ class RiskFactor(models.Model):
     threat_model = fields.Html(string='Threat Model')
     impact_level_id = fields.Many2one('impact.level', string=_('Impact Level'), required=True, tracking=True, help="Classification system that categorizes the potential impact of a security breach on the confidentiality, integrity, or availability of information.")
     probability_level_id = fields.Many2one('probability.level', string=_('Probability Level'), required=True, tracking=True, help="Likelihood that a threat will be able to exploit a vulnerability in a given period of time.")
-    responsible = fields.Many2one('hr.employee', string=_('Risk Owner'), required=True, tracking=True)
+    responsible = fields.Many2one('res.users', string=_('Risk Owner'), tracking=True)
     quantification = fields.Float(string=_('Quantification'), tracking=True, required=True, help="Process that measures and evaluates the potential impact of a risk on a business, often in terms of dollars.")
     inherent_risk = fields.Char(string=_('Inherent Risk'), compute='_compute_inherent_risk', store=True, tracking=True)
     residual_risk  = fields.Char(string=_('Residual Risk'), tracking=True)
@@ -189,11 +189,11 @@ class RiskFactor(models.Model):
         ('approved', 'Approved'), ('obsolete', 'Obsolete'),
     ], default='draft', required=True, tracking=True, index=True, copy=False)
     review_by_ids = fields.Many2many(
-        'hr.employee', 'risk_factor_review_employee_rel', 'risk_id', 'employee_id',
+        'res.users', 'risk_factor_review_employee_rel', 'risk_id', 'employee_id',
         string='Review By', readonly=True, tracking=True, copy=False,
     )
     obsoleted_by_ids = fields.Many2many(
-        'hr.employee', 'risk_factor_obsoleted_employee_rel', 'risk_id', 'employee_id',
+        'res.users', 'risk_factor_obsoleted_employee_rel', 'risk_id', 'employee_id',
         string='Obsoleted By', readonly=True, tracking=True, copy=False,
     )
     residual_risk_count = fields.Integer(string=_("Residual count"))

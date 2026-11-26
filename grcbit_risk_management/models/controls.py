@@ -103,7 +103,7 @@ class ControlEvidence(models.Model):
     comment = fields.Text(string='Comment/Description')
     control_design_id = fields.Many2one('control.design')
     control_state = fields.Selection(related='control_design_id.state')
-    #responsible_id = fields.Many2one('hr.employee', string='Responsible', required=True, tracking=True)
+    #responsible_id = fields.Many2one('res.users', string='Responsible', required=True, tracking=True)
     active = fields.Boolean(default=True)
 
     def action_view_details(self):
@@ -149,7 +149,7 @@ class ActivityControl(models.Model):
     description = fields.Text(string="Description")
     control_design_id = fields.Many2one('control.design', string="Control")
     control_draft_editable = fields.Boolean(related='control_design_id.draft_control')
-    responsible_id = fields.Many2one('hr.employee', string='Responsible', required=True)
+    responsible_id = fields.Many2one('res.users', string='Responsible')
 
     def action_view_details(self):
         self.ensure_one()
@@ -208,7 +208,7 @@ class ControlDesing(models.Model):
     description = fields.Text(string='Purpose', required=True, help="What the control is. Why the control should be implemented. How the control should be implemented.")
     control = fields.Text(string="Control", help="What the control is")
     evidence_guide = fields.Text(string='Evidence Guide')
-    responsible_id = fields.Many2one('hr.employee', string='Responsible', required=True, tracking=True)
+    responsible_id = fields.Many2one('res.users', string='Responsible', tracking=True)
     submitted_by_user_id = fields.Many2one(
         'res.users', string='Submitted By', readonly=True, copy=False, tracking=True,
     )
@@ -225,11 +225,11 @@ class ControlDesing(models.Model):
     approve_date  = fields.Date(string='Approve Date', readonly=True)
     rejected_date = fields.Date(string='Rejected Date', readonly=True)
     review_by_ids = fields.Many2many(
-        'hr.employee', 'control_design_review_employee_rel', 'control_id', 'employee_id',
+        'res.users', 'control_design_review_employee_rel', 'control_id', 'employee_id',
         string='Review By', readonly=True, tracking=True, copy=False,
     )
     obsoleted_by_ids = fields.Many2many(
-        'hr.employee', 'control_design_obsoleted_employee_rel', 'control_id', 'employee_id',
+        'res.users', 'control_design_obsoleted_employee_rel', 'control_id', 'employee_id',
         string='Obsoleted By', readonly=True, tracking=True, copy=False,
     )
     can_write = fields.Boolean(string="Puede editar Approval", compute="edit_now")

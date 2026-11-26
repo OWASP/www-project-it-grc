@@ -32,7 +32,7 @@ class TestThirdPartyRisk(TransactionCase):
             'name': 'Risk', 'consequence': 'Consequence',
             'impact_level_id': self.env['impact.level'].search([], limit=1).id,
             'probability_level_id': self.env['probability.level'].search([], limit=1).id,
-            'responsible': self.env['hr.employee'].create({'name': 'Risk owner'}).id,
+            'responsible': self.env.user.id,
             'quantification': 1,
         }
         for model, relation, records in pairs:
@@ -73,7 +73,7 @@ class TestThirdPartyRisk(TransactionCase):
             'name': 'Subject risk', 'consequence': 'Consequence',
             'impact_level_id': self.env.ref('grcbit_risk_management.impact_level_1').id,
             'probability_level_id': self.env.ref('grcbit_risk_management.probability_level_1').id,
-            'responsible': self.env['hr.employee'].create({'name': 'Owner'}).id,
+            'responsible': self.env.user.id,
             'quantification': 1, 'it_inventory_id': inventory.id,
         })
         self.assertEqual(risk.risk_assessment_type, 'it_system')
@@ -106,19 +106,15 @@ class TestThirdPartyRisk(TransactionCase):
             'name': 'Approval risk', 'consequence': 'Consequence',
             'impact_level_id': self.env.ref('grcbit_risk_management.impact_level_1').id,
             'probability_level_id': self.env.ref('grcbit_risk_management.probability_level_1').id,
-            'responsible': self.env['hr.employee'].create({'name': 'Owner'}).id,
+            'responsible': self.env.user.id,
             'quantification': 1,
         })
         self.assertEqual(risk.state, 'draft')
-        with self.assertRaises(UserError):
-            risk.action_submit_review()
-        self.assertEqual(risk.state, 'draft')
-        employee = self.env['hr.employee'].create({'name': 'Approver', 'user_id': user.id})
         risk.action_submit_review()
         with self.assertRaises(ValidationError), self.cr.savepoint():
             risk.write({'next_review_date': '2000-01-01'})
         risk.action_approve()
-        self.assertEqual(risk.approved_by_id, employee)
+        self.assertEqual(risk.approved_by_id, user)
         self.assertTrue(risk.approved_date)
         risk.action_obsolete()
         self.assertFalse(risk.active)
@@ -128,13 +124,11 @@ class TestThirdPartyRisk(TransactionCase):
         self.assertFalse(risk.approved_by_id or risk.approved_date)
 
     def test_approved_form_is_readonly_until_reset(self):
-        if not self.env.user.employee_id:
-            self.env['hr.employee'].create({'name': 'Approver', 'user_id': self.env.uid})
         risk = self.env['risk.factor'].create({
             'name': 'Locked risk', 'consequence': 'Consequence',
             'impact_level_id': self.env.ref('grcbit_risk_management.impact_level_1').id,
             'probability_level_id': self.env.ref('grcbit_risk_management.probability_level_1').id,
-            'responsible': self.env['hr.employee'].create({'name': 'Owner'}).id,
+            'responsible': self.env.user.id,
             'quantification': 1,
         })
         risk.write({'state': 'approved'})
@@ -158,7 +152,7 @@ class TestThirdPartyRisk(TransactionCase):
             'name': 'Legacy risk', 'consequence': 'Consequence',
             'impact_level_id': self.env.ref('grcbit_risk_management.impact_level_1').id,
             'probability_level_id': self.env.ref('grcbit_risk_management.probability_level_1').id,
-            'responsible': self.env['hr.employee'].create({'name': 'Owner'}).id,
+            'responsible': self.env.user.id,
             'quantification': 1,
         }
         matching, ambiguous, single, mismatched = self.env['risk.factor'].create([values.copy() for _ in range(4)])
@@ -235,7 +229,7 @@ class TestThirdPartyRisk(TransactionCase):
             'consequence': 'Consequence',
             'impact_level_id': self.env['impact.level'].search([], limit=1).id,
             'probability_level_id': self.env['probability.level'].search([], limit=1).id,
-            'responsible': self.env['hr.employee'].create({'name': 'Risk owner'}).id,
+            'responsible': self.env.user.id,
             'quantification': 1,
         }
         factors = self.env['risk.factor'].with_context(**action['context'])

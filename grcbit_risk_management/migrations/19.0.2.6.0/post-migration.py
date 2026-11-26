@@ -58,19 +58,11 @@ def migrate(cr, version):
     ):
         if not _column_exists(cr, table, legacy_user):
             continue
-        if table == "organizational_profile":
-            company = "COALESCE(record.legacy_company_id, users.company_id)"
-            joins = ""
-        else:
-            company = "COALESCE(profile.legacy_company_id, users.company_id)"
-            joins = "LEFT JOIN organizational_profile profile ON profile.id = record.profile_id"
         cr.execute(f"""
             UPDATE {table} AS target
-               SET {field} = employee.id
+               SET {field} = users.id
               FROM {table} AS record
               JOIN res_users AS users ON users.id = record.{legacy_user}
-              {joins}
-              JOIN hr_employee AS employee ON employee.user_id = users.id AND employee.company_id = {company}
              WHERE target.id = record.id
         """)
         cr.execute(f"""
@@ -81,4 +73,4 @@ def migrate(cr, version):
         cr.execute(f"SELECT count(*) FROM {table} WHERE {legacy_user} IS NOT NULL AND {field} IS NULL")
         missing = cr.fetchone()[0]
         if missing:
-            _logger.warning("%s %s records have no matching employee; the previous user is retained", missing, table)
+            _logger.warning("%s %s records have no matching user; the previous login is retained", missing, table)

@@ -64,7 +64,7 @@ class ItInventory(models.Model):
     description = fields.Text(string=_('Description'), required=True, tracking=True)
     environment = fields.Many2one('it.environment', string=_('Enviroment'), required=True,
                                   ondelete='restrict', tracking=True)
-    responsible = fields.Many2one('hr.employee', string='Responsible', tracking=True)
+    responsible = fields.Many2one('res.users', string='Responsible', tracking=True)
     users_qty = fields.Integer(string=_('User Quantity'), tracking=True)
     attachment = fields.Many2many('ir.attachment', string=_("Attachment"), tracking=True)
     active = fields.Boolean(default=True)
@@ -82,7 +82,7 @@ class DataInventory(models.Model):
     _description = 'Data Inventory'
 
     name = fields.Char(string=_('Data Asset'), required=True, tracking=True)
-    owner = fields.Many2one('hr.employee', string="Data Asset Owner", tracking=True)
+    owner = fields.Many2one('res.users', string="Data Asset Owner", tracking=True)
     description = fields.Text(string=_('Description'), required=True, tracking=True)
     data_classification_id = fields.Many2one('data.classification', help="Categorizing data based on its sensitivity, importance, and predefined criteria.", string=_('Data Classification'), required=True, tracking=True)
     data_classification_color = fields.Integer(related='data_classification_id.color')
@@ -161,7 +161,7 @@ class PhysicalLocation(models.Model):
 
     name = fields.Char(string='Physical Location', required=True, tracking=True)
     description = fields.Text(required=True, tracking=True)
-    point_of_contact = fields.Many2one('hr.employee', string='Point of Contact', tracking=True)
+    point_of_contact = fields.Many2one('res.users', string='Point of Contact', tracking=True)
     legacy_point_of_contact = fields.Char(string='Previous Contact', readonly=True)
     active = fields.Boolean(default=True)
     _name_uniq = models.Constraint(
@@ -180,7 +180,7 @@ class BusinessProcess(models.Model):
     _rec_name = 'process_name'
 
     process_name = fields.Char(string="Business Process", required=True, tracking=True)
-    process_owner = fields.Many2one('hr.employee', string="Process Owner", tracking=True)
+    process_owner = fields.Many2one('res.users', string="Process Owner", tracking=True)
     description = fields.Text(string="Description", tracking=True)
     active = fields.Boolean(default=True)
 
@@ -285,7 +285,7 @@ class ItInventoryItComponent(models.Model):
     url = fields.Char(string=_('URL'))
     is_cloud = fields.Boolean(string=_('Cloud Hosted?'), required=True, default=False)
     description = fields.Text(string='Description')
-    responsible = fields.Many2one('hr.employee', string="Responsible")
+    responsible = fields.Many2one('res.users', string="Responsible")
     color = fields.Integer(string="Color", default=lambda x: x.default_color())
 
     def default_color(self):

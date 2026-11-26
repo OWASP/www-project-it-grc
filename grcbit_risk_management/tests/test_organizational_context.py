@@ -91,7 +91,7 @@ class TestOrganizationalContext(TransactionCase):
             profile.write({'review_date': '2026-03-02', 'next_review_date': '2026-03-01'})
         profile.action_submit_review()
         self.assertEqual(profile.state, 'review')
-        employee = self.env['hr.employee'].create({'name': 'Approver', 'user_id': self.env.user.id})
+        employee = self.env.user
         profile.action_approve()
         self.assertEqual(profile.state, 'approved')
         self.assertEqual(profile.approved_by_id, employee)
@@ -168,19 +168,15 @@ class TestOrganizationalContext(TransactionCase):
                     'name': 'Invalid dates', 'review_date': '2026-03-02',
                     'next_review_date': '2026-03-01',
                 })
-    def test_approval_requires_employee(self):
+    def test_approval_does_not_require_employee(self):
         user = new_test_user(
             self.env, login='no_employee_approver',
             groups='base.group_user,grcbit_base.group_risk_contributor',
         )
         profile = self.env['organizational.profile'].with_user(user).create({'name': 'No employee'})
         profile.action_submit_review()
-        with self.assertRaises(UserError):
-            profile.action_approve()
-        self.assertEqual(profile.state, 'review')
-        employee = self.env['hr.employee'].create({'name': 'Reviewer', 'user_id': user.id})
         profile.action_approve()
-        self.assertEqual(profile.approved_by_id, employee)
+        self.assertEqual(profile.approved_by_id, user)
 
     def test_profile_dates_and_risk_views(self):
         arch = etree.fromstring(self.env.ref('grcbit_risk_management.organizational_profile_form').arch_db)
@@ -250,8 +246,8 @@ class TestOrganizationalContext(TransactionCase):
         })
         self.assertEqual(issue.category, category)
         for model in ('company.objective', 'company.risk'):
-            self.assertEqual(self.env[model]._fields['owner_id'].comodel_name, 'hr.employee')
-        self.assertEqual(self.env['organizational.profile']._fields['approved_by_id'].comodel_name, 'hr.employee')
+            self.assertEqual(self.env[model]._fields['owner_id'].comodel_name, 'res.users')
+        self.assertEqual(self.env['organizational.profile']._fields['approved_by_id'].comodel_name, 'res.users')
         for model in ('organizational.profile', 'organizational.issue', 'organizational.stakeholder',
                       'organizational.requirement', 'company.product.service'):
             self.assertNotIn('owner_id', self.env[model]._fields)

@@ -45,7 +45,7 @@ class SecurityDomainColor(models.Model):
 class DataInventoryInh(models.Model):
     _inherit = 'data.inventory'
 
-    owner = fields.Many2one('hr.employee', string="Asset Owner")
+    owner = fields.Many2one('res.users', string="Asset Owner")
 
 class ControlDesignIso(models.Model):
     _inherit = 'control.design'

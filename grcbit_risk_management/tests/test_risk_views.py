@@ -14,7 +14,7 @@ class TestRiskViews(TransactionCase):
             'consequence': 'Consequence',
             'impact_level_id': self.env.ref('grcbit_risk_management.impact_level_1').id,
             'probability_level_id': self.env.ref('grcbit_risk_management.probability_level_1').id,
-            'responsible': self.env['hr.employee'].create({'name': 'Risk owner'}).id,
+            'responsible': self.env.user.id,
             'quantification': 1,
             'threat_model': '<p>Threat <strong>scenario</strong></p>',
         })
@@ -194,9 +194,7 @@ class TestRiskViews(TransactionCase):
                 self.assertFalse(arch.xpath(f"./field[@name='{name}']"))
 
     def test_control_register_links_survive_risk_state_changes(self):
-        if not self.env.user.employee_id:
-            self.env['hr.employee'].create({'name': 'Reviewer', 'user_id': self.env.uid})
-        owner = self.env['hr.employee'].create({'name': 'Control owner'})
+        owner = self.env.user
         values = {
             'name': 'Linked risk', 'consequence': 'Consequence',
             'impact_level_id': self.env.ref('grcbit_risk_management.impact_level_1').id,

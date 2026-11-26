@@ -35,7 +35,7 @@ class TestRiskFramework(TransactionCase):
             'consequence': 'Consequence',
             'impact_level_id': self.env.ref('grcbit_risk_management.impact_level_5').id,
             'probability_level_id': self.env.ref('grcbit_risk_management.probability_level_5').id,
-            'responsible': self.env['hr.employee'].create({'name': 'Owner'}).id,
+            'responsible': self.env.user.id,
             'quantification': 1,
         })
         self.assertEqual(risk.inherent_risk, 'Critical')
@@ -59,7 +59,7 @@ class TestRiskFramework(TransactionCase):
             'consequence': 'Consequence',
             'impact_level_id': impact.id,
             'probability_level_id': probability.id,
-            'responsible': self.env['hr.employee'].create({'name': 'Owner'}).id,
+            'responsible': self.env.user.id,
             'quantification': 1,
         })
         self.assertEqual(risk.inherent_risk, 'Medium')

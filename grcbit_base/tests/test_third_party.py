@@ -29,8 +29,8 @@ class TestThirdParty(TransactionCase):
             self.assertEqual(labels['name']['string'], name)
             self.assertEqual(labels['point_of_contact']['string'], contact)
 
-    def test_physical_location_contact_is_employee(self):
-        employee = self.env['hr.employee'].create({'name': 'Location contact'})
+    def test_physical_location_contact_is_user(self):
+        employee = self.env.user
         location = self.env['physical.location'].create({
             'name': 'Office', 'description': 'Office location', 'point_of_contact': employee.id,
         })

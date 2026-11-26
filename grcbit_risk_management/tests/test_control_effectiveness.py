@@ -3,9 +3,7 @@ from odoo.tests import TransactionCase, new_test_user
 
 class TestControlEffectiveness(TransactionCase):
     def test_returning_risks_to_draft_resets_linked_controls_and_residual(self):
-        if not self.env.user.employee_id:
-            self.env['hr.employee'].create({'name': 'Reviewer', 'user_id': self.env.uid})
-        owner = self.env['hr.employee'].create({'name': 'Risk owner'})
+        owner = self.env.user
         values = {
             'name': 'Risk', 'consequence': 'Consequence',
             'impact_level_id': self.env.ref('grcbit_risk_management.impact_level_5').id,
@@ -76,14 +74,12 @@ class TestControlEffectiveness(TransactionCase):
                     self.assertEqual(record.residual_risk_level_id.value, residual)
 
     def test_controls_recalculate_residual_with_conservative_tie_break(self):
-        if not self.env.user.employee_id:
-            self.env['hr.employee'].create({'name': 'Reviewer', 'user_id': self.env.uid})
         risk = self.env['risk.factor'].create({
             'name': 'Effectiveness aggregation test',
             'consequence': 'Consequence',
             'impact_level_id': self.env.ref('grcbit_risk_management.impact_level_5').id,
             'probability_level_id': self.env.ref('grcbit_risk_management.probability_level_5').id,
-            'responsible': self.env['hr.employee'].create({'name': 'Risk owner'}).id,
+            'responsible': self.env.user.id,
             'quantification': 1,
         })
         criteria = self.env['control.design.criteria'].search([], order='level', limit=1)

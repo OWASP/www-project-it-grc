@@ -1,11 +1,23 @@
 from lxml import etree
 
 from odoo.tests import TransactionCase
+from odoo.addons.grcbit_base.employee_user_migration import clear_employee_references
 
 from ..field_label_migration import migrate_field_labels
 
 
 class TestItEnvironment(TransactionCase):
+    def test_responsibility_fields_use_users(self):
+        for model, field in (
+            ('it.inventory', 'responsible'),
+            ('data.inventory', 'owner'),
+            ('physical.location', 'point_of_contact'),
+            ('business.process', 'process_owner'),
+            ('it.inventory.it.component', 'responsible'),
+        ):
+            with self.subTest(model=model, field=field):
+                self.assertEqual(self.env[model]._fields[field].comodel_name, 'res.users')
+
     def test_active_is_hidden_in_environment_views(self):
         model = self.env['it.environment']
         for view_name, view_type, attribute in (
@@ -37,17 +49,33 @@ class TestItEnvironment(TransactionCase):
         custom.active = False
         self.assertEqual(system.environment, custom)
 
-    def test_inventory_responsible_is_employee_and_visible(self):
-        employee = self.env['hr.employee'].create({'name': 'System responsible'})
+    def test_inventory_responsible_is_user_and_visible(self):
+        user = self.env.user
         system = self.env['it.inventory'].create({
             'name': 'Responsible system',
             'description': 'Test system',
             'environment': self.env.ref('grcbit_base.it_environment_production').id,
-            'responsible': employee.id,
+            'responsible': user.id,
         })
-        self.assertEqual(system.responsible, employee)
+        self.assertEqual(system.responsible, user)
         arch = etree.fromstring(self.env.ref('grcbit_base.it_inventory_form').arch_db)
         self.assertTrue(arch.xpath('/form/sheet/group/group/field[@name="responsible"]'))
+
+    def test_employee_reference_migration_clears_old_ids(self):
+        self.cr.execute("CREATE TABLE grc_test_old_owner (id integer PRIMARY KEY, owner integer NOT NULL REFERENCES res_users(id))")
+        self.cr.execute("CREATE TABLE grc_test_old_actors (record_id integer, employee_id integer REFERENCES res_users(id))")
+        self.cr.execute("INSERT INTO grc_test_old_owner VALUES (1, %s)", [self.env.uid])
+        self.cr.execute("INSERT INTO grc_test_old_actors VALUES (1, %s)", [self.env.uid])
+        clear_employee_references(
+            self.cr, (('grc_test_old_owner', 'owner'), ('grc_missing_table', 'owner')),
+            ('grc_test_old_actors', 'grc_missing_relation'),
+        )
+        self.cr.execute("SELECT id, owner FROM grc_test_old_owner")
+        self.assertEqual(self.cr.fetchall(), [(1, None)])
+        self.cr.execute("SELECT count(*) FROM grc_test_old_actors")
+        self.assertEqual(self.cr.fetchone()[0], 0)
+        self.cr.execute("INSERT INTO grc_test_old_actors VALUES (1, 999999)")
+        self.cr.execute("UPDATE grc_test_old_owner SET owner = 999999")
 
     def test_environment_name_and_components_menu_in_spanish(self):
         for lang in ('es_ES', 'es_MX'):

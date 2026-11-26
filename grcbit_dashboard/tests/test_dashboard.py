@@ -66,8 +66,6 @@ class TestRiskDashboard(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        if not cls.env.user.employee_id:
-            cls.env['hr.employee'].create({'name': 'Dashboard reviewer', 'user_id': cls.env.uid})
         cls.classification = cls.env['risk.classification'].create({
             'name': 'Dashboard category', 'description': 'Test',
         })
@@ -75,7 +73,7 @@ class TestRiskDashboard(TransactionCase):
             'risk_name': 'Dashboard strategic risk',
             'risk_classification': [Command.link(cls.classification.id)],
         })
-        owner = cls.env['hr.employee'].create({'name': 'Dashboard risk owner'})
+        owner = cls.env.user
         values = {
             'consequence': 'Test',
             'responsible': owner.id,

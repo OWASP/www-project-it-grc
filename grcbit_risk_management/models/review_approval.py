@@ -8,7 +8,7 @@ class ReviewApprovalMixin(models.AbstractModel):
 
     review_date = fields.Date(string='Review Date', readonly=True, tracking=True, copy=False)
     next_review_date = fields.Date(string='Next Review Date', tracking=True)
-    approved_by_id = fields.Many2one('hr.employee', string='Approved By', readonly=True, tracking=True, copy=False)
+    approved_by_id = fields.Many2one('res.users', string='Approved By', readonly=True, tracking=True, copy=False)
     approved_date = fields.Date(string='Approval Date', readonly=True, tracking=True, copy=False)
     obsoleted_date = fields.Date(string='Obsoleted Date', readonly=True, tracking=True, copy=False)
 
@@ -19,25 +19,23 @@ class ReviewApprovalMixin(models.AbstractModel):
         if state not in (self._review_state(), 'approved', 'obsolete'):
             initial_state = 'draft' if self._name == 'risk.factor' else 'design'
             return {'approved_by_id': False, 'approved_date': False} if state == initial_state else {}
-        employee = self.env.user.employee_id
-        if not employee:
-            raise UserError(self.env._("Your user must have an employee linked to the current company to change this status."))
+        user = self.env.user
         today = fields.Date.context_today(self)
         if state == self._review_state():
             return {
-                'review_by_ids': [Command.link(employee.id)], 'review_date': today,
+                'review_by_ids': [Command.link(user.id)], 'review_date': today,
                 'approved_by_id': False, 'approved_date': False,
             }
         if state == 'approved':
-            return {'approved_by_id': employee.id, 'approved_date': today}
-        return {'obsoleted_by_ids': [Command.link(employee.id)], 'obsoleted_date': today}
+            return {'approved_by_id': user.id, 'approved_date': today}
+        return {'obsoleted_by_ids': [Command.link(user.id)], 'obsoleted_date': today}
 
     @api.model_create_multi
     def create(self, vals_list):
         protected = {'review_by_ids', 'review_date', 'approved_by_id', 'approved_date', 'obsoleted_by_ids', 'obsoleted_date'}
         defaults = self.default_get(['state', 'next_review_date'])
         prepared = []
-        employee_links = []
+        user_links = []
         for values in vals_list:
             vals = dict(values)
             if protected.intersection(vals):
@@ -47,7 +45,7 @@ class ReviewApprovalMixin(models.AbstractModel):
                 raise UserError(self.env._("The next review date cannot be changed in an approved or obsolete record."))
             vals.update({key: False for key in protected - {'review_by_ids', 'obsoleted_by_ids'}})
             transition = self._transition_values(state)
-            employee_links.append({
+            user_links.append({
                 key: transition.pop(key)
                 for key in ('review_by_ids', 'obsoleted_by_ids') if key in transition
             })
@@ -57,7 +55,7 @@ class ReviewApprovalMixin(models.AbstractModel):
         context.pop('default_review_by_ids', None)
         context.pop('default_obsoleted_by_ids', None)
         records = super(ReviewApprovalMixin, self.with_context(context)).create(prepared)
-        for record, links in zip(records, employee_links):
+        for record, links in zip(records, user_links):
             if links:
                 super(ReviewApprovalMixin, record.sudo()).write(links)
         return records

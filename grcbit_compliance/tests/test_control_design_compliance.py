@@ -8,7 +8,7 @@ from odoo.tests import TransactionCase
 
 class TestControlDesignCompliance(TransactionCase):
     def test_map_and_unmap_shared_requirements(self):
-        employee = self.env['hr.employee'].create({'name': 'Control owner'})
+        employee = self.env.user
         catalogs = {
             'control_type_id': 'control.type',
             'security_property_id': 'security.property',

@@ -50,13 +50,11 @@ use the numeric format of the user's language so the year is shown.
 Starting with 19.0.2.6.0, company and profile owner are no longer profile
 fields; the owner fields on issues, stakeholders, requirements and
 products/services are also removed. Old values remain in legacy database
-columns. Objective and strategic-risk owners and profile approvers are employees.
-During upgrade, a user is matched to their employee in the former profile's
-company, or in the user's company for unassigned objectives and risks. If no
-match exists, the employee is left empty and the previous login is shown on the
-record for manual assignment; an unmatched historical approver can be edited
-on the profile. A new approval requires the current user to have an employee
-in the current company.
+columns. Objective and strategic-risk owners and profile approvers are users.
+Starting with 19.0.2.38.0, employee assignments are cleared on upgrade and
+must be assigned to users manually. Review and approval actions record the
+current user without requiring a linked employee. Risk, control and activity
+responsibles are optional so existing records can be reassigned.
 
 The strategic risk level is computed from the active inherent risk matrix and
 is empty with a warning if the chosen probability/impact combination is missing.

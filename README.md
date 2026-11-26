@@ -14,6 +14,15 @@ Core Capabilities:
 - ISO/IEC 27001:2022 ISMS management
 - Compliance tracking and reporting
 
+### Upgrade note: user assignments
+
+The employee-based owner, responsible, contact, reviewer and approver
+assignments are cleared when upgrading the base, risk, ISO 27001 and AI
+modules to their latest versions. Assign users to the affected records
+after the upgrade. Workflow history is not reconstructed; new reviews and
+approvals record the current user. For locked records, return them to draft
+or design before updating their assignments.
+
 ### **GRC Architecture Overview**
 
 GRC4CISO follows a top-down governance model that translates business objectives and regulatory, contractual, and organizational requirements into risk assessments, control activities, measurable evidence, and continual improvement.

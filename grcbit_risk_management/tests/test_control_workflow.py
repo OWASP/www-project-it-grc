@@ -14,12 +14,12 @@ class TestControlWorkflow(TransactionCase):
             cls.env, login='control_workflow_manager',
             groups='base.group_user,grcbit_base.group_control_manager,grcbit_base.group_control_approver',
         )
-        employee = cls.env['hr.employee'].create({'name': 'Reviewer', 'user_id': cls.user.id})
+        employee = cls.user
         cls.approver = new_test_user(
             cls.env, login='control_workflow_approver',
             groups='base.group_user,grcbit_base.group_control_approver',
         )
-        cls.env['hr.employee'].create({'name': 'Approver', 'user_id': cls.approver.id})
+
         cls.criteria = cls.env.ref('grcbit_risk_management.control_design_criteria_1')
         cls.evaluation = cls.env.ref('grcbit_risk_management.control_evaluation_criteria_1')
         cls.control = cls.env['control.design'].with_user(cls.user).create({

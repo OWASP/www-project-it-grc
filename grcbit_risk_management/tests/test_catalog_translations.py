@@ -63,7 +63,7 @@ class TestCatalogTranslations(TransactionCase):
             'consequence': 'Consequence',
             'impact_level_id': self.env.ref('grcbit_risk_management.impact_level_5').id,
             'probability_level_id': self.env.ref('grcbit_risk_management.probability_level_5').id,
-            'responsible': self.env['hr.employee'].create({'name': 'Owner'}).id,
+            'responsible': self.env.user.id,
             'quantification': 1,
             'residual_risk': 'High',
         })

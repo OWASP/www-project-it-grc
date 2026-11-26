@@ -17,8 +17,8 @@ class AiSystem(models.Model):
         "res.company", required=True, default=lambda self: self.env.company,
         index=True, tracking=True,
     )
-    owner_id = fields.Many2one("hr.employee", string="Business Owner", check_company=True, tracking=True)
-    technical_owner = fields.Many2one("hr.employee", string="Technical Owner", check_company=True, tracking=True)
+    owner_id = fields.Many2one("res.users", string="Business Owner", check_company=True, tracking=True)
+    technical_owner = fields.Many2one("res.users", string="Technical Owner", check_company=True, tracking=True)
     purpose = fields.Text()
     it_environment_id = fields.Many2one("it.environment", string="Environment", ondelete="set null")
     status = fields.Selection(
@@ -52,7 +52,7 @@ class AiSystemItComponent(models.Model):
     url = fields.Char(string="URL")
     is_cloud = fields.Boolean(string="Cloud Hosted?", default=False)
     description = fields.Text()
-    responsible = fields.Many2one("hr.employee", string="Responsible")
+    responsible = fields.Many2one("res.users", string="Responsible")
     tcp_inventory_ids = fields.One2many("ai.system.component.port", "component_id", string="TCP Ports")
 
 
@@ -475,7 +475,7 @@ class AiAgent(models.Model):
         help="Indicates whether the AI Agent can use or control a web browser.",
     )
     owner_id = fields.Many2one(
-        "hr.employee",
+        "res.users",
         string="Business Owner",
         tracking=True,
         help=(
@@ -484,7 +484,7 @@ class AiAgent(models.Model):
         ),
     )
     technical_owner_id = fields.Many2one(
-        "hr.employee",
+        "res.users",
         string="Technical Owner",
         tracking=True,
         help=(

@@ -1,5 +1,5 @@
 from odoo import api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import ValidationError
 
 
 class OrganizationalProfile(models.Model):
@@ -19,7 +19,7 @@ class OrganizationalProfile(models.Model):
     ], default="draft", required=True, tracking=True, index=True)
     review_date = fields.Date(string="Review Date", tracking=True)
     next_review_date = fields.Date(string="Next Review Date", tracking=True)
-    approved_by_id = fields.Many2one("hr.employee", string="Approved By", readonly=True, tracking=True)
+    approved_by_id = fields.Many2one("res.users", string="Approved By", readonly=True, tracking=True)
     legacy_approver_login = fields.Char(string="Previous Approver Login", readonly=True, copy=False)
     approved_date = fields.Date(string="Approval Date", readonly=True, tracking=True)
     active = fields.Boolean(default=True, tracking=True)
@@ -90,12 +90,9 @@ class OrganizationalProfile(models.Model):
         self.write({"state": "review", "approved_by_id": False, "approved_date": False})
 
     def action_approve(self):
-        employee = self.env.user.employee_id
-        if not employee:
-            raise UserError(self.env._("Your user must have an employee linked to the current company to approve."))
         self.write({
             "state": "approved",
-            "approved_by_id": employee.id,
+            "approved_by_id": self.env.user.id,
         })
 
     def action_reset_draft(self):
@@ -197,7 +194,7 @@ class CompanyObjective(models.Model):
     objective_name = fields.Char(string="Company Objective", tracking=True)
     objective_description = fields.Text(string="Description", tracking=True)
     profile_id = fields.Many2one("organizational.profile", string="Organizational Profile", ondelete="set null", index=True)
-    owner_id = fields.Many2one("hr.employee", string="Responsible", tracking=True)
+    owner_id = fields.Many2one("res.users", string="Responsible", tracking=True)
     legacy_owner_login = fields.Char(string="Previous Responsible Login", readonly=True, copy=False)
     is_isms_objective = fields.Boolean(string="ISMS Objective", default=False, tracking=True)
     target = fields.Char(string="Target / Achievement Criteria")
@@ -234,7 +231,7 @@ class CompanyRisk(models.Model):
     company_objective_id = fields.Many2many("company.objective", string="Affected Objectives")
     risk_classification = fields.Many2many("risk.classification", string="Risk Category")
     profile_id = fields.Many2one("organizational.profile", string="Organizational Profile", ondelete="set null", index=True, tracking=True)
-    owner_id = fields.Many2one("hr.employee", string="Risk Owner", tracking=True)
+    owner_id = fields.Many2one("res.users", string="Risk Owner", tracking=True)
     legacy_owner_login = fields.Char(string="Previous Responsible Login", readonly=True, copy=False)
     source = fields.Char(string="Source / Cause")
     existing_controls = fields.Text(string="Existing Controls and Evidence")

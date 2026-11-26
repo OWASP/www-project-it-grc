@@ -52,7 +52,7 @@ class IsmsKpi(models.Model):
     description = fields.Text()
     formula = fields.Text()
     purpose = fields.Text()
-    responsible = fields.Many2one('hr.employee')
+    responsible = fields.Many2one('res.users')
     company_objective_ids = fields.Many2many('company.objective', string='Company Objectives')
     target = fields.Char()
     periodicity = fields.Selection([

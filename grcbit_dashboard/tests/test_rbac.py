@@ -46,8 +46,8 @@ class TestModuleRoles(TransactionCase):
             self.env, login='rbac_control_reviewer',
             groups='base.group_user,grcbit_base.group_control_approver',
         )
-        employee = self.env['hr.employee'].create({'name': 'Control maker', 'user_id': maker.id})
-        self.env['hr.employee'].create({'name': 'Control reviewer', 'user_id': reviewer.id})
+        employee = maker
+
         control = self.env['control.design'].with_user(maker).create({
             'name': 'RBAC control', 'description': 'Test', 'responsible_id': employee.id,
             'control_design_criteria_id': self.env.ref('grcbit_risk_management.control_design_criteria_1').id,
@@ -69,7 +69,7 @@ class TestModuleRoles(TransactionCase):
     def test_viewer_cannot_invoke_submit_with_sudo(self):
         control = self.env['control.design'].create({
             'name': 'RBAC readonly control', 'description': 'Test',
-            'responsible_id': self.env['hr.employee'].create({'name': 'Owner'}).id,
+            'responsible_id': self.env.user.id,
         })
         viewer = new_test_user(
             self.env, login='rbac_control_viewer',
@@ -114,7 +114,7 @@ class TestModuleRoles(TransactionCase):
     def test_approval_batch_cannot_replace_existing_submitter(self):
         maker = new_test_user(self.env, login='rbac_batch_maker',
                               groups='base.group_user,grcbit_base.group_control_contributor')
-        employee = self.env['hr.employee'].create({'name': 'Batch maker', 'user_id': maker.id})
+        employee = maker
         criteria = self.env.ref('grcbit_risk_management.control_design_criteria_1')
         controls = self.env['control.design'].with_user(maker).create([
             {'name': name, 'description': 'Test', 'responsible_id': employee.id,
@@ -132,7 +132,7 @@ class TestModuleRoles(TransactionCase):
             self.env, login='rbac_risk_reset',
             groups='base.group_user,grcbit_base.group_risk_contributor',
         )
-        employee = self.env['hr.employee'].create({'name': 'Risk owner', 'user_id': user.id})
+        employee = user
         risk = self.env['risk.factor'].create({
             'name': 'Reset risk', 'consequence': 'Test', 'responsible': employee.id,
             'impact_level_id': self.env.ref('grcbit_risk_management.impact_level_1').id,
@@ -154,7 +154,7 @@ class TestModuleRoles(TransactionCase):
             self.env, login='rbac_control_link',
             groups='base.group_user,grcbit_base.group_control_contributor',
         )
-        employee = self.env['hr.employee'].create({'name': 'Control owner', 'user_id': user.id})
+        employee = user
         risk = self.env['risk.factor'].create({
             'name': 'Linked risk', 'consequence': 'Test', 'responsible': employee.id,
             'impact_level_id': self.env.ref('grcbit_risk_management.impact_level_1').id,

@@ -121,7 +121,7 @@ class TestCatalogData(TransactionCase):
         self.assertTrue(iso_page.xpath(".//field[@name='iso_control_id']/list/button[@name='action_view_details']"))
         iso_list = etree.fromstring(self.env.ref('grcbit_iso27001.iso_control_view').arch_db)
         self.assertEqual(iso_list.xpath("//field[@name='control']/@optional"), ['hide'])
-        employee = self.env['hr.employee'].create({'name': 'Control owner'})
+        employee = self.env.user
         control = self.env.ref('grcbit_iso27001.catalog_iso_control_001')
         record = design.create({
             'name': 'Control without attributes',
@@ -138,7 +138,7 @@ class TestCatalogData(TransactionCase):
         statements = self.env['statement.applicability']
         first = statements.create({'name': iso.id, 'is_applicable': True, 'reason_selection': 'Included'})
         second = statements.create({'name': other.id, 'is_applicable': True, 'reason_selection': 'Included'})
-        employee = self.env['hr.employee'].create({'name': 'ISO control owner'})
+        employee = self.env.user
         level2 = self.env.ref('grcbit_risk_management.control_design_criteria_2')
         level4 = self.env.ref('grcbit_risk_management.control_design_criteria_4')
         evaluation = self.env.ref('grcbit_risk_management.control_evaluation_criteria_5')

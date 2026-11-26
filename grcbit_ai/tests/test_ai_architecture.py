@@ -13,6 +13,17 @@ from odoo.tests.common import new_test_user
 
 @tagged("post_install", "-at_install")
 class TestAiArchitecture(TransactionCase):
+    def test_responsibility_fields_use_users(self):
+        for model, field_names in (
+            ("ai.system", ("owner_id", "technical_owner")),
+            ("ai.system.it.component", ("responsible",)),
+            ("ai.agent", ("owner_id", "technical_owner_id")),
+            ("mcp.server", ("owner_id",)),
+        ):
+            for name in field_names:
+                with self.subTest(model=model, field=name):
+                    self.assertEqual(self.env[model]._fields[name].comodel_name, "res.users")
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -88,7 +99,7 @@ class TestAiArchitecture(TransactionCase):
         self.assertNotIn("user_qty", self.system._fields)
 
     def test_system_fields(self):
-        employee = self.env["hr.employee"].create({"name": "Technical owner"})
+        employee = self.env.user
         environment = self.env.ref("grcbit_base.it_environment_production")
         self.system.write({
             "owner_id": employee.id, "technical_owner": employee.id,
@@ -521,7 +532,7 @@ class TestAiArchitecture(TransactionCase):
             "consequence": "Consequence",
             "impact_level_id": self.env.ref("grcbit_risk_management.impact_level_5").id,
             "probability_level_id": self.env.ref("grcbit_risk_management.probability_level_5").id,
-            "responsible": self.env["hr.employee"].create({"name": "Owner"}).id,
+            "responsible": self.env.user.id,
             "quantification": 1,
         })
         self.assertEqual(risk.ai_system_id, self.system)
@@ -533,7 +544,7 @@ class TestAiArchitecture(TransactionCase):
             "consequence": "Consequence",
             "impact_level_id": self.env.ref("grcbit_risk_management.impact_level_1").id,
             "probability_level_id": self.env.ref("grcbit_risk_management.probability_level_1").id,
-            "responsible": self.env["hr.employee"].create({"name": "Owner"}).id,
+            "responsible": self.env.user.id,
             "quantification": 1,
         })
         user = new_test_user(
@@ -545,7 +556,7 @@ class TestAiArchitecture(TransactionCase):
             "consequence": "Consequence",
             "impact_level_id": self.env.ref("grcbit_risk_management.impact_level_1").id,
             "probability_level_id": self.env.ref("grcbit_risk_management.probability_level_1").id,
-            "responsible": self.env["hr.employee"].create({"name": "Other owner"}).id,
+            "responsible": self.env.user.id,
             "quantification": 1,
         })
         self.assertEqual(new_risk.risk_assessment_type, "process")

@@ -76,7 +76,7 @@ class TestConsolidatedRisk(TransactionCase):
             'consequence': 'Consequence',
             'impact_level_id': self.env['impact.level'].search([], limit=1).id,
             'probability_level_id': self.env['probability.level'].search([], limit=1).id,
-            'responsible': self.env['hr.employee'].create({'name': 'Test owner'}).id,
+            'responsible': self.env.user.id,
             'quantification': 1,
             'risk_assessment_type': 'it_system',
         })
