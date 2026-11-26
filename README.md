@@ -417,7 +417,7 @@ separate Docker volumes.
 ### Prerequisites
 
 - Docker Engine and the Docker Compose v2 plugin (`docker compose version`).
-- Git and a free local TCP port 8069.
+- Git and free local TCP ports 8069 and 8072.
 - Permission to run Docker commands. Docker access is privileged; protect the
   host and Docker daemon.
 
@@ -472,9 +472,13 @@ separate Docker volumes.
    Odoo also installs declared module dependencies automatically. Assign GRC
    roles to users as described in **Roles and access** above.
 
-To change the local listening port, edit `ODOO_PORT` in `.env` and run
-`docker compose up -d`. Avoid setting `ODOO_BIND_ADDRESS=0.0.0.0` without a
-firewall and HTTPS protection.
+To change the host ports, edit `ODOO_PORT` (8069) or `ODOO_GEVENT_PORT` (8072)
+in `.env` and run `docker compose up -d`. Both use `ODOO_BIND_ADDRESS`.
+Port 8072 is mapped for Odoo's gevent/WebSocket service when multiprocess mode
+is configured; the default single-process setup may not listen on it. If using
+a reverse proxy in multiprocess mode, route WebSocket traffic to that service.
+Avoid setting `ODOO_BIND_ADDRESS=0.0.0.0` without a firewall and HTTPS
+protection.
 
 ### Upgrade
 
