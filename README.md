@@ -327,12 +327,7 @@ Activity Scheduling: Schedule activities such as risk assessments, set due dates
 To import data to your database, you can use "Favorites" --> "Import records" option.  
 <img width="959" alt="image" src="https://github.com/user-attachments/assets/6d6f9497-0186-441b-93dc-5f493a4ba6b7">
 
-Data repository: https://github.com/grcbit/grc4ciso-data-1 
-
-## **Demo**
-
-- https://democommunity.grc4ciso.com/
-- guest / guest123
+Data repository: https://github.com/grcbit/grc4ciso-data-1
 
 ## **Contact**
 
