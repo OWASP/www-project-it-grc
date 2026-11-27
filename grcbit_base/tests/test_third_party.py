@@ -38,3 +38,9 @@ class TestThirdParty(TransactionCase):
         arch = etree.fromstring(self.env.ref('grcbit_base.physical_location_form').arch_db)
         self.assertTrue(arch.xpath("//field[@name='point_of_contact']"))
         self.assertTrue(arch.xpath("//field[@name='legacy_point_of_contact']"))
+
+    def test_physical_location_list_hides_contact(self):
+        arch = etree.fromstring(self.env['physical.location'].get_view(
+            self.env.ref('grcbit_base.physical_location_view').id, 'list',
+        )['arch'])
+        self.assertEqual(arch.xpath("//list/field/@name"), ['name', 'description'])
