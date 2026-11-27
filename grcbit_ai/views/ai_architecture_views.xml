@@ -607,6 +607,9 @@
                   action="ai_knowledge_source_action" sequence="10" groups="grcbit_ai.group_ai"/>
         <menuitem id="ai_data_source_menu" name="AI Data Sources" parent="ai_integration_menu_group"
                   action="ai_data_source_action" sequence="11" groups="grcbit_ai.group_ai"/>
+        <record id="ai_data_source_menu" model="ir.ui.menu">
+            <field name="active" eval="False"/>
+        </record>
         <menuitem id="mcp_server_tool_architecture_menu" name="MCP Tools" parent="mcp_menu_group"
                   action="mcp_server_tool_architecture_action" sequence="11" groups="grcbit_ai.group_ai"/>
     </data>

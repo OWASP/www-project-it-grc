@@ -123,6 +123,14 @@ class TestAiIntegrations(TransactionCase):
         group = self.env.ref("grcbit_ai.ai_integration_menu_group")
         for xmlid in ("ai_integration_menu", "ai_knowledge_source_menu", "ai_data_source_menu"):
             self.assertEqual(self.env.ref("grcbit_ai." + xmlid).parent_id, group)
+        user = new_test_user(
+            self.env, login="ai_menu_viewer", groups="base.group_user,grcbit_ai.group_ai",
+        )
+        visible = self.env["ir.ui.menu"].with_user(user)._visible_menu_ids()
+        self.assertNotIn(self.env.ref("grcbit_ai.ai_data_source_menu").id, visible)
+        self.assertFalse(self.env.ref("grcbit_ai.ai_data_source_menu").active)
+        for xmlid in ("ai_integration_menu", "ai_knowledge_source_menu"):
+            self.assertIn(self.env.ref("grcbit_ai." + xmlid).id, visible)
         self.assertEqual(self.env.ref("grcbit_ai.ai_application_menu").parent_id,
                          self.env.ref("grcbit_ai.ai_agent_menu_group"))
         self.assertEqual(self.env.ref("grcbit_ai.ai_data_source_action").res_model, "data.inventory")
