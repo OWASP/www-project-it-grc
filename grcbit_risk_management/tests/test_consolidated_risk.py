@@ -1,74 +1,9 @@
-import importlib.util
-import json
-from pathlib import Path
-
 from lxml import etree
-from odoo.exceptions import ValidationError
 from odoo.tests import TransactionCase
 
 
-def _migration(stage):
-    path = (Path(__file__).resolve().parents[1] / 'migrations' /
-            '19.0.2.16.0' / f'{stage}-migration.py')
-    spec = importlib.util.spec_from_file_location(f'risk_cve_{stage}_migration', path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module.migrate
-
-
 class TestConsolidatedRisk(TransactionCase):
-    def test_upgrade_replaces_legacy_cve_views_before_validation(self):
-        view = self.env.ref('grcbit_risk_management.cve_formview_inh')
-        parent = self.env.ref('grcbit_risk_management.risk_factor_form')
-        new_arch = view.arch_db
-        child = self.env['ir.ui.view'].create({
-            'name': 'Legacy CVSS button',
-            'model': 'risk.factor',
-            'inherit_id': view.id,
-            'arch_db': (
-                '<xpath expr="//field[@name=\'common_vulnerability_exposure_ids\']'
-                '/list/field[@name=\'cveId\']" position="before"><field name="name"/></xpath>'
-            ),
-        })
-        self.env['ir.model.data'].create({
-            'module': 'grcbit_risk_management',
-            'name': 'cve_list_cvss_calculator_button',
-            'model': 'ir.ui.view',
-            'res_id': child.id,
-        })
-        self.env.flush_all()
-        for record, arch in (
-            (view, new_arch.replace('name="cveId"', 'name="cve_id"')),
-            (child, child.arch_db.replace("name='cveId'", "name='cve_id'")),
-        ):
-            self.env.cr.execute(
-                'UPDATE ir_ui_view SET arch_db = %s::jsonb WHERE id = %s',
-                (json.dumps({'en_US': arch}), record.id),
-            )
-        self.env.invalidate_all()
-        self.env.registry.clear_cache('templates')
-        with self.assertRaises(ValidationError):
-            parent._check_xml()
 
-        _migration('pre')(self.env.cr, '19.0.2.14.0')
-        self.env.invalidate_all()
-        self.env.registry.clear_cache('templates')
-        self.assertFalse(view.active)
-        self.assertFalse(child.active)
-        parent._check_xml()
-        view.write({'arch_db': new_arch})
-        _migration('post')(self.env.cr, '19.0.2.14.0')
-        self.assertTrue(view.active)
-        self.assertFalse(child.exists())
-        parent._check_xml()
-
-    def test_upgrade_preserves_inactive_cve_view(self):
-        view = self.env.ref('grcbit_risk_management.cve_formview_inh')
-        view.write({'active': False})
-        _migration('pre')(self.env.cr, '19.0.2.15.0')
-        _migration('post')(self.env.cr, '19.0.2.15.0')
-        self.env.invalidate_all()
-        self.assertFalse(view.active)
 
     def test_threat_vulnerability_and_cvss_on_risk_factor(self):
         risk = self.env['risk.factor'].create({

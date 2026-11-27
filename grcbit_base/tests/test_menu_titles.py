@@ -1,6 +1,3 @@
-from importlib.util import module_from_spec, spec_from_file_location
-from pathlib import Path
-
 from lxml import etree
 
 from odoo.tests import TransactionCase
@@ -88,45 +85,3 @@ class TestMenuTitles(TransactionCase):
                     self.assertEqual(page.get('string'), labels[index])
                     if name in buttons:
                         self.assertEqual(page.xpath(".//button/@string"), [buttons[name][index]])
-
-    def test_upgrade_preserves_custom_notebook_and_menu_translations(self):
-        for lang in ('es_ES', 'es_MX'):
-            self.env['res.lang']._activate_lang(lang)
-        menu = self.env.ref('grcbit_base.menu_asset_management')
-        view = self.env.ref('grcbit_base.data_inventory_form')
-        menu.update_field_translations('name', {
-            'es_ES': 'Gestión de Activos',
-            'es_MX': 'Menú personalizado',
-        })
-        view.update_field_translations('arch_db', {
-            'es_ES': {
-                'Business Process': 'Proceso Negocio',
-                'IT Asset': 'Activo de TI',
-                'Physical Locations': False,
-                'Open Business Process': False,
-                'Open Vendor': 'Abrir proveedor personalizado',
-            },
-            'es_MX': {
-                'Business Process': 'Proceso personalizado',
-                'IT Asset': 'Activo de TI',
-            },
-        })
-        self.env.flush_all()
-        path = Path(__file__).resolve().parents[1] / 'migrations/19.0.1.0.18/post-migration.py'
-        spec = spec_from_file_location('base_translation_migration', path)
-        migration = module_from_spec(spec)
-        spec.loader.exec_module(migration)
-        migration.migrate(self.env.cr, '19.0.1.0.17')
-        self.env.flush_all()
-        self.env.invalidate_all()
-
-        self.assertEqual(menu.with_context(lang='es_ES').name, 'Gestión Activos')
-        self.assertEqual(menu.with_context(lang='es_MX').name, 'Menú personalizado')
-        for lang, business in (('es_ES', 'Proceso Negocio'), ('es_MX', 'Proceso personalizado')):
-            arch = etree.fromstring(view.with_context(lang=lang).arch_db.encode())
-            self.assertEqual(arch.xpath("//page[@name='business_process']/@string"), [business])
-            self.assertEqual(arch.xpath("//page[@name='it_inventory']/@string"), ['Activo TI'])
-        arch = etree.fromstring(view.with_context(lang='es_ES').arch_db.encode())
-        self.assertEqual(arch.xpath("//page[@name='physical_locations']/@string"), ['Ubicaciones Físicas'])
-        self.assertEqual(arch.xpath("//page[@name='business_process']//button/@string"), ['Abrir Proceso Negocio'])
-        self.assertEqual(arch.xpath("//page[@name='third_party']//button/@string"), ['Abrir proveedor personalizado'])

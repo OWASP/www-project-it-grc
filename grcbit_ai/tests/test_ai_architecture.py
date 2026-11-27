@@ -1,10 +1,5 @@
-from importlib.util import module_from_spec, spec_from_file_location
-from pathlib import Path
-from unittest.mock import patch
-
 from lxml import etree
 from psycopg2 import IntegrityError
-from odoo.addons.grcbit_base.field_label_migration import migrate_field_labels
 from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
@@ -129,7 +124,9 @@ class TestAiArchitecture(TransactionCase):
     def test_system_field_translations(self):
         for lang in ("es_ES", "es_MX"):
             self.env["res.lang"]._activate_lang(lang)
-        migrate_field_labels(self.cr, "grcbit_ai")
+        self.env["ir.module.module"]._get("grcbit_ai")._update_translations(
+            ["es_ES", "es_MX"], overwrite=True,
+        )
         self.env.invalidate_all()
         expected = {
             "owner_id": "Responsable Negocio",
@@ -149,16 +146,15 @@ class TestAiArchitecture(TransactionCase):
         self.env["ir.module.module"]._get("grcbit_ai")._update_translations(
             ["es_ES", "es_MX"], overwrite=True,
         )
-        migrate_field_labels(self.cr, "grcbit_ai")
         expected = {
             "mcp.server.tool": ("name", "MCP Tool", "Herramienta MCP"),
             "mcp.server": ("name", "MCP Server", "Servidor MCP"),
-            "ai.knowledge.source": ("name", "AI Knowledge Source", "Fuente de conocimiento de IA"),
-            "ai.integration": ("name", "AI Integration", "Integración de IA"),
+            "ai.knowledge.source": ("name", "AI Knowledge Source", "Fuente Conocimiento IA"),
+            "ai.integration": ("name", "AI Integration", "Integración IA"),
             "llm.model": ("name", "LLM Model", "Modelo LLM"),
-            "ai.agent": ("name", "AI Agent", "Agente de IA"),
-            "ai.application": ("name", "AI Application", "Aplicación de IA"),
-            "ai.system": ("name", "AI System", "Sistema de IA"),
+            "ai.agent": ("name", "AI Agent", "Agente IA"),
+            "ai.application": ("name", "AI Application", "Aplicación IA"),
+            "ai.system": ("name", "AI System", "Sistema IA"),
         }
         for model, (field, english, spanish) in expected.items():
             with self.subTest(model=model):
@@ -172,49 +168,6 @@ class TestAiArchitecture(TransactionCase):
                         spanish,
                     )
 
-    def test_upgrade_preserves_application_links(self):
-        application = self.env["ai.application"].create({"name": "Migrated application"})
-        self.env.flush_all()
-        self.cr.execute("""
-            CREATE TABLE IF NOT EXISTS ai_system_application_rel (system_id integer, application_id integer)
-        """)
-        self.cr.execute(
-            "INSERT INTO ai_system_application_rel VALUES (%s, %s)",
-            (self.system.id, application.id),
-        )
-        migrations = Path(__file__).resolve().parents[1] / "migrations/19.0.1.14.0"
-        for filename in ("pre-migration.py", "post-migration.py"):
-            spec = spec_from_file_location("ai_application_" + filename, migrations / filename)
-            migration = module_from_spec(spec)
-            spec.loader.exec_module(migration)
-            migration.migrate(self.cr, "19.0.1.13.1")
-            if filename == "post-migration.py":
-                migration.migrate(self.cr, "19.0.1.13.1")
-        self.env.invalidate_all()
-        lines = self.system.application_line_ids
-        self.assertEqual(len(lines), 1)
-        self.assertEqual(lines.application_id, application)
-        self.assertEqual(lines.system_id, self.system)
-
-    def test_upgrade_preserves_system_agent_links(self):
-        agent = self.env["ai.agent"].create({"name": "Migrated agent"})
-        self.env.flush_all()
-        self.cr.execute("CREATE TABLE ai_system_agent_rel (system_id integer, agent_id integer)")
-        self.cr.execute(
-            "INSERT INTO ai_system_agent_rel VALUES (%s, %s)", (self.system.id, agent.id),
-        )
-        migrations = Path(__file__).resolve().parents[1] / "migrations/19.0.1.12.0"
-        for filename in ("pre-migration.py", "post-migration.py"):
-            spec = spec_from_file_location("ai_agent_migration_" + filename, migrations / filename)
-            migration = module_from_spec(spec)
-            spec.loader.exec_module(migration)
-            if filename == "post-migration.py":
-                with patch.object(migration, "migrate_field_labels"):
-                    migration.migrate(self.cr, "19.0.1.11.0")
-            else:
-                migration.migrate(self.cr, "19.0.1.11.0")
-        self.env.invalidate_all()
-        self.assertEqual(self.system.agent_line_ids.ai_agent_id, agent)
 
     def test_application_links_respect_system_company(self):
         other_company = self.env["res.company"].create({"name": "Other inventory company"})

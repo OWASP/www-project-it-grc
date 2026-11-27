@@ -1,11 +1,8 @@
-from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 from xml.etree import ElementTree
 
 from psycopg2 import IntegrityError
 from odoo.tests import TransactionCase
-
-from odoo.addons.grcbit_base.field_label_migration import migrate_field_labels
 
 
 class TestCatalogTranslations(TransactionCase):
@@ -115,7 +112,6 @@ class TestCatalogTranslations(TransactionCase):
                             category.with_context(lang='en_US').description)
 
     def test_requested_risk_and_organizational_field_labels(self):
-        migrate_field_labels(self.env.cr, 'grcbit_risk_management')
         expected = {
             'inherent.risk.level': ('risk_level_name', 'Inherent Risk Level', 'Nivel Riesgo Inherente'),
             'residual.risk.level': ('residual_risk_level_name', 'Residual Risk Level', 'Nivel Riesgo Residual'),
@@ -199,45 +195,3 @@ class TestCatalogTranslations(TransactionCase):
             ('es_MX', 'Gestión Riesgos'),
         ):
             self.assertEqual(menu.with_context(lang=lang).name, expected)
-
-    def test_upgrade_preserves_custom_risk_management_menu_translation(self):
-        self.env['res.lang']._activate_lang('es_MX')
-        menu = self.env.ref('grcbit_risk_management.menu_risk_metric')
-        menu.update_field_translations('name', {
-            'es_ES': 'Gestión de Riesgos',
-            'es_MX': 'Menú personalizado',
-        })
-        self.env.flush_all()
-        path = Path(__file__).resolve().parents[1] / 'migrations/19.0.2.28.0/post-migration.py'
-        spec = spec_from_file_location('risk_menu_translation_migration', path)
-        migration = module_from_spec(spec)
-        spec.loader.exec_module(migration)
-        migration.migrate(self.env.cr, '19.0.2.27.0')
-        self.env.invalidate_all()
-        self.assertEqual(menu.with_context(lang='es_ES').name, 'Gestión Riesgos')
-        self.assertEqual(menu.with_context(lang='es_MX').name, 'Menú personalizado')
-
-    def test_upgrade_replaces_only_old_risk_register_translations(self):
-        self.env['res.lang']._activate_lang('es_MX')
-        menu = self.env.ref('grcbit_risk_management.menu_risk_factor')
-        action = self.env.ref('grcbit_risk_management.risk_factor_action')
-        menu.update_field_translations('name', {
-            'es_ES': 'Factor de riesgo de TI',
-            'es_MX': 'Nombre personalizado',
-        })
-        action.update_field_translations('name', {
-            'es_ES': 'Factor Riesgo',
-            'es_MX': 'Factor Riesgo',
-        })
-        self.env.flush_all()
-        path = Path(__file__).resolve().parents[1] / 'migrations/19.0.2.4.0/post-migration.py'
-        spec = spec_from_file_location('risk_register_post_migration', path)
-        migration = module_from_spec(spec)
-        spec.loader.exec_module(migration)
-        migration.migrate(self.env.cr, '19.0.2.3.0')
-        self.env.invalidate_all()
-
-        self.assertEqual(menu.with_context(lang='es_ES').name, 'Registro Riesgos')
-        self.assertEqual(menu.with_context(lang='es_MX').name, 'Nombre personalizado')
-        for lang in ('es_ES', 'es_MX'):
-            self.assertEqual(action.with_context(lang=lang).name, 'Registro Riesgos')

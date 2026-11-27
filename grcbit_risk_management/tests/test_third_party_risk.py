@@ -1,6 +1,3 @@
-import importlib.util
-from pathlib import Path
-
 from odoo import fields
 from odoo.exceptions import ValidationError
 from odoo.tests import Form, TransactionCase
@@ -149,44 +146,6 @@ class TestThirdPartyRisk(TransactionCase):
             form.name = 'Edited'
         self.assertEqual(risk.name, 'Edited')
 
-    def test_legacy_associations_migration(self):
-        process = self.env['business.process'].create({'process_name': 'Legacy process'})
-        vendor = self.env['third.party'].create({'name': 'Legacy vendor', 'description': 'Vendor'})
-        values = {
-            'name': 'Legacy risk', 'consequence': 'Consequence',
-            'impact_level_id': self.env.ref('grcbit_risk_management.impact_level_1').id,
-            'probability_level_id': self.env.ref('grcbit_risk_management.probability_level_1').id,
-            'responsible': self.env.user.id,
-            'quantification': 1,
-        }
-        matching, ambiguous, single, mismatched = self.env['risk.factor'].create([values.copy() for _ in range(4)])
-        self.env['risk.factor'].flush_model(['risk_assessment_type', 'business_process_id', 'third_party_id'])
-        self.cr.execute("""
-            UPDATE risk_factor SET risk_assessment_type = 'process',
-                business_process_id = %s, third_party_id = %s WHERE id = %s
-        """, (process.id, vendor.id, matching.id))
-        self.cr.execute("""
-            UPDATE risk_factor SET risk_assessment_type = NULL,
-                business_process_id = %s, third_party_id = %s WHERE id = %s
-        """, (process.id, vendor.id, ambiguous.id))
-        self.cr.execute("""
-            UPDATE risk_factor SET risk_assessment_type = NULL, third_party_id = %s WHERE id = %s
-        """, (vendor.id, single.id))
-        self.cr.execute("""
-            UPDATE risk_factor SET risk_assessment_type = 'process', third_party_id = %s WHERE id = %s
-        """, (vendor.id, mismatched.id))
-        path = Path(__file__).resolve().parents[1] / 'migrations/19.0.2.17.0/pre-migration.py'
-        spec = importlib.util.spec_from_file_location('risk_association_migration', path)
-        migration = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(migration)
-        migration.migrate(self.cr, '19.0.2.16.0')
-        (matching | ambiguous | single | mismatched).invalidate_recordset()
-        self.assertEqual(matching.business_process_id, process)
-        self.assertFalse(matching.third_party_id)
-        self.assertFalse(ambiguous.business_process_id or ambiguous.third_party_id)
-        self.assertEqual(single.risk_assessment_type, 'vendor')
-        self.assertEqual(single.third_party_id, vendor)
-        self.assertFalse(mismatched.third_party_id)
 
     def test_it_inventory_risk_action_filters_and_defaults_it_inventory(self):
         environment = self.env['it.environment'].create({'name': 'Test environment'})

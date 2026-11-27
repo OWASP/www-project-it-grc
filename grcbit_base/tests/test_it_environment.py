@@ -1,9 +1,6 @@
 from lxml import etree
 
 from odoo.tests import TransactionCase
-from odoo.addons.grcbit_base.employee_user_migration import clear_employee_references
-
-from ..field_label_migration import migrate_field_labels
 
 
 class TestItEnvironment(TransactionCase):
@@ -61,21 +58,6 @@ class TestItEnvironment(TransactionCase):
         arch = etree.fromstring(self.env.ref('grcbit_base.it_inventory_form').arch_db)
         self.assertTrue(arch.xpath('/form/sheet/group/group/field[@name="responsible"]'))
 
-    def test_employee_reference_migration_clears_old_ids(self):
-        self.cr.execute("CREATE TABLE grc_test_old_owner (id integer PRIMARY KEY, owner integer NOT NULL REFERENCES res_users(id))")
-        self.cr.execute("CREATE TABLE grc_test_old_actors (record_id integer, employee_id integer REFERENCES res_users(id))")
-        self.cr.execute("INSERT INTO grc_test_old_owner VALUES (1, %s)", [self.env.uid])
-        self.cr.execute("INSERT INTO grc_test_old_actors VALUES (1, %s)", [self.env.uid])
-        clear_employee_references(
-            self.cr, (('grc_test_old_owner', 'owner'), ('grc_missing_table', 'owner')),
-            ('grc_test_old_actors', 'grc_missing_relation'),
-        )
-        self.cr.execute("SELECT id, owner FROM grc_test_old_owner")
-        self.assertEqual(self.cr.fetchall(), [(1, None)])
-        self.cr.execute("SELECT count(*) FROM grc_test_old_actors")
-        self.assertEqual(self.cr.fetchone()[0], 0)
-        self.cr.execute("INSERT INTO grc_test_old_actors VALUES (1, 999999)")
-        self.cr.execute("UPDATE grc_test_old_owner SET owner = 999999")
 
     def test_environment_name_and_components_menu_in_spanish(self):
         for lang in ('es_ES', 'es_MX'):
@@ -83,7 +65,6 @@ class TestItEnvironment(TransactionCase):
         self.env['ir.module.module']._get('grcbit_base')._update_translations(
             ['es_ES', 'es_MX'], overwrite=True,
         )
-        migrate_field_labels(self.env.cr, 'grcbit_base')
         for lang in ('es_ES', 'es_MX'):
             self.assertEqual(
                 self.env['it.environment'].with_context(lang=lang).fields_get(['name'])['name']['string'],
@@ -120,7 +101,6 @@ class TestItEnvironment(TransactionCase):
         self.env['ir.module.module']._get('grcbit_base')._update_translations(
             ['es_ES', 'es_MX'], overwrite=True,
         )
-        migrate_field_labels(self.env.cr, 'grcbit_base')
         expected = {
             'it.environment': ('name', 'IT Environment', 'Entorno TI'),
             'tcp.ports': ('name', 'TCP Port', 'Puerto TCP'),
@@ -143,19 +123,3 @@ class TestItEnvironment(TransactionCase):
                         self.env[model].with_context(lang=lang).fields_get([field])[field]['string'],
                         spanish,
                     )
-
-    def test_existing_spanish_field_labels_are_updated(self):
-        self.env['res.lang']._activate_lang('es_ES')
-        self.env['ir.module.module']._get('grcbit_base')._update_translations(
-            ['es_ES'], overwrite=True,
-        )
-        field = self.env.ref('grcbit_base.field_business_process__process_name')
-        self.env.cr.execute(
-            """UPDATE ir_model_fields
-                  SET field_description = jsonb_set(field_description, '{es_ES}', '"Nombre del proceso"')
-                WHERE id = %s""",
-            [field.id],
-        )
-        migrate_field_labels(self.env.cr, 'grcbit_base')
-        self.env.cr.execute("SELECT field_description->>'es_ES' FROM ir_model_fields WHERE id = %s", [field.id])
-        self.assertEqual(self.env.cr.fetchone()[0], 'Proceso Negocio')

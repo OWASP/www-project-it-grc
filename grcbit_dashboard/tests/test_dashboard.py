@@ -1,5 +1,4 @@
 from pathlib import Path
-from importlib.util import module_from_spec, spec_from_file_location
 
 from lxml import etree
 
@@ -11,24 +10,6 @@ from odoo.tools.translate import CodeTranslations, PoFileReader
 
 
 class TestRiskDashboard(TransactionCase):
-    def test_upgrade_clears_only_missing_root_client_action(self):
-        path = Path(__file__).resolve().parents[1] / 'migrations' / '19.0.1.2.2' / 'pre-migration.py'
-        spec = spec_from_file_location('dashboard_menu_migration', path)
-        migration = module_from_spec(spec)
-        spec.loader.exec_module(migration)
-        menu = self.env.ref('grcbit_base.menu_root')
-        action = self.env.ref('grcbit_dashboard.action_executive_dashboard')
-        self.env.cr.execute("UPDATE ir_ui_menu SET action = %s WHERE id = %s",
-                            (f'ir.actions.client,{action.id}', menu.id))
-        migration.migrate(self.env.cr, '19.0.1.2.1')
-        self.env.cr.execute("SELECT action FROM ir_ui_menu WHERE id = %s", (menu.id,))
-        self.assertEqual(self.env.cr.fetchone()[0], f'ir.actions.client,{action.id}')
-
-        self.env.cr.execute("UPDATE ir_ui_menu SET action = %s WHERE id = %s",
-                            ('ir.actions.client,-1', menu.id))
-        migration.migrate(self.env.cr, '19.0.1.2.1')
-        self.env.cr.execute("SELECT action FROM ir_ui_menu WHERE id = %s", (menu.id,))
-        self.assertIsNone(self.env.cr.fetchone()[0])
 
     def test_spanish_translation_file_is_readable_by_odoo(self):
         for language in ('es', 'es_MX'):

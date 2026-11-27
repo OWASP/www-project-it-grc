@@ -4,8 +4,6 @@ from lxml import etree
 
 from odoo.tests import TransactionCase
 
-from odoo.addons.grcbit_base.field_label_migration import migrate_field_labels
-
 
 class TestRiskViews(TransactionCase):
     def test_threat_model_editor_and_control_text(self):
@@ -242,7 +240,6 @@ class TestRiskViews(TransactionCase):
         self.env['ir.module.module']._get('grcbit_risk_management')._update_translations(
             ['es_ES', 'es_MX'], overwrite=True,
         )
-        migrate_field_labels(self.env.cr, 'grcbit_risk_management')
         self.env.invalidate_all()
         for lang in ('es_ES', 'es_MX'):
             model = self.env['control.design'].with_context(lang=lang)

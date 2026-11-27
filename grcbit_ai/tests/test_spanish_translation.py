@@ -1,7 +1,6 @@
 from lxml import etree
 from unittest.mock import patch
 
-from odoo.addons.grcbit_base.field_label_migration import migrate_field_labels
 from odoo.exceptions import UserError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase, new_test_user
@@ -50,7 +49,7 @@ class TestSpanishTranslation(TransactionCase):
     def test_ai_application_governance_translations(self):
         application = self.env["ai.application"].with_user(self.user).with_context(lang=self.user.lang)
         fields = application.fields_get(["name", "application_type", "status"])
-        self.assertEqual(fields["name"]["string"], "Aplicación de IA")
+        self.assertEqual(fields["name"]["string"], "Aplicación IA")
         self.assertEqual(
             dict(fields["application_type"]["selection"])["web_application"],
             "Aplicación Web",
@@ -63,17 +62,16 @@ class TestSpanishTranslation(TransactionCase):
     def test_integration_translations(self):
         self.env["res.lang"]._activate_lang("es_MX")
         self.env["ir.module.module"]._load_module_terms(["grcbit_ai"], ["es_ES", "es_MX"], overwrite=True)
-        migrate_field_labels(self.env.cr, "grcbit_ai")
         self.env.invalidate_all()
         for language in ("es_ES", "es_MX"):
             self.assertEqual(self.env.ref("grcbit_ai.ai_agent_menu_group").with_context(lang=language).name,
-                             "Agentes y aplicaciones de IA")
+                             "Agentes Aplicaciones IA")
             self.assertEqual(self.env.ref("grcbit_ai.ai_integration_menu_group").with_context(lang=language).name,
                              "Integraciones")
             self.assertEqual(self.env.ref("grcbit_ai.ai_data_source_menu").with_context(lang=language).name,
                              "Fuentes Datos IA")
             fields = self.env["ai.integration"].with_context(lang=language).fields_get(["application_id"])
-            self.assertEqual(fields["application_id"]["string"], "Aplicación de IA")
+            self.assertEqual(fields["application_id"]["string"], "Aplicación IA")
             model = self.env["ai.integration"].with_context(lang=language)
             arch = etree.fromstring(model.get_view(self.env.ref("grcbit_ai.ai_integration_view_form").id, "form")["arch"])
             self.assertEqual(arch.xpath("//page[@name='it_systems']/@string"), ["Sistemas de TI"])

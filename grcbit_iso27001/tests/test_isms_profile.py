@@ -1,6 +1,3 @@
-from importlib.util import module_from_spec, spec_from_file_location
-from pathlib import Path
-
 from lxml import etree
 
 from odoo.exceptions import ValidationError
@@ -129,26 +126,3 @@ class TestIsmsProfile(TransactionCase):
         node = arch.xpath("//field[@name='isms_raci_ids']")[0]
         self.assertEqual(node.xpath("./list/field[@name='raci_assignment_ids']/@widget"), ['many2many_tags'])
         self.assertEqual(node.xpath("./form//field[@name='raci_assignment_ids']/@widget"), ['many2many_checkboxes'])
-
-    def test_raci_responsible_migration_preserves_employee_names(self):
-        path = Path(__file__).resolve().parents[1] / 'migrations/19.0.1.0.14/pre-migration.py'
-        spec = spec_from_file_location('isms_raci_migration', path)
-        migration = module_from_spec(spec)
-        spec.loader.exec_module(migration)
-        cr = self.env.cr
-        cr.execute("CREATE TEMP TABLE hr_employee (id integer PRIMARY KEY, name varchar) ON COMMIT DROP")
-        cr.execute("""
-            CREATE TEMP TABLE isms_raci (
-                id integer PRIMARY KEY,
-                responsible integer NOT NULL REFERENCES hr_employee (id)
-            ) ON COMMIT DROP
-        """)
-        try:
-            cr.execute("INSERT INTO hr_employee VALUES (1, 'Risk owner'), (2, 'External adviser')")
-            cr.execute("INSERT INTO isms_raci VALUES (1, 1), (2, 2)")
-            migration.migrate(cr, '19.0.1.0.13')
-            migration.migrate(cr, '19.0.1.0.13')
-            cr.execute("SELECT id, responsible FROM isms_raci ORDER BY id")
-            self.assertEqual(cr.fetchall(), [(1, 'Risk owner'), (2, 'External adviser')])
-        finally:
-            cr.execute("DROP TABLE pg_temp.isms_raci, pg_temp.hr_employee")

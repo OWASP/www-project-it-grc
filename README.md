@@ -14,14 +14,11 @@ Core Capabilities:
 - ISO/IEC 27001:2022 ISMS management
 - Compliance tracking and reporting
 
-### Upgrade note: user assignments
+### Installation scope
 
-The employee-based owner, responsible, contact, reviewer and approver
-assignments are cleared when upgrading the base, risk, ISO 27001 and AI
-modules to their latest versions. Assign users to the affected records
-after the upgrade. Workflow history is not reconstructed; new reviews and
-approvals record the current user. For locked records, return them to draft
-or design before updating their assignments.
+The 19.0 branch supports fresh installations. Migration scripts from earlier
+versions have been removed; upgrading an existing deployment to this version
+is not supported. Back up existing data and use a fresh database.
 
 ### **GRC Architecture Overview**
 
@@ -628,25 +625,11 @@ All GRC4CISO roles, including AI, appear under the **GRC4CISO** section of
 the user access-rights screen. Auditor grants no GRC4CISO write privileges on
 its own; other roles assigned to the same user may grant additional access.
 The role does not grant access to unrelated Odoo applications or user settings.
-On upgrade, existing Executive Dashboard Viewer and GRC Auditor users become
-Auditors, and AI Security Administrators become AI Managers. Review these
-assignments: the new roles grant broader access than the previous roles.
 
 Risk Management and ISMS Contributors/Managers do not automatically receive
 approval privileges. Assign the new approver roles separately. Submission and
 approval checks apply to both buttons and direct model writes (including RPC
 and imports); approval records the acting user and date automatically.
-Existing records in review without a recorded submitter must be reset to draft
-and resubmitted before approval. Upgrade `grcbit_base` and
-`grcbit_risk_management` together to apply these roles and checks.
-
-When upgrading an existing deployment, update all installed GRCBIT modules
-together. The obsolete GRC Consultant, Guest, GRC Admin and old control
-workflow groups and their privileges are removed, along with their assignments.
-Assign users the appropriate current roles manually. The existing domain
-Viewer groups retain their assignments. Back up the database before upgrading.
-Custom groups, ACLs and views created outside these modules are not migrated;
-review them for dependencies on the removed groups.
 
 ## Docker deployment
 
