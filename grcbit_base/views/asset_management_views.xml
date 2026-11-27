@@ -38,7 +38,7 @@
       <field name="name">Physical Locations</field>
       <field name="model">physical.location</field>
       <field name="arch" type="xml">
-        <list string="Physical Locations"><field name="name"/><field name="description"/><field name="point_of_contact"/></list>
+        <list string="Physical Locations"><field name="name"/><field name="description"/></list>
       </field>
     </record>
     <record id="physical_location_form" model="ir.ui.view">
