@@ -243,6 +243,7 @@ for (const [label, groups, expected] of [
     ["none", [], []],
 ]) {
     test(`only authorized dashboard sections load for ${label}`, async () => {
+        allowTranslations();
         allowDashboardGroups(groups.map((group) => `grcbit_base.group_${group}`));
         const calls = [];
         const orm = {
