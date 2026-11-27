@@ -4,6 +4,44 @@ from odoo.exceptions import AccessError, UserError
 from odoo.tests import TransactionCase, new_test_user, tagged
 
 
+class TestDashboardSectionAccess(TransactionCase):
+    def test_module_roles_control_menu_and_rpc_sections(self):
+        sections = {
+            'risk': ('risk.factor', 'get_executive_risk_dashboard'),
+            'compliance': ('compliance.version', 'get_executive_compliance_dashboard'),
+            'isms': ('risk.factor', 'get_executive_isms_dashboard'),
+        }
+        cases = (
+            ('risk', 'grcbit_base.group_risk_management', {'risk'}),
+            ('risk_manager', 'grcbit_base.group_risk_manager', {'risk'}),
+            ('compliance', 'grcbit_base.group_compliance', {'compliance'}),
+            ('compliance_contributor', 'grcbit_base.group_compliance_contributor', {'compliance'}),
+            ('isms', 'grcbit_base.group_isms', {'isms'}),
+            ('isms_manager', 'grcbit_base.group_isms_manager', {'isms'}),
+            ('combined', 'grcbit_base.group_risk_management,grcbit_base.group_isms', {'risk', 'isms'}),
+            ('auditor', 'grcbit_base.group_grc_auditor', set(sections)),
+            ('asset', 'grcbit_base.group_asset_management', set()),
+            ('control', 'grcbit_base.group_control', set()),
+            ('unassigned', '', set()),
+        )
+        menu = self.env.ref('grcbit_dashboard.menu_executive_dashboard').id
+        for label, groups, allowed in cases:
+            user = new_test_user(
+                self.env, login='dashboard_access_' + label,
+                groups=','.join(filter(None, ('base.group_user', groups))),
+            )
+            with self.subTest(role=label):
+                visible = self.env['ir.ui.menu'].with_user(user)._visible_menu_ids()
+                self.assertEqual(menu in visible, bool(allowed))
+                for section, (model, method) in sections.items():
+                    dashboard = getattr(self.env[model].with_user(user), method)
+                    if section in allowed:
+                        self.assertIsInstance(dashboard(), dict)
+                    else:
+                        with self.assertRaises(AccessError), self.env.cr.savepoint():
+                            dashboard()
+
+
 class TestModuleRoles(TransactionCase):
     @classmethod
     def setUpClass(cls):

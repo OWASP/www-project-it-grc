@@ -69,6 +69,16 @@ class TestComplianceDashboard(TransactionCase):
         )['rows'][0]
         self.assertEqual((row['percentage'], row['covered'], row['total']), (0, 0, 5))
 
+    def test_compliance_viewer_can_read_dashboard_data(self):
+        user = new_test_user(
+            self.env, login='compliance_dashboard_viewer',
+            groups='base.group_user,grcbit_base.group_compliance',
+        )
+        row = self.env['compliance.version'].with_user(user).get_executive_compliance_dashboard(
+            version_id=self.version.id,
+        )['rows'][0]
+        self.assertEqual((row['percentage'], row['covered'], row['total']), (20, 1, 5))
+
     def test_filters_and_empty_versions(self):
         data = self.dashboard()
         ids = {option['id'] for option in data['options']}

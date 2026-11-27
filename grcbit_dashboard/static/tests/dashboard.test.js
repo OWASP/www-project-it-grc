@@ -1,11 +1,17 @@
 import { expect, test } from "@odoo/hoot";
 import { queryAll, queryOne, select } from "@odoo/hoot-dom";
 import { animationFrame } from "@odoo/hoot-mock";
-import { allowTranslations, mountWithCleanup } from "@web/../tests/web_test_helpers";
+import { allowTranslations, mountWithCleanup, patchWithCleanup } from "@web/../tests/web_test_helpers";
+import { user } from "@web/core/user";
 import { ExecutiveDashboard } from "../src/dashboard";
+
+function allowDashboardGroups(groups) {
+    patchWithCleanup(user, { hasGroup: async (group) => groups.includes(group) });
+}
 
 test("heat map colors remain visible and compliance gauges reflect their scores", async () => {
     allowTranslations();
+    allowDashboardGroups(["grcbit_base.group_risk_management", "grcbit_base.group_compliance", "grcbit_base.group_isms"]);
     const orm = {
         async call(model, method) {
             if (method === "get_executive_isms_dashboard") {
@@ -101,6 +107,7 @@ test("heat map colors remain visible and compliance gauges reflect their scores"
 
 test("the five-level heat map fits in a short desktop viewport before its filters", async () => {
     allowTranslations();
+    allowDashboardGroups(["grcbit_base.group_risk_management", "grcbit_base.group_compliance", "grcbit_base.group_isms"]);
     const orm = {
         async call(model, method) {
             if (method === "get_executive_isms_dashboard") {
@@ -137,6 +144,7 @@ test("the five-level heat map fits in a short desktop viewport before its filter
 
 test("risk heat map does not collapse in an Odoo action with many compliance versions", async () => {
     allowTranslations();
+    allowDashboardGroups(["grcbit_base.group_risk_management", "grcbit_base.group_compliance", "grcbit_base.group_isms"]);
     const orm = {
         async call(model, method) {
             if (method === "get_executive_isms_dashboard") {
@@ -176,6 +184,7 @@ test("risk heat map does not collapse in an Odoo action with many compliance ver
 
 test("ISMS section shows four averages per category after its filter", async () => {
     allowTranslations();
+    allowDashboardGroups(["grcbit_base.group_risk_management", "grcbit_base.group_compliance", "grcbit_base.group_isms"]);
     const calls = [];
     const orm = {
         async call(model, method, args, kwargs) {
@@ -203,6 +212,7 @@ test("ISMS section shows four averages per category after its filter", async () 
         env: { services: { orm, notification: { add() {} } } },
         noMainContainer: true,
     });
+
     const section = queryOne(".o_grc_isms");
     const title = section.querySelector("h2");
     const filter = section.querySelector("select[name='category']");
@@ -224,3 +234,40 @@ test("ISMS section shows four averages per category after its filter", async () 
     expect(section.querySelectorAll(".o_grc_isms_category").length).toBe(1);
     expect(section.querySelector(".o_grc_isms_category h3").textContent).toBe("Category B");
 });
+
+for (const [label, groups, expected] of [
+    ["risk", ["risk_management"], ["risk"]],
+    ["compliance", ["compliance"], ["compliance"]],
+    ["ISMS", ["isms"], ["isms"]],
+    ["combined", ["risk_management", "isms"], ["risk", "isms"]],
+    ["none", [], []],
+]) {
+    test(`only authorized dashboard sections load for ${label}`, async () => {
+        allowTranslations();
+        allowDashboardGroups(groups.map((group) => `grcbit_base.group_${group}`));
+        const calls = [];
+        const orm = {
+            async call(model, method) {
+                calls.push(method);
+                if (method === "get_executive_risk_dashboard") {
+                    return { options: { classifications: [], assessment_types: [], company_risks: [] }, levels: [], counts: [], total: 0 };
+                }
+                if (method === "get_executive_compliance_dashboard") {
+                    return { options: [], rows: [] };
+                }
+                return { available: true, options: [], rows: [] };
+            },
+        };
+        await mountWithCleanup(ExecutiveDashboard, {
+            env: { services: { orm, notification: { add() {} } } },
+            noMainContainer: true,
+        });
+        for (const section of ["risk", "compliance", "isms"]) {
+            expect(calls.includes(`get_executive_${section}_dashboard`)).toBe(expected.includes(section));
+        }
+        const titles = [...queryAll(".o_grc_dashboard h2")].map((node) => node.textContent);
+        expect(titles).toEqual(expected.map((section) => ({
+            risk: "Risk Management", compliance: "Compliance", isms: "ISMS ISO27002 Controls",
+        })[section]));
+    });
+}

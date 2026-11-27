@@ -4,12 +4,15 @@ from odoo import _, api, models
 from odoo.exceptions import ValidationError
 from odoo.osv import expression
 
+from .dashboard_access import check_dashboard_access
+
 
 class RiskFactor(models.Model):
     _inherit = 'risk.factor'
 
     @api.model
     def get_executive_isms_dashboard(self, category_id=False):
+        check_dashboard_access(self, 'grcbit_base.group_isms')
         if 'statement.applicability' not in self.env:
             return {'available': False}
 
@@ -60,6 +63,7 @@ class RiskFactor(models.Model):
 
     @api.model
     def get_executive_risk_dashboard(self, classification_id=False, assessment_type=False, company_risk_id=False):
+        check_dashboard_access(self, 'grcbit_base.group_risk_management')
         company_risks = self.env['company.risk']
         classifications = self.env['risk.classification']
         options = {

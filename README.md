@@ -621,6 +621,11 @@ Most modules use three role levels:
 
 > Permissions are cumulative. Assigning multiple roles to a user combines the privileges granted by each role.
 
+The executive dashboard shows the Risk Management, Compliance, and ISMS ISO27002
+Controls sections to users with the corresponding module role. Contributors and
+managers inherit viewer access, and auditors can see all three sections. Dashboard
+data remains subject to each user's model access and record rules.
+
 All GRC4CISO roles, including AI, appear under the **GRC4CISO** section of
 the user access-rights screen. Auditor grants no GRC4CISO write privileges on
 its own; other roles assigned to the same user may grant additional access.

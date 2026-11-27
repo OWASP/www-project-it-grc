@@ -56,6 +56,16 @@ class TestIsmsDashboard(TransactionCase):
         with self.assertRaises(ValidationError):
             self.dashboard(category_id=self.empty_category.id)
 
+    def test_isms_viewer_can_read_dashboard_data(self):
+        user = new_test_user(
+            self.env, login='isms_dashboard_viewer',
+            groups='base.group_user,grcbit_base.group_isms',
+        )
+        row = self.env['risk.factor'].with_user(user).get_executive_isms_dashboard(
+            category_id=self.category.id,
+        )['rows'][0]
+        self.assertEqual((row['total'], row['control_status'], row['control_coverage_percentage']), (2, 12.5, 50))
+
     def test_catalog_category_labels_are_translated_without_numbers(self):
         labels = {
             'en_US': ['Organizational controls', 'Personal controls', 'Physical controls', 'Technological controls'],
