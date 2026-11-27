@@ -36,6 +36,52 @@ class TestModuleRoles(TransactionCase):
         with self.assertRaises(AccessError), self.env.cr.savepoint():
             self.vendor.with_user(self.unassigned).read(['name'])
 
+    def test_catalog_access_requires_grc_role_even_for_system_users(self):
+        system = new_test_user(
+            self.env, login='rbac_system_without_grc',
+            groups='base.group_user,base.group_system',
+        )
+        auditor = new_test_user(
+            self.env, login='rbac_catalog_auditor',
+            groups='base.group_user,grcbit_base.group_grc_auditor',
+        )
+        managers = {
+            role: new_test_user(
+                self.env, login='rbac_catalog_' + role,
+                groups='base.group_user,base.group_system,grcbit_base.group_' + role,
+            )
+            for role in ('risk_manager', 'control_manager', 'isms_manager', 'isms_contributor')
+        }
+        cases = (
+            ('impact.level', 'risk_manager', 'grcbit_risk_management.menu_impact_level'),
+            ('probability.level', 'risk_manager', 'grcbit_risk_management.menu_probability_level'),
+            ('risk.level', 'risk_manager', 'grcbit_risk_management.menu_risk_level'),
+            ('inherent.risk.level', 'risk_manager', 'grcbit_risk_management.menu_inherent_risk_level'),
+            ('residual.risk.level', 'risk_manager', 'grcbit_risk_management.menu_residual_risk_level'),
+            ('control.design.criteria', 'control_manager', 'grcbit_risk_management.menu_control_design_criteria'),
+            ('control.evaluation.criteria', 'control_manager', 'grcbit_risk_management.menu_control_evaluation_criteria'),
+            ('statement.applicability', 'isms_contributor', 'grcbit_iso27001.menu_statement_applicability'),
+            ('control.category', 'isms_manager', 'grcbit_iso27001.menu_control_category'),
+            ('iso.control', 'isms_manager', 'grcbit_iso27001.menu_iso_control'),
+        )
+        for model, role, menu in cases:
+            with self.subTest(model=model):
+                for user in (self.unassigned, system):
+                    records = self.env[model].with_user(user)
+                    for operation in ('read', 'write', 'create', 'unlink'):
+                        self.assertFalse(records.has_access(operation), (user.login, model, operation))
+                    with self.assertRaises(AccessError), self.env.cr.savepoint():
+                        records.search([], limit=1)
+                    self.assertNotIn(
+                        self.env.ref(menu).id,
+                        self.env['ir.ui.menu'].with_user(user)._visible_menu_ids(),
+                    )
+                for operation in ('read', 'write', 'create'):
+                    self.assertTrue(self.env[model].with_user(managers[role]).has_access(operation))
+                self.assertFalse(self.env[model].with_user(managers[role]).has_access('unlink'))
+                self.assertTrue(self.env[model].with_user(auditor).has_access('read'))
+                self.assertFalse(self.env[model].with_user(auditor).has_access('write'))
+
     def test_control_approval_requires_separate_user(self):
         maker = new_test_user(
             self.env, login='rbac_control_maker',
