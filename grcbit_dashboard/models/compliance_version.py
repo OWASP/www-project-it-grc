@@ -1,12 +1,15 @@
 from odoo import _, api, models
 from odoo.exceptions import ValidationError
 
+from .dashboard_access import check_dashboard_access
+
 
 class ComplianceVersion(models.Model):
     _inherit = 'compliance.version'
 
     @api.model
     def get_executive_compliance_dashboard(self, version_id=False, progress=False):
+        check_dashboard_access(self, 'grcbit_base.group_compliance')
         versions = self.with_context(active_test=False).search([
             ('active', '=', True), ('is_applicable', '=', True),
         ], order='name, id')

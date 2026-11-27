@@ -20,6 +20,7 @@ class TestRiskDashboard(TransactionCase):
                 marker = 'odoo-python' if row['src'] in (
                     'The selected dashboard filter is not available.',
                     'A control has an unsupported status for compliance scoring.',
+                    'You do not have access to this dashboard section.',
                 ) else 'odoo-javascript'
                 self.assertIn(marker, row['comments'], (language, row['src']))
             with path.open('rb') as po_file:
@@ -87,6 +88,16 @@ class TestRiskDashboard(TransactionCase):
         counts = {(row['inherent_id'], row['residual_id']): row['count'] for row in data['counts']}
         self.assertEqual(counts[(critical, medium)], 1)
         self.assertEqual(counts[(critical, False)], 1)
+
+    def test_risk_viewer_can_read_dashboard_data(self):
+        user = new_test_user(
+            self.env, login='risk_dashboard_viewer',
+            groups='base.group_user,grcbit_base.group_risk_management',
+        )
+        data = self.env['risk.factor'].with_user(user).get_executive_risk_dashboard(
+            classification_id=self.classification.id,
+        )
+        self.assertEqual(data['total'], 2)
 
     def test_draft_and_review_risks_are_excluded(self):
         self.risks[1].write({'state': 'review'})

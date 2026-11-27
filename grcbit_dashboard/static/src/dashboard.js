@@ -4,6 +4,7 @@ import { Component, onWillStart, useState } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { _t } from "@web/core/l10n/translation";
 import { useService } from "@web/core/utils/hooks";
+import { user } from "@web/core/user";
 
 export class ExecutiveDashboard extends Component {
     static template = "grcbit_dashboard.ExecutiveDashboard";
@@ -13,6 +14,7 @@ export class ExecutiveDashboard extends Component {
         this.orm = useService("orm");
         this.notification = useService("notification");
         this.state = useState({
+            access: { risk: false, compliance: false, isms: false },
             filters: { classification: "", assessment: "", company: "" },
             data: null,
             loading: true,
@@ -29,7 +31,19 @@ export class ExecutiveDashboard extends Component {
         this.requestId = 0;
         this.complianceRequestId = 0;
         this.ismsRequestId = 0;
-        onWillStart(() => Promise.all([this.load(), this.loadCompliance(), this.loadIsms()]));
+        onWillStart(async () => {
+            const [risk, compliance, isms] = await Promise.all([
+                user.hasGroup("grcbit_base.group_risk_management"),
+                user.hasGroup("grcbit_base.group_compliance"),
+                user.hasGroup("grcbit_base.group_isms"),
+            ]);
+            this.state.access = { risk, compliance, isms };
+            await Promise.all([
+                ...(risk ? [this.load()] : []),
+                ...(compliance ? [this.loadCompliance()] : []),
+                ...(isms ? [this.loadIsms()] : []),
+            ]);
+        });
     }
 
     async load() {

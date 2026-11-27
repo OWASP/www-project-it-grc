@@ -7,6 +7,6 @@
   <menuitem id="menu_executive_dashboard" name="GRC4CISO"
             parent="grcbit_base.menu_root" action="action_executive_dashboard" sequence="0"/>
   <record id="menu_executive_dashboard" model="ir.ui.menu">
-    <field name="group_ids" eval="[(6, 0, [ref('grcbit_base.group_grc_auditor')])]"/>
+    <field name="group_ids" eval="[(6, 0, [ref('grcbit_base.group_grc_auditor'), ref('grcbit_base.group_risk_management'), ref('grcbit_base.group_compliance'), ref('grcbit_base.group_isms')])]"/>
   </record>
 </odoo>

@@ -2,6 +2,7 @@
 <templates xml:space="preserve">
   <t t-name="grcbit_dashboard.ExecutiveDashboard">
     <div class="o_grc_dashboard o_action overflow-auto p-4">
+      <t t-if="state.access.risk">
       <h2 class="h4">Risk Management</h2>
       <t t-if="state.data">
         <div class="d-flex flex-wrap gap-3 mb-4">
@@ -62,7 +63,8 @@
         <p>Unable to load the risk dashboard.</p>
         <button class="btn btn-primary" t-on-click="load">Retry</button>
       </div>
-      <section class="mt-5" t-att-aria-busy="state.complianceLoading ? 'true' : 'false'">
+      </t>
+      <section t-if="state.access.compliance" class="mt-5" t-att-aria-busy="state.complianceLoading ? 'true' : 'false'">
         <h2 class="h4">Compliance</h2>
         <t t-if="state.complianceData">
           <div class="d-flex flex-wrap gap-3 mb-4">
@@ -119,7 +121,7 @@
           <button class="btn btn-primary" t-on-click="loadCompliance">Retry</button>
         </div>
       </section>
-      <section t-if="state.ismsLoading || state.ismsError || state.ismsData?.available" class="mt-5 o_grc_isms"
+      <section t-if="state.access.isms and (state.ismsLoading || state.ismsError || state.ismsData?.available)" class="mt-5 o_grc_isms"
                t-att-aria-busy="state.ismsLoading ? 'true' : 'false'">
         <h2 class="h4">ISMS ISO27002 Controls</h2>
         <t t-if="state.ismsData?.available">

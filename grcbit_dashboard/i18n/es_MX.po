@@ -316,3 +316,9 @@ msgstr "Cargando controles del SGSI..."
 #. odoo-javascript
 msgid "Unable to load the ISMS dashboard."
 msgstr "No se pudo cargar el tablero del SGSI."
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/models/dashboard_access.py:0
+#. odoo-python
+msgid "You do not have access to this dashboard section."
+msgstr "No tiene acceso a esta sección del tablero."
