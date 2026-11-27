@@ -28,6 +28,12 @@ class McpServerScan(models.Model):
     finding_ids = fields.One2many("mcp.server.finding", "scan_id", string="Findings")
     error_message = fields.Text(string="Error")
 
+    @api.constrains("tools_count", "resources_count", "prompts_count", "risk_score")
+    def _check_nonnegative_metrics(self):
+        for record in self:
+            if min(record.tools_count, record.resources_count, record.prompts_count, record.risk_score) < 0:
+                raise ValidationError(_("Scan Counts and Risk Score cannot be negative."))
+
     @api.model_create_multi
     def create(self, vals_list):
         scans = super().create(vals_list)
@@ -127,3 +133,8 @@ class McpServerFinding(models.Model):
     ], required=True, default="open", index=True, tracking=True)
     remediation_owner_id = fields.Many2one("res.users", string="Remediation Owner", tracking=True)
     remediation_notes = fields.Text(string="Remediation Notes", tracking=True)
+
+    @api.constrains("risk_weight")
+    def _check_risk_weight_nonnegative(self):
+        if any(record.risk_weight < 0 for record in self):
+            raise ValidationError(_("Risk Weight cannot be negative."))

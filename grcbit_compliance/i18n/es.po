@@ -1882,7 +1882,7 @@ msgstr "Seguidores (Contactos)"
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__has_message
 msgctxt "field-label-20"
 msgid "Has Message"
-msgstr "Tiene Un Mensaje"
+msgstr "Mensaje Disponible"
 
 #. module: grcbit_compliance
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__id
@@ -1915,7 +1915,7 @@ msgstr "Es Aplicable"
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_version__message_is_follower
 msgctxt "field-label-24"
 msgid "Is Follower"
-msgstr "Es Un Seguidor"
+msgstr "Seguidor"
 
 #. module: grcbit_compliance
 #: model:ir.model.fields,field_description:grcbit_compliance.field_compliance_control__write_uid

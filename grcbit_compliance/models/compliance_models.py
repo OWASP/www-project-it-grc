@@ -1,8 +1,6 @@
 # -*- coding: utf-8 -*-
 import logging
-from datetime import date
-from statistics import mode
-from odoo import models, fields, api, _
+from odoo import models, fields, api
 
 _logger = logging.getLogger(__name__)
 

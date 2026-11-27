@@ -54,6 +54,11 @@ class ControlDesignCriteria(models.Model):
     active = fields.Boolean(default=True)
     _level_uniq = models.Constraint('UNIQUE (level)', 'The design criterion level already exists.')
 
+    @api.constrains('level')
+    def _check_level_nonnegative(self):
+        if any(record.level < 0 for record in self):
+            raise ValidationError(_("Design Criterion Level cannot be negative."))
+
 class ControlEvaluationCriteria(models.Model):
     _name = 'control.evaluation.criteria'
     _inherit = ["mail.thread", "mail.activity.mixin"]
@@ -65,6 +70,11 @@ class ControlEvaluationCriteria(models.Model):
     description = fields.Text(string='Description', required=True, translate=True, help="Measure that maintains and/or modifies risk. Controls include, but are not limited to, any process, policy, device, practice or other conditions.")
     active = fields.Boolean(default=True)
     _level_uniq = models.Constraint('UNIQUE (level)', 'The effectiveness criterion level already exists.')
+
+    @api.constrains('level')
+    def _check_level_nonnegative(self):
+        if any(record.level < 0 for record in self):
+            raise ValidationError(_("Evaluation Criterion Level cannot be negative."))
 
 class ControlLine(models.Model):
     _name = 'control.line'
@@ -103,7 +113,6 @@ class ControlEvidence(models.Model):
     comment = fields.Text(string='Comment/Description')
     control_design_id = fields.Many2one('control.design')
     control_state = fields.Selection(related='control_design_id.state')
-    #responsible_id = fields.Many2one('res.users', string='Responsible', required=True, tracking=True)
     active = fields.Boolean(default=True)
 
     def action_view_details(self):
@@ -161,7 +170,6 @@ class ActivityControl(models.Model):
             'views': [(self.env.ref('grcbit_risk_management.control_activity_details_form').id, 'form')],
             'target': 'new',
         }
-    #iso_control_id = fields.Many2many('iso.control', string='ISO Control', help="Related ISO 27001 controls")
 
 class ControlDesing(models.Model):
     _name = 'control.design'

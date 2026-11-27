@@ -789,6 +789,7 @@ msgid "Risk Level"
 msgstr "Risk Level"
 
 #. module: grcbit_risk_management
+#: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_metric
 msgid "Risk Management"
 msgstr "Risk Management"
 
@@ -1088,11 +1089,6 @@ msgstr "CVE"
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.cve_form
 msgid "CVEs"
 msgstr "CVEs"
-
-#. module: grcbit_risk_management
-#: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_metric
-msgid "Risk Management"
-msgstr "Risk Management"
 
 #. module: grcbit_risk_management
 #: model:ir.ui.menu,name:grcbit_risk_management.menu_risk_context

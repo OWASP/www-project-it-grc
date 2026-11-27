@@ -43,6 +43,20 @@ class TestItComponentPorts(TransactionCase):
         self.assertEqual(self.component.tcp_inventory_ids, ports)
         self.assertFalse(self.system.tcp_inventory_ids)
 
+    def test_inventory_user_quantity_must_be_nonnegative(self):
+        with self.assertRaisesRegex(ValidationError, "User Quantity cannot be negative"):
+            self.system.users_qty = -1
+        self.system.users_qty = 0
+        self.assertEqual(self.system.users_qty, 0)
+
+    def test_color_fields_must_be_nonnegative(self):
+        with self.assertRaisesRegex(ValidationError, "Color cannot be negative"):
+            self.component.color = -1
+        with self.assertRaisesRegex(ValidationError, "Color cannot be negative"):
+            self.env["it_inventory.tcp_ports.grc"].create({
+                "it_inventory_id": self.system.id, "color": -1,
+            })
+
     def test_assigned_port_exposes_catalog_description(self):
         port = self.env['it_inventory.tcp_ports.grc'].create({
             'it_inventory_component_id': self.component.id,

@@ -224,8 +224,8 @@ class TestReviewApproval(TransactionCase):
                             'review_by_ids', 'review_date', 'next_review_date', 'approved_by_id',
                             'approved_date', 'obsoleted_by_ids', 'obsoleted_date',
                         )],
-                        ['Revisado por', 'Fecha Revisión', 'Próxima Revisión', 'Aprobador',
-                         'Fecha Aprobación', 'Marcado obsoleto por', 'Fecha de obsolescencia'],
+                        ['Revisores', 'Fecha Revisión', 'Próxima Revisión', 'Aprobador',
+                         'Fecha Aprobación', 'Responsables Obsolescencia', 'Fecha Obsolescencia'],
                     )
                     view = self.env.ref('grcbit_risk_management.' + xmlid).with_context(lang=lang)
                     page = etree.fromstring(view.arch_db.encode()).xpath("//page[@name='review_approval']")[0]

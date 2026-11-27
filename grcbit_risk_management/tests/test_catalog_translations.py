@@ -117,17 +117,17 @@ class TestCatalogTranslations(TransactionCase):
     def test_requested_risk_and_organizational_field_labels(self):
         migrate_field_labels(self.env.cr, 'grcbit_risk_management')
         expected = {
-            'inherent.risk.level': ('risk_level_name', 'Inherent Risk Level', 'Nivel de riesgo inherente'),
-            'residual.risk.level': ('residual_risk_level_name', 'Residual Risk Level', 'Nivel de riesgo residual'),
-            'risk.classification': ('name', 'Risk Category', 'Categoría de riesgo'),
-            'control.design.criteria': ('name', 'Design Criteria', 'Criterio de diseño'),
-            'control.evaluation.criteria': ('name', 'Evaluation Criteria', 'Criterio de evaluación'),
-            'common.vulnerability.exposure': ('name', 'CVE ID', 'ID de CVE'),
-            'organizational.issue.category': ('name', 'Issue Category', 'Categoría de factor'),
+            'inherent.risk.level': ('risk_level_name', 'Inherent Risk Level', 'Nivel Riesgo Inherente'),
+            'residual.risk.level': ('residual_risk_level_name', 'Residual Risk Level', 'Nivel Riesgo Residual'),
+            'risk.classification': ('name', 'Risk Category', 'Categoría Riesgo'),
+            'control.design.criteria': ('name', 'Design Criteria', 'Criterio Diseño'),
+            'control.evaluation.criteria': ('name', 'Evaluation Criteria', 'Criterio Evaluación'),
+            'common.vulnerability.exposure': ('name', 'CVE ID', 'ID CVE'),
+            'organizational.issue.category': ('name', 'Issue Category', 'Categoría Factor'),
             'company.product.service': ('name', 'Product/Service', 'Producto/Servicio'),
-            'company.risk': ('risk_name', 'Strategic Risk', 'Riesgo estratégico'),
-            'company.objective': ('objective_name', 'Company Objective', 'Objetivo de la empresa'),
-            'organizational.profile': ('name', 'Organizational Profile', 'Perfil organizacional'),
+            'company.risk': ('risk_name', 'Strategic Risk', 'Riesgo Estratégico'),
+            'company.objective': ('objective_name', 'Company Objective', 'Objetivo Empresa'),
+            'organizational.profile': ('name', 'Organizational Profile', 'Perfil Organizacional'),
         }
         for model, (field, english, spanish) in expected.items():
             with self.subTest(model=model):
@@ -237,7 +237,7 @@ class TestCatalogTranslations(TransactionCase):
         migration.migrate(self.env.cr, '19.0.2.3.0')
         self.env.invalidate_all()
 
-        self.assertEqual(menu.with_context(lang='es_ES').name, 'Registro de riesgos')
+        self.assertEqual(menu.with_context(lang='es_ES').name, 'Registro Riesgos')
         self.assertEqual(menu.with_context(lang='es_MX').name, 'Nombre personalizado')
         for lang in ('es_ES', 'es_MX'):
-            self.assertEqual(action.with_context(lang=lang).name, 'Registro de riesgos')
+            self.assertEqual(action.with_context(lang=lang).name, 'Registro Riesgos')

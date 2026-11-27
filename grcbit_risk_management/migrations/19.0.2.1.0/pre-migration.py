@@ -23,7 +23,6 @@ def migrate(cr, version):
     """)
     cr.execute("SELECT id, name, value FROM risk_level WHERE value BETWEEN 1 AND 5")
     for _, old_name, value in cr.fetchall():
-        new_name = LEVELS['risk'][value - 1]
         for field in ('inherent_risk', 'residual_risk'):
             cr.execute(
                 f"UPDATE risk_factor SET {field} = %s WHERE {field} = %s",

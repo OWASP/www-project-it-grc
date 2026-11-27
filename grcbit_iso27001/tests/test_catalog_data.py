@@ -24,8 +24,8 @@ class TestCatalogData(TransactionCase):
         self.assertEqual(group.parent_id, parent)
         for lang, name in (
             ('en_US', 'Control Attributes'),
-            ('es_ES', 'Atributos de control'),
-            ('es_MX', 'Atributos de control'),
+            ('es_ES', 'Atributos Control'),
+            ('es_MX', 'Atributos Control'),
         ):
             self.assertEqual(group.with_context(lang=lang).name, name)
         for xmlid in (

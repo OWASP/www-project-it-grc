@@ -228,8 +228,9 @@ msgstr "Icono de Font Awesome p. ej. fa-tasks"
 
 #. module: grcbit_base
 #: model:ir.module.category,name:grcbit_base.module_grcbit_base
+#: model:ir.ui.menu,name:grcbit_base.menu_root
 msgid "GRC4CISO"
-msgstr "GRC4CISO"
+msgstr "Grc4CISO"
 
 #. module: grcbit_base
 msgid "GRC Admin"
@@ -673,11 +674,6 @@ msgstr "Ubicaciones Físicas"
 msgid "The physical location name already exists."
 msgstr "Nombre Ubicación Física Ya Existe"
 
-
-#. module: grcbit_base
-#: model:ir.ui.menu,name:grcbit_base.menu_root
-msgid "GRC4CISO"
-msgstr "GRC4CISO"
 
 #. module: grcbit_base
 #: model:ir.ui.menu,name:grcbit_base.menu_asset_management
@@ -1125,7 +1121,7 @@ msgstr "Seguidores (Contactos)"
 #: model:ir.model.fields,field_description:grcbit_base.field_third_party__has_message
 msgctxt "field-label-23"
 msgid "Has Message"
-msgstr "Tiene Un Mensaje"
+msgstr "Mensaje Disponible"
 
 #. module: grcbit_base
 #: model:ir.model.fields,field_description:grcbit_base.field_business_process__id
@@ -1237,7 +1233,7 @@ msgstr "Icono"
 #: model:ir.model.fields,field_description:grcbit_base.field_third_party__message_is_follower
 msgctxt "field-label-31"
 msgid "Is Follower"
-msgstr "Es Un Seguidor"
+msgstr "Seguidor"
 
 #. module: grcbit_base
 #: model:ir.model.fields,field_description:grcbit_base.field_it_inventory_tcp_ports_grc__is_open
@@ -1634,7 +1630,7 @@ msgstr "URL"
 #: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__tcp_inventory_ids
 msgctxt "field-label-61"
 msgid "Unassigned TCP Ports"
-msgstr "Puertos TCP Sin Asignar"
+msgstr "Puertos TCP No Asignados"
 
 #. module: grcbit_base
 #: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__users_qty
@@ -1713,7 +1709,7 @@ msgstr "Puertos TCP"
 #: model_terms:ir.ui.view,arch_db:grcbit_base.it_inventory_form
 msgctxt "field-view-label-5"
 msgid "Unassigned TCP Ports"
-msgstr "Puertos TCP Sin Asignar"
+msgstr "Puertos TCP No Asignados"
 
 #. module: grcbit_base
 #: model_terms:ir.ui.view,arch_db:grcbit_base.data_inventory_form
@@ -1725,7 +1721,7 @@ msgstr "Proveedor"
 #: model:ir.model.fields,field_description:grcbit_base.field_it_environment__name
 msgctxt "field-label-requested-0"
 msgid "IT Environment"
-msgstr "Entorno de TI"
+msgstr "Entorno TI"
 
 #. module: grcbit_base
 #: model:ir.model.fields,field_description:grcbit_base.field_tcp_ports__name
@@ -1737,25 +1733,25 @@ msgstr "Puerto TCP"
 #: model:ir.model.fields,field_description:grcbit_base.field_it_components__name
 msgctxt "field-label-requested-2"
 msgid "IT Component"
-msgstr "Componente de TI"
+msgstr "Componente TI"
 
 #. module: grcbit_base
 #: model:ir.model.fields,field_description:grcbit_base.field_data_classification__name
 msgctxt "field-label-requested-3"
 msgid "Data Classification"
-msgstr "Clasificación de datos"
+msgstr "Clasificación Datos"
 
 #. module: grcbit_base
 #: model:ir.model.fields,field_description:grcbit_base.field_business_process__process_name
 msgctxt "field-label-requested-4"
 msgid "Business Process"
-msgstr "Proceso de negocio"
+msgstr "Proceso Negocio"
 
 #. module: grcbit_base
 #: model:ir.model.fields,field_description:grcbit_base.field_physical_location__name
 msgctxt "field-label-requested-5"
 msgid "Physical Location"
-msgstr "Ubicación física"
+msgstr "Ubicación Física"
 
 #. module: grcbit_base
 #: model:ir.model.fields,field_description:grcbit_base.field_third_party__name
@@ -1767,10 +1763,23 @@ msgstr "Proveedor"
 #: model:ir.model.fields,field_description:grcbit_base.field_it_inventory__name
 msgctxt "field-label-requested-7"
 msgid "IT System"
-msgstr "Sistema de TI"
+msgstr "Sistema TI"
 
 #. module: grcbit_base
 #: model:ir.model.fields,field_description:grcbit_base.field_data_inventory__name
 msgctxt "field-label-requested-8"
 msgid "Data Asset"
-msgstr "Activo de datos"
+msgstr "Activo Datos"
+
+#. module: grcbit_base
+#. odoo-python
+#: code:addons/grcbit_base/models/grcbit_base.py:0
+msgid "User Quantity cannot be negative."
+msgstr "La cantidad de usuarios no puede ser negativa."
+
+#. module: grcbit_base
+#. odoo-python
+#: code:addons/grcbit_base/models/grcbit_base.py:0
+#: code:addons/grcbit_base/models/grcbit_base.py:0
+msgid "Color cannot be negative."
+msgstr "El color no puede ser negativo."

@@ -2,7 +2,13 @@
 msgid ""
 msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
+"Project-Id-Version: Odoo Server 19.0\n"
+"PO-Revision-Date: 2026-03-16 00:00+0000\n"
+"Last-Translator: GRC4CISO Team\n"
+"Language-Team: Spanish (Mexico)\n"
 "Language: es_MX\n"
+"MIME-Version: 1.0\n"
+"Content-Transfer-Encoding: 8bit\n"
 
 #. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_use_case__risk_id
@@ -83,12 +89,12 @@ msgstr "Proceso de negocio de aplicación de IA"
 #. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__allowed_tool_ids
 msgid "Allowed Tools"
-msgstr "Herramientas permitidas"
+msgstr "Herramientas Permitidas"
 
 #. module: grcbit_ai
 #: model:ir.ui.menu,name:grcbit_ai.ai_agent_mcp_connection_menu
 msgid "Agent MCP Assignments"
-msgstr "Asignaciones MCP de agentes"
+msgstr "Asignaciones MCP Agentes"
 
 #. module: grcbit_ai
 #: model:ir.model.fields.selection,name:grcbit_ai.selection__llm_model__hosting_type__provider_hosted
@@ -1032,13 +1038,13 @@ msgstr "Seguidores (Contactos)"
 #: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__has_message
 msgctxt "field-label-68"
 msgid "Has Message"
-msgstr "Tiene Un Mensaje"
+msgstr "Mensaje Disponible"
 
 #. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__host_type
 msgctxt "field-label-69"
 msgid "Host Type"
-msgstr "Tipo de host"
+msgstr "Tipo Host"
 
 #. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__hosting_type
@@ -1052,7 +1058,7 @@ msgstr "Tipo Alojamiento"
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__human_approval_required
 msgctxt "field-label-71"
 msgid "Human Approval Required"
-msgstr "Se Requiere Aprobación Humana"
+msgstr "Requiere Aprobación Humana"
 
 #. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__human_oversight_required
@@ -1224,7 +1230,7 @@ msgstr "Acceso Internet"
 #: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__message_is_follower
 msgctxt "field-label-84"
 msgid "Is Follower"
-msgstr "Es Un Seguidor"
+msgstr "Seguidor"
 
 #. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__knowledge_source_ids
@@ -2102,7 +2108,7 @@ msgstr "Estatus Implementación Control"
 #: model:ir.model.fields,field_description:grcbit_ai.field_mcp_security_rule__stop_after_match
 msgctxt "field-label-167"
 msgid "Stop After Match"
-msgstr "Detener Tras Una Coincidencia"
+msgstr "Detener Tras Coincidencia"
 
 #. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_host__system_prompt_managed
@@ -2746,7 +2752,7 @@ msgstr "Comentarios Usuarios Habilitados"
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__appeal_or_correction_enabled
 msgctxt "field-label-application-appeal_or_correction_enabled"
 msgid "Correction or Appeal Available"
-msgstr "Corrección o Apelación Disponible"
+msgstr "Corrección Apelación Disponible"
 
 #. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__source_citations_displayed
@@ -2865,17 +2871,17 @@ msgstr "Función"
 #. module: grcbit_ai
 msgctxt "field-view-label-app-Access and Authentication"
 msgid "Access and Authentication"
-msgstr "Acceso y Autenticación"
+msgstr "Acceso Autenticación"
 
 #. module: grcbit_ai
 msgctxt "field-view-label-app-Transparency and Interaction"
 msgid "Transparency and Interaction"
-msgstr "Transparencia e Interacción"
+msgstr "Transparencia Interacción"
 
 #. module: grcbit_ai
 msgctxt "field-view-label-app-Input and Output"
 msgid "Input and Output"
-msgstr "Entrada y Salida"
+msgstr "Entrada Salida"
 
 #. module: grcbit_ai
 msgctxt "field-view-label-app-Conversation History"
@@ -2890,7 +2896,7 @@ msgstr "Controles Aplicación"
 #. module: grcbit_ai
 #: model:ir.ui.menu,name:grcbit_ai.ai_agent_menu_group
 msgid "AI Agents & Applications"
-msgstr "Agentes y aplicaciones de IA"
+msgstr "Agentes Aplicaciones IA"
 
 #. module: grcbit_ai
 #: model:ir.ui.menu,name:grcbit_ai.ai_data_source_menu
@@ -2913,7 +2919,7 @@ msgstr "Ver detalles"
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__application_id
 msgctxt "field-label-integration-application"
 msgid "AI Application"
-msgstr "Aplicación de IA"
+msgstr "Aplicación IA"
 
 #. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration_it_system__description
@@ -2929,19 +2935,19 @@ msgstr "Descripción"
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration_it_system__it_inventory_id
 msgctxt "field-label-integration-it-system"
 msgid "IT System"
-msgstr "Sistema de TI"
+msgstr "Sistema TI"
 
 #. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration_knowledge_source__knowledge_source_id
 msgctxt "field-label-integration-knowledge"
 msgid "AI Knowledge Source"
-msgstr "Fuente de conocimiento de IA"
+msgstr "Fuente Conocimiento IA"
 
 #. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration_data_source__data_source_id
 msgctxt "field-label-integration-data"
 msgid "AI Data Source"
-msgstr "Fuente de datos de IA"
+msgstr "Fuente Datos IA"
 
 #. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__name
@@ -2959,13 +2965,13 @@ msgstr "Servidor MCP"
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_knowledge_source__name
 msgctxt "field-label-requested-3"
 msgid "AI Knowledge Source"
-msgstr "Fuente de conocimiento de IA"
+msgstr "Fuente Conocimiento IA"
 
 #. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_integration__name
 msgctxt "field-label-requested-4"
 msgid "AI Integration"
-msgstr "Integración de IA"
+msgstr "Integración IA"
 
 #. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_llm_model__name
@@ -2977,16 +2983,40 @@ msgstr "Modelo LLM"
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_agent__name
 msgctxt "field-label-requested-6"
 msgid "AI Agent"
-msgstr "Agente de IA"
+msgstr "Agente IA"
 
 #. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_application__name
 msgctxt "field-label-requested-7"
 msgid "AI Application"
-msgstr "Aplicación de IA"
+msgstr "Aplicación IA"
 
 #. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_ai_system__name
 msgctxt "field-label-requested-8"
 msgid "AI System"
-msgstr "Sistema de IA"
+msgstr "Sistema IA"
+
+#. module: grcbit_ai
+#. odoo-python
+#: code:addons/grcbit_ai/models/mcp_scan.py:0
+msgid "Scan Counts and Risk Score cannot be negative."
+msgstr "Los conteos del análisis y la puntuación de riesgo no pueden ser negativos."
+
+#. module: grcbit_ai
+#. odoo-python
+#: code:addons/grcbit_ai/models/mcp_server.py:0
+msgid "Server Counts and Risk Score cannot be negative."
+msgstr "Los conteos del servidor y la puntuación de riesgo no pueden ser negativos."
+
+#. module: grcbit_ai
+#. odoo-python
+#: code:addons/grcbit_ai/models/mcp_scan.py:0
+msgid "Risk Weight cannot be negative."
+msgstr "El peso de riesgo no puede ser negativo."
+
+#. module: grcbit_ai
+#. odoo-python
+#: code:addons/grcbit_ai/models/mcp_security_rule.py:0
+msgid "Maximum Findings cannot be negative."
+msgstr "El número máximo de hallazgos no puede ser negativo."

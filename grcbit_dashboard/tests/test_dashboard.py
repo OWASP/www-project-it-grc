@@ -58,6 +58,8 @@ class TestRiskDashboard(TransactionCase):
                 self.assertTrue(translations.get(source), (language, source))
 
     def test_dashboard_menu_names(self):
+        for lang in ('es_ES', 'es_MX'):
+            self.env['res.lang']._activate_lang(lang)
         for xmlid in ('grcbit_base.menu_root', 'grcbit_dashboard.menu_executive_dashboard'):
             menu = self.env.ref(xmlid)
             for lang in ('en_US', 'es_ES', 'es_MX'):

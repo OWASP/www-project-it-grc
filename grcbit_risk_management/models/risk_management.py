@@ -1,12 +1,11 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api, _
+from odoo.exceptions import ValidationError
 import logging
 from collections import Counter
-from datetime import date
 
 _logger = logging.getLogger(__name__)
-
 
 def _seed_catalog_category(model, xmlid, name, description):
     existing_xmlid = model.env.ref('grcbit_risk_management.' + xmlid, raise_if_not_found=False)
@@ -51,6 +50,11 @@ class ImpactLevel(models.Model):
         _("The impact level value already exists."),
     )
 
+    @api.constrains('value')
+    def _check_nonnegative_value(self):
+        if any(record.value < 0 for record in self):
+            raise ValidationError(_("Impact Level Value cannot be negative."))
+
 class ProbabilityLevel(models.Model):
     _name = 'probability.level'
     _inherit = ['mail.thread', 'mail.activity.mixin']
@@ -73,6 +77,11 @@ class ProbabilityLevel(models.Model):
         'UNIQUE (value)',
         _("The probability level value already exists."),
     )
+
+    @api.constrains('value')
+    def _check_nonnegative_value(self):
+        if any(record.value < 0 for record in self):
+            raise ValidationError(_("Probability Level Value cannot be negative."))
 
 class RiskLevel(models.Model):
     _name = 'risk.level'
@@ -99,6 +108,12 @@ class RiskLevel(models.Model):
         _("The risk level value already exists."),
     )
 
+    @api.constrains('value', 'min_score', 'max_score')
+    def _check_nonnegative_values(self):
+        for record in self:
+            if min(record.value, record.min_score, record.max_score) < 0:
+                raise ValidationError(_("Risk Level Values and Scores cannot be negative."))
+
 class InherentRiskLevel(models.Model):
     _name = 'inherent.risk.level'
     _inherit = ["mail.thread", "mail.activity.mixin"]
@@ -119,6 +134,11 @@ class InherentRiskLevel(models.Model):
     def _compute_score(self):
         for record in self:
             record.score = record.impact_level_id.value * record.probability_level_id.value
+
+    @api.constrains('color')
+    def _check_color_nonnegative(self):
+        if any(record.color < 0 for record in self):
+            raise ValidationError(_("Color cannot be negative."))
 
 class RiskClassification(models.Model):
     _name = 'risk.classification'
@@ -142,6 +162,11 @@ class RiskClassification(models.Model):
     def _seed_catalog_category(self, xmlid, name, description):
         _seed_catalog_category(self, xmlid, name, description)
 
+    @api.constrains('company_risk_count')
+    def _check_company_risk_count(self):
+        if any(record.company_risk_count < 0 for record in self):
+            raise ValidationError(_("Company Risk Count cannot be negative."))
+
     @api.model
     def web_read_group(self, domain, groupby, aggregates=(), limit=None, offset=0, order=None, **kwargs):
         res = super().web_read_group(domain, groupby, aggregates, limit=limit, offset=offset, order=order, **kwargs)
@@ -161,7 +186,6 @@ class RiskFactor(models.Model):
     display_name = fields.Char(string=_('Control Category'), compute='_compute_display_name', required=True)
     name = fields.Text(string=_('Risk Factor'), required=True, help="Collective name for circumstances affecting the likelihood or impact of a security risk.")
     risk_id = fields.Char(string=_('Risk ID'), required=True, index=True, copy=False, default='New')
-    # risk_classification_id = fields.Many2many('risk.classification',string=_('Risk Classification'), required=True)
     data_inventory_id = fields.Many2many('data.inventory',string=_('Data Asset'), tracking=True)
     it_inventory_id = fields.Many2one('it.inventory',string=_('IT Inventory'), tracking=True)
     company_risk_ids = fields.Many2many('company.risk', string=_("Company Risk"), tracking=True)
@@ -169,7 +193,6 @@ class RiskFactor(models.Model):
         'control.design', 'control_design_risk_factor_rel',
         'risk_factor_id', 'control_design_id', string='Controls', readonly=True,
     )
-    # cause = fields.Text(string=_('Cause'), required=True)
     consequence = fields.Text(string=_('Consequence'), required=True, help="Effect (change or non-change), usually associated with an event or condition or with the system and usually allowed, facilitated, caused, prevented, changed, or contributed to by the event, condition, or system.")
     threat_model = fields.Html(string='Threat Model')
     impact_level_id = fields.Many2one('impact.level', string=_('Impact Level'), required=True, tracking=True, help="Classification system that categorizes the potential impact of a security breach on the confidentiality, integrity, or availability of information.")
@@ -198,6 +221,16 @@ class RiskFactor(models.Model):
     )
     residual_risk_count = fields.Integer(string=_("Residual count"))
     risk_factor_company_risk_ids = fields.One2many('risk.factor.company.risk','risk_factor_id', string='Company Risk')
+
+    @api.constrains('quantification')
+    def _check_quantification_nonnegative(self):
+        if any(record.quantification < 0 for record in self):
+            raise ValidationError(_("Quantification cannot be negative."))
+
+    @api.constrains('residual_risk_count')
+    def _check_residual_risk_count(self):
+        if any(record.residual_risk_count < 0 for record in self):
+            raise ValidationError(_("Residual Risk Count cannot be negative."))
 
     @api.model
     def _get_view(self, view_id=None, view_type='form', **options):

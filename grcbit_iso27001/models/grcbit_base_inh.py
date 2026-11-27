@@ -1,10 +1,9 @@
 # -*- coding: utf-8 -*-
 
 from odoo import models, fields, api, _
+from odoo.exceptions import ValidationError
 import logging
 import random
-from datetime import date
-from statistics import mode
 
 _logger = logging.getLogger(__name__)
 
@@ -17,11 +16,21 @@ class ControlTypeColor(models.Model):
 
     color = fields.Integer(default=_attribute_color)
 
+    @api.constrains('color')
+    def _check_color_nonnegative(self):
+        if any(record.color < 0 for record in self):
+            raise ValidationError(_("Color cannot be negative."))
+
 
 class SecurityPropertyColor(models.Model):
     _inherit = 'security.property'
 
     color = fields.Integer(default=_attribute_color)
+
+    @api.constrains('color')
+    def _check_color_nonnegative(self):
+        if any(record.color < 0 for record in self):
+            raise ValidationError(_("Color cannot be negative."))
 
 
 class CybersecurityConceptColor(models.Model):
@@ -29,17 +38,32 @@ class CybersecurityConceptColor(models.Model):
 
     color = fields.Integer(default=_attribute_color)
 
+    @api.constrains('color')
+    def _check_color_nonnegative(self):
+        if any(record.color < 0 for record in self):
+            raise ValidationError(_("Color cannot be negative."))
+
 
 class OperationalCapabilityColor(models.Model):
     _inherit = 'operational.capability'
 
     color = fields.Integer(default=_attribute_color)
 
+    @api.constrains('color')
+    def _check_color_nonnegative(self):
+        if any(record.color < 0 for record in self):
+            raise ValidationError(_("Color cannot be negative."))
+
 
 class SecurityDomainColor(models.Model):
     _inherit = 'security.domain'
 
     color = fields.Integer(default=_attribute_color)
+
+    @api.constrains('color')
+    def _check_color_nonnegative(self):
+        if any(record.color < 0 for record in self):
+            raise ValidationError(_("Color cannot be negative."))
 
 
 class DataInventoryInh(models.Model):

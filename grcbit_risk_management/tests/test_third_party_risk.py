@@ -2,7 +2,7 @@ import importlib.util
 from pathlib import Path
 
 from odoo import fields
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import ValidationError
 from odoo.tests import Form, TransactionCase
 from odoo.tests.common import new_test_user
 from lxml import etree

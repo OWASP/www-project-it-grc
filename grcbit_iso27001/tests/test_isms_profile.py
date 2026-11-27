@@ -3,10 +3,21 @@ from pathlib import Path
 
 from lxml import etree
 
+from odoo.exceptions import ValidationError
 from odoo.tests import Form, TransactionCase
 
 
 class TestIsmsProfile(TransactionCase):
+    def test_statement_applicability_count_must_be_nonnegative(self):
+        category = self.env['control.category'].create({
+            'id_control_category': 'negative-count-test',
+            'name': 'Negative Count Test',
+        })
+        category.statement_applicability_count = 0
+        self.assertEqual(category.statement_applicability_count, 0)
+        with self.assertRaisesRegex(ValidationError, "Statement Applicability Count"):
+            category.statement_applicability_count = -1
+
     def test_scope_is_added_by_iso_and_relations_are_preserved(self):
         base_arch = etree.fromstring(self.env.ref(
             'grcbit_risk_management.organizational_profile_form').arch_db)

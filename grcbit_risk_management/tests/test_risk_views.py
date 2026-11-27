@@ -43,10 +43,10 @@ class TestRiskViews(TransactionCase):
         )
         for lang in ('es_ES', 'es_MX'):
             field = self.env['risk.factor'].with_context(lang=lang).fields_get(['threat_model'])
-            self.assertEqual(field['threat_model']['string'], 'Modelo de amenazas')
+            self.assertEqual(field['threat_model']['string'], 'Modelo Amenazas')
             view = self.env.ref('grcbit_risk_management.risk_factor_form').with_context(lang=lang)
             page = etree.fromstring(view.arch_db.encode()).xpath("//page[@name='threat_model']")[0]
-            self.assertEqual(page.get('string'), 'Modelo de amenazas')
+            self.assertEqual(page.get('string'), 'Modelo Amenazas')
 
     def test_cve_views_show_it_inventory(self):
         for view_id in ('cve_view', 'cve_form'):
@@ -246,7 +246,7 @@ class TestRiskViews(TransactionCase):
         self.env.invalidate_all()
         for lang in ('es_ES', 'es_MX'):
             model = self.env['control.design'].with_context(lang=lang)
-            self.assertEqual(model.fields_get(['risk_factor_id'])['risk_factor_id']['string'], 'Registro de riesgos')
+            self.assertEqual(model.fields_get(['risk_factor_id'])['risk_factor_id']['string'], 'Registro Riesgos')
             view = self.env.ref('grcbit_risk_management.risk_factor_form').with_context(lang=lang)
             arch = etree.fromstring(view.arch_db.encode())
             self.assertEqual(arch.xpath("//page[@name='controls']/@string"), ['Controles'])

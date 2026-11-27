@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 import json
 
-from odoo import _, fields, models
-from odoo.exceptions import UserError
+from odoo import _, api, fields, models
+from odoo.exceptions import UserError, ValidationError
 
 from ..services.mcp_scanner import McpScanner, McpScannerError
 
@@ -48,6 +48,12 @@ class McpServer(models.Model):
     resource_ids = fields.One2many('mcp.server.resource', 'server_id', string='Resources')
     prompt_ids = fields.One2many('mcp.server.prompt', 'server_id', string='Prompts')
     scan_history_ids = fields.One2many('mcp.server.scan', 'server_id', string='Scan History')
+
+    @api.constrains("tools_count", "resources_count", "prompts_count", "risk_score")
+    def _check_nonnegative_metrics(self):
+        for record in self:
+            if min(record.tools_count, record.resources_count, record.prompts_count, record.risk_score) < 0:
+                raise ValidationError(_("Server Counts and Risk Score cannot be negative."))
 
     def action_scan_mcp_server(self):
         self.ensure_one()

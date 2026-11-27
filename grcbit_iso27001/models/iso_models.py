@@ -4,8 +4,6 @@ from odoo import models, fields, api, _
 from odoo.exceptions import ValidationError
 from odoo.tools.convert import convert_file
 import logging
-from datetime import date
-from statistics import mode
 
 _logger = logging.getLogger(__name__)
 
@@ -33,6 +31,11 @@ class ControlCategory(models.Model):
         'UNIQUE (id_control_category)',
         _("The control category ID already exists."),
     )
+
+    @api.constrains('statement_applicability_count')
+    def _check_statement_applicability_count(self):
+        if any(record.statement_applicability_count < 0 for record in self):
+            raise ValidationError(_("Statement Applicability Count cannot be negative."))
 
     @api.model
     def _seed_iso_category(self, xmlid, code, name, description):
@@ -160,7 +163,6 @@ class StatementApplicability(models.Model):
     _order = 'name'
 
     name = fields.Many2one('iso.control', string=_('ISO Control'), required=True)
-    #is_admin = fields.Boolean(string="Admin", compute="get_is_admin")
     is_applicable = fields.Boolean(string=_('Is Applicable?'), required=True)
     reason_selection = fields.Text(string=_('Reason for Selection'), required=True, help="Reason for including or excluding any of the SoA controls in the ISMS.")
     control_status = fields.Float(string='Control Status', compute='_compute_control_metrics', store=True, aggregator='avg', help="Average implementation status of covering control designs.")
@@ -176,15 +178,6 @@ class StatementApplicability(models.Model):
         _("The control name already exists."),
     )
 
-    '''
-    @api.depends('name')
-    def get_is_admin(self):
-        admin = self.env.user.has_group('base.group_system')
-        if admin == True:
-            self.is_admin = True
-        else:
-            self.is_admin = False
-    '''
     @api.depends(
         'name', 'is_applicable', 'name.control_design_ids',
         'name.control_design_ids.active', 'name.control_design_ids.state',

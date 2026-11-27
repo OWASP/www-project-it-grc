@@ -42,6 +42,11 @@ class RiskFactorInh(models.Model):
         string='CVEs',
     )
 
+    @api.constrains('score')
+    def _check_score_nonnegative(self):
+        if any(record.score < 0 for record in self):
+            raise ValidationError(_("CVSS Score cannot be negative."))
+
     @api.model
     def _assessment_relation_fields(self):
         relations = {

@@ -141,6 +141,7 @@ msgstr ""
 #. module: grcbit_base
 #: model:ir.model.fields,field_description:grcbit_base.field_set_groups_user__asset_management_check
 #: model:res.groups,name:grcbit_base.group_asset_management
+#: model:ir.ui.menu,name:grcbit_base.menu_asset_management
 msgid "Asset Management"
 msgstr ""
 
@@ -254,6 +255,7 @@ msgstr ""
 
 #. module: grcbit_base
 #: model:ir.module.category,name:grcbit_base.module_grcbit_base
+#: model:ir.ui.menu,name:grcbit_base.menu_root
 msgid "GRC4CISO"
 msgstr ""
 
@@ -502,15 +504,6 @@ msgid "IT Environments"
 msgstr "IT Environments"
 
 #. module: grcbit_base
-#: model:ir.ui.menu,name:grcbit_base.menu_root
-msgid "GRC4CISO"
-msgstr "GRC4CISO"
-
-#. module: grcbit_base
-#: model:ir.ui.menu,name:grcbit_base.menu_asset_management
-msgid "Asset Management"
-msgstr "Asset Management"
-
 #. module: grcbit_base
 #: model:ir.ui.menu,name:grcbit_base.menu_data_classification
 #: model:ir.actions.act_window,name:grcbit_base.data_classification_action

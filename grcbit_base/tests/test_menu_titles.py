@@ -100,7 +100,7 @@ class TestMenuTitles(TransactionCase):
         })
         view.update_field_translations('arch_db', {
             'es_ES': {
-                'Business Process': 'Proceso de negocio',
+                'Business Process': 'Proceso Negocio',
                 'IT Asset': 'Activo de TI',
                 'Physical Locations': False,
                 'Open Business Process': False,

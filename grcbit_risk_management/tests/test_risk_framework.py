@@ -1,7 +1,23 @@
+from odoo.exceptions import ValidationError
 from odoo.tests import TransactionCase
 
 
 class TestRiskFramework(TransactionCase):
+    def test_risk_quantification_and_level_values_must_be_nonnegative(self):
+        risk = self.env["risk.factor"].create({
+            "name": "Nonnegative validation test",
+            "consequence": "Consequence",
+            "impact_level_id": self.env.ref("grcbit_risk_management.impact_level_1").id,
+            "probability_level_id": self.env.ref("grcbit_risk_management.probability_level_1").id,
+            "responsible": self.env.user.id,
+            "quantification": 0,
+        })
+        self.assertEqual(risk.quantification, 0)
+        with self.assertRaisesRegex(ValidationError, "Quantification cannot be negative"):
+            risk.quantification = -1
+        with self.assertRaisesRegex(ValidationError, "Impact Level Value cannot be negative"):
+            self.env.ref("grcbit_risk_management.impact_level_1").value = -1
+
     def test_levels_and_all_combinations(self):
         definitions = {
             'impact.level': ['Insignificant', 'Minor', 'Moderate', 'Major', 'Catastrophic'],

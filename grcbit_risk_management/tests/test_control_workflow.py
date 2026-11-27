@@ -152,7 +152,7 @@ class TestControlWorkflow(TransactionCase):
             ['es_ES', 'es_MX'], overwrite=True,
         )
         labels = {
-            'it_inventory_ids': 'Sistemas de TI',
+            'it_inventory_ids': 'Sistemas TI',
             'third_party_ids': 'Proveedores',
             'physical_location_ids': 'Ubicaciones Físicas',
             'business_process_ids': 'Procesos de negocio',

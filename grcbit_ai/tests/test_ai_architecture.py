@@ -5,7 +5,7 @@ from unittest.mock import patch
 from lxml import etree
 from psycopg2 import IntegrityError
 from odoo.addons.grcbit_base.field_label_migration import migrate_field_labels
-from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 from odoo.tests.common import new_test_user
@@ -72,6 +72,16 @@ class TestAiArchitecture(TransactionCase):
                 self.assertNotIn(name, self.env[model]._fields)
         self.assertNotIn("ai.agent.mcp.connection", self.env)
         self.assertNotIn("ai.host", self.env)
+
+    def test_mcp_scan_metrics_must_be_nonnegative(self):
+        server = self.env["mcp.server"].create({"name": "Metrics validation server"})
+        with self.assertRaisesRegex(ValidationError, "Server Counts and Risk Score"):
+            server.write({"tools_count": -1})
+        with self.assertRaisesRegex(ValidationError, "Scan Counts and Risk Score"):
+            self.env["mcp.server.scan"].create({
+                "server_id": server.id,
+                "risk_score": -1,
+            })
 
     def test_use_case_risk_and_data_inventory(self):
         process = self.env["business.process"].create({"process_name": "Support"})

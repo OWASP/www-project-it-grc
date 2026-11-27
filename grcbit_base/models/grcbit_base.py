@@ -76,6 +76,12 @@ class ItInventory(models.Model):
         _("The IT system name already exists."),
     )
 
+    @api.constrains('users_qty')
+    def _check_users_qty(self):
+        for record in self:
+            if record.users_qty < 0:
+                raise ValidationError(_("User Quantity cannot be negative."))
+
 class DataInventory(models.Model):
     _name = 'data.inventory'
     _inherit = ["mail.thread", "mail.activity.mixin"]
@@ -289,9 +295,13 @@ class ItInventoryItComponent(models.Model):
     color = fields.Integer(string="Color", default=lambda x: x.default_color())
 
     def default_color(self):
-        x = r.randrange(11)
-        if x <= 11 or x > 0:
-            return x
+        return r.randrange(11)
+
+    @api.constrains('color')
+    def _check_color_nonnegative(self):
+        for record in self:
+            if record.color < 0:
+                raise ValidationError(_("Color cannot be negative."))
 
 
 class ItComponents(models.Model):
@@ -334,6 +344,12 @@ class TCPJustification(models.Model):
     business_justification = fields.Text(string="Bussiness justification")
     is_open = fields.Boolean(string="Is open", default=True)
     color = fields.Integer(string="Color", default=lambda x: x.default_color())
+
+    @api.constrains('color')
+    def _check_color_nonnegative(self):
+        for record in self:
+            if record.color < 0:
+                raise ValidationError(_("Color cannot be negative."))
 
     def write(self, vals):
         if vals.get('it_inventory_component_id'):
