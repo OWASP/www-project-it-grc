@@ -7,6 +7,7 @@
     'website': 'https://grc4ciso.com/',
     'category': 'grc4ciso',
     'version': '19.0.1.21.0',
+    'license': 'LGPL-3',
     'depends': ['base', 'mail', 'hr', 'grcbit_base', 'grcbit_risk_management'],
     'external_dependencies': {'python': ['requests']},
     'data': [

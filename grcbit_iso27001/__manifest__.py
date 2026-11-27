@@ -7,6 +7,7 @@
     'website': "https://grc4ciso.com/",
     'category': 'grc4ciso',
     'version': '19.0.1.0.21',
+    'license': 'LGPL-3',
     'depends': [
         #'web',
         #'project',
