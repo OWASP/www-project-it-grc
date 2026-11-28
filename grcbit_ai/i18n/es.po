@@ -388,6 +388,16 @@ msgid "Describe this MCP server..."
 msgstr "Describa este servidor MCP..."
 
 #. module: grcbit_ai
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_knowledge_source_view_form
+msgid "e.g. Information Security Policies"
+msgstr "p. ej., políticas de seguridad de la información"
+
+#. module: grcbit_ai
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_knowledge_source_view_form
+msgid "Describe the source content, scope, and intended use."
+msgstr "Describa el contenido, el alcance y el uso previsto de la fuente."
+
+#. module: grcbit_ai
 #: model:ir.model.fields.selection,name:grcbit_ai.selection__mcp_security_rule__search_scope__description
 msgid "Description Only"
 msgstr "Solo descripción"

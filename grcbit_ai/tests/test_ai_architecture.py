@@ -413,6 +413,17 @@ class TestAiArchitecture(TransactionCase):
             self.assertEqual(len(arch.xpath("./sheet/div[@class='o_grcbit_ai_full_width']")), 1, xml_id)
             self.assertFalse(arch.xpath("./chatter"), xml_id)
 
+    def test_knowledge_source_form_has_guiding_placeholders(self):
+        arch = etree.fromstring(self.env.ref("grcbit_ai.ai_knowledge_source_view_form").arch_db)
+        self.assertEqual(
+            arch.xpath("//field[@name='name']")[0].get("placeholder"),
+            "e.g. Information Security Policies",
+        )
+        self.assertEqual(
+            arch.xpath("//field[@name='description']")[0].get("placeholder"),
+            "Describe the source content, scope, and intended use.",
+        )
+
     def test_llm_fields_use_two_columns(self):
         llm = etree.fromstring(self.env.ref("grcbit_ai.llm_model_view_form").arch_db)
         self.assertEqual(len(llm.xpath("./sheet/group[1]/group")), 2)

@@ -212,6 +212,16 @@ msgid "AI Knowledge Sources"
 msgstr "Fuentes Conocimiento IA"
 
 #. module: grcbit_ai
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_knowledge_source_view_form
+msgid "e.g. Information Security Policies"
+msgstr "p. ej., políticas de seguridad de la información"
+
+#. module: grcbit_ai
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_knowledge_source_view_form
+msgid "Describe the source content, scope, and intended use."
+msgstr "Describe el contenido, alcance y uso previsto de la fuente."
+
+#. module: grcbit_ai
 #: model:ir.ui.menu,name:grcbit_ai.mcp_server_tool_architecture_menu
 #: model:ir.actions.act_window,name:grcbit_ai.mcp_server_tool_architecture_action
 #: model_terms:ir.ui.view,arch_db:grcbit_ai.mcp_server_tool_architecture_view_list

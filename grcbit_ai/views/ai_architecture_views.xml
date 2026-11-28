@@ -508,8 +508,13 @@
             <field name="arch" type="xml">
                 <form string="AI Knowledge Sources">
                     <sheet><div class="o_grcbit_ai_full_width"/>
-                        <div class="oe_title"><h1><field name="name"/></h1></div>
-                        <group><field name="description" string="Description"/></group>
+                        <div class="oe_title">
+                            <h1><field name="name" placeholder="e.g. Information Security Policies"/></h1>
+                        </div>
+                        <group>
+                            <field name="description" string="Description"
+                                   placeholder="Describe the source content, scope, and intended use."/>
+                        </group>
                     </sheet>
                 </form>
             </field>
