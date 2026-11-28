@@ -1,5 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+  <record id="isms_raci_form" model="ir.ui.view">
+    <field name="name">isms.raci.form</field>
+    <field name="model">isms.raci</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <group>
+            <group>
+              <field name="profile_id"/>
+              <field name="responsible"/>
+            </group>
+            <group>
+              <field name="role"/>
+            </group>
+          </group>
+          <group>
+            <field name="description" colspan="2"/>
+            <field name="raci_assignment_ids" widget="many2many_tags"
+                   options="{'no_create': True, 'no_create_edit': True}" colspan="2"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
   <record id="organizational_profile_isms_form" model="ir.ui.view">
     <field name="name">organizational.profile.isms.form</field>
     <field name="model">organizational.profile</field>

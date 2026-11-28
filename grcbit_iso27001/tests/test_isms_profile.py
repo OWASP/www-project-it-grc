@@ -130,3 +130,19 @@ class TestIsmsProfile(TransactionCase):
             node.xpath("./form/sheet/group/field/@name"),
             ['description', 'raci_assignment_ids'],
         )
+
+    def test_standalone_raci_form_selects_assignments(self):
+        profile = self.env['organizational.profile'].create({'name': 'RACI profile'})
+        assignments = self.env['isms.raci.assignment'].search([], limit=2)
+        arch, view = self.env['isms.raci']._get_view(view_type='form')
+        self.assertEqual(view, self.env.ref('grcbit_iso27001.isms_raci_form'))
+        self.assertEqual(arch.xpath("//field[@name='raci_assignment_ids']/@widget"), ['many2many_tags'])
+        self.assertEqual(arch.xpath("./sheet/group/field/@name"), ['description', 'raci_assignment_ids'])
+        with Form(self.env['isms.raci']) as form:
+            form.profile_id = profile
+            form.responsible = 'External team'
+            form.role = 'Incident response'
+            form.description = 'Response coordination'
+            for assignment in assignments:
+                form.raci_assignment_ids.add(assignment)
+        self.assertEqual(form.record.raci_assignment_ids, assignments)
