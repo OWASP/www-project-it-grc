@@ -22,11 +22,23 @@
               <field name="raci_assignment_ids" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True}"/>
               <field name="description"/>
             </list>
-            <form><sheet><group>
-              <field name="responsible"/><field name="role"/>
-              <field name="raci_assignment_ids" widget="many2many_checkboxes"/>
-              <field name="description"/>
-            </group></sheet></form>
+            <form>
+              <sheet>
+                <group>
+                  <group>
+                    <field name="responsible"/>
+                  </group>
+                  <group>
+                    <field name="role"/>
+                  </group>
+                </group>
+                <group>
+                  <field name="description" colspan="2"/>
+                  <field name="raci_assignment_ids" widget="many2many_tags"
+                         options="{'no_create': True, 'no_create_edit': True}" colspan="2"/>
+                </group>
+              </sheet>
+            </form>
           </field>
         </page>
         <page name="isms_kpi" string="ISMS KPIs">

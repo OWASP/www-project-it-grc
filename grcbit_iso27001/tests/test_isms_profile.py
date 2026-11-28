@@ -125,4 +125,8 @@ class TestIsmsProfile(TransactionCase):
         )
         node = arch.xpath("//field[@name='isms_raci_ids']")[0]
         self.assertEqual(node.xpath("./list/field[@name='raci_assignment_ids']/@widget"), ['many2many_tags'])
-        self.assertEqual(node.xpath("./form//field[@name='raci_assignment_ids']/@widget"), ['many2many_checkboxes'])
+        self.assertEqual(node.xpath("./form//field[@name='raci_assignment_ids']/@widget"), ['many2many_tags'])
+        self.assertEqual(
+            node.xpath("./form/sheet/group/field/@name"),
+            ['description', 'raci_assignment_ids'],
+        )
