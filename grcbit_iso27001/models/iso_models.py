@@ -15,7 +15,8 @@ class ControlCategory(models.Model):
     _name = 'control.category'
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _description = 'Control Category'
-    _rec_name = 'display_name'
+    _rec_name = 'name'
+    _rec_names_search = ['id_control_category', 'name']
 
     display_name = fields.Char(string=_('Control Category'), compute='_compute_display_name')
     id_control_category = fields.Char(string=_('ID Control Category'), required=True)
@@ -69,6 +70,7 @@ class ControlCategory(models.Model):
         })
 
     @api.depends('id_control_category','name')
+    @api.depends_context('lang')
     def _compute_display_name(self):
         for i in self:
             i.display_name = ' '.join(part for part in (i.id_control_category, i.name) if part)
@@ -87,7 +89,8 @@ class IsoControl(models.Model):
     _description = 'ISO Control'
     _order = 'id ASC'
 
-    _rec_name = 'display_name'
+    _rec_name = 'name'
+    _rec_names_search = ['id_iso_control', 'name']
     id_iso_control = fields.Char(string=_('ID ISO Control'), required=True, readonly=True, copy=False)
     name = fields.Char(string=_('Control Title'), required=True, translate=True)
     display_name = fields.Char(string=_('Control Title'), compute='_compute_display_name')

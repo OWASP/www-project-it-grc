@@ -62,6 +62,26 @@ class TestCatalogData(TransactionCase):
                 with self.assertRaises(AssertionError):
                     form.id_iso_control = 'A.1'
 
+    def test_control_name_search_by_code_and_translated_name(self):
+        for model, xmlid, code_field in (
+            ('iso.control', 'catalog_iso_control_001', 'id_iso_control'),
+            ('control.category', 'organizational_control', 'id_control_category'),
+        ):
+            record = self.env.ref('grcbit_iso27001.' + xmlid)
+            for lang in ('en_US', 'es_ES', 'es_MX'):
+                records = self.env[model].with_context(lang=lang)
+                translated = record.with_context(lang=lang)
+                domain = [('id', '=', record.id)]
+                for term in (record[code_field], translated.name):
+                    with self.subTest(model=model, lang=lang, term=term):
+                        self.assertEqual(
+                            records.name_search(term, domain=domain),
+                            [(record.id, translated.display_name)],
+                        )
+                self.assertEqual(records.name_search('', domain=domain), [(record.id, translated.display_name)])
+                self.assertFalse(records.name_search(record[code_field], domain=domain, operator='not ilike'))
+                self.assertFalse(records.name_search(record[code_field], domain=[('id', '=', 0)]))
+
     def test_seeded_iso_controls_and_translations(self):
         controls = self.env['iso.control']
         for number in range(1, 47):
