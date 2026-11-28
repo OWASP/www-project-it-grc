@@ -14,12 +14,6 @@ Core Capabilities:
 - ISO/IEC 27001:2022 ISMS management
 - Compliance tracking and reporting
 
-### Installation scope
-
-The 19.0 branch supports fresh installations. Migration scripts from earlier
-versions have been removed; upgrading an existing deployment to this version
-is not supported. Back up existing data and use a fresh database.
-
 ### **GRC Architecture Overview**
 
 GRC4CISO follows a top-down governance model that translates business objectives and regulatory, contractual, and organizational requirements into risk assessments, control activities, measurable evidence, and continual improvement.
@@ -587,6 +581,120 @@ The module enables you to map controls to individual compliance requirements and
 
 <img width="1336" height="573" alt="image" src="https://github.com/user-attachments/assets/ea555274-931a-4fee-8b28-6fcc956ab819" />
 
+## Dashboard
+
+GRC4CISO provides interactive dashboards that consolidate risk, compliance, and control information into a centralized view. Dashboard results are calculated from the active records configured in the platform and can be filtered to support analysis, monitoring, and management reporting.
+
+### Risk Management
+
+The **Risk Management Dashboard** provides a consolidated view of active risk factors and their inherent and residual risk levels.
+
+Available filters include:
+
+- **Risk classification**
+  - Cybersecurity & Threat Risk
+  - Operational & Resilience Risk
+  - Compliance & Regulatory Risk
+  - Third-Party & Supply Chain Risk
+  - Strategic & Governance Risk
+  - Architecture & Technology Risk
+  - Data Lifecycle & Privacy Risk
+
+- **Risk assessment type**
+  - IT System
+  - Process
+  - Vendor
+  - Physical Location
+  - AI System
+
+- **Strategic risk**
+  - Filters risk factors associated with the strategic risks defined in the platform.
+
+The dashboard displays the total number of active risk factors and a risk matrix where:
+
+- Rows represent the **residual risk level**.
+- Columns represent the **inherent risk level**.
+- Colors indicate the **residual risk severity**.
+- Risk levels include Low, Medium, Moderate, High, Critical, and Not Assessed or Unknown.
+
+This dashboard helps users identify risk concentration, compare inherent and residual exposure, and monitor whether implemented controls are reducing organizational risk.
+
+<img width="1308" height="962" alt="image" src="https://github.com/user-attachments/assets/8ec59199-7055-47e1-939e-20da8afd1a4d" />
+
+
+### Compliance
+
+The **Compliance Dashboard** presents the implementation status of regulatory, industry, and governance frameworks configured in the platform.
+
+Supported dashboard filters include:
+
+- **Compliance version**
+- **Compliance level**
+  - Below 50%
+  - 50% to below 75%
+  - 75% to below 100%
+  - 100%
+  - No requirements
+
+Examples of supported compliance frameworks include:
+
+- EU Cyber Resilience Act, Regulation (EU) 2024/2847
+- EU General Data Protection Regulation, Regulation (EU) 2016/679
+- EU NIS2 Directive, Directive (EU) 2022/2555
+- ISO/IEC 27001:2022
+- NIST AI Risk Management Framework 1.0
+
+For each compliance version, the dashboard displays:
+
+- Overall compliance percentage.
+- Number of active requirements.
+- Number of requirements linked to active, approved controls.
+- Visual comparison between lower and higher compliance levels.
+
+An active requirement linked to at least one active, approved control receives a score of **100%**. Requirements without an active, approved control receive a score of **0%**.
+
+The compliance percentage is calculated as the average score across all active requirements belonging to active compliance objectives.
+
+> Dashboard percentages represent control linkage and approval status within GRC4CISO. They should not, by themselves, be interpreted as a legal determination, certification result, or independent compliance assessment.
+
+<img width="1934" height="952" alt="image" src="https://github.com/user-attachments/assets/4c7735b7-fda0-4dd6-b62a-21627017c001" />
+
+
+### ISMS ISO/IEC 27002 Controls
+
+The **ISMS ISO/IEC 27002 Controls Dashboard** provides an overview of the implementation and effectiveness of ISO/IEC 27002 controls.
+
+Controls can be filtered by category:
+
+- Organizational controls
+- People controls
+- Physical controls
+- Technological controls
+
+For each category, the dashboard shows the number of applicable statements and the following indicators:
+
+| Indicator | Description |
+|---|---|
+| **Control Status** | Measures the progress of the control design workflow. |
+| **Control Coverage** | Measures whether applicable ISO/IEC 27002 controls have an active and non-obsolete control design. |
+| **Control Design** | Measures the maturity of the criteria used to design the control. |
+| **Control Effectiveness** | Measures the assessed operating effectiveness of the control. |
+
+Each gauge averages the corresponding statement percentage for active and applicable statements whose ISO/IEC 27002 control and control category are active.
+
+The indicators are calculated as follows:
+
+- **Control coverage:** An ISO/IEC 27002 control receives 100% coverage when it has an active, non-obsolete control design. Otherwise, it receives 0%.
+- **Control status:** Design workflow stages are scored at 25%, 50%, 75%, and 100%.
+- **Control design:** Criterion levels from 1 to 5 are translated into scores from 20% to 100%.
+- **Control effectiveness:** Effectiveness criterion levels from 1 to 5 are translated into scores from 20% to 100%.
+- **Missing criteria:** Missing assessment criteria receive a score of 0%.
+- **Not assessed:** Categories without active and applicable statements are reported as not assessed.
+
+This dashboard helps organizations monitor control applicability, implementation progress, design maturity, coverage, and operating effectiveness across the ISO/IEC 27002 control categories.
+
+<img width="1938" height="758" alt="image" src="https://github.com/user-attachments/assets/627b3ff9-8d34-4c1e-8c21-11f2a6fcab1b" />
+
 
 ## **Roles and Privileges**
 
@@ -607,34 +715,20 @@ Most modules use three role levels:
 | **Control** | View controls and evidence | Create, update, and submit controls for review | Manage evaluation criteria and mark controls obsolete |
 | **ISMS** | View ISO controls, applicability statements, RACI, and KPIs | Maintain applicability statements, RACI, and KPIs | Manage ISO controls and ISMS catalogs |
 | **Compliance** | View frameworks and requirements | Update compliance versions and asset links | Manage frameworks, objectives, and requirements |
-| **AI** | View AI inventory and MCP information | Create and update operational AI and MCP records | Manage AI catalogs, use cases, LLM models, and MCP security rules |
+| **AI** | View AI inventory and MCP information | Create and update operational AI and MCP records | Manage AI catalogs, use cases, and LLM models. Manages MCP security rules and has read-only access to other AI records. |
 
 ### Additional Roles
 
 | Role | Privileges |
 |---|---|
 | **Control Approver** | Approves or rejects submitted controls. A user cannot approve a control they created or submitted. |
-| **Risk Register Approver** | Views Risk Management information and approves `risk.factor` records in review. Cannot approve records they created or submitted, or create, edit, or delete risks with this role alone. |
-| **Organizational Context Approver** | Views Risk Management information and approves `organizational.profile` records in review. Cannot approve records they created or submitted, or create, edit, or delete profiles with this role alone. |
-| **Auditor** | Read-only access to GRC4CISO models, including AI security rules and executive dashboards. AI company restrictions still apply. |
+| **Risk Register Approver** | Approves or rejects submitted risk register records in review. A user cannot approve a record they created or submitted. |
+| **Organizational Context Approver** | Approves or rejects submitted organizational context records in review. A user cannot approve a record they created or submitted. |
+| **Auditor** | Provides broad read-only access to GRC information, including dashboards and related Risk, Control, ISMS, and Compliance information, excluding the AI module. |
 | **Odoo System Administrator** | Manages users and role assignments. |
 
 > Permissions are cumulative. Assigning multiple roles to a user combines the privileges granted by each role.
-
-The executive dashboard shows the Risk Management, Compliance, and ISMS ISO27002
-Controls sections to users with the corresponding module role. Contributors and
-managers inherit viewer access, and auditors can see all three sections. Dashboard
-data remains subject to each user's model access and record rules.
-
-All GRC4CISO roles, including AI, appear under the **GRC4CISO** section of
-the user access-rights screen. Auditor grants no GRC4CISO write privileges on
-its own; other roles assigned to the same user may grant additional access.
-The role does not grant access to unrelated Odoo applications or user settings.
-
-Risk Management and ISMS Contributors/Managers do not automatically receive
-approval privileges. Assign the new approver roles separately. Submission and
-approval checks apply to both buttons and direct model writes (including RPC
-and imports); approval records the acting user and date automatically.
+> Control Approver, Risk Register Approver, and Organizational Context Approver grant approval-only access to submitted records in review. Creators and submitters cannot approve their own records, and the approver and date are recorded automatically. Contributors and Managers must be granted approval roles separately.
 
 ## Docker deployment
 
@@ -722,7 +816,7 @@ and separation for your environment.
 ## **Demo**
 
 - https://democommunity.grc4ciso.com/
-- guest / guest123
+- grc4ciso / grc4ciso
 
 ## **Contact**
 
