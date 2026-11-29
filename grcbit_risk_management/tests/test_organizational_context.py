@@ -27,6 +27,18 @@ class TestOrganizationalContext(TransactionCase):
             self.assertTrue(arch.xpath("//group[@string='Identification']"))
             self.assertTrue(arch.xpath("//group[@string='Assessment']"))
 
+    def test_strategic_risk_source_uses_full_form_width(self):
+        cases = (
+            ('company_risk_form', './sheet'),
+            ('organizational_profile_form', ".//field[@name='risk_ids']/form"),
+        )
+        for view_id, form_path in cases:
+            with self.subTest(view=view_id):
+                arch = etree.fromstring(self.env.ref('grcbit_risk_management.' + view_id).arch_db)
+                form = arch.xpath(form_path)[0]
+                self.assertEqual(len(form.xpath("./group/field[@name='source']")), 1)
+                self.assertFalse(form.xpath("./group/group/field[@name='source']"))
+
     def test_profile_text_description_can_be_saved_with_chatter_tracking(self):
         profile = self.env['organizational.profile'].create({
             'name': 'Original profile', 'description': 'Original text',

@@ -747,7 +747,6 @@
                 <field name="legacy_owner_login" invisible="not legacy_owner_login"/>
                 <field name="company_objective_id" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}"/>
                 <field name="risk_classification" widget="many2many_tags_open" options="{'no_create': True, 'no_create_edit': True}"/>
-                <field name="source"/>
               </group>
               <group string="Assessment">
                 <field name="likelihood_value" invisible="1"/>
@@ -762,6 +761,7 @@
                 <field name="review_date"/>
               </group>
             </group>
+            <group><field name="source"/></group>
             <group string="Description"><field name="risk_description"/><field name="risk_consequence"/><field name="existing_controls"/><field name="treatment_plan"/></group>
             <chatter/>
           </sheet>
@@ -979,7 +979,6 @@
                     <field name="legacy_owner_login" invisible="not legacy_owner_login"/>
                     <field name="company_objective_id" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True}"/>
                     <field name="risk_classification" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True}"/>
-                    <field name="source"/>
                     </group><group string="Assessment">
                     <field name="likelihood_value" invisible="1"/><field name="impact_value" invisible="1"/><field name="risk_level_value" invisible="1"/>
                     <field name="likelihood" widget="risk_level_many2one" class="risk_level_badge" decoration-success="likelihood_value == 1" decoration-primary="likelihood_value == 2" decoration-info="likelihood_value == 3" decoration-warning="likelihood_value == 4" decoration-danger="likelihood_value == 5"/>
@@ -989,6 +988,7 @@
                     <field name="treatment_option"/>
                     <field name="review_date"/>
                   </group></group>
+                    <group><field name="source"/></group>
                     <group string="Description"><field name="risk_description"/><field name="risk_consequence"/><field name="existing_controls"/><field name="treatment_plan"/></group></form>
                 </field>
               </page>
