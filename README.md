@@ -821,6 +821,6 @@ and separation for your environment.
 
 ## **Contact**
 
-- email: rodolfo.lopez@outlook.com
-- web: https://rodolfolopez.me
-- web: https://grc4ciso.com
+- rodolfo.lopez@outlook.com
+- https://rodolfolopez.me
+- https://grc4ciso.com
