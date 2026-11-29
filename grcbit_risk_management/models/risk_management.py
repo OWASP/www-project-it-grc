@@ -387,6 +387,20 @@ class RiskFactorCompanyRisk(models.Model):
     risk_factor_id = fields.Many2one('risk.factor', string='Risk Factor')
     company_risk_id= fields.Many2one('company.risk', string='Company Risk')
     description = fields.Text(string='Description')
+    risk_level = fields.Many2one(related='company_risk_id.risk_level', string='Risk Level')
+
+    def action_open_details(self):
+        self.ensure_one()
+        if not self.company_risk_id:
+            raise ValidationError(self.env._('Select a strategic risk to view its details.'))
+        return {
+            'type': 'ir.actions.act_window',
+            'name': self.env._('Strategic Risk'),
+            'res_model': 'company.risk',
+            'res_id': self.company_risk_id.id,
+            'views': [(self.env.ref('grcbit_risk_management.company_risk_form').id, 'form')],
+            'target': 'current',
+        }
 
 class ResidualRiskLevel(models.Model):
     _name = 'residual.risk.level'

@@ -2,6 +2,7 @@ from ast import literal_eval
 
 from lxml import etree
 
+from odoo.exceptions import ValidationError
 from odoo.tests import TransactionCase
 
 
@@ -190,6 +191,57 @@ class TestRiskViews(TransactionCase):
                 self.assertNotEqual(nodes[0].get('optional'), 'hide')
             for name in absent:
                 self.assertFalse(arch.xpath(f"./field[@name='{name}']"))
+
+    def test_strategic_risk_details_and_level_in_risk_factor(self):
+        source = 'First line\n' + 'Long source description ' * 30
+        strategic_risk = self.env['company.risk'].create({
+            'risk_name': 'Strategic risk',
+            'source': source,
+            'likelihood': self.env.ref('grcbit_risk_management.probability_level_1').id,
+            'impact': self.env.ref('grcbit_risk_management.impact_level_1').id,
+        })
+        self.assertEqual(strategic_risk._fields['source'].type, 'text')
+        strategic_risk.invalidate_recordset(['source'])
+        self.assertEqual(strategic_risk.source, source)
+        risk = self.env['risk.factor'].create({
+            'name': 'Risk factor',
+            'consequence': 'Consequence',
+            'impact_level_id': self.env.ref('grcbit_risk_management.impact_level_1').id,
+            'probability_level_id': self.env.ref('grcbit_risk_management.probability_level_1').id,
+            'quantification': 1,
+        })
+        link = self.env['risk.factor.company.risk'].create({
+            'risk_factor_id': risk.id,
+            'company_risk_id': strategic_risk.id,
+        })
+        self.assertEqual(link.risk_level, strategic_risk.risk_level)
+        strategic_risk.write({
+            'likelihood': self.env.ref('grcbit_risk_management.probability_level_5').id,
+            'impact': self.env.ref('grcbit_risk_management.impact_level_5').id,
+        })
+        self.assertEqual(link.risk_level, self.env.ref('grcbit_risk_management.risk_level_5'))
+        action = link.action_open_details()
+        self.assertEqual(action['res_model'], 'company.risk')
+        self.assertEqual(action['res_id'], strategic_risk.id)
+        self.assertEqual(action['views'], [
+            (self.env.ref('grcbit_risk_management.company_risk_form').id, 'form'),
+        ])
+        self.assertEqual(action['target'], 'current')
+        link.company_risk_id = False
+        self.assertFalse(link.risk_level)
+        with self.assertRaises(ValidationError):
+            link.action_open_details()
+
+        arch = etree.fromstring(self.env['risk.factor'].get_view(
+            self.env.ref('grcbit_risk_management.risk_factor_form').id, 'form',
+        )['arch'])
+        controls = arch.xpath("//page[@name='controls']/field[@name='control_design_ids']/list")[0]
+        for field in ('control_design_criteria_id', 'control_evaluation_criteria_id'):
+            self.assertTrue(controls.xpath(f"./field[@name='{field}']"))
+        strategic = arch.xpath("//page[@name='company_risk']/field[@name='risk_factor_company_risk_ids']")[0]
+        for mode in ('list', 'form'):
+            self.assertTrue(strategic.xpath(f"./{mode}//field[@name='risk_level']"))
+        self.assertTrue(strategic.xpath("./list/button[@name='action_open_details']"))
 
     def test_control_register_links_survive_risk_state_changes(self):
         owner = self.env.user

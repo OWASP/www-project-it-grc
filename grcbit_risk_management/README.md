@@ -34,6 +34,10 @@ is empty with a warning if the chosen probability/impact combination is missing.
 When a strategic risk's treatment is **Aceptar**, an acceptance justification
 is required.
 
+Risk factor controls show their design and effectiveness evaluations. The
+**Strategic Risk** tab shows each linked risk's current level and opens its
+details using **View Details**.
+
 Risk management catalog actions open in list view and offer list and form views.
 Many-to-many selectors link existing records without creating records from the selector.
 Attachment uploads and form-only configuration wizards are unaffected.

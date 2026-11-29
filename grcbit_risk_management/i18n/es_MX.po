@@ -1232,6 +1232,7 @@ msgstr ""
 #. module: grcbit_risk_management
 #: model:ir.model,name:grcbit_risk_management.model_company_risk
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_factor_form
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
 msgid "Strategic Risk"
 msgstr "Riesgo Estratégico"
 
@@ -5329,6 +5330,7 @@ msgstr "Categoría Riesgo"
 
 #. module: grcbit_risk_management
 #: model:ir.model.fields,field_description:grcbit_risk_management.field_company_risk__risk_level
+#: model:ir.model.fields,field_description:grcbit_risk_management.field_risk_factor_company_risk__risk_level
 msgctxt "org-context-65"
 msgid "Risk Level"
 msgstr "Nivel Riesgo"
@@ -5635,8 +5637,14 @@ msgstr "Se requiere evaluar la eficacia para aprobar."
 
 #. module: grcbit_risk_management
 #: model_terms:ir.ui.view,arch_db:grcbit_risk_management.control_design_form
+#: model_terms:ir.ui.view,arch_db:grcbit_risk_management.risk_factor_form
 msgid "View Details"
 msgstr "Ver detalles"
+
+#. module: grcbit_risk_management
+#: code:addons/grcbit_risk_management/models/risk_management.py:0
+msgid "Select a strategic risk to view its details."
+msgstr "Selecciona un riesgo estratégico para ver sus detalles."
 
 #. module: grcbit_risk_management
 #: code:addons/grcbit_risk_management/models/controls.py:0

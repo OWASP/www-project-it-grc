@@ -237,7 +237,7 @@ class CompanyRisk(models.Model):
     profile_id = fields.Many2one("organizational.profile", string="Organizational Profile", ondelete="set null", index=True, tracking=True)
     owner_id = fields.Many2one("res.users", string="Risk Owner", tracking=True)
     legacy_owner_login = fields.Char(string="Previous Responsible Login", readonly=True, copy=False)
-    source = fields.Char(string="Source / Cause")
+    source = fields.Text(string="Source / Cause")
     existing_controls = fields.Text(string="Existing Controls and Evidence")
     likelihood = fields.Many2one("probability.level", string="Probability", tracking=True, ondelete="restrict")
     impact = fields.Many2one("impact.level", string="Impact", tracking=True, ondelete="restrict")

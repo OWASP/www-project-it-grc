@@ -96,6 +96,8 @@
               <field name="control_id"/>
               <field name="name"/>
               <field name="state"/>
+              <field name="control_design_criteria_id"/>
+              <field name="control_evaluation_criteria_id"/>
               <button name="action_open_details" type="object" string="View Details" icon="fa-external-link"/>
             </list>
           </field>
@@ -107,11 +109,14 @@
 			    <field name='risk_factor_company_risk_ids' string='Company Risk'>
 				    <list>
 					    <field name='company_risk_id' string='Strategic Risk' />
+              <field name="risk_level"/>
 					    <field name='description'/>
+              <button name="action_open_details" type="object" string="View Details" icon="fa-external-link" invisible="not company_risk_id"/>
 				    </list>
 				    <form>
 					    <group>
 					    <field name='company_risk_id' string='Strategic Risk'/>
+              <field name="risk_level"/>
 					    <field name='description'/>
 				    </group>
 				    </form>
