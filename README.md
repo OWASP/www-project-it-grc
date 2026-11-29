@@ -592,6 +592,7 @@ The **Risk Management Dashboard** provides a consolidated view of active risk fa
 Available filters include:
 
 - **Risk classification**
+The following are examples of risk classifications. These classifications can be modified or customized to align with the organization’s context, scope, industry, and risk management methodology:
   - Cybersecurity & Threat Risk
   - Operational & Resilience Risk
   - Compliance & Regulatory Risk
