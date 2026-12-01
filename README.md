@@ -750,7 +750,7 @@ separate Docker volumes.
 1. Clone the `19.0` branch and prepare the local configuration:
 
    ```sh
-   git clone --branch 19.0 https://github.com/OWASP/www-project-it-grc
+   git clone https://github.com/OWASP/www-project-it-grc
    cd grc4ciso-community
    cp .env.example .env
    cp config/odoo.conf.example config/odoo.conf
