@@ -751,7 +751,7 @@ separate Docker volumes.
 
    ```sh
    git clone https://github.com/OWASP/www-project-it-grc
-   cd grc4ciso-community
+   cd www-project-it-grc
    cp .env.example .env
    cp config/odoo.conf.example config/odoo.conf
    chmod 600 .env config/odoo.conf
