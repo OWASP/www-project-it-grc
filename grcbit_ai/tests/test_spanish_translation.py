@@ -78,6 +78,17 @@ class TestSpanishTranslation(TransactionCase):
             self.assertEqual(server_fields["mcp_lethal_trifecta"]["string"], "Trifecta Letal MCP")
             self.assertIn("herramientas archivadas", server_fields["mcp_lethal_trifecta"]["help"])
             self.assertIn("último análisis completado", server_fields["risk_level"]["help"])
+            tool = self.env["mcp.server.tool"].with_user(self.user).with_context(lang=language)
+            tool_arch = etree.fromstring(tool.get_view(
+                self.env.ref("grcbit_ai.mcp_server_tool_architecture_view_form").id, "form",
+            )["arch"])
+            self.assertEqual(tool_arch.xpath("//button[@name='action_create_trifecta_scorecard']/@string"),
+                             ["Agregar evaluación"])
+            scorecard = self.env["mcp.trifecta.scorecard"].with_context(lang=language)
+            scorecard_arch = etree.fromstring(scorecard.get_view(
+                self.env.ref("grcbit_ai.mcp_trifecta_scorecard_view_form").id, "form",
+            )["arch"])
+            self.assertIn("Lee Datos Privados", scorecard_arch.xpath("//group/@string"))
             model = self.env["ai.integration"].with_context(lang=language)
             arch = etree.fromstring(model.get_view(self.env.ref("grcbit_ai.ai_integration_view_form").id, "form")["arch"])
             self.assertEqual(arch.xpath("//page[@name='it_systems']/@string"), ["Sistemas de TI"])
