@@ -357,6 +357,25 @@ class TestAiArchitecture(TransactionCase):
         self.assertEqual(tool.tool_type, "administrative")
         self.assertTrue(tool.approval_required)
 
+    def test_mcp_tool_trifecta_scorecard(self):
+        server = self.env["mcp.server"].create({"name": "Trifecta MCP"})
+        tool = self.env["mcp.server.tool"].create({
+            "name": "fetch_email", "server_id": server.id,
+            "trifecta_scorecard_ids": [(0, 0, {
+                "read_private_data": True, "read_private_data_description": "Reads mailbox",
+                "sees_untrusted_content": True, "can_exfiltrate": False,
+            })],
+        })
+        scorecard = tool.trifecta_scorecard_ids
+        self.assertEqual(scorecard.tool_id, tool)
+        self.assertEqual(scorecard.read_private_data_description, "Reads mailbox")
+        arch = self.env["mcp.server.tool"].get_view(
+            self.env.ref("grcbit_ai.mcp_server_tool_architecture_view_form").id, "form",
+        )["arch"]
+        self.assertIn('string="Trifecta Scorecard"', arch)
+        tool.unlink()
+        self.assertFalse(scorecard.exists())
+
     def test_llm_provider_is_third_party_and_hosting_choices_have_help(self):
         provider = self.env["third.party"].create({"name": "Model Provider", "description": "Provider"})
         model = self.env["llm.model"].create({"name": "Hosted Model", "provider": provider.id})

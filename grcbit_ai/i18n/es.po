@@ -4568,3 +4568,76 @@ msgstr "Los conteos del análisis y la puntuación de riesgo no pueden ser negat
 #: code:addons/grcbit_ai/models/mcp_server.py:0
 msgid "Server Counts and Risk Score cannot be negative."
 msgstr "Los conteos del servidor y la puntuación de riesgo no pueden ser negativos."
+
+#. module: grcbit_ai
+#: model:ir.model,name:grcbit_ai.model_mcp_trifecta_scorecard
+msgid "MCP Trifecta Scorecard"
+msgstr "Evaluación Trifecta MCP"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,help:grcbit_ai.field_mcp_trifecta_scorecard__read_private_data
+msgid "The agent can read sensitive information such as emails, files, messages, or databases."
+msgstr "El agente puede leer información sensible, como correos electrónicos, archivos, mensajes o bases de datos."
+
+#. module: grcbit_ai
+#: model:ir.model.fields,help:grcbit_ai.field_mcp_trifecta_scorecard__sees_untrusted_content
+msgid "The agent processes external text or data written by strangers, such as incoming emails, web pages, shared documents, or public GitHub issues."
+msgstr "El agente procesa texto o datos externos escritos por desconocidos, como correos electrónicos entrantes, páginas web, documentos compartidos o incidencias públicas de GitHub."
+
+#. module: grcbit_ai
+#: model:ir.model.fields,help:grcbit_ai.field_mcp_trifecta_scorecard__can_exfiltrate
+msgid "The agent can send information outside its system, such as by sending emails, making web requests, or posting public issues."
+msgstr "El agente puede enviar información fuera de su sistema, por ejemplo, enviando correos electrónicos, realizando solicitudes web o publicando incidencias públicas."
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__trifecta_scorecard_ids
+msgctxt "field-label-trifecta-0"
+msgid "Trifecta Scorecard"
+msgstr "Evaluación Trifecta"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_trifecta_scorecard__tool_id
+msgctxt "field-label-trifecta-1"
+msgid "MCP Tool"
+msgstr "Herramienta MCP"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_trifecta_scorecard__read_private_data
+msgctxt "field-label-trifecta-2"
+msgid "Read Private Data"
+msgstr "Lee Datos Privados"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_trifecta_scorecard__read_private_data_description
+msgctxt "field-label-trifecta-3"
+msgid "Read Private Data Description"
+msgstr "Descripción de Lectura de Datos Privados"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_trifecta_scorecard__sees_untrusted_content
+msgctxt "field-label-trifecta-4"
+msgid "Sees Untrusted Content"
+msgstr "Ve Contenido No Confiable"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_trifecta_scorecard__sees_untrusted_content_description
+msgctxt "field-label-trifecta-5"
+msgid "Sees Untrusted Content Description"
+msgstr "Descripción de Contenido No Confiable"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_trifecta_scorecard__can_exfiltrate
+msgctxt "field-label-trifecta-6"
+msgid "Can Exfiltrate"
+msgstr "Puede Exfiltrar"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_trifecta_scorecard__can_exfiltrate_description
+msgctxt "field-label-trifecta-7"
+msgid "Can Exfiltrate Description"
+msgstr "Descripción de Exfiltración"
+
+#. module: grcbit_ai
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.mcp_server_tool_architecture_view_form
+msgid "Trifecta Scorecard"
+msgstr "Evaluación Trifecta"
