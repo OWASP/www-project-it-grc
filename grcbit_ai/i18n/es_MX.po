@@ -3037,6 +3037,21 @@ msgid "MCP Trifecta Scorecard"
 msgstr "Evaluación Trifecta MCP"
 
 #. module: grcbit_ai
+#: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server__mcp_lethal_trifecta
+msgid "MCP Lethal Trifecta"
+msgstr "Trifecta Letal MCP"
+
+#. module: grcbit_ai
+#: model:ir.model.fields,help:grcbit_ai.field_mcp_server__risk_level
+msgid "Critical when the MCP lethal trifecta is present; otherwise, the level from the latest completed scan. The risk score is not changed."
+msgstr "Es crítico cuando se presenta la trifecta letal MCP; de lo contrario, corresponde al nivel del último análisis completado. La puntuación de riesgo no cambia."
+
+#. module: grcbit_ai
+#: model:ir.model.fields,help:grcbit_ai.field_mcp_server__mcp_lethal_trifecta
+msgid "True when the server's tools collectively read private data, see untrusted content, and can exfiltrate data. Archived tools are included."
+msgstr "Se activa cuando las herramientas del servidor, en conjunto, leen datos privados, ven contenido no confiable y pueden exfiltrar datos. Se incluyen las herramientas archivadas."
+
+#. module: grcbit_ai
 #: model:ir.model.fields,help:grcbit_ai.field_mcp_trifecta_scorecard__read_private_data
 msgid "The agent can read sensitive information such as emails, files, messages, or databases."
 msgstr "El agente puede leer información sensible, como correos electrónicos, archivos, mensajes o bases de datos."

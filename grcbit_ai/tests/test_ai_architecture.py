@@ -1,5 +1,6 @@
 from lxml import etree
 from psycopg2 import IntegrityError
+from unittest.mock import patch
 from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
@@ -375,6 +376,74 @@ class TestAiArchitecture(TransactionCase):
         self.assertIn('string="Trifecta Scorecard"', arch)
         tool.unlink()
         self.assertFalse(scorecard.exists())
+
+    def test_server_trifecta_combines_tools_and_updates_on_changes(self):
+        server = self.env["mcp.server"].create({"name": "First server"})
+        other = self.env["mcp.server"].create({"name": "Second server"})
+        tools = self.env["mcp.server.tool"]
+        first = tools.create({"name": "First", "server_id": server.id})
+        second = tools.create({"name": "Second", "server_id": server.id})
+        private = self.env["mcp.trifecta.scorecard"].create({
+            "tool_id": first.id, "read_private_data": True,
+        })
+        untrusted = self.env["mcp.trifecta.scorecard"].create({
+            "tool_id": second.id, "sees_untrusted_content": True,
+        })
+        exfiltration = self.env["mcp.trifecta.scorecard"].create({
+            "tool_id": second.id, "can_exfiltrate": True,
+        })
+        self.assertTrue(server.mcp_lethal_trifecta)
+        self.assertEqual(server.risk_level, "critical")
+        self.assertFalse(other.mcp_lethal_trifecta)
+
+        second.active = False
+        self.assertTrue(server.mcp_lethal_trifecta)
+        second.server_id = other
+        self.assertFalse(server.mcp_lethal_trifecta)
+        self.assertFalse(other.mcp_lethal_trifecta)
+        self.assertEqual(server.risk_level, "unknown")
+        private.tool_id = second
+        self.assertTrue(other.mcp_lethal_trifecta)
+        self.assertEqual(other.risk_level, "critical")
+        untrusted.unlink()
+        self.assertFalse(other.mcp_lethal_trifecta)
+        self.assertEqual(other.risk_level, "unknown")
+        exfiltration.write({"read_private_data": True, "sees_untrusted_content": True})
+        self.assertTrue(other.mcp_lethal_trifecta)
+        second.unlink()
+        self.assertFalse(other.mcp_lethal_trifecta)
+
+    def test_server_trifecta_overrides_scan_and_restores_latest_risk(self):
+        server = self.env["mcp.server"].create({
+            "name": "Scanned server", "endpoint_url": "https://example.com",
+        })
+        tool = self.env["mcp.server.tool"].create({"name": "Tool", "server_id": server.id})
+        scorecard = self.env["mcp.trifecta.scorecard"].create({
+            "tool_id": tool.id, "read_private_data": True, "sees_untrusted_content": True,
+            "can_exfiltrate": True,
+        })
+        with patch("odoo.addons.grcbit_ai.models.mcp_server.McpScanner") as scanner:
+            scanner.return_value.scan.return_value = {
+                "reachable": True, "tools": [], "resources": [], "prompts": [],
+                "findings": [], "risk_score": 1.0, "risk_level": "low",
+            }
+            server.action_scan_mcp_server()
+        self.assertEqual(server.risk_level, "critical")
+        self.assertEqual(server.scan_history_ids.risk_level, "low")
+        self.env["mcp.server.scan"].create({
+            "server_id": server.id, "status": "failed", "risk_level": "high",
+            "scan_date": "2099-01-02 00:00:00",
+        })
+        scorecard.can_exfiltrate = False
+        self.assertFalse(server.mcp_lethal_trifecta)
+        self.assertEqual(server.risk_level, "low")
+        scan = self.env["mcp.server.scan"].create({
+            "server_id": server.id, "status": "auth_required", "risk_level": "high",
+            "scan_date": "2099-01-01 00:00:00",
+        })
+        self.assertEqual(server.risk_level, "high")
+        scan.unlink()
+        self.assertEqual(server.risk_level, "low")
 
     def test_llm_provider_is_third_party_and_hosting_choices_have_help(self):
         provider = self.env["third.party"].create({"name": "Model Provider", "description": "Provider"})

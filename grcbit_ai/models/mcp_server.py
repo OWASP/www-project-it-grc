@@ -39,7 +39,14 @@ class McpServer(models.Model):
     risk_score = fields.Float(string="Risk Score", readonly=True, default=0.0)
     risk_level = fields.Selection([("unknown", "Unknown"), ("low", "Low"), ("medium", "Medium"),
                                    ("high", "High"), ("critical", "Critical")],
-                                  string="Risk Level", readonly=True, default="unknown")
+                                  string="Risk Level", compute="_compute_risk_level", store=True,
+                                  help="Critical when the MCP lethal trifecta is present; otherwise, the "
+                                       "level from the latest completed scan. The risk score is not changed.")
+    mcp_lethal_trifecta = fields.Boolean(
+        string="MCP Lethal Trifecta", compute="_compute_mcp_lethal_trifecta", store=True,
+        help="True when the server's tools collectively read private data, see untrusted content, "
+             "and can exfiltrate data. Archived tools are included.",
+    )
     last_scan_date = fields.Datetime(string="Last Scan", readonly=True)
     scan_frequency = fields.Selection([("manual", "Manual"), ("daily", "Daily"), ("weekly", "Weekly"),
                                        ("monthly", "Monthly")], string="Scan Frequency", default="manual")
@@ -48,6 +55,29 @@ class McpServer(models.Model):
     resource_ids = fields.One2many('mcp.server.resource', 'server_id', string='Resources')
     prompt_ids = fields.One2many('mcp.server.prompt', 'server_id', string='Prompts')
     scan_history_ids = fields.One2many('mcp.server.scan', 'server_id', string='Scan History')
+
+    @api.depends("tool_ids.trifecta_scorecard_ids.read_private_data",
+                 "tool_ids.trifecta_scorecard_ids.sees_untrusted_content",
+                 "tool_ids.trifecta_scorecard_ids.can_exfiltrate")
+    def _compute_mcp_lethal_trifecta(self):
+        for server in self:
+            scorecards = server.with_context(active_test=False).tool_ids.trifecta_scorecard_ids
+            server.mcp_lethal_trifecta = (
+                any(scorecards.mapped("read_private_data"))
+                and any(scorecards.mapped("sees_untrusted_content"))
+                and any(scorecards.mapped("can_exfiltrate"))
+            )
+
+    @api.depends("mcp_lethal_trifecta", "scan_history_ids.risk_level",
+                 "scan_history_ids.status", "scan_history_ids.scan_date")
+    def _compute_risk_level(self):
+        for server in self:
+            if server.mcp_lethal_trifecta:
+                server.risk_level = "critical"
+            else:
+                scans = server.scan_history_ids.filtered(lambda scan: scan.status in ("success", "auth_required"))
+                latest = scans.sorted(key=lambda scan: (scan.scan_date, scan.id), reverse=True)[:1]
+                server.risk_level = latest.risk_level or "unknown"
 
     @api.constrains("tools_count", "resources_count", "prompts_count", "risk_score")
     def _check_nonnegative_metrics(self):
@@ -98,7 +128,7 @@ class McpServer(models.Model):
             "server_status": server_status, "protocol_version": result.get("protocol_version") or self.protocol_version,
             "auth_type": result.get("auth_type", "unknown"), "tools_count": len(tools),
             "resources_count": len(resources), "prompts_count": len(prompts),
-            "risk_score": result.get("risk_score", 0.0), "risk_level": result.get("risk_level", "unknown"),
+            "risk_score": result.get("risk_score", 0.0),
         })
         if hasattr(self, "message_post"):
             self.message_post(body=_(
