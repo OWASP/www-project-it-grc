@@ -549,6 +549,20 @@
                         <group><field name="description" string="Description"/></group>
                         <field name="target_it_inventory_ids" widget="many2many_tags"/>
                         <field name="business_process_ids" widget="many2many_tags"/>
+                        <notebook>
+                            <page string="Trifecta Scorecard" name="trifecta_scorecard">
+                                <field name="trifecta_scorecard_ids">
+                                    <list editable="bottom">
+                                        <field name="read_private_data"/>
+                                        <field name="read_private_data_description"/>
+                                        <field name="sees_untrusted_content"/>
+                                        <field name="sees_untrusted_content_description"/>
+                                        <field name="can_exfiltrate"/>
+                                        <field name="can_exfiltrate_description"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
                         <chatter/>
                     </sheet>
                 </form>

@@ -136,6 +136,7 @@ class McpServerTool(models.Model):
     description = fields.Text(string='Description')
     active = fields.Boolean(default=True)
     server_id = fields.Many2one('mcp.server', string='MCP Server', required=True, ondelete='cascade')
+    trifecta_scorecard_ids = fields.One2many('mcp.trifecta.scorecard', 'tool_id', string='Trifecta Scorecard')
 
 
 class McpServerResource(models.Model):
