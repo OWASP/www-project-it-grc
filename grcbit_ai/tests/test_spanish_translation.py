@@ -97,3 +97,19 @@ class TestSpanishTranslation(TransactionCase):
             notification = server.action_scan_mcp_server()
         self.assertEqual(notification["params"]["title"], "Análisis MCP completado")
         self.assertEqual(notification["params"]["message"], "Se han encontrado 1 herramientas, 0 recursos y 0 prompts.")
+
+    def test_mcp_trifecta_scorecard_translations(self):
+        context = {"lang": self.user.lang}
+        scorecard = self.env["mcp.trifecta.scorecard"].with_user(self.user).with_context(**context)
+        labels = {name: field["string"] for name, field in scorecard.fields_get(
+            ["read_private_data", "sees_untrusted_content", "can_exfiltrate", "can_exfiltrate_description"],
+        ).items()}
+        self.assertEqual(labels["read_private_data"], "Lee Datos Privados")
+        self.assertEqual(labels["sees_untrusted_content"], "Ve Contenido No Confiable")
+        self.assertEqual(labels["can_exfiltrate"], "Puede Exfiltrar")
+        self.assertEqual(labels["can_exfiltrate_description"], "Descripción de Exfiltración")
+        tool = self.env["mcp.server.tool"].with_user(self.user).with_context(**context)
+        arch = etree.fromstring(tool.get_view(
+            self.env.ref("grcbit_ai.mcp_server_tool_architecture_view_form").id, "form",
+        )["arch"])
+        self.assertEqual(arch.xpath("//page[@name='trifecta_scorecard']/@string"), ["Evaluación Trifecta"])
