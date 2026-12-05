@@ -58,10 +58,12 @@ class McpServer(models.Model):
 
     @api.depends("tool_ids.trifecta_scorecard_ids.read_private_data",
                  "tool_ids.trifecta_scorecard_ids.sees_untrusted_content",
-                 "tool_ids.trifecta_scorecard_ids.can_exfiltrate")
+                 "tool_ids.trifecta_scorecard_ids.can_exfiltrate",
+                 "tool_ids.active")
     def _compute_mcp_lethal_trifecta(self):
         for server in self:
-            scorecards = server.with_context(active_test=False).tool_ids.trifecta_scorecard_ids
+            active_tools = server.with_context(active_test=False).tool_ids.filtered("active")
+            scorecards = active_tools.trifecta_scorecard_ids
             server.mcp_lethal_trifecta = (
                 any(scorecards.mapped("read_private_data"))
                 and any(scorecards.mapped("sees_untrusted_content"))
