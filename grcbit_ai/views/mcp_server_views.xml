@@ -118,6 +118,7 @@
                                     <group string="Risk">
                                         <field name="risk_score"/>
                                         <field name="risk_level"/>
+                                        <field name="mcp_lethal_trifecta"/>
                                     </group>
                                 </group>
                             </page>

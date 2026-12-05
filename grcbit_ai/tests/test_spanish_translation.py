@@ -72,6 +72,12 @@ class TestSpanishTranslation(TransactionCase):
                              "Fuentes Datos IA")
             fields = self.env["ai.integration"].with_context(lang=language).fields_get(["application_id"])
             self.assertEqual(fields["application_id"]["string"], "Aplicación IA")
+            server_fields = self.env["mcp.server"].with_context(lang=language).fields_get(
+                ["mcp_lethal_trifecta", "risk_level"],
+            )
+            self.assertEqual(server_fields["mcp_lethal_trifecta"]["string"], "Trifecta Letal MCP")
+            self.assertIn("herramientas archivadas", server_fields["mcp_lethal_trifecta"]["help"])
+            self.assertIn("último análisis completado", server_fields["risk_level"]["help"])
             model = self.env["ai.integration"].with_context(lang=language)
             arch = etree.fromstring(model.get_view(self.env.ref("grcbit_ai.ai_integration_view_form").id, "form")["arch"])
             self.assertEqual(arch.xpath("//page[@name='it_systems']/@string"), ["Sistemas de TI"])
