@@ -113,3 +113,27 @@ class TestSpanishTranslation(TransactionCase):
             self.env.ref("grcbit_ai.mcp_server_tool_architecture_view_form").id, "form",
         )["arch"])
         self.assertEqual(arch.xpath("//page[@name='trifecta_scorecard']/@string"), ["Evaluación Trifecta"])
+
+    def test_mcp_trifecta_scorecard_help_translations(self):
+        self.env["res.lang"]._activate_lang("es_MX")
+        self.env["ir.module.module"]._load_module_terms(["grcbit_ai"], ["es_ES", "es_MX"], overwrite=True)
+        self.env.invalidate_all()
+        for language in ("es_ES", "es_MX"):
+            fields = self.env["mcp.trifecta.scorecard"].with_user(self.user).with_context(
+                lang=language,
+            ).fields_get(["read_private_data", "sees_untrusted_content", "can_exfiltrate"])
+            self.assertEqual(
+                fields["read_private_data"]["help"],
+                "El agente puede leer información sensible, como correos electrónicos, archivos, "
+                "mensajes o bases de datos.",
+            )
+            self.assertEqual(
+                fields["sees_untrusted_content"]["help"],
+                "El agente procesa texto o datos externos escritos por desconocidos, como correos "
+                "electrónicos entrantes, páginas web, documentos compartidos o incidencias públicas de GitHub.",
+            )
+            self.assertEqual(
+                fields["can_exfiltrate"]["help"],
+                "El agente puede enviar información fuera de su sistema, por ejemplo, enviando correos "
+                "electrónicos, realizando solicitudes web o publicando incidencias públicas.",
+            )

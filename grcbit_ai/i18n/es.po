@@ -4575,6 +4575,21 @@ msgid "MCP Trifecta Scorecard"
 msgstr "Evaluación Trifecta MCP"
 
 #. module: grcbit_ai
+#: model:ir.model.fields,help:grcbit_ai.field_mcp_trifecta_scorecard__read_private_data
+msgid "The agent can read sensitive information such as emails, files, messages, or databases."
+msgstr "El agente puede leer información sensible, como correos electrónicos, archivos, mensajes o bases de datos."
+
+#. module: grcbit_ai
+#: model:ir.model.fields,help:grcbit_ai.field_mcp_trifecta_scorecard__sees_untrusted_content
+msgid "The agent processes external text or data written by strangers, such as incoming emails, web pages, shared documents, or public GitHub issues."
+msgstr "El agente procesa texto o datos externos escritos por desconocidos, como correos electrónicos entrantes, páginas web, documentos compartidos o incidencias públicas de GitHub."
+
+#. module: grcbit_ai
+#: model:ir.model.fields,help:grcbit_ai.field_mcp_trifecta_scorecard__can_exfiltrate
+msgid "The agent can send information outside its system, such as by sending emails, making web requests, or posting public issues."
+msgstr "El agente puede enviar información fuera de su sistema, por ejemplo, enviando correos electrónicos, realizando solicitudes web o publicando incidencias públicas."
+
+#. module: grcbit_ai
 #: model:ir.model.fields,field_description:grcbit_ai.field_mcp_server_tool__trifecta_scorecard_ids
 msgctxt "field-label-trifecta-0"
 msgid "Trifecta Scorecard"
