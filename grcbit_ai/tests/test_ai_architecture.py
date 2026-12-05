@@ -394,12 +394,15 @@ class TestAiArchitecture(TransactionCase):
         self.assertFalse(other.mcp_lethal_trifecta)
 
         second.active = False
-        self.assertTrue(server.mcp_lethal_trifecta)
+        self.assertFalse(server.with_context(active_test=False).mcp_lethal_trifecta)
+        self.assertEqual(server.risk_level, "unknown")
         second.server_id = other
         self.assertFalse(server.mcp_lethal_trifecta)
         self.assertFalse(other.mcp_lethal_trifecta)
         self.assertEqual(server.risk_level, "unknown")
         first.server_id = other
+        self.assertFalse(other.with_context(active_test=False).mcp_lethal_trifecta)
+        second.active = True
         self.assertTrue(other.mcp_lethal_trifecta)
         self.assertEqual(other.risk_level, "critical")
         untrusted.sees_untrusted_content = False
