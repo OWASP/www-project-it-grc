@@ -168,6 +168,27 @@ class McpServerTool(models.Model):
     server_id = fields.Many2one('mcp.server', string='MCP Server', required=True, ondelete='cascade')
     trifecta_scorecard_ids = fields.One2many('mcp.trifecta.scorecard', 'tool_id', string='Trifecta Scorecard')
 
+    def action_open_details(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'res_model': 'mcp.server.tool',
+            'res_id': self.id,
+            'views': [(self.env.ref('grcbit_ai.mcp_server_tool_architecture_view_form').id, 'form')],
+            'target': 'current',
+        }
+
+    def action_create_trifecta_scorecard(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': _('Trifecta Scorecard'),
+            'res_model': 'mcp.trifecta.scorecard',
+            'views': [(self.env.ref('grcbit_ai.mcp_trifecta_scorecard_view_form').id, 'form')],
+            'context': {'default_tool_id': self.id},
+            'target': 'new',
+        }
+
 
 class McpServerResource(models.Model):
     _name = 'mcp.server.resource'

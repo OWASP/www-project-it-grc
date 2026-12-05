@@ -190,7 +190,14 @@
                                 </field>
                             </page>
                             <page string="Tools">
-                                <field name="tool_ids"><list editable="bottom"><field name="name"/><field name="description"/></list></field>
+                                <field name="tool_ids">
+                                    <list editable="bottom">
+                                        <field name="name"/>
+                                        <field name="description"/>
+                                        <button name="action_open_details" type="object" string="View Details"
+                                                icon="fa-external-link" invisible="not id"/>
+                                    </list>
+                                </field>
                             </page>
                             <page string="Resources">
                                 <field name="resource_ids"><list editable="bottom"><field name="name"/><field name="description"/></list></field>

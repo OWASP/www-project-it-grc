@@ -2922,6 +2922,7 @@ msgstr "Sistemas de TI"
 
 #. module: grcbit_ai
 #: model_terms:ir.ui.view,arch_db:grcbit_ai.ai_integration_view_form
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.mcp_server_view_form
 msgid "View Details"
 msgstr "Ver detalles"
 
@@ -3116,5 +3117,46 @@ msgstr "Descripción de Exfiltración"
 
 #. module: grcbit_ai
 #: model_terms:ir.ui.view,arch_db:grcbit_ai.mcp_server_tool_architecture_view_form
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.mcp_trifecta_scorecard_view_form
 msgid "Trifecta Scorecard"
 msgstr "Evaluación Trifecta"
+
+#. module: grcbit_ai
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.mcp_server_tool_architecture_view_form
+msgid "Add Scorecard"
+msgstr "Agregar evaluación"
+
+#. module: grcbit_ai
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.mcp_trifecta_scorecard_view_form
+msgid "Read Private Data"
+msgstr "Lee Datos Privados"
+
+#. module: grcbit_ai
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.mcp_trifecta_scorecard_view_form
+msgid "Sees Untrusted Content"
+msgstr "Ve Contenido No Confiable"
+
+#. module: grcbit_ai
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.mcp_trifecta_scorecard_view_form
+msgid "Can Exfiltrate"
+msgstr "Puede Exfiltrar"
+
+#. module: grcbit_ai
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.mcp_trifecta_scorecard_view_form
+msgid "Describe access to private data..."
+msgstr "Describe el acceso a datos privados..."
+
+#. module: grcbit_ai
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.mcp_trifecta_scorecard_view_form
+msgid "Describe exposure to untrusted content..."
+msgstr "Describe la exposición a contenido no confiable..."
+
+#. module: grcbit_ai
+#: model_terms:ir.ui.view,arch_db:grcbit_ai.mcp_trifecta_scorecard_view_form
+msgid "Describe outbound channels..."
+msgstr "Describe los canales de salida..."
+
+#. module: grcbit_ai
+#: model:ir.model.constraint,message:grcbit_ai.constraint_mcp_trifecta_scorecard_tool_unique
+msgid "Each MCP tool can have only one Trifecta Scorecard."
+msgstr "Cada herramienta MCP solo puede tener una evaluación Trifecta."
