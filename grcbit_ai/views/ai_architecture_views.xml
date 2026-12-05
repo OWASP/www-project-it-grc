@@ -532,6 +532,31 @@
                 </list>
             </field>
         </record>
+        <record id="mcp_trifecta_scorecard_view_form" model="ir.ui.view">
+            <field name="name">mcp.trifecta.scorecard.form</field>
+            <field name="model">mcp.trifecta.scorecard</field>
+            <field name="arch" type="xml">
+                <form string="Trifecta Scorecard">
+                    <sheet>
+                        <field name="tool_id" invisible="1"/>
+                        <group>
+                            <group string="Read Private Data">
+                                <field name="read_private_data"/>
+                                <field name="read_private_data_description" placeholder="Describe access to private data..."/>
+                            </group>
+                            <group string="Sees Untrusted Content">
+                                <field name="sees_untrusted_content"/>
+                                <field name="sees_untrusted_content_description" placeholder="Describe exposure to untrusted content..."/>
+                            </group>
+                            <group string="Can Exfiltrate">
+                                <field name="can_exfiltrate"/>
+                                <field name="can_exfiltrate_description" placeholder="Describe outbound channels..."/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
         <record id="mcp_server_tool_architecture_view_form" model="ir.ui.view">
             <field name="name">mcp.server.tool.architecture.form</field>
             <field name="model">mcp.server.tool</field>
@@ -549,6 +574,22 @@
                         <group><field name="description" string="Description"/></group>
                         <field name="target_it_inventory_ids" widget="many2many_tags"/>
                         <field name="business_process_ids" widget="many2many_tags"/>
+                        <notebook>
+                            <page string="Trifecta Scorecard" name="trifecta_scorecard">
+                                <button name="action_create_trifecta_scorecard" type="object"
+                                        string="Add Scorecard" class="btn-primary"
+                                        invisible="not id or trifecta_scorecard_ids"
+                                        groups="grcbit_ai.group_ai_contributor,base.group_system"/>
+                                <field name="trifecta_scorecard_ids"
+                                       context="{'form_view_ref': 'grcbit_ai.mcp_trifecta_scorecard_view_form'}">
+                                    <list create="0">
+                                        <field name="read_private_data"/>
+                                        <field name="sees_untrusted_content"/>
+                                        <field name="can_exfiltrate"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
                         <chatter/>
                     </sheet>
                 </form>

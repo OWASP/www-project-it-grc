@@ -1,5 +1,6 @@
 from lxml import etree
 from psycopg2 import IntegrityError
+from unittest.mock import patch
 from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
@@ -356,6 +357,121 @@ class TestAiArchitecture(TransactionCase):
         self.assertEqual(tool.description, "Discovered")
         self.assertEqual(tool.tool_type, "administrative")
         self.assertTrue(tool.approval_required)
+
+    def test_mcp_tool_trifecta_scorecard(self):
+        server = self.env["mcp.server"].create({"name": "Trifecta MCP"})
+        tool = self.env["mcp.server.tool"].create({
+            "name": "fetch_email", "server_id": server.id,
+            "trifecta_scorecard_ids": [(0, 0, {
+                "read_private_data": True, "read_private_data_description": "Reads mailbox",
+                "sees_untrusted_content": True, "can_exfiltrate": False,
+            })],
+        })
+        scorecard = tool.trifecta_scorecard_ids
+        self.assertEqual(scorecard.tool_id, tool)
+        self.assertEqual(scorecard.read_private_data_description, "Reads mailbox")
+        arch = self.env["mcp.server.tool"].get_view(
+            self.env.ref("grcbit_ai.mcp_server_tool_architecture_view_form").id, "form",
+        )["arch"]
+        self.assertIn('string="Trifecta Scorecard"', arch)
+        tool.unlink()
+        self.assertFalse(scorecard.exists())
+
+    def test_server_trifecta_combines_tools_and_updates_on_changes(self):
+        server = self.env["mcp.server"].create({"name": "First server"})
+        other = self.env["mcp.server"].create({"name": "Second server"})
+        tools = self.env["mcp.server.tool"]
+        first = tools.create({"name": "First", "server_id": server.id})
+        second = tools.create({"name": "Second", "server_id": server.id})
+        private = self.env["mcp.trifecta.scorecard"].create({
+            "tool_id": first.id, "read_private_data": True,
+        })
+        untrusted = self.env["mcp.trifecta.scorecard"].create({
+            "tool_id": second.id, "sees_untrusted_content": True, "can_exfiltrate": True,
+        })
+        self.assertTrue(server.mcp_lethal_trifecta)
+        self.assertEqual(server.risk_level, "critical")
+        self.assertFalse(other.mcp_lethal_trifecta)
+
+        second.active = False
+        self.assertFalse(server.with_context(active_test=False).mcp_lethal_trifecta)
+        self.assertEqual(server.risk_level, "unknown")
+        second.server_id = other
+        self.assertFalse(server.mcp_lethal_trifecta)
+        self.assertFalse(other.mcp_lethal_trifecta)
+        self.assertEqual(server.risk_level, "unknown")
+        first.server_id = other
+        self.assertFalse(other.with_context(active_test=False).mcp_lethal_trifecta)
+        second.active = True
+        self.assertTrue(other.mcp_lethal_trifecta)
+        self.assertEqual(other.risk_level, "critical")
+        untrusted.sees_untrusted_content = False
+        self.assertFalse(other.mcp_lethal_trifecta)
+        self.assertEqual(other.risk_level, "unknown")
+        untrusted.sees_untrusted_content = True
+        self.assertTrue(other.mcp_lethal_trifecta)
+        second.unlink()
+        self.assertFalse(other.mcp_lethal_trifecta)
+
+    def test_tool_scorecard_unique_and_detail_actions(self):
+        server = self.env["mcp.server"].create({"name": "Details server"})
+        tool = self.env["mcp.server.tool"].create({"name": "Tool", "server_id": server.id})
+        scorecard_model = self.env["mcp.trifecta.scorecard"]
+        scorecard = scorecard_model.create({"tool_id": tool.id})
+        other_tool = self.env["mcp.server.tool"].create({"name": "Other", "server_id": server.id})
+        other_scorecard = scorecard_model.create({"tool_id": other_tool.id})
+        with self.assertRaises(IntegrityError), self.cr.savepoint():
+            scorecard_model.create({"tool_id": tool.id})
+        with self.assertRaises(IntegrityError), self.cr.savepoint():
+            other_scorecard.tool_id = tool
+        action = tool.action_open_details()
+        self.assertEqual((action["res_model"], action["res_id"]), ("mcp.server.tool", tool.id))
+        self.assertEqual(action["views"][0][0], self.env.ref("grcbit_ai.mcp_server_tool_architecture_view_form").id)
+        action = tool.action_create_trifecta_scorecard()
+        self.assertEqual(action["context"]["default_tool_id"], tool.id)
+        self.assertEqual(action["views"][0][0], self.env.ref("grcbit_ai.mcp_trifecta_scorecard_view_form").id)
+        server_view = etree.fromstring(self.env.ref("grcbit_ai.mcp_server_view_form").arch_db)
+        self.assertTrue(server_view.xpath("//field[@name='tool_ids']/list/button[@name='action_open_details']"))
+        tool_view = etree.fromstring(self.env.ref("grcbit_ai.mcp_server_tool_architecture_view_form").arch_db)
+        self.assertTrue(tool_view.xpath("//page[@name='trifecta_scorecard']/button[@name='action_create_trifecta_scorecard']"))
+        form = etree.fromstring(self.env.ref("grcbit_ai.mcp_trifecta_scorecard_view_form").arch_db)
+        for field in ("read_private_data", "sees_untrusted_content", "can_exfiltrate"):
+            self.assertTrue(form.xpath("//field[@name='%s']" % field))
+            self.assertTrue(form.xpath("//field[@name='%s_description']" % field))
+        scorecard.unlink()
+        self.assertFalse(tool.trifecta_scorecard_ids)
+
+    def test_server_trifecta_overrides_scan_and_restores_latest_risk(self):
+        server = self.env["mcp.server"].create({
+            "name": "Scanned server", "endpoint_url": "https://example.com",
+        })
+        tool = self.env["mcp.server.tool"].create({"name": "Tool", "server_id": server.id})
+        scorecard = self.env["mcp.trifecta.scorecard"].create({
+            "tool_id": tool.id, "read_private_data": True, "sees_untrusted_content": True,
+            "can_exfiltrate": True,
+        })
+        with patch("odoo.addons.grcbit_ai.models.mcp_server.McpScanner") as scanner:
+            scanner.return_value.scan.return_value = {
+                "reachable": True, "tools": [], "resources": [], "prompts": [],
+                "findings": [], "risk_score": 1.0, "risk_level": "low",
+            }
+            server.action_scan_mcp_server()
+        self.assertEqual(server.risk_level, "critical")
+        self.assertEqual(server.scan_history_ids.risk_level, "low")
+        self.env["mcp.server.scan"].create({
+            "server_id": server.id, "status": "failed", "risk_level": "high",
+            "scan_date": "2099-01-02 00:00:00",
+        })
+        scorecard.can_exfiltrate = False
+        self.assertFalse(server.mcp_lethal_trifecta)
+        self.assertEqual(server.risk_level, "low")
+        scan = self.env["mcp.server.scan"].create({
+            "server_id": server.id, "status": "auth_required", "risk_level": "high",
+            "scan_date": "2099-01-01 00:00:00",
+        })
+        self.assertEqual(server.risk_level, "high")
+        scan.unlink()
+        self.assertEqual(server.risk_level, "low")
 
     def test_llm_provider_is_third_party_and_hosting_choices_have_help(self):
         provider = self.env["third.party"].create({"name": "Model Provider", "description": "Provider"})
