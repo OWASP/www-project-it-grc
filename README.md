@@ -733,10 +733,12 @@ Most modules use three role levels:
 
 ## Docker deployment
 
-This Compose setup builds an Odoo 19 Community image containing the six GRCBIT
-modules and their Python dependencies, and runs it with PostgreSQL 16. PostgreSQL
-is not published on the host. The database and Odoo filestore are stored in
-separate Docker volumes.
+This Compose setup builds an Odoo 19 Community image with the required Python
+dependencies and runs it with PostgreSQL 16. The repository is mounted read-only
+at `/mnt/extra-addons`, so Odoo reads the GRCBIT modules directly from the host.
+Additional modules can be placed in `external-addons`. PostgreSQL is not
+published on the host. The database and Odoo filestore are stored in separate
+Docker volumes.
 
 ### Prerequisites
 
@@ -754,6 +756,7 @@ separate Docker volumes.
    cd www-project-it-grc
    cp .env.example .env
    cp config/odoo.conf.example config/odoo.conf
+   mkdir -p external-addons
    chmod 600 .env config/odoo.conf
    ```
 
