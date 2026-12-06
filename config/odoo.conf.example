@@ -1,4 +1,4 @@
 [options]
-addons_path = /mnt/extra-addons
+addons_path = /usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons,/mnt/custom-addons
 data_dir = /var/lib/odoo
 admin_passwd = replace_with_a_different_strong_random_master_password

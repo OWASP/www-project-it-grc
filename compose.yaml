@@ -30,6 +30,8 @@ services:
       - "${ODOO_BIND_ADDRESS:-127.0.0.1}:${ODOO_GEVENT_PORT:-8072}:8072"
     volumes:
       - odoo-data:/var/lib/odoo
+      - .:/mnt/extra-addons:ro
+      - ./external-addons:/mnt/custom-addons
       - ./config/odoo.conf:/etc/odoo/odoo.conf:ro
 
 volumes:
