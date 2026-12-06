@@ -733,10 +733,12 @@ Most modules use three role levels:
 
 ## Docker deployment
 
-This Compose setup builds an Odoo 19 Community image containing the six GRCBIT
-modules and their Python dependencies, and runs it with PostgreSQL 16. PostgreSQL
-is not published on the host. The database and Odoo filestore are stored in
-separate Docker volumes.
+This Compose setup builds an Odoo 19 Community image with the required Python
+dependencies and runs it with PostgreSQL 16. The repository is mounted read-only
+at `/mnt/extra-addons`, so Odoo reads the GRCBIT modules directly from the host.
+Additional modules can be placed in `external-addons`. PostgreSQL is not
+published on the host. The database and Odoo filestore are stored in separate
+Docker volumes.
 
 ### Prerequisites
 
@@ -754,6 +756,7 @@ separate Docker volumes.
    cd www-project-it-grc
    cp .env.example .env
    cp config/odoo.conf.example config/odoo.conf
+   mkdir -p external-addons
    chmod 600 .env config/odoo.conf
    ```
 
@@ -803,6 +806,47 @@ is configured; the default single-process setup may not listen on it. If using
 a reverse proxy in multiprocess mode, route WebSocket traffic to that service.
 Avoid setting `ODOO_BIND_ADDRESS=0.0.0.0` without a firewall and HTTPS
 protection.
+
+### Updating an existing installation
+
+Back up the database and filestore before updating. For an existing installation
+switching to bind mounts, add the following line to your existing
+`config/odoo.conf`, preserving your master password and other settings:
+
+```ini
+addons_path = /usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons,/mnt/custom-addons
+```
+
+Create `external-addons` if needed. Run `docker compose up -d` once after
+changing the Compose configuration to recreate the Odoo container with the new
+mounts; the named database and filestore volumes are retained. The repository
+mount exposes its files, including `.env` and `.git`, to the container subject
+to host permissions; keep secrets restricted. The external addons mount is
+writable by the container when host permissions allow it. Odoo also inserts its
+own addon directories, including `/var/lib/odoo/addons/19.0` before the
+repository path. Avoid duplicate module names there: they can take precedence
+over the repository modules.
+
+After subsequent `git pull` operations, the files are available in the
+container without rebuilding the image or recreating containers or volumes.
+Odoo does not automatically reload Python code, so restart it with
+`docker compose restart odoo`. When a change requires an Odoo module upgrade
+(for example, changed models, views or data), stop Odoo first and upgrade the
+affected installed modules for each database:
+
+```sh
+docker compose stop odoo
+docker compose run --rm --no-deps odoo odoo -d DATABASE_NAME -u MODULE_NAMES --stop-after-init
+docker compose up -d odoo
+```
+
+Replace `DATABASE_NAME` with the database name and `MODULE_NAMES` with a
+comma-separated list of affected technical module names. Check the upgrade
+output before restarting Odoo; do not start it if the upgrade fails. If
+`requirements.txt`, the Dockerfile, or the base image changes, rebuild and
+recreate the Odoo container with `docker compose up -d --build odoo` instead.
+Never use `docker compose down -v` for a normal update: it removes the named
+database and filestore volumes.
 
 ### Production security
 
