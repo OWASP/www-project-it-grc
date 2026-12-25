@@ -42,6 +42,7 @@ class TestIsmsDashboard(TransactionCase):
         row = data['rows'][0]
         self.assertTrue(data['available'])
         self.assertEqual(row['total'], 2)
+        self.assertEqual(sorted(row['statement_ids']), sorted(self.statements[:2].ids))
         self.assertEqual(
             [row[field] for field in ('control_status', 'control_coverage_percentage', 'iso_control_design', 'iso_control_effectiveness')],
             [12.5, 50, 30, 40],

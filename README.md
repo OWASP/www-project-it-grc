@@ -611,11 +611,17 @@ The following are examples of risk classifications. These classifications can be
 - **Strategic risk**
   - Filters risk factors associated with the strategic risks defined in the platform.
 
-The dashboard displays the total number of active risk factors and a risk matrix where:
+Only active, approved risk factors are counted. Key indicators at the top summarize the approved risks, the highest residual levels, the risks without a residual assessment, and the share reduced by controls.
 
-- Rows represent the **residual risk level**.
-- Columns represent the **inherent risk level**.
-- Colors indicate the **residual risk severity**.
+The heat map has two views:
+
+- **Residual / Inherent**: rows represent the **residual risk level** and columns the **inherent risk level**. Colors indicate the **residual risk severity**.
+- **Impact / Probability**: rows represent the **impact level** and columns the **probability level**. Colors indicate the configured **inherent risk level**.
+
+In both views:
+
+- A stronger color means more risks in the cell. Row and column totals are shown.
+- Selecting a cell, a bar of the level chart, or an indicator lists its risks, which can be opened individually or as a list.
 - Risk levels include Low, Medium, Moderate, High, Critical, and Not Assessed or Unknown.
 
 This dashboard helps users identify risk concentration, compare inherent and residual exposure, and monitor whether implemented controls are reducing organizational risk.
@@ -651,6 +657,7 @@ For each compliance version, the dashboard displays:
 - Number of active requirements.
 - Number of requirements linked to active, approved controls.
 - Visual comparison between lower and higher compliance levels.
+- On selection, the coverage by objective and a link to the pending requirements.
 
 An active requirement linked to at least one active, approved control receives a score of **100%**. Requirements without an active, approved control receive a score of **0%**.
 
@@ -681,7 +688,7 @@ For each category, the dashboard shows the number of applicable statements and t
 | **Control Design** | Measures the maturity of the criteria used to design the control. |
 | **Control Effectiveness** | Measures the assessed operating effectiveness of the control. |
 
-Each gauge averages the corresponding statement percentage for active and applicable statements whose ISO/IEC 27002 control and control category are active.
+Each bar averages the corresponding statement percentage for active and applicable statements whose ISO/IEC 27002 control and control category are active.
 
 The indicators are calculated as follows:
 
