@@ -25,12 +25,6 @@ msgstr "Gestión de riesgos"
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
 #. odoo-javascript
-msgid "Number of active risk factors by inherent and residual risk level."
-msgstr "Número de factores de riesgo activos por nivel de riesgo inherente y residual."
-
-#. module: grcbit_dashboard
-#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
-#. odoo-javascript
 msgid "Risk classification"
 msgstr "Clasificación de riesgo"
 
@@ -51,18 +45,6 @@ msgstr "Riesgo estratégico"
 #. odoo-javascript
 msgid "All"
 msgstr "Todos"
-
-#. module: grcbit_dashboard
-#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
-#. odoo-javascript
-msgid "Total risk factors:"
-msgstr "Total de factores de riesgo:"
-
-#. module: grcbit_dashboard
-#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
-#. odoo-javascript
-msgid "Rows: residual risk. Columns: inherent risk. Colors indicate residual severity."
-msgstr "Filas: riesgo residual. Columnas: riesgo inherente. Los colores indican la severidad residual."
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
@@ -113,18 +95,6 @@ msgstr "El filtro seleccionado del tablero no está disponible."
 #. odoo-javascript
 msgid "Compliance"
 msgstr "Cumplimiento"
-
-#. module: grcbit_dashboard
-#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
-#. odoo-javascript
-msgid "Low compliance"
-msgstr "Cumplimiento bajo"
-
-#. module: grcbit_dashboard
-#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
-#. odoo-javascript
-msgid "High compliance"
-msgstr "Cumplimiento alto"
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
@@ -185,12 +155,6 @@ msgstr "Ninguna versión aplicable coincide con los filtros."
 #. odoo-javascript
 msgid "Not assessed"
 msgstr "Sin evaluar"
-
-#. module: grcbit_dashboard
-#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
-#. odoo-javascript
-msgid "requirements linked to approved controls"
-msgstr "requisitos vinculados a controles aprobados"
 
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
@@ -295,12 +259,6 @@ msgstr "declaraciones aplicables"
 #. module: grcbit_dashboard
 #: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
 #. odoo-javascript
-msgid "Each gauge averages the corresponding statement percentage for active, applicable statements whose ISO control and category are active. Categories without applicable statements are not assessed."
-msgstr "Cada indicador muestra el promedio del porcentaje correspondiente de las declaraciones activas y aplicables cuyo control ISO y categoría están activos. Las categorías sin declaraciones aplicables no se evalúan."
-
-#. module: grcbit_dashboard
-#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
-#. odoo-javascript
 msgid "Coverage is 100% when an ISO control has an active, non-obsolete design; otherwise it is 0%. Status averages design workflow scores of 25%, 50%, 75% and 100%. Design and effectiveness average criterion levels 1 to 5 as 20% to 100%; missing criteria score 0%."
 msgstr "La cobertura es 100 % cuando un control ISO tiene un diseño activo y no obsoleto; de lo contrario, es 0 %. El estado promedia las puntuaciones de flujo de los diseños: 25 %, 50 %, 75 % y 100 %. Diseño y eficacia promedian los niveles de criterio de 1 a 5 como 20 % a 100 %; los criterios faltantes valen 0 %."
 
@@ -322,3 +280,219 @@ msgstr "No se pudo cargar el tablero del SGSI."
 #. odoo-python
 msgid "You do not have access to this dashboard section."
 msgstr "No tiene acceso a esta sección del tablero."
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
+msgid "Key indicators"
+msgstr "Indicadores clave"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
+msgid "Clear filters"
+msgstr "Limpiar filtros"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
+msgid "Heat map view"
+msgstr "Vista del mapa de calor"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.js:0
+#. odoo-javascript
+msgid "Impact / Probability"
+msgstr "Impacto / Probabilidad"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
+msgid "Total"
+msgstr "Total"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
+msgid "Inherent and residual risk by level"
+msgstr "Riesgo inherente y residual por nivel"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.js:0
+#. odoo-javascript
+msgid "Inherent"
+msgstr "Inherente"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.js:0
+#. odoo-javascript
+msgid "Residual"
+msgstr "Residual"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
+msgid "Open as list"
+msgstr "Abrir como lista"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
+msgid "Close"
+msgstr "Cerrar"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
+msgid "Loading risks..."
+msgstr "Cargando riesgos..."
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
+msgid "Unable to load the selected risks."
+msgstr "No se pudieron cargar los riesgos seleccionados."
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
+msgid "Risk"
+msgstr "Riesgo"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
+msgid "Owner"
+msgstr "Responsable"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
+msgid "Number of active, approved risk factors by risk level. Select a cell, bar or indicator to see its risks."
+msgstr "Número de factores de riesgo activos y aprobados por nivel de riesgo. Seleccione una celda, barra o indicador para ver sus riesgos."
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
+msgid "requirements"
+msgstr "requisitos"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
+msgid "Coverage by objective, lowest first"
+msgstr "Cobertura por objetivo, de menor a mayor"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
+msgid "Open pending requirements"
+msgstr "Abrir requisitos pendientes"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
+msgid "Not assessed, no requirements:"
+msgstr "Sin evaluar, sin requisitos:"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.xml:0
+#. odoo-javascript
+msgid "Each bar averages the corresponding statement percentage for active, applicable statements whose ISO control and category are active. Categories without applicable statements are not assessed."
+msgstr "Cada barra muestra el promedio del porcentaje correspondiente de las declaraciones activas y aplicables cuyo control ISO y categoría están activos. Las categorías sin declaraciones aplicables no se evalúan."
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.js:0
+#. odoo-javascript
+msgid "100%"
+msgstr "100 %"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.js:0
+#. odoo-javascript
+msgid "%(name)s: %(percentage)s%, %(pending)s requirements pending"
+msgstr "%(name)s: %(percentage)s %, %(pending)s requisitos pendientes"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.js:0
+#. odoo-javascript
+msgid "Rows: residual risk. Columns: inherent risk. Color shows residual severity; stronger color means more risks."
+msgstr "Filas: riesgo residual. Columnas: riesgo inherente. El color indica la severidad residual; un tono más intenso significa más riesgos."
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.js:0
+#. odoo-javascript
+msgid "Residual: %(residual)s, inherent: %(inherent)s"
+msgstr "Residual: %(residual)s, inherente: %(inherent)s"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.js:0
+#. odoo-javascript
+msgid "Rows: impact. Columns: probability. Color shows the configured inherent risk level; stronger color means more risks."
+msgstr "Filas: impacto. Columnas: probabilidad. El color indica el nivel de riesgo inherente configurado; un tono más intenso significa más riesgos."
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.js:0
+#. odoo-javascript
+msgid "Impact: %(impact)s, probability: %(probability)s"
+msgstr "Impacto: %(impact)s, probabilidad: %(probability)s"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.js:0
+#. odoo-javascript
+msgid "%(title)s. Risks: %(count)s"
+msgstr "%(title)s. Riesgos: %(count)s"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.js:0
+#. odoo-javascript
+msgid "Approved risks"
+msgstr "Riesgos aprobados"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.js:0
+#. odoo-javascript
+msgid "Active and approved risk factors"
+msgstr "Factores de riesgo activos y aprobados"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.js:0
+#. odoo-javascript
+msgid "Residual risk: %s"
+msgstr "Riesgo residual: %s"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.js:0
+#. odoo-javascript
+msgid "%s of approved risks"
+msgstr "%s de los riesgos aprobados"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.js:0
+#. odoo-javascript
+msgid "Residual not assessed"
+msgstr "Residual sin evaluar"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.js:0
+#. odoo-javascript
+msgid "Reduced by controls"
+msgstr "Reducidos por controles"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.js:0
+#. odoo-javascript
+msgid "%(count)s of %(total)s assessed risks"
+msgstr "%(count)s de %(total)s riesgos evaluados"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.js:0
+#. odoo-javascript
+msgid "%(covered)s of %(total)s requirements covered"
+msgstr "%(covered)s de %(total)s requisitos cubiertos"
+
+#. module: grcbit_dashboard
+#: code:addons/grcbit_dashboard/static/src/dashboard.js:0
+#. odoo-javascript
+msgid "Average of %s applicable statements"
+msgstr "Promedio de %s declaraciones aplicables"

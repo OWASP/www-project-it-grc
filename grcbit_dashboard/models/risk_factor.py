@@ -1,4 +1,4 @@
-from collections import Counter
+from collections import defaultdict
 
 from odoo import _, api, models
 from odoo.exceptions import ValidationError
@@ -46,6 +46,7 @@ class RiskFactor(models.Model):
             covering = by_control[statement.name.id]
             count = len(covering)
             grouped[statement.control_category_id.id].append({
+                'id': statement.id,
                 'control_status': sum(state_scores.get(item.state, 0) for item in covering) / count if count else 0,
                 'control_coverage_percentage': 100 if count else 0,
                 'iso_control_design': sum(min(100, max(0, item.control_design_criteria_id.level * 20)) for item in covering) / count if count else 0,
@@ -55,7 +56,10 @@ class RiskFactor(models.Model):
         rows = []
         for category in categories:
             items = grouped[category.id]
-            row = {'id': category.id, 'name': category.name, 'total': len(items)}
+            row = {
+                'id': category.id, 'name': category.name, 'total': len(items),
+                'statement_ids': [item['id'] for item in items],
+            }
             for metric in metrics:
                 row[metric] = round(sum(item[metric] for item in items) / len(items), 2) if items else None
             rows.append(row)
@@ -103,16 +107,49 @@ class RiskFactor(models.Model):
         risks = self.search(domain)
         levels = self.env['risk.level'].with_context(active_test=False).search([], order='value, id')
         source_names = {level.with_context(lang='en_US').name: level.id for level in levels}
-        counts = Counter(
-            (source_names.get(risk.inherent_risk, False), source_names.get(risk.residual_risk, False))
-            for risk in risks
-        )
+        by_level = defaultdict(list)
+        by_rating = defaultdict(list)
+        for risk in risks:
+            by_level[
+                source_names.get(risk.inherent_risk, False), source_names.get(risk.residual_risk, False)
+            ].append(risk.id)
+            by_rating[risk.impact_level_id.id, risk.probability_level_id.id].append(risk.id)
         return {
             'options': options,
             'levels': [{'id': level.id, 'name': level.name} for level in levels],
             'counts': [
-                {'inherent_id': inherent_id, 'residual_id': residual_id, 'count': count}
-                for (inherent_id, residual_id), count in counts.items()
+                {'inherent_id': inherent_id, 'residual_id': residual_id, 'count': len(ids), 'risk_ids': ids}
+                for (inherent_id, residual_id), ids in by_level.items()
             ],
+            'matrix': self._get_dashboard_rating_matrix(risks, by_rating),
             'total': len(risks),
+        }
+
+    @api.model
+    def _get_dashboard_rating_matrix(self, risks, by_rating):
+        """Impact x probability matrix, coloured by the configured inherent risk level."""
+        axes = {}
+        for model, used in (
+            ('impact.level', risks.impact_level_id), ('probability.level', risks.probability_level_id),
+        ):
+            # Archived levels stay visible while a counted risk still uses them.
+            axes[model] = self.env[model].with_context(active_test=False).search(
+                ['|', ('active', '=', True), ('id', 'in', used.ids)], order='value, id',
+            )
+        levels = {
+            (item.impact_level_id.id, item.probability_level_id.id): item.risk_level_id.id
+            for item in self.env['inherent.risk.level'].with_context(active_test=True).search([])
+        }
+        return {
+            'impacts': [{'id': item.id, 'name': item.name} for item in axes['impact.level']],
+            'probabilities': [{'id': item.id, 'name': item.name} for item in axes['probability.level']],
+            'cells': [
+                {
+                    'impact_id': impact.id,
+                    'probability_id': probability.id,
+                    'level_id': levels.get((impact.id, probability.id), False),
+                    'risk_ids': by_rating.get((impact.id, probability.id), []),
+                }
+                for impact in axes['impact.level'] for probability in axes['probability.level']
+            ],
         }

@@ -60,6 +60,11 @@ class TestComplianceDashboard(TransactionCase):
     def test_weighted_score_and_duplicate_control(self):
         row = self.dashboard(version_id=self.version.id)['rows'][0]
         self.assertEqual((row['percentage'], row['covered'], row['total']), (20, 1, 5))
+        self.assertEqual(sorted(row['pending_ids']), sorted((self.requirements - self.requirements[3]).ids))
+        self.assertEqual(
+            [(item['name'], item['covered'], item['total']) for item in row['objectives']],
+            [('Dashboard objective', 1, 5)],
+        )
         self.controls[3].write({'compliance_control_ids': [Command.link(self.requirements[0].id)]})
         row = self.dashboard(version_id=self.version.id)['rows'][0]
         self.assertEqual((row['percentage'], row['covered'], row['total']), (40, 2, 5))
