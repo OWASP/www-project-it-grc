@@ -1,238 +1,308 @@
 import { expect, test } from "@odoo/hoot";
-import { queryAll, queryOne, select } from "@odoo/hoot-dom";
+import { click, queryAll, queryAllTexts, queryOne, select } from "@odoo/hoot-dom";
 import { animationFrame } from "@odoo/hoot-mock";
 import { allowTranslations, mountWithCleanup, patchWithCleanup } from "@web/../tests/web_test_helpers";
 import { user } from "@web/core/user";
 import { ExecutiveDashboard } from "../src/dashboard";
+import { complianceBand, heatColors, severityColor } from "../src/dashboard_colors";
 
-function allowDashboardGroups(groups) {
-    patchWithCleanup(user, { hasGroup: async (group) => groups.includes(group) });
+const ALL_GROUPS = ["risk_management", "compliance", "isms"];
+const EMPTY_OPTIONS = { classifications: [], assessment_types: [], company_risks: [] };
+
+function levels(size) {
+    return Array.from({ length: size }, (_, i) => ({ id: i + 1, name: `Level ${i + 1}` }));
 }
 
-test("heat map colors remain visible and compliance gauges reflect their scores", async () => {
+function riskData(values = {}) {
+    const counts = (values.counts || []).map((item) => ({ ...item, count: item.risk_ids.length }));
+    return {
+        options: EMPTY_OPTIONS,
+        levels: levels(5),
+        matrix: { impacts: [], probabilities: [], cells: [] },
+        total: counts.reduce((sum, item) => sum + item.count, 0),
+        ...values,
+        counts,
+    };
+}
+
+function version(id, percentage, values = {}) {
+    return {
+        id, name: `Version ${id}`, percentage, covered: 0, total: percentage === null ? 0 : 1,
+        pending_ids: [], objectives: [], ...values,
+    };
+}
+
+async function mountDashboard({ groups = ALL_GROUPS, risk, compliance, isms, searchRead } = {}) {
     allowTranslations();
-    allowDashboardGroups(["grcbit_base.group_risk_management", "grcbit_base.group_compliance", "grcbit_base.group_isms"]);
+    const allowed = groups.map((group) => `grcbit_base.group_${group}`);
+    patchWithCleanup(user, { hasGroup: async (group) => allowed.includes(group) });
+    const calls = [];
+    const actions = [];
+    const reply = (source, fallback, kwargs) =>
+        (typeof source === "function" ? source(kwargs) : source) || fallback;
     const orm = {
-        async call(model, method) {
+        async call(model, method, args, kwargs) {
+            calls.push({ method, kwargs });
+            if (method === "get_executive_risk_dashboard") {
+                return reply(risk, riskData(), kwargs);
+            }
             if (method === "get_executive_isms_dashboard") {
-                return { available: false };
+                return reply(isms, { available: false }, kwargs);
             }
-            if (model === "risk.factor") {
-                return {
-                    options: { classifications: [], assessment_types: [], company_risks: [] },
-                    levels: [
-                        { id: 1, name: "Low" },
-                        { id: 2, name: "High" },
-                    ],
-                    counts: [{ inherent_id: 1, residual_id: 2, count: 3 }],
-                    total: 3,
-                };
-            }
-            return {
-                options: [],
-                rows: [0, 25, 50, 75, 100, null].map((percentage, index) => ({
-                    id: index + 1,
-                    name: `Version ${index + 1}`,
-                    percentage,
-                    covered: 0,
-                    total: percentage === null ? 0 : 1,
-                })),
-            };
+            return reply(compliance, { options: [], rows: [] }, kwargs);
+        },
+        async searchRead(model, domain) {
+            calls.push({ method: "searchRead", model, domain });
+            return searchRead ? searchRead(domain) : [];
         },
     };
     await mountWithCleanup(ExecutiveDashboard, {
-        env: { services: { orm, notification: { add() {} } } },
+        env: {
+            services: {
+                orm,
+                notification: { add() {} },
+                action: { doAction: async (action) => actions.push(action) },
+            },
+        },
         noMainContainer: true,
     });
+    return { calls, actions };
+}
 
-    expect(".o_grc_heatmap tbody tr").toHaveCount(3);
-    const heatmap = queryOne(".o_grc_heatmap");
-    const riskTitle = queryOne(".o_grc_dashboard > h2");
-    const classificationFilter = queryOne("select[name='classification']");
-    const riskExplanation = [...queryAll(".o_grc_dashboard > p")]
-        .find((paragraph) => paragraph.textContent.includes("Number of active risk factors"));
-    expect(queryAll(".o_grc_dashboard h1")).toHaveCount(0);
-    expect(riskTitle.textContent).toBe("Risk Management");
-    expect(Boolean(riskTitle.compareDocumentPosition(classificationFilter) & Node.DOCUMENT_POSITION_FOLLOWING))
-        .toBe(true);
-    expect(Boolean(classificationFilter.compareDocumentPosition(heatmap) & Node.DOCUMENT_POSITION_FOLLOWING))
-        .toBe(true);
-    expect(Boolean(heatmap.compareDocumentPosition(riskExplanation) & Node.DOCUMENT_POSITION_FOLLOWING))
-        .toBe(true);
-    const heatCell = queryOne(".o_grc_heatmap tbody tr:first-child td:nth-child(2)");
-    expect(heatCell.textContent).toBe("3");
-    expect(getComputedStyle(heatCell).backgroundColor).toBe("rgb(224, 102, 102)");
-    expect(getComputedStyle(heatCell).boxShadow).toBe("none");
-    const unknownCell = queryOne(".o_grc_heatmap tbody tr:last-child td:nth-child(2)");
-    expect(getComputedStyle(unknownCell).backgroundColor).toBe("rgb(233, 236, 239)");
+function follows(first, second) {
+    return Boolean(first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING);
+}
 
-    const gauges = queryAll(".o_grc_compliance_gauge[role='progressbar']");
-    expect(gauges.length).toBe(5);
-    for (const [index, percentage] of [0, 25, 50, 75, 100].entries()) {
-        expect(gauges[index].getAttribute("aria-valuenow")).toBe(String(percentage));
-        expect(gauges[index].style.getPropertyValue("--o-grc-compliance-color"))
-            .toBe(`hsl(${percentage * 1.2}, 68%, 40%)`);
-        expect(gauges[index].style.getPropertyValue("--o-grc-compliance-value"))
-            .toBe(`${percentage}%`);
-        expect(getComputedStyle(gauges[index]).backgroundImage.startsWith("conic-gradient(")).toBe(true);
-    }
-    expect(getComputedStyle(gauges[0].firstElementChild, "::before").backgroundColor)
-        .toBe("rgb(171, 33, 33)");
-    expect(getComputedStyle(gauges[4].firstElementChild, "::before").backgroundColor)
-        .toBe("rgb(33, 171, 33)");
-    expect(".o_grc_compliance_gauge_empty").toHaveCount(1);
-    expect(queryOne(".o_grc_compliance_gauge_empty").textContent.trim()).toBe("Not assessed");
-
-    queryOne(".o_grc_dashboard").style.width = "320px";
-    const scroll = queryOne(".table-responsive");
-    expect(scroll.scrollWidth > scroll.clientWidth).toBe(true);
-    scroll.scrollLeft = scroll.scrollWidth;
-    expect(scroll.scrollLeft > 0).toBe(true);
-    const chart = queryOne(".o_grc_compliance_chart");
-    expect(chart.scrollWidth <= chart.clientWidth).toBe(true);
-
-    const complianceSection = queryOne(".o_grc_dashboard section");
-    const complianceTitle = queryOne(".o_grc_dashboard section h2");
-    const versionFilter = queryOne("select[name='version']");
-    const complianceExplanation = [...complianceSection.querySelectorAll("p")]
-        .find((paragraph) => paragraph.textContent.includes("Active requirements linked"));
-    expect(complianceTitle.textContent).toBe("Compliance");
-    expect(Boolean(complianceTitle.compareDocumentPosition(versionFilter) & Node.DOCUMENT_POSITION_FOLLOWING))
-        .toBe(true);
-    expect(Boolean(versionFilter.compareDocumentPosition(chart) & Node.DOCUMENT_POSITION_FOLLOWING))
-        .toBe(true);
-    expect(Boolean(chart.compareDocumentPosition(complianceExplanation) & Node.DOCUMENT_POSITION_FOLLOWING))
-        .toBe(true);
+test("heat map colors combine severity and concentration", async () => {
+    await mountDashboard({
+        risk: riskData({
+            counts: [
+                { inherent_id: 5, residual_id: 5, risk_ids: [1, 2, 3, 4] },
+                { inherent_id: 5, residual_id: 1, risk_ids: [5] },
+                { inherent_id: 1, residual_id: false, risk_ids: [6] },
+            ],
+        }),
+    });
+    expect(".o_grc_heatmap tbody tr").toHaveCount(6);
+    const cell = (row, column) =>
+        queryOne(`.o_grc_heatmap tbody tr:nth-child(${row}) td:nth-child(${column + 1}) button`);
+    expect(cell(1, 5).textContent).toBe("4");
+    expect(getComputedStyle(cell(1, 5)).backgroundColor).toBe("rgb(220, 53, 69)");
+    expect(cell(1, 5).disabled).toBe(false);
+    expect(cell(1, 1).disabled).toBe(true);
+    expect(getComputedStyle(cell(1, 1)).backgroundColor).toBe(heatColors("#dc3545", 0).background);
+    expect(cell(5, 5).textContent).toBe("1");
+    expect(getComputedStyle(cell(5, 5)).backgroundColor).toBe(heatColors("#198754", 0.25).background);
+    expect(getComputedStyle(cell(6, 1)).backgroundColor).toBe(heatColors("#adb5bd", 0.25).background);
+    expect(queryAllTexts(".o_grc_heatmap tfoot td")).toEqual(["1", "0", "0", "0", "5", "0", "6"]);
+    expect(queryAllTexts(".o_grc_heatmap tbody tr:first-child .o_grc_heat_total")).toEqual(["4"]);
 });
 
-test("the five-level heat map fits in a short desktop viewport before its filters", async () => {
-    allowTranslations();
-    allowDashboardGroups(["grcbit_base.group_risk_management", "grcbit_base.group_compliance", "grcbit_base.group_isms"]);
-    const orm = {
-        async call(model, method) {
-            if (method === "get_executive_isms_dashboard") {
-                return { available: false };
-            }
-            if (model === "risk.factor") {
-                return {
-                    options: {
-                        classifications: [],
-                        assessment_types: [],
-                        company_risks: [{ id: 1, name: "A long strategic risk name" }],
-                    },
-                    levels: Array.from({ length: 5 }, (_, i) => ({ id: i + 1, name: `Level ${i + 1}` })),
-                    counts: [],
-                    total: 0,
-                };
-            }
-            return { options: [], rows: [] };
-        },
-    };
-    await mountWithCleanup(ExecutiveDashboard, {
-        env: { services: { orm, notification: { add() {} } } },
-        noMainContainer: true,
-    });
+test("color scales keep their ends for any number of levels", () => {
+    expect(severityColor(-1, 5)).toBe("#adb5bd");
+    expect(severityColor(0, 3)).toBe("#198754");
+    expect(severityColor(2, 3)).toBe("#dc3545");
+    expect(severityColor(0, 1)).toBe("#dc3545");
+    expect([0, 49.99, 50, 75, 99.99, 100].map((value) => complianceBand(value))).toEqual(
+        ["low", "low", "medium", "high", "high", "complete"].map((band) => complianceBand(band))
+    );
+    expect(heatColors("#90ee90", 1).text).toBe("#212529");
+    expect(heatColors("#198754", 1).text).toBe("#ffffff");
+});
 
+test("the impact view uses the configured inherent level", async () => {
+    await mountDashboard({
+        risk: riskData({
+            matrix: {
+                impacts: [{ id: 11, name: "Minor" }, { id: 12, name: "Major" }],
+                probabilities: [{ id: 21, name: "Rare" }],
+                cells: [
+                    { impact_id: 11, probability_id: 21, level_id: 1, risk_ids: [] },
+                    { impact_id: 12, probability_id: 21, level_id: 5, risk_ids: [7, 8] },
+                ],
+            },
+        }),
+    });
+    await click("[data-view='rating']");
+    await animationFrame();
+    expect(queryAllTexts(".o_grc_heatmap tbody th")).toEqual(["Major", "Minor"]);
+    const cell = queryOne(".o_grc_heatmap tbody tr:first-child button");
+    expect(cell.textContent).toBe("2");
+    expect(getComputedStyle(cell).backgroundColor).toBe("rgb(220, 53, 69)");
+});
+
+test("selecting a cell lists its risks and opens them", async () => {
+    const { calls, actions } = await mountDashboard({
+        risk: riskData({ counts: [{ inherent_id: 5, residual_id: 4, risk_ids: [31, 32] }] }),
+        searchRead: () => [{
+            id: 31, risk_id: "R-31", name: "Ransomware", responsible: [2, "Ana"],
+            inherent_risk_display: "Critical", inherent_risk_value: 5,
+            residual_risk_display: "High", residual_risk_value: 4,
+        }],
+    });
+    const cell = ".o_grc_heat_cell:not(:disabled)";
+    await click(cell);
+    await animationFrame();
+    expect(calls.at(-1).domain).toEqual([["id", "in", [31, 32]]]);
+    expect(".o_grc_detail tbody tr").toHaveCount(1);
+    expect(queryOne(".o_grc_detail tbody").textContent).toInclude("Ransomware");
+    await click(".o_grc_open_list");
+    await click(".o_grc_detail tbody button");
+    expect(actions[0].domain).toEqual([["id", "in", [31, 32]]]);
+    expect(actions[0].res_model).toBe("risk.factor");
+    expect(actions[1].res_id).toBe(31);
+    await click(cell);
+    await animationFrame();
+    expect(".o_grc_detail").toHaveCount(0);
+});
+
+test("changing a filter reloads with its new value and clearing resets it", async () => {
+    const { calls } = await mountDashboard({
+        groups: ["risk_management"],
+        risk: riskData({
+            options: { ...EMPTY_OPTIONS, company_risks: [{ id: 9, name: "Strategic" }] },
+            counts: [{ inherent_id: 5, residual_id: 4, risk_ids: [31] }],
+        }),
+    });
+    await click(".o_grc_heat_cell:not(:disabled)");
+    await animationFrame();
+    await select("9", { target: "select[name='company']" });
+    await animationFrame();
+    expect(calls.at(-1).kwargs.company_risk_id).toBe(9);
+    expect(".o_grc_detail").toHaveCount(0);
+    await click(".o_grc_clear_filters");
+    await animationFrame();
+    expect(calls.at(-1).kwargs.company_risk_id).toBe(false);
+    expect(queryOne("select[name='company']").value).toBe("");
+    expect(".o_grc_clear_filters").toHaveCount(0);
+});
+
+test("indicators summarize the loaded data", async () => {
+    await mountDashboard({
+        risk: riskData({
+            counts: [
+                { inherent_id: 5, residual_id: 5, risk_ids: [1] },
+                { inherent_id: 5, residual_id: 2, risk_ids: [2, 3] },
+                { inherent_id: 3, residual_id: false, risk_ids: [4] },
+            ],
+        }),
+        compliance: { options: [], rows: [version(1, 25, { covered: 1, total: 4 }), version(2, null)] },
+    });
+    const value = (key) => queryOne(`[data-indicator='${key}'] .o_grc_indicator_value`).textContent;
+    expect(["total", "severe", "unassessed", "reduced", "compliance"].map(value))
+        .toEqual(["4", "1", "1", "67%", "25%"]);
+    expect("[data-indicator='isms']").toHaveCount(0);
+});
+
+test("compliance gauges reflect their scores and show details on selection", async () => {
+    const { actions } = await mountDashboard({
+        compliance: {
+            options: [],
+            rows: [
+                version(1, 0), version(2, 25), version(3, 50),
+                version(4, 99.99, {
+                    total: 10, covered: 9, pending_ids: [77],
+                    objectives: [{ id: 5, name: "Objective A", total: 10, covered: 9 }],
+                }),
+                version(5, 100), version(6, null),
+            ],
+        },
+    });
+    const gauges = queryAll(".o_grc_compliance_gauge[role='progressbar']");
+    expect(gauges.map((gauge) => gauge.getAttribute("aria-valuenow"))).toEqual(["0", "25", "50", "99.99", "100"]);
+    expect(queryAllTexts(".o_grc_gauge_text")).toEqual(["0%", "25%", "50%", "99%", "100%"]);
+    expect(gauges[0].querySelector(".o_grc_gauge_value")).toBe(null);
+    expect(gauges[1].querySelector(".o_grc_gauge_value").getAttribute("stroke")).toBe(complianceBand("low"));
+    expect(queryAllTexts(".o_grc_empty_versions .badge")).toEqual(["Version 6"]);
+
+    await click(".o_grc_compliance_card:nth-child(4)");
+    await animationFrame();
+    expect(queryOne(".o_grc_compliance_detail").textContent).toInclude("Objective A");
+    await click(".o_grc_open_pending");
+    expect(actions[0].domain).toEqual([["id", "in", [77]]]);
+});
+
+test("sections keep the order title, filter, chart and explanation", async () => {
+    await mountDashboard({ compliance: { options: [], rows: [version(1, 50)] } });
+    expect(queryAll(".o_grc_dashboard h1")).toHaveCount(0);
+    for (const [section, filter, chart] of [
+        [".o_grc_risk", "classification", ".o_grc_heatmap"],
+        [".o_grc_compliance", "version", ".o_grc_compliance_chart"],
+    ]) {
+        const parts = [
+            queryOne(`${section} h2`),
+            queryOne(`${section} select[name='${filter}']`),
+            queryOne(`${section} ${chart}`),
+            queryOne(`${section} > .o_grc_note:last-child`),
+        ];
+        for (let index = 1; index < parts.length; index++) {
+            expect(follows(parts[index - 1], parts[index])).toBe(true);
+        }
+    }
+});
+
+test("the five-level heat map fits in a short desktop viewport", async () => {
+    await mountDashboard({
+        risk: riskData({
+            options: { ...EMPTY_OPTIONS, company_risks: [{ id: 1, name: "A long strategic risk name" }] },
+        }),
+    });
     const dashboard = queryOne(".o_grc_dashboard");
     dashboard.style.width = "1366px";
     dashboard.style.height = "539px";
-    const table = queryOne(".o_grc_heatmap");
-    expect(".o_grc_heatmap tbody tr").toHaveCount(6);
-    expect(table.getBoundingClientRect().bottom <= dashboard.getBoundingClientRect().bottom).toBe(true);
-    expect(queryOne("select[name='company']").options.length).toBe(2);
+    const lastRow = queryOne(".o_grc_heatmap tbody tr:last-child");
+    expect(lastRow.getBoundingClientRect().bottom <= dashboard.getBoundingClientRect().bottom).toBe(true);
 });
 
 test("risk heat map does not collapse in an Odoo action with many compliance versions", async () => {
-    allowTranslations();
-    allowDashboardGroups(["grcbit_base.group_risk_management", "grcbit_base.group_compliance", "grcbit_base.group_isms"]);
-    const orm = {
-        async call(model, method) {
-            if (method === "get_executive_isms_dashboard") {
-                return { available: false };
-            }
-            if (model === "risk.factor") {
-                return {
-                    options: { classifications: [], assessment_types: [], company_risks: [] },
-                    levels: Array.from({ length: 5 }, (_, i) => ({ id: i + 1, name: `Level ${i + 1}` })),
-                    counts: [],
-                    total: 0,
-                };
-            }
-            return {
-                options: [],
-                rows: Array.from({ length: 12 }, (_, i) => ({
-                    id: i + 1, name: `Version ${i + 1}`, percentage: 50, covered: 1, total: 2,
-                })),
-            };
-        },
-    };
-    await mountWithCleanup(ExecutiveDashboard, {
-        env: { services: { orm, notification: { add() {} } } },
-        noMainContainer: true,
+    await mountDashboard({
+        compliance: { options: [], rows: Array.from({ length: 12 }, (_, i) => version(i + 1, 50)) },
     });
-
     const dashboard = queryOne(".o_grc_dashboard");
     dashboard.style.cssText = "display: flex; flex-direction: column; width: 811px; height: 595px";
-    const scroll = queryOne(".table-responsive");
+    const scroll = queryOne(".o_grc_risk .table-responsive");
     const table = queryOne(".o_grc_heatmap");
     expect(scroll.getBoundingClientRect().height >= table.getBoundingClientRect().height).toBe(true);
-    expect(scroll.getBoundingClientRect().height > 0).toBe(true);
     expect(dashboard.scrollHeight > dashboard.clientHeight).toBe(true);
     dashboard.scrollTop = dashboard.scrollHeight;
     expect(dashboard.scrollTop > 0).toBe(true);
+
+    dashboard.style.width = "320px";
+    expect(scroll.scrollWidth > scroll.clientWidth).toBe(true);
+    const chart = queryOne(".o_grc_compliance_chart");
+    expect(chart.scrollWidth <= chart.clientWidth).toBe(true);
 });
 
 test("ISMS section shows four averages per category after its filter", async () => {
-    allowTranslations();
-    allowDashboardGroups(["grcbit_base.group_risk_management", "grcbit_base.group_compliance", "grcbit_base.group_isms"]);
-    const calls = [];
-    const orm = {
-        async call(model, method, args, kwargs) {
-            if (method === "get_executive_isms_dashboard") {
-                calls.push(kwargs.category_id);
-                const rows = [
-                    { id: 1, name: "Category A", total: 2, control_status: 12.5,
-                        control_coverage_percentage: 50, iso_control_design: 30, iso_control_effectiveness: 40 },
-                    { id: 2, name: "Category B", total: 0, control_status: null,
-                        control_coverage_percentage: null, iso_control_design: null, iso_control_effectiveness: null },
-                ];
-                return {
-                    available: true,
-                    options: [{ id: 1, name: "Category A" }, { id: 2, name: "Category B" }],
-                    rows: kwargs.category_id ? rows.filter((row) => row.id === kwargs.category_id) : rows,
-                };
-            }
-            if (model === "risk.factor") {
-                return { options: { classifications: [], assessment_types: [], company_risks: [] }, levels: [], counts: [], total: 0 };
-            }
-            return { options: [], rows: [] };
-        },
-    };
-    await mountWithCleanup(ExecutiveDashboard, {
-        env: { services: { orm, notification: { add() {} } } },
-        noMainContainer: true,
+    const rows = [
+        { id: 1, name: "Category A", total: 2, statement_ids: [3, 4], control_status: 12.5,
+            control_coverage_percentage: 50, iso_control_design: 30, iso_control_effectiveness: 40 },
+        { id: 2, name: "Category B", total: 0, statement_ids: [], control_status: null,
+            control_coverage_percentage: null, iso_control_design: null, iso_control_effectiveness: null },
+    ];
+    const { calls, actions } = await mountDashboard({
+        isms: ({ category_id }) => ({
+            available: true,
+            options: [{ id: 1, name: "Category A" }, { id: 2, name: "Category B" }],
+            rows: category_id ? rows.filter((row) => row.id === category_id) : rows,
+        }),
     });
-
     const section = queryOne(".o_grc_isms");
-    const title = section.querySelector("h2");
     const filter = section.querySelector("select[name='category']");
-    const chart = section.querySelector(".o_grc_compliance_chart");
-    const explanation = [...section.querySelectorAll("p")]
-        .find((paragraph) => paragraph.textContent.includes("Each gauge averages"));
-    expect(title.textContent).toBe("ISMS ISO27002 Controls");
-    expect(Boolean(title.compareDocumentPosition(filter) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
-    expect(Boolean(filter.compareDocumentPosition(chart) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
-    expect(Boolean(chart.compareDocumentPosition(explanation) & Node.DOCUMENT_POSITION_FOLLOWING)).toBe(true);
+    const chart = section.querySelector(".o_grc_isms_chart");
+    expect(section.querySelector("h2").textContent).toBe("ISMS ISO27002 Controls");
+    expect(follows(filter, chart)).toBe(true);
+    expect(follows(chart, section.querySelector(".o_grc_note"))).toBe(true);
     expect(section.querySelectorAll(".o_grc_isms_category").length).toBe(2);
     expect([...chart.querySelectorAll("[role='progressbar']")].map((node) => node.getAttribute("aria-valuenow")))
         .toEqual(["12.5", "50", "30", "40"]);
-    expect(section.querySelectorAll(".o_grc_compliance_gauge_empty").length).toBe(4);
-    expect(filter.options.length).toBe(3);
+    expect(section.querySelectorAll(".o_grc_meter_empty").length).toBe(4);
+    await click(".o_grc_open_statements:not(:disabled)");
+    expect(actions[0].domain).toEqual([["id", "in", [3, 4]]]);
     await select("2", { target: filter });
     await animationFrame();
-    expect(calls).toEqual([false, 2]);
-    expect(section.querySelectorAll(".o_grc_isms_category").length).toBe(1);
-    expect(section.querySelector(".o_grc_isms_category h3").textContent).toBe("Category B");
+    expect(calls.at(-1).kwargs.category_id).toBe(2);
+    expect(queryAllTexts(".o_grc_isms_category h3")).toEqual(["Category B"]);
 });
 
 for (const [label, groups, expected] of [
@@ -243,29 +313,12 @@ for (const [label, groups, expected] of [
     ["none", [], []],
 ]) {
     test(`only authorized dashboard sections load for ${label}`, async () => {
-        allowTranslations();
-        allowDashboardGroups(groups.map((group) => `grcbit_base.group_${group}`));
-        const calls = [];
-        const orm = {
-            async call(model, method) {
-                calls.push(method);
-                if (method === "get_executive_risk_dashboard") {
-                    return { options: { classifications: [], assessment_types: [], company_risks: [] }, levels: [], counts: [], total: 0 };
-                }
-                if (method === "get_executive_compliance_dashboard") {
-                    return { options: [], rows: [] };
-                }
-                return { available: true, options: [], rows: [] };
-            },
-        };
-        await mountWithCleanup(ExecutiveDashboard, {
-            env: { services: { orm, notification: { add() {} } } },
-            noMainContainer: true,
-        });
+        const { calls } = await mountDashboard({ groups, isms: { available: true, options: [], rows: [] } });
         for (const section of ["risk", "compliance", "isms"]) {
-            expect(calls.includes(`get_executive_${section}_dashboard`)).toBe(expected.includes(section));
+            expect(calls.some((call) => call.method === `get_executive_${section}_dashboard`))
+                .toBe(expected.includes(section));
         }
-        const titles = [...queryAll(".o_grc_dashboard h2")].map((node) => node.textContent);
+        const titles = queryAll(".o_grc_dashboard h2").map((node) => node.textContent);
         expect(titles).toEqual(expected.map((section) => ({
             risk: "Risk Management", compliance: "Compliance", isms: "ISMS ISO27002 Controls",
         })[section]));

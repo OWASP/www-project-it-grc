@@ -1,73 +1,178 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
   <t t-name="grcbit_dashboard.ExecutiveDashboard">
-    <div class="o_grc_dashboard o_action overflow-auto p-4">
-      <t t-if="state.access.risk">
-      <h2 class="h4">Risk Management</h2>
-      <t t-if="state.data">
-        <div class="d-flex flex-wrap gap-3 mb-4">
-          <label>Risk classification
-            <select class="form-select" name="classification" t-att-value="state.filters.classification" t-on-change="onFilterChange">
-              <option value="">All</option>
-              <t t-foreach="state.data.options.classifications" t-as="option" t-key="option.id">
-                <option t-att-value="option.id" t-esc="option.name"/>
-              </t>
-            </select>
-          </label>
-          <label>Risk assessment type
-            <select class="form-select" name="assessment" t-att-value="state.filters.assessment" t-on-change="onFilterChange">
-              <option value="">All</option>
-              <t t-foreach="state.data.options.assessment_types" t-as="option" t-key="option.id">
-                <option t-att-value="option.id" t-esc="option.name"/>
-              </t>
-            </select>
-          </label>
-          <label>Strategic risk
-            <select class="form-select" name="company" t-att-value="state.filters.company" t-on-change="onFilterChange">
-              <option value="">All</option>
-              <t t-foreach="state.data.options.company_risks" t-as="option" t-key="option.id">
-                <option t-att-value="option.id" t-esc="option.name"/>
-              </t>
-            </select>
-          </label>
-        </div>
-        <p><strong>Total risk factors: <t t-esc="state.data.total"/></strong></p>
-        <div class="table-responsive" tabindex="0" role="region" aria-label="Risk heat map">
-          <table class="table table-bordered o_grc_heatmap">
-            <caption>Rows: residual risk. Columns: inherent risk. Colors indicate residual severity.</caption>
-            <thead>
-              <tr>
-                <th scope="col">Residual / Inherent</th>
-                <t t-foreach="state.data.levels" t-as="level" t-key="level.id">
-                  <th scope="col" t-esc="level.name"/>
-                </t>
-                <th scope="col">Unknown</th>
-              </tr>
-            </thead>
-            <tbody>
-              <t t-foreach="rows" t-as="row" t-key="row.id || 0">
-                <tr>
-                  <th scope="row" t-esc="row.name"/>
-                  <t t-foreach="row.cells" t-as="cell" t-key="cell.id">
-                    <td t-att-style="'background-color: ' + cell.color" t-esc="cell.count"/>
-                  </t>
-                </tr>
-              </t>
-            </tbody>
-          </table>
-        </div>
-      </t>
-      <p>Number of active risk factors by inherent and residual risk level.</p>
-      <p t-if="state.loading" role="status">Loading dashboard...</p>
-      <div t-if="state.error" role="alert">
-        <p>Unable to load the risk dashboard.</p>
-        <button class="btn btn-primary" t-on-click="load">Retry</button>
+    <div class="o_grc_dashboard o_action overflow-auto" t-ref="root">
+      <div t-if="indicators.length" class="o_grc_indicators" role="group" aria-label="Key indicators">
+        <t t-foreach="indicators" t-as="indicator" t-key="indicator.key">
+          <button type="button" class="o_grc_indicator" t-att-data-indicator="indicator.key"
+                  t-att-class="{ o_grc_selected: state.selection?.key === 'indicator:' + indicator.key }"
+                  t-att-data-tone="indicator.tone" t-att-disabled="indicator.ids and !indicator.ids.length"
+                  t-on-click="() => this.onIndicatorClick(indicator)">
+            <span class="o_grc_indicator_label" t-esc="indicator.label"/>
+            <span class="o_grc_indicator_value" t-esc="indicator.value"/>
+            <span class="o_grc_indicator_hint" t-esc="indicator.hint"/>
+          </button>
+        </t>
       </div>
-      </t>
-      <section t-if="state.access.compliance" class="mt-5" t-att-aria-busy="state.complianceLoading ? 'true' : 'false'">
-        <h2 class="h4">Compliance</h2>
-        <t t-if="state.complianceData">
-          <div class="d-flex flex-wrap gap-3 mb-4">
+
+      <section t-if="state.access.risk" class="o_grc_section o_grc_risk" t-att-aria-busy="state.loading ? 'true' : 'false'">
+        <div class="o_grc_section_header">
+          <h2 class="h4">Risk Management</h2>
+          <div t-if="state.data" class="o_grc_filters">
+            <label>Risk classification
+              <select class="form-select" name="classification" t-model="state.filters.classification" t-on-change="load">
+                <option value="">All</option>
+                <t t-foreach="state.data.options.classifications" t-as="option" t-key="option.id">
+                  <option t-att-value="option.id" t-esc="option.name"/>
+                </t>
+              </select>
+            </label>
+            <label>Risk assessment type
+              <select class="form-select" name="assessment" t-model="state.filters.assessment" t-on-change="load">
+                <option value="">All</option>
+                <t t-foreach="state.data.options.assessment_types" t-as="option" t-key="option.id">
+                  <option t-att-value="option.id" t-esc="option.name"/>
+                </t>
+              </select>
+            </label>
+            <label>Strategic risk
+              <select class="form-select" name="company" t-model="state.filters.company" t-on-change="load">
+                <option value="">All</option>
+                <t t-foreach="state.data.options.company_risks" t-as="option" t-key="option.id">
+                  <option t-att-value="option.id" t-esc="option.name"/>
+                </t>
+              </select>
+            </label>
+            <button t-if="hasRiskFilters" type="button" class="btn btn-link o_grc_clear_filters" t-on-click="clearFilters">Clear filters</button>
+          </div>
+        </div>
+        <div t-if="state.data" class="o_grc_risk_grid" t-att-class="{ o_grc_refreshing: state.loading }">
+          <div class="o_grc_panel" t-if="heatmap" t-key="state.heatmapView">
+            <t t-set="map" t-value="heatmap"/>
+            <div class="o_grc_panel_header">
+              <h3 class="h6">Risk heat map</h3>
+              <div class="btn-group btn-group-sm" role="group" aria-label="Heat map view">
+                <button type="button" class="btn btn-secondary" data-view="residual"
+                        t-att-class="{ active: state.heatmapView === 'residual' }"
+                        t-att-aria-pressed="state.heatmapView === 'residual' ? 'true' : 'false'"
+                        t-on-click="() => this.setHeatmapView('residual')">Residual / Inherent</button>
+                <button type="button" class="btn btn-secondary" data-view="rating"
+                        t-att-class="{ active: state.heatmapView === 'rating' }"
+                        t-att-aria-pressed="state.heatmapView === 'rating' ? 'true' : 'false'"
+                        t-on-click="() => this.setHeatmapView('rating')">Impact / Probability</button>
+              </div>
+            </div>
+            <div class="table-responsive" tabindex="0" role="region" aria-label="Risk heat map">
+              <table class="o_grc_heatmap">
+                <caption t-esc="map.caption"/>
+                <thead>
+                  <tr>
+                    <th scope="col" t-esc="map.corner"/>
+                    <t t-foreach="map.columns" t-as="column" t-key="column.id">
+                      <th scope="col" t-esc="column.name"/>
+                    </t>
+                    <th scope="col">Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <t t-foreach="map.rows" t-as="row" t-key="row.id">
+                    <tr>
+                      <th scope="row" t-esc="row.name"/>
+                      <t t-foreach="row.cells" t-as="cell" t-key="cell.id">
+                        <td>
+                          <button type="button" class="o_grc_heat_cell" t-att-style="cell.style"
+                                  t-att-class="{ o_grc_selected: state.selection?.key === cell.key, o_grc_empty: !cell.count }"
+                                  t-att-disabled="!cell.count" t-att-aria-label="cell.label" t-att-data-tooltip="cell.label"
+                                  t-att-aria-pressed="state.selection?.key === cell.key ? 'true' : 'false'"
+                                  t-on-click="() => this.selectRisks(cell)" t-esc="cell.count"/>
+                        </td>
+                      </t>
+                      <td class="o_grc_heat_total" t-esc="row.total"/>
+                    </tr>
+                  </t>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <th scope="row">Total</th>
+                    <t t-foreach="map.columns" t-as="column" t-key="column.id">
+                      <td class="o_grc_heat_total" t-esc="column.total"/>
+                    </t>
+                    <td class="o_grc_heat_total" t-esc="map.total"/>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+          <div class="o_grc_panel o_grc_distribution">
+            <div class="o_grc_panel_header">
+              <h3 class="h6">Inherent and residual risk by level</h3>
+              <div class="o_grc_legend">
+                <span><i class="o_grc_swatch o_grc_bar_inherent"/>Inherent</span>
+                <span><i class="o_grc_swatch o_grc_bar_residual"/>Residual</span>
+              </div>
+            </div>
+            <div t-foreach="distribution" t-as="row" t-key="row.id || 0" class="o_grc_distribution_row">
+              <span class="o_grc_distribution_label">
+                <i class="o_grc_dot" t-att-style="'background-color: ' + row.color"/>
+                <span t-esc="row.name"/>
+              </span>
+              <div class="o_grc_distribution_bars">
+                <button t-foreach="row.series" t-as="series" t-key="series.key" type="button" class="o_grc_bar_button"
+                        t-att-class="{ o_grc_selected: state.selection?.key === series.selection }"
+                        t-att-disabled="!series.count" t-att-aria-label="series.title + ': ' + series.count"
+                        t-att-data-tooltip="series.title + ': ' + series.count"
+                        t-on-click="() => this.selectRisks({ key: series.selection, title: series.title, ids: series.ids })">
+                  <span class="o_grc_bar" t-attf-class="o_grc_bar_{{series.key}}" t-att-style="'flex-basis: ' + series.width + '%'"/>
+                  <span class="o_grc_bar_value" t-esc="series.count"/>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div t-if="state.selection" class="o_grc_panel o_grc_detail" t-ref="detail" aria-live="polite">
+          <div class="o_grc_panel_header">
+            <h3 class="h6"><t t-esc="state.selection.title"/> (<t t-esc="state.selection.ids.length"/>)</h3>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-sm btn-primary o_grc_open_list"
+                      t-on-click="() => this.openRecords('risk.factor', state.selection.title, state.selection.ids)">Open as list</button>
+              <button type="button" class="btn btn-sm btn-secondary o_grc_close_detail" t-on-click="clearSelection">Close</button>
+            </div>
+          </div>
+          <p t-if="state.selection.loading" class="mb-0" role="status">Loading risks...</p>
+          <p t-elif="state.selection.error" class="mb-0" role="alert">Unable to load the selected risks.</p>
+          <div t-else="" class="table-responsive">
+            <table class="table table-sm table-hover mb-0">
+              <thead>
+                <tr>
+                  <th scope="col">Risk</th>
+                  <th scope="col">Owner</th>
+                  <th scope="col">Inherent</th>
+                  <th scope="col">Residual</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr t-foreach="state.selection.records" t-as="risk" t-key="risk.id">
+                  <td><button type="button" class="btn btn-link p-0 text-start" t-on-click="() => this.openRisk(risk.id)"><t t-esc="risk.risk_id"/> <t t-esc="risk.name"/></button></td>
+                  <td t-esc="risk.responsible ? risk.responsible[1] : '–'"/>
+                  <td class="text-nowrap"><i class="o_grc_dot" t-att-style="'background-color: ' + valueColor(risk.inherent_risk_value)"/> <t t-esc="risk.inherent_risk_display or '–'"/></td>
+                  <td class="text-nowrap"><i class="o_grc_dot" t-att-style="'background-color: ' + valueColor(risk.residual_risk_value)"/> <t t-esc="risk.residual_risk_display or '–'"/></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p t-if="state.data" class="o_grc_note">Number of active, approved risk factors by risk level. Select a cell, bar or indicator to see its risks.</p>
+        <p t-if="state.loading and !state.data" role="status">Loading dashboard...</p>
+        <div t-if="state.error" role="alert">
+          <p>Unable to load the risk dashboard.</p>
+          <button class="btn btn-primary" t-on-click="load">Retry</button>
+        </div>
+      </section>
+
+      <section t-if="state.access.compliance" class="o_grc_section o_grc_compliance" t-att-aria-busy="state.complianceLoading ? 'true' : 'false'">
+        <div class="o_grc_section_header">
+          <h2 class="h4">Compliance</h2>
+          <div t-if="state.complianceData" class="o_grc_filters">
             <label>Compliance version
               <select class="form-select" name="version" t-att-value="state.complianceFilters.version" t-on-change="onComplianceFilterChange">
                 <option value="">All</option>
@@ -87,45 +192,78 @@
               </select>
             </label>
           </div>
+        </div>
+        <div t-if="state.complianceData" t-att-class="{ o_grc_refreshing: state.complianceLoading }">
           <p t-if="!state.complianceData.rows.length">No applicable versions match the filters.</p>
-          <div t-else="">
-            <div class="o_grc_compliance_legend">
-              <span>Low compliance</span>
-              <span class="o_grc_compliance_gradient" aria-hidden="true"/>
-              <span>High compliance</span>
+          <t t-if="assessedVersions.length">
+            <div class="o_grc_legend mb-2">
+              <span t-foreach="complianceBands" t-as="band" t-key="band.key">
+                <i class="o_grc_swatch" t-att-style="'background-color: ' + band.color"/><t t-esc="band.label"/>
+              </span>
             </div>
-            <div class="o_grc_compliance_chart">
-              <t t-foreach="state.complianceData.rows" t-as="row" t-key="row.id">
-                <article class="o_grc_compliance_card">
-                  <strong t-esc="row.name"/>
-                  <div t-if="row.percentage !== null" class="o_grc_compliance_gauge" role="progressbar"
-                       t-att-aria-label="row.name" aria-valuemin="0" aria-valuemax="100"
-                       t-att-aria-valuenow="row.percentage"
-                       t-att-style="'--o-grc-compliance-color: ' + complianceColor(row.percentage) + '; --o-grc-compliance-value: ' + row.percentage + '%'">
-                    <span class="o_grc_compliance_gauge_value"><t t-esc="row.percentage"/>%</span>
+            <div class="o_grc_compliance_layout" t-att-class="{ o_grc_with_detail: complianceDetail }">
+              <div class="o_grc_compliance_chart">
+                <button t-foreach="assessedVersions" t-as="row" t-key="row.id" type="button" class="o_grc_compliance_card"
+                        t-att-class="{ o_grc_selected: state.complianceSelected === row.id }"
+                        t-att-aria-expanded="state.complianceSelected === row.id ? 'true' : 'false'"
+                        t-att-data-tooltip="versionTooltip(row)" t-on-click="() => this.selectCompliance(row.id)">
+                  <span class="o_grc_compliance_gauge" role="progressbar"
+                        t-att-aria-label="row.name" aria-valuemin="0" aria-valuemax="100" t-att-aria-valuenow="row.percentage">
+                    <svg viewBox="0 0 36 36" aria-hidden="true">
+                      <circle class="o_grc_gauge_track" cx="18" cy="18" r="15.9155"/>
+                      <circle t-if="row.percentage" class="o_grc_gauge_value" cx="18" cy="18" r="15.9155"
+                              t-att-stroke="complianceColor(row.percentage)" t-att-stroke-dasharray="row.percentage + ' 100'"/>
+                    </svg>
+                    <span class="o_grc_gauge_text" t-esc="formatPercentage(row.percentage)"/>
+                  </span>
+                  <span class="o_grc_compliance_text">
+                    <strong t-esc="row.name"/>
+                    <small><t t-esc="row.covered"/> / <t t-esc="row.total"/> requirements</small>
+                  </span>
+                </button>
+              </div>
+              <div t-if="complianceDetail" class="o_grc_panel o_grc_compliance_detail" aria-live="polite">
+                <t t-set="version" t-value="complianceDetail"/>
+                <div class="o_grc_panel_header">
+                  <h3 class="h6" t-esc="version.name"/>
+                  <button type="button" class="btn btn-sm btn-secondary" t-on-click="() => this.selectCompliance(version.id)">Close</button>
+                </div>
+                <p class="o_grc_note">Coverage by objective, lowest first</p>
+                <div class="o_grc_objectives">
+                  <div t-foreach="version.objectives" t-as="objective" t-key="objective.id" class="o_grc_meter_row">
+                    <span t-esc="objective.name"/>
+                    <span class="o_grc_meter_value"><t t-esc="objective.covered"/> / <t t-esc="objective.total"/></span>
+                    <span class="o_grc_meter">
+                      <span t-attf-style="width: {{objective.covered * 100 / objective.total}}%; background-color: {{complianceColor(objective.covered * 100 / objective.total)}}"/>
+                    </span>
                   </div>
-                  <div t-else="" class="o_grc_compliance_gauge o_grc_compliance_gauge_empty">
-                    <span class="o_grc_compliance_gauge_value">Not assessed</span>
-                  </div>
-                  <small><t t-esc="row.covered"/> / <t t-esc="row.total"/> requirements linked to approved controls</small>
-                </article>
-              </t>
+                </div>
+                <button t-if="version.pending_ids.length" type="button" class="btn btn-sm btn-primary mt-3 o_grc_open_pending"
+                        t-on-click="() => this.openRecords('compliance.control', version.name, version.pending_ids)">
+                  <span>Open pending requirements</span> (<t t-esc="version.pending_ids.length"/>)
+                </button>
+              </div>
             </div>
-          </div>
-        </t>
-        <p>Active requirements linked to at least one active, approved control score 100%. All other requirements score 0%.</p>
-        <p>The percentage is the average across all active requirements under active objectives.</p>
-        <p t-if="state.complianceLoading" role="status">Loading compliance...</p>
+          </t>
+          <p t-if="emptyVersions.length" class="o_grc_empty_versions">
+            <strong>Not assessed, no requirements:</strong>
+            <span t-foreach="emptyVersions" t-as="row" t-key="row.id" class="badge rounded-pill" t-esc="row.name"/>
+          </p>
+        </div>
+        <p class="o_grc_note">Active requirements linked to at least one active, approved control score 100%. All other requirements score 0%.</p>
+        <p class="o_grc_note">The percentage is the average across all active requirements under active objectives.</p>
+        <p t-if="state.complianceLoading and !state.complianceData" role="status">Loading compliance...</p>
         <div t-if="state.complianceError" role="alert">
           <p>Unable to load the compliance dashboard.</p>
           <button class="btn btn-primary" t-on-click="loadCompliance">Retry</button>
         </div>
       </section>
-      <section t-if="state.access.isms and (state.ismsLoading || state.ismsError || state.ismsData?.available)" class="mt-5 o_grc_isms"
+
+      <section t-if="state.access.isms and (state.ismsLoading || state.ismsError || state.ismsData?.available)" class="o_grc_section o_grc_isms"
                t-att-aria-busy="state.ismsLoading ? 'true' : 'false'">
-        <h2 class="h4">ISMS ISO27002 Controls</h2>
-        <t t-if="state.ismsData?.available">
-          <div class="d-flex flex-wrap gap-3 mb-4">
+        <div class="o_grc_section_header">
+          <h2 class="h4">ISMS ISO27002 Controls</h2>
+          <div t-if="state.ismsData?.available" class="o_grc_filters">
             <label>Control category
               <select class="form-select" name="category" t-att-value="state.ismsFilters.category" t-on-change="onIsmsFilterChange">
                 <option value="">All</option>
@@ -135,31 +273,37 @@
               </select>
             </label>
           </div>
+        </div>
+        <t t-if="state.ismsData?.available">
           <p t-if="!state.ismsData.rows.length">No active control categories are available.</p>
-          <div t-foreach="state.ismsData.rows" t-as="row" t-key="row.id" class="mb-4 o_grc_isms_category">
-            <h3 class="h5" t-esc="row.name"/>
-            <p><t t-esc="row.total"/> applicable statements</p>
-            <div class="o_grc_compliance_chart">
-              <t t-foreach="ismsMetrics" t-as="metric" t-key="metric.key">
-                <article class="o_grc_compliance_card">
-                  <strong t-esc="metric.label"/>
-                  <div t-if="row[metric.key] !== null" class="o_grc_compliance_gauge" role="progressbar"
-                       t-att-aria-label="row.name + ': ' + metric.label" aria-valuemin="0" aria-valuemax="100"
-                       t-att-aria-valuenow="row[metric.key]"
-                       t-att-style="'--o-grc-compliance-color: ' + complianceColor(row[metric.key]) + '; --o-grc-compliance-value: ' + row[metric.key] + '%'">
-                    <span class="o_grc_compliance_gauge_value"><t t-esc="row[metric.key]"/>%</span>
-                  </div>
-                  <div t-else="" class="o_grc_compliance_gauge o_grc_compliance_gauge_empty">
-                    <span class="o_grc_compliance_gauge_value">Not assessed</span>
-                  </div>
-                </article>
-              </t>
-            </div>
+          <div class="o_grc_isms_chart" t-att-class="{ o_grc_refreshing: state.ismsLoading }">
+            <article t-foreach="state.ismsData.rows" t-as="row" t-key="row.id" class="o_grc_panel o_grc_isms_category">
+              <h3 class="h6" t-esc="row.name"/>
+              <div t-foreach="ismsMetrics" t-as="metric" t-key="metric.key" class="o_grc_meter_row">
+                <span t-esc="metric.label"/>
+                <t t-if="row[metric.key] !== null">
+                  <span class="o_grc_meter_value" t-esc="formatPercentage(row[metric.key])"/>
+                  <span class="o_grc_meter" role="progressbar" t-att-aria-label="row.name + ': ' + metric.label"
+                        aria-valuemin="0" aria-valuemax="100" t-att-aria-valuenow="row[metric.key]"
+                        t-att-data-tooltip="metric.label + ': ' + row[metric.key] + '%'">
+                    <span t-attf-style="width: {{row[metric.key]}}%; background-color: {{complianceColor(row[metric.key])}}"/>
+                  </span>
+                </t>
+                <t t-else="">
+                  <span class="o_grc_meter_value o_grc_meter_empty">Not assessed</span>
+                  <span class="o_grc_meter"/>
+                </t>
+              </div>
+              <button type="button" class="btn btn-link btn-sm p-0 mt-2 o_grc_open_statements" t-att-disabled="!row.total"
+                      t-on-click="() => this.openRecords('statement.applicability', row.name, row.statement_ids)">
+                <t t-esc="row.total"/> <span>applicable statements</span>
+              </button>
+            </article>
           </div>
         </t>
-        <p>Each gauge averages the corresponding statement percentage for active, applicable statements whose ISO control and category are active. Categories without applicable statements are not assessed.</p>
-        <p>Coverage is 100% when an ISO control has an active, non-obsolete design; otherwise it is 0%. Status averages design workflow scores of 25%, 50%, 75% and 100%. Design and effectiveness average criterion levels 1 to 5 as 20% to 100%; missing criteria score 0%.</p>
-        <p t-if="state.ismsLoading" role="status">Loading ISMS controls...</p>
+        <p class="o_grc_note">Each bar averages the corresponding statement percentage for active, applicable statements whose ISO control and category are active. Categories without applicable statements are not assessed.</p>
+        <p class="o_grc_note">Coverage is 100% when an ISO control has an active, non-obsolete design; otherwise it is 0%. Status averages design workflow scores of 25%, 50%, 75% and 100%. Design and effectiveness average criterion levels 1 to 5 as 20% to 100%; missing criteria score 0%.</p>
+        <p t-if="state.ismsLoading and !state.ismsData" role="status">Loading ISMS controls...</p>
         <div t-if="state.ismsError" role="alert">
           <p>Unable to load the ISMS dashboard.</p>
           <button class="btn btn-primary" t-on-click="loadIsms">Retry</button>

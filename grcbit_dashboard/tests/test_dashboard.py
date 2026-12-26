@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 from lxml import etree
@@ -29,13 +30,10 @@ class TestRiskDashboard(TransactionCase):
                 )
             template = etree.parse(str(path.parents[1] / 'static/src/dashboard.xml'))
             texts = {text.strip() for text in template.xpath('//text()') if text.strip()}
-            texts -= {'%', '/', '100%'}
+            texts -= {'/', '(', ')', '100%'}
             texts.update(template.xpath('//@aria-label'))
-            texts.update((
-                'Not assessed / unknown', 'Unable to load the compliance dashboard.',
-                'Unable to load the ISMS dashboard.', 'Control status', 'Control coverage',
-                'Control design', 'Control effectiveness',
-            ))
+            script = (path.parents[1] / 'static/src/dashboard.js').read_text(encoding='utf-8')
+            texts.update(re.findall(r'_t\("([^"]+)"', script))
             for source in texts:
                 self.assertTrue(translations.get(source), (language, source))
 
@@ -88,6 +86,28 @@ class TestRiskDashboard(TransactionCase):
         counts = {(row['inherent_id'], row['residual_id']): row['count'] for row in data['counts']}
         self.assertEqual(counts[(critical, medium)], 1)
         self.assertEqual(counts[(critical, False)], 1)
+        ids = {(row['inherent_id'], row['residual_id']): row['risk_ids'] for row in data['counts']}
+        self.assertEqual(ids[(critical, medium)], self.risks[0].ids)
+        self.assertEqual(ids[(critical, False)], self.risks[1].ids)
+
+    def test_impact_probability_matrix(self):
+        impact = self.env.ref('grcbit_risk_management.impact_level_5')
+        probability = self.env.ref('grcbit_risk_management.probability_level_5')
+        dashboard = self.env['risk.factor'].get_executive_risk_dashboard
+        matrix = dashboard(classification_id=self.classification.id)['matrix']
+        self.assertEqual(len(matrix['cells']), len(matrix['impacts']) * len(matrix['probabilities']))
+        cells = {(cell['impact_id'], cell['probability_id']): cell for cell in matrix['cells']}
+        cell = cells[(impact.id, probability.id)]
+        self.assertEqual(sorted(cell['risk_ids']), sorted(self.risks[:2].ids))
+        self.assertEqual(cell['level_id'], self.env.ref('grcbit_risk_management.risk_level_5').id)
+        self.assertEqual(sum(len(item['risk_ids']) for item in matrix['cells']), 2)
+        # An archived level is kept only while a counted risk still uses it.
+        impact.active = False
+        matrix = dashboard(classification_id=self.classification.id)['matrix']
+        self.assertIn(impact.id, [item['id'] for item in matrix['impacts']])
+        self.risks[:2].write({'active': False})
+        matrix = dashboard(classification_id=self.classification.id)['matrix']
+        self.assertNotIn(impact.id, [item['id'] for item in matrix['impacts']])
 
     def test_risk_viewer_can_read_dashboard_data(self):
         user = new_test_user(
@@ -110,6 +130,7 @@ class TestRiskDashboard(TransactionCase):
         data = dashboard(classification_id=self.classification.id,
                          assessment_type='process', company_risk_id=self.company_risk.id)
         self.assertEqual(data['total'], 1)
+        self.assertEqual([row['risk_ids'] for row in data['counts']], [self.risks[1].ids])
         self.assertEqual(dashboard(company_risk_id=self.company_risk.id, assessment_type='vendor')['total'], 0)
         with self.assertRaises(ValidationError):
             dashboard(assessment_type='invalid')

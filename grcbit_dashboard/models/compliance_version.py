@@ -53,6 +53,23 @@ class ComplianceVersion(models.Model):
             weighted_totals[version] += score
             covered[version] += bool(score)
 
+        pending = {version.id: [] for version in versions}
+        by_objective = {
+            objective.id: {'id': objective.id, 'name': objective.name, 'total': 0, 'covered': 0}
+            for objective in objectives
+        }
+        for requirement in requirements:
+            item = by_objective[requirement.compliance_control_objective_id.id]
+            item['total'] += 1
+            if scores[requirement.id]:
+                item['covered'] += 1
+            else:
+                pending[requirement_versions[requirement.id]].append(requirement.id)
+        version_objectives = {version.id: [] for version in versions}
+        for objective_id, item in by_objective.items():
+            if item['total']:
+                version_objectives[objective_versions[objective_id]].append(item)
+
         rows = []
         for version in versions:
             total = totals[version.id]
@@ -71,6 +88,11 @@ class ComplianceVersion(models.Model):
                     'percentage': min(round(percentage, 2), 99.99) if percentage is not None and percentage < 100 else percentage,
                     'total': total,
                     'covered': covered[version.id],
+                    'pending_ids': pending[version.id],
+                    'objectives': sorted(
+                        version_objectives[version.id],
+                        key=lambda item: (item['covered'] / item['total'], item['name']),
+                    ),
                 })
         rows.sort(key=lambda row: (row['percentage'] is None, row['percentage'] or 0, row['name']))
         return {'options': options, 'rows': rows}
